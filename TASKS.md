@@ -779,8 +779,18 @@ permission, L3 privacy contact.
       (`app/assets/tour/`, 171 KB); the founder stamp drawn by `MedalArt`. `launchPriceEndMs`
       moved to `founder.ts` so the sheet and the tutorial share it. **Seen on the P30 from
       Settings**, all four pages and their screen reader labels (`tools/out/tour-p30-2026-12-01.png`).
-      **Not seen:** the first-run path itself (the P30 finished onboarding long ago; it needs a
-      fresh install, the emulator's job). The welcome card after it still says stamps and roads
+      **First run seen 1 Dec, the same day** (`tools/out/first-run-check-2026-12-01.png`). Emulator
+      (`madeira` AVD, x86_64 field build, its old non-debuggable copy uninstalled, nothing
+      recoverable lost): a fresh install opens on the tutorial in English, *Skip* leads to the
+      welcome card, then the background-location disclosure card, with no Android dialog before it
+      (T-311 holds). P30 (the lead's go-ahead; force-stopped, backup
+      `p30-2026-12-01-before-first-run-check`, `onboarding_completed` set false in a pulled copy and
+      pushed back): the tutorial opened by itself, its four pages, then the one card still due on
+      that phone, *Mantém o Bruma acordado* (1 of 1, no welcome since location is granted). That
+      card was not answered (the lead's to decide); the flags were set back the same way, and the
+      app state compared with the backup: only `tour_seen` added. Recording seen resuming.
+      Found: the P30 is **not battery-exempt** (the card is still due), and on that card the
+      *Recomendado* badge breaks as *Recomendad* / *o* at the P30's width; neither is from T-320. The welcome card after it still says stamps and roads
       again, in its own words; left for the lead to judge.
 - [ ] **T-319** **A more visual unlock sheet (23 Nov, sketches).** The lead: today's sheet has
       too much text and too little picture. Six directions drawn with the real art in

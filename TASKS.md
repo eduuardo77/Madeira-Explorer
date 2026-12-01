@@ -474,6 +474,17 @@ permission, L3 privacy contact.
       before and after; `smoke-release.mjs` passes on the P30 (field build of the same JavaScript,
       backup `p30-2026-11-23-before-footnote`). The 8d10129 bundle renamed
       `…-vc15-OLD-footnote-do-not-upload.aab`. The notes' fixes line names the footnote.
+- [ ] **T-330** **The map's bottom edge, sketched (1 Dec, the lead: "tidy the map's bottom edge").**
+      The foot of the map stacks the stamp row, the status or progress strip and *Começar passeio*:
+      239 of 780 dp on the P30. Each piece is already the size agreed (D-090, D-095), so the
+      options only move them: `tools/preview-map-bottom-options.mjs` over a P30 shot
+      (`tools/out/map-bottom-options.png`). **A** the strip into the stamp row, *Centrar* a round
+      button (209 dp); **B** the stamp beside a narrower button (190 dp, 106 dp freed over the left
+      two thirds, but the walk button gains a neighbour 16 dp away); **C** the status up beside the
+      settings button (201 dp at the foot, a pill added at the top). A and B need shorter words
+      beside the stamp (*Registo automático*, the lead's call). Nothing in `app/` changed; awaits the
+      lead's pick, then built in `PrimaryOverlay` (and `PROGRESS_STRIP_HEIGHT`'s camera padding)
+      and seen on the P30.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

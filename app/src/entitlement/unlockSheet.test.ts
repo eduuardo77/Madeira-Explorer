@@ -313,3 +313,16 @@ test('the X in the corner is said as Close, in three languages, in every state',
     }
   }
 });
+
+test('1 Dec: when the price wraps, the button is the title over the price, with no dot left hanging', () => {
+  const want = { en: 'Unlock the passport', pt: 'Desbloquear o passaporte', de: 'Reisepass freischalten' };
+  for (const language of ['en', 'pt', 'de'] as const) {
+    const buy = unlockSheetModel(input({ language })).buy;
+    assert.deepEqual(buy?.stacked, { title: want[language], price: '5,99 €' });
+    assert.ok(!buy?.stacked?.title.includes('·'));
+  }
+  // Nothing to stack without a price, offline, or while Google is answering.
+  assert.equal(unlockSheetModel(input({ price: null })).buy?.stacked, undefined);
+  assert.equal(unlockSheetModel(input({ state: { kind: 'offline' } })).buy?.stacked, undefined);
+  assert.equal(unlockSheetModel(input({ state: { kind: 'working' } })).buy?.stacked, undefined);
+});

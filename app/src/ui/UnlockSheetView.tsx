@@ -80,6 +80,9 @@ export default function UnlockSheetView({
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
   const [index, setIndex] = useState(0);
+  // The label it was measured on: one that wrapped goes to the title over the
+  // price, and a new label (the price arriving, a language) is measured again.
+  const [wrappedLabel, setWrappedLabel] = useState<string | null>(null);
   const pages = model.pages.filter((page) => page.kind !== 'island' || island !== null);
 
   const onLayout = (event: LayoutChangeEvent) => {
@@ -187,7 +190,23 @@ export default function UnlockSheetView({
               onPress={onBuy}
               style={({ pressed }) => [styles.buy, !model.buy?.enabled && styles.disabled, pressed && styles.pressed]}
             >
-              <Text style={styles.buyText}>{model.buy.label}</Text>
+              {model.buy.stacked && wrappedLabel === model.buy.label ? (
+                <Text style={styles.buyText} accessibilityLabel={model.buy.label}>
+                  {model.buy.stacked.title}
+                  {'\n'}
+                  {model.buy.stacked.price}
+                </Text>
+              ) : (
+                <Text
+                  style={styles.buyText}
+                  onTextLayout={(e) => {
+                    const label = model.buy?.label ?? null;
+                    if (e.nativeEvent.lines.length > 1 && label !== null) setWrappedLabel(label);
+                  }}
+                >
+                  {model.buy.label}
+                </Text>
+              )}
             </Pressable>
           </Animated.View>
         )}

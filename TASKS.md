@@ -294,8 +294,10 @@ permission, L3 privacy contact.
       reminder already has a gold button). **Built by T-319 without saying so** (23 Nov, 34bff1a): the
       rewritten sheet's buy button is `reward.goldButton` and the green ticks are gone with the list.
       1 Dec: the missing contrast test added (gold button on both panel ends), sheet seen on the P30.
-      Open only if the lead wants more: the label wraps as *Desbloquear o passaporte ·* / *2,99 €*,
-      the dot left hanging at the line's end.
+      The label wrapped as *Desbloquear o passaporte ·* / *2,99 €*, the dot hanging at the line's
+      end: fixed the same day (the lead). The model carries a `stacked` form, title and price; the
+      button draws the one-line label and, when `onTextLayout` says it took two lines, the title
+      over the price without the dot. Seen on the P30.
 - [ ] **T-306** **A10 of the fix plan: levada length and difficulty were already on the card.** Found
       2026-10-31, nothing built: 11 of 18 levadas carry `walk` (route, km, return km, minutes,
       difficulty, desk E of 19 Oct) and both the map's card and the passport's draw it, e.g.

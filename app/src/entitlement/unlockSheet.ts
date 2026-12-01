@@ -100,7 +100,12 @@ export interface UnlockSheetModel {
   pages: UnlockPage[];
   /** Over the button, for every state but a plain offer. */
   notice: string | null;
-  buy: { label: string; enabled: boolean } | null;
+  /**
+   * `label` is the button on one line. `stacked` is the same button when that
+   * does not fit: the title over the price, without the dot, which would
+   * otherwise hang at the end of the first line (seen on the P30, 1 Dec).
+   */
+  buy: { label: string; enabled: boolean; stacked?: { title: string; price: string } } | null;
   /** Over the button while the launch price lasts (D-110), else null. */
   launchPrice: string | null;
   /** The X in the corner, said to screen readers (the lead, 23 Nov). */
@@ -124,7 +129,10 @@ export function unlockSheetModel(input: UnlockSheetInput): UnlockSheetModel {
       : price === null
         ? say('unlock.buy.passport.noPrice')
         : say('unlock.buy.passport', { price });
-  const canBuy = { label: buyLabel, enabled: true };
+  const canBuy: NonNullable<UnlockSheetModel['buy']> =
+    state.kind !== 'offline' && price !== null
+      ? { label: buyLabel, enabled: true, stacked: { title: say('unlock.buy.passport.noPrice'), price } }
+      : { label: buyLabel, enabled: true };
 
   // The last day, not the first after it: "until 28 February" while the
   // price ends at midnight UTC on 1 March. Noon of that day, not a

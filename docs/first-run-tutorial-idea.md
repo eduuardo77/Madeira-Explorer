@@ -1,6 +1,6 @@
 # A first-run tutorial with a selling point: the idea
 
-**Status: idea, not a decision.** The project lead, 2026-11-23: *"a tutorial when you first
+**Status: decided 2026-12-01, D-113 (Provisional); being built as T-320.** The questions at the end are answered there. Before that, an idea, not a decision. The project lead, 2026-11-23: *"a tutorial when you first
 install the app. A small step thing explaining the basics, with a paywall or a selling point
 somewhere on it."* Nothing is built. When it is taken up, it becomes a task and the choices below
 become a decision.

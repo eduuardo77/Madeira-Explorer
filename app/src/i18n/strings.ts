@@ -55,6 +55,30 @@ export const STRINGS = {
   // ⚠ T-250 (2026-10-05): first run speaks Portuguese in "tu", as the project
   // lead wrote the approved sketches and the unlock sheet. German keeps "Sie".
   // The copy is the lead's version B of two drafted the same day.
+  // T-320, D-113: the tutorial before the first run's cards. Shows, never
+  // sells: the founder page borrows the unlock sheet's own lines.
+  'tour.skip': s('Skip', 'Saltar', 'Überspringen'),
+  'tour.next': s('Next', 'Seguinte', 'Weiter'),
+  'tour.page': s('Page {step} of {of}', 'Página {step} de {of}', 'Seite {step} von {of}'),
+  'tour.roads.title': s('Your roads light up', 'As tuas estradas acendem-se', 'Ihre Straßen leuchten auf'),
+  'tour.roads.line': s(
+    'Walk or drive wherever you like. {app} draws where you have been.',
+    'Anda ou conduz por onde quiseres. O {app} desenha por onde passaste.',
+    'Gehen oder fahren Sie, wohin Sie wollen. {app} zeichnet, wo Sie waren.'
+  ),
+  'tour.stamp.title': s('Every place gives a stamp', 'Cada sítio dá um carimbo', 'Jeder Ort gibt einen Stempel'),
+  'tour.stamp.line': s(
+    'Get to any of the {count} places and its stamp appears by itself.',
+    'Chega a um dos {count} sítios e o carimbo aparece sozinho.',
+    'Erreichen Sie einen der {count} Orte, und sein Stempel erscheint von selbst.'
+  ),
+  'tour.passport.title': s('Your passport', 'O teu passaporte', 'Ihr Reisepass'),
+  'tour.passport.line': s(
+    'Your first {free} stamps are free. The others wait for you, already earned, until you unlock them.',
+    'Os primeiros {free} carimbos são teus de graça. Os outros ficam à tua espera, já ganhos, até os desbloqueares.',
+    'Ihre ersten {free} Stempel sind kostenlos. Die anderen warten auf Sie, schon verdient, bis Sie sie freischalten.'
+  ),
+  'settings.about.tour': s('See the introduction again', 'Ver a introdução outra vez', 'Die Einführung noch einmal ansehen'),
   'onboarding.welcome.title': s('Welcome to {app}', 'Boas-vindas ao {app}', 'Willkommen bei {app}'),
   // ⚠ Never rendered until T-054 measures the figure (D-041); translated ahead of it.
   'onboarding.battery': s(

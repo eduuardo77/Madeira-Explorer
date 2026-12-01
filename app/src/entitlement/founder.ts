@@ -90,3 +90,13 @@ export function founderYear(window: FounderWindow | null): number | null {
   const startMs = parseWindowStart(window.start);
   return startMs === null ? null : new Date(startMs).getUTCFullYear();
 }
+
+/**
+ * The first millisecond after the launch price's last day (D-110), or null.
+ * Content gives the last day as `YYYY-MM-DD`; the price ends at midnight UTC
+ * after it. The unlock sheet's and the tutorial's (D-113).
+ */
+export function launchPriceEndMs(until: string | null): number | null {
+  const lastDay = until === null ? null : parseWindowStart(until);
+  return lastDay === null ? null : lastDay + 24 * 3_600_000;
+}

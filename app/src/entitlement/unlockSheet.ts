@@ -180,7 +180,8 @@ export function unlockSheetModel(input: UnlockSheetInput): UnlockSheetModel {
  * Noon of that day, not a `timeZone` option, which Hermes was never seen to
  * honour: noon UTC is the same date in every zone from UTC-11 to UTC+11.
  */
-function lastDay(endMs: number, language: Language): string {
+/** The last day before `endMs`, as words ("28 February"): also the tutorial's (D-113). */
+export function lastDay(endMs: number, language: Language): string {
   return new Date(endMs - 12 * 3_600_000).toLocaleDateString(DATE_LOCALES[language], { day: 'numeric', month: 'long' });
 }
 

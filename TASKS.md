@@ -768,7 +768,20 @@ permission, L3 privacy contact.
 - [ ] **T-320** **A first-run tutorial with a selling point (idea, 23 Nov).** The lead's idea:
       three or four picture steps before the permission cards, the last one the founder stamp and
       the launch price. Written up with its constraints (Play's disclosure order, no gate, D-110)
-      and four open questions in `docs/first-run-tutorial-idea.md`. Nothing built; awaits the lead.
+      and four open questions in `docs/first-run-tutorial-idea.md`.
+      **Built 1 Dec (D-113, the lead's answers: show only, real screens, once plus Settings).**
+      `onboarding/tourModel.ts` (pure, 4 tests: counts from content and `FREE_STAMP_ALLOWANCE`, the
+      founder page only while its window is open, in the unlock sheet's own words, the launch price
+      under it while it lasts, never a price), `onboarding/Tour.tsx` (swiped pages, *Saltar* on
+      each, one button that only moves on), shown by `App.tsx` before the welcome card when
+      onboarding is due and `tour_seen` is not set, and from Settings, *Ver a introdução outra
+      vez*. Pictures: three crops of the demo database's screens with no words of their own
+      (`app/assets/tour/`, 171 KB); the founder stamp drawn by `MedalArt`. `launchPriceEndMs`
+      moved to `founder.ts` so the sheet and the tutorial share it. **Seen on the P30 from
+      Settings**, all four pages and their screen reader labels (`tools/out/tour-p30-2026-12-01.png`).
+      **Not seen:** the first-run path itself (the P30 finished onboarding long ago; it needs a
+      fresh install, the emulator's job). The welcome card after it still says stamps and roads
+      again, in its own words; left for the lead to judge.
 - [ ] **T-319** **A more visual unlock sheet (23 Nov, sketches).** The lead: today's sheet has
       too much text and too little picture. Six directions drawn with the real art in
       `tools/out/paywall-options.html` (`tools/preview-paywall-options.mjs`): A the reveal, B

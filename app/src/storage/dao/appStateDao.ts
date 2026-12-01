@@ -71,6 +71,8 @@ export const AppStateKey = {
   MapStyle: 'map_style',
   /** Set once the user has been through onboarding, however it went (T-114). */
   OnboardingCompleted: 'onboarding_completed',
+  /** The first-run tutorial was seen or skipped (T-320, D-113): it is shown before onboarding once. */
+  TourSeen: 'tour_seen',
   /**
    * When the Always upgrade was offered. Its presence is what stops it being
    * offered a second time — an upgrade is never a gate, and a second ask is

@@ -6114,3 +6114,26 @@ P30: 20.4 s of video in 79 s, preview at 52 fps on a field build. Measured cost:
 app holds no storage permission). Saving a trip again replaces its video. **Tiles cut to zoom 11
 the same day** (the video never asks for more): APK 63.4 MB, the frames unchanged (52.5 dB PSNR).
 
+## D-113 — A short tutorial before the first run's cards, showing, not selling
+
+**Status: Provisional 2026-12-01.** The project lead answered the four open questions of
+`docs/first-run-tutorial-idea.md` (T-320): show only, real screens, once plus Settings; no
+preference on Porto Santo, so the default (left out).
+
+**The decision.** On a fresh install, before the welcome card, three or four swiped pages, each a
+picture and one or two lines: the roads lighting up, a place giving a stamp, the passport with
+its free stamps, and, only while the founder window is open, the founder stamp with its date
+and the launch price while that lasts. *Saltar* on every page; nothing is asked and nothing is
+bought there (D-008, D-041), so Play's prominent disclosure (T-311) still comes first among the
+permission cards. Counts come from content and `FREE_STAMP_ALLOWANCE`, dates from the content
+pack, the same words as the unlock sheet where it says the same thing.
+
+**Rejected.** A buy button on the founder page: it asks for money before the user has a single
+stamp, selling a promise; the unlock sheet sells stamps the user already has and repeats the
+founder offer. Drawn animations: they look better but cost more and are judged by eye; crops of
+the demo database's screens (T-317, nobody's movements) are honest and match what comes next.
+Porto Santo: its own passport is found when the user gets there (D-109).
+
+**Seen again** from a Settings row, any time. Shown on its own once: an install that finished
+onboarding before it existed never sees it unless asked.
+

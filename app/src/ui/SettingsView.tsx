@@ -126,6 +126,8 @@ export type SettingsViewProps = {
   onContact?: () => void;
   /** The Play Store page (T-326); absent where there is no Play Store or in a beta. */
   onRate?: () => void;
+  /** Shows the first-run tutorial again (T-320, D-113). */
+  onOpenTour?: () => void;
   /**
    * Send one walk back so the thresholds can stop being guesses (OD-11, D-069).
    * ⚠ Optional, and absent is a legitimate state — the workbench mounts this
@@ -370,6 +372,7 @@ export default function SettingsView({
   version,
   onContact,
   onRate,
+  onOpenTour,
   languageChoice,
   onChangeLanguage,
   onClose,
@@ -559,6 +562,9 @@ export default function SettingsView({
           )}
           {onContact === undefined ? null : (
             <ListRow icon="contact" label={t('settings.about.contact')} tone="action" onPress={onContact} />
+          )}
+          {onOpenTour === undefined ? null : (
+            <ListRow icon="tour" label={t('settings.about.tour')} onPress={onOpenTour} />
           )}
           {onRate === undefined ? null : (
             <ListRow

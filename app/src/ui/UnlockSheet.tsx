@@ -33,7 +33,7 @@ import type { FounderWords } from '../passport/medalArt';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import * as tripDao from '../storage/dao/tripDao';
 import { t } from '../i18n';
-import { founderWindowEndMs, founderWindowOpen, founderYear, parseWindowStart } from '../entitlement/founder';
+import { founderWindowEndMs, founderWindowOpen, founderYear, launchPriceEndMs } from '../entitlement/founder';
 import { SHOWCASE_COUNT, showcase, stateAfterFailure, unlockSheetModel, type UnlockState } from '../entitlement/unlockSheet';
 import { deviceLanguage } from '../i18n';
 import type { PassportStamp } from './PassportView';
@@ -281,10 +281,4 @@ function mainIsland(
     visited,
     width
   );
-}
-
-/** The first millisecond after the launch price's last day, or null. */
-function launchPriceEndMs(until: string | null): number | null {
-  const lastDay = until === null ? null : parseWindowStart(until);
-  return lastDay === null ? null : lastDay + 24 * 3_600_000;
 }

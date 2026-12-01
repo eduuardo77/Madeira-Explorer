@@ -7,6 +7,7 @@ import type { Place } from './src/content/contentPack';
 // screen on our offline tile pack, kept deliberately — swapping this import
 // back is the whole of the way back.
 import MapScreen, { type FocusPlace } from './src/map/NativeMapScreen';
+import Tour from './src/onboarding/Tour';
 import OnboardingFlow, {
   pendingPermissionPrompt,
 } from './src/onboarding/OnboardingFlow';
@@ -110,6 +111,8 @@ function AppScreens({ onShown }: { onShown: () => void }) {
   });
   /** null until checked; false once onboarding is behind us. */
   const [onboarding, setOnboarding] = useState<boolean | null>(null);
+  // T-320, D-113: the tutorial before onboarding, on a fresh install only.
+  const [tour, setTour] = useState(false);
   /** The Always upgrade or downgrade prompt, when one is due (T-043, T-044). */
   const [prompt, setPrompt] = useState<OnboardingScreen | null>(null);
   /**
@@ -159,6 +162,9 @@ function AppScreens({ onShown }: { onShown: () => void }) {
         const done = await appStateDao.getFlag(
           appStateDao.AppStateKey.OnboardingCompleted
         );
+        if (!done) {
+          setTour(!(await appStateDao.getFlag(appStateDao.AppStateKey.TourSeen)));
+        }
         setOnboarding(!done);
         if (done) {
           // Only once onboarding is behind them. Two asks in one launch is
@@ -250,6 +256,21 @@ function AppScreens({ onShown }: { onShown: () => void }) {
   if (onboarding === null) {
     // One frame at most, while the flag is read.
     return <View style={styles.root} />;
+  }
+
+  if (onboarding && tour) {
+    return (
+      <View style={styles.root}>
+        <StatusBar style="dark" />
+        <Tour
+          onDone={() => {
+            setTour(false);
+            // Seen or skipped, it is not shown again on its own; Settings has it.
+            void appStateDao.setFlag(appStateDao.AppStateKey.TourSeen, true).catch(() => undefined);
+          }}
+        />
+      </View>
+    );
   }
 
   if (onboarding) {

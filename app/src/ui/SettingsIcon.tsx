@@ -24,6 +24,7 @@ export type SettingsIconName =
   | 'licences'
   | 'contact'
   | 'rate'
+  | 'tour'
   | 'send'
   | 'technical'
   | 'backup'
@@ -107,6 +108,13 @@ const GLYPHS: Record<SettingsIconName, (color: string, stroke: Stroke) => ReactE
     </>
   ),
   rate: (_, s) => <Path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" {...s} />,
+  // T-320: a page with the tutorial's dots under it.
+  tour: (_, s) => (
+    <>
+      <Rect x={4} y={3.5} width={16} height={13} rx={2} {...s} />
+      <Path d="M9 20.5h.01M12 20.5h.01M15 20.5h.01" {...s} strokeWidth={2.6} />
+    </>
+  ),
   send: (_, s) => <Path d="M21 3L3 10.5l7.2 2.9L13 21zM10.2 13.4L21 3" {...s} />,
   technical: (_, s) => (
     <>

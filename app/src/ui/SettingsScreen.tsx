@@ -51,6 +51,7 @@ import { feedbackMailto } from './feedbackMail';
 import { canOpenStorePage, openStorePage } from '../review/reviewPrompt';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import PrivacyPolicyView from './PrivacyPolicyView';
+import Tour from '../onboarding/Tour';
 import LicencesView from './LicencesView';
 import { writeUpdateNotice } from '../notify/updateNoticeFile';
 import { BETA_BUILD, isUnlocked } from '../entitlement/entitlementStore';
@@ -98,6 +99,7 @@ export default function SettingsScreen({
   const [erased, setErased] = useState(false);
   const [showingPolicy, setShowingPolicy] = useState(false);
   const [showingLicences, setShowingLicences] = useState(false);
+  const [showingTour, setShowingTour] = useState(false);
   /** True while a walk report is being assembled (OD-11, D-069). */
   const [donating, setDonating] = useState(false);
   /** A save or restore of the trip file is running (2026-10-04). */
@@ -333,8 +335,9 @@ export default function SettingsScreen({
   // T-211: Back closes whichever inner screen is open, before App.tsx's handler
   // leaves Settings. Not while the erase is running or done: those have their
   // own single way out.
-  useBackHandler(showingLicences || showingPolicy || confirmingErase, () => {
+  useBackHandler(showingLicences || showingPolicy || showingTour || confirmingErase, () => {
     setShowingLicences(false);
+    setShowingTour(false);
     setShowingPolicy(false);
     setConfirmingErase(false);
   });
@@ -362,6 +365,9 @@ export default function SettingsScreen({
     );
   }
 
+  if (showingTour) {
+    return <Tour onDone={() => setShowingTour(false)} />;
+  }
   if (showingLicences) {
     return <LicencesView onClose={() => setShowingLicences(false)} />;
   }
@@ -432,6 +438,7 @@ export default function SettingsScreen({
         // network requests (D-001), and the reader may well have no signal.
         onOpenPrivacyPolicy={() => setShowingPolicy(true)}
         onOpenLicences={() => setShowingLicences(true)}
+        onOpenTour={() => setShowingTour(true)}
         onOpenDebug={onOpenDebug}
         onEraseRequested={() => setConfirmingErase(true)}
         onSaveBackup={saveBackup}

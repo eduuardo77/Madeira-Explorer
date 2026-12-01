@@ -335,7 +335,7 @@ function SystemReplica({ ask, dense }: { ask: SystemAsk; dense: boolean }) {
               key={option}
               style={[
                 ask.kind === 'settings' ? styles.radioRow : styles.optionRow,
-                ask.kind === 'buttons' && styles.optionSideBySide,
+                ask.kind === 'buttons' && (picked ? styles.optionSideBySidePicked : styles.optionSideBySide),
                 !picked && styles.optionCompact,
                 !picked && dense && styles.optionDense,
                 picked && styles.optionPicked,
@@ -353,7 +353,11 @@ function SystemReplica({ ask, dense }: { ask: SystemAsk; dense: boolean }) {
               <View style={styles.optionWords}>
                 {picked ? (
                   <View style={styles.pickBadge}>
-                    <Text style={styles.pickBadgeText}>{pickLabel}</Text>
+                    {/* One line, never broken inside the word: at half a P30's
+                        card, "Recomendado" broke as "Recomendad" / "o" (1 Dec). */}
+                    <Text style={styles.pickBadgeText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+                      {pickLabel}
+                    </Text>
                   </View>
                 ) : null}
                 <Text style={[styles.optionText, picked ? styles.optionTextPicked : styles.optionTextOther]}>
@@ -584,7 +588,13 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
   },
   replicaButtons: { flexDirection: 'row', alignItems: 'stretch' },
-  optionSideBySide: { flex: 1 },
+  optionSideBySide: { flex: 1, paddingHorizontal: spacing.sm + 4 },
+  /**
+   * The answer to pick takes more of the row than the other: it carries the
+   * badge, and the other is one short word (*Recusar*, *Deny*, *Ablehnen*).
+   * Even halves left the badge about 84 dp on the P30, too narrow for it.
+   */
+  optionSideBySidePicked: { flex: 1.5, paddingHorizontal: spacing.sm + 4 },
   /** The answers not to pick are drawn smaller, so a three-option dialog still fits. */
   optionCompact: { minHeight: 40, paddingVertical: 6 },
   /** N18: closer still when the card would not otherwise fit. */

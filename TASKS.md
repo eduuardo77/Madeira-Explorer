@@ -790,7 +790,11 @@ permission, L3 privacy contact.
       card was not answered (the lead's to decide); the flags were set back the same way, and the
       app state compared with the backup: only `tour_seen` added. Recording seen resuming.
       Found: the P30 is **not battery-exempt** (the card is still due), and on that card the
-      *Recomendado* badge breaks as *Recomendad* / *o* at the P30's width; neither is from T-320. The welcome card after it still says stamps and roads
+      *Recomendado* badge breaks as *Recomendad* / *o* at the P30's width; neither is from T-320.
+      **The badge fixed the same day (the lead):** in a two-button replica the answer to pick takes
+      1.5 of the row to the other's 1, with 12 dp padding, and the badge stays on one line (shrinks
+      to 85% before it would break). Seen on the P30 by the same flag reset (backup
+      `p30-2026-12-01-before-badge-check`, card unanswered, state compared after: nothing added). The welcome card after it still says stamps and roads
       again, in its own words; left for the lead to judge.
 - [ ] **T-319** **A more visual unlock sheet (23 Nov, sketches).** The lead: today's sheet has
       too much text and too little picture. Six directions drawn with the real art in

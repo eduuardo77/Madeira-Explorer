@@ -5098,16 +5098,24 @@ none of its upkeep shared).
 **Revisit if:** a subscription is ever added, or Play Console shows refund abuse that matters.
 Switching is a code change, not a store change.
 
-## D-092 — The app is called **Bruma**. The Play title is **Bruma: Madeira Walk Tracker**. (Supersedes D-074)
+## D-092 — The app is called **Bruma**. The Play title is **Bruma: Madeira Levadas & Roads** (since 2026-12-01; first *Bruma: Madeira Walk Tracker*). (Supersedes D-074)
 
 **Status: Accepted 2026-09-25** by the project lead, at the end of a long naming conversation.
 **Not yet in code:** the rename is T-240. **Not yet cleared:** the trademark search (T-187) now
 runs on *Bruma*.
 
+**AMENDED 2026-12-01 by the project lead: the Play title is now *Bruma: Madeira Levadas & Roads*.**
+They asked for *Bruma: Madeira Levadas & Roads Map* (34), over Play's 30 limit; *Map* was the word
+dropped, keeping *Madeira* (the search word, rule 3 below) and adding *Levadas*, the island's other
+big search term. This sets aside two things argued below: rule 1's *"the title never calls the app
+a map"* is kept only by the cut, and the descriptor no longer says what the app does (where you
+have been); the short description now carries that alone. The Portuguese and German titles were
+left as they were. The reasoning below is the September choice, kept as history.
+
 | | Value | Changeable? |
 |---|---|---|
 | **On the device**, under the icon | **Bruma** | ✅ any time |
-| **Play title** (30 max) | **Bruma: Madeira Walk Tracker** (27) | ✅ any time |
+| **Play title** (30 max) | **Bruma: Madeira Levadas & Roads** (30), since 2026-12-01; was *Bruma: Madeira Walk Tracker* (27) | ✅ any time |
 | **Play short description** (80 max) | ✅ *"Every road you walk or drive in Madeira, highlighted. See where you've been."* (76), chosen 2026-09-26 | ✅, and A/B testable |
 | **Package id** | **`com.proa.madeira`, kept** (project lead, 2026-09-25) | ❌ never, once published |
 

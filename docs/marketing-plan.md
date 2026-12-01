@@ -103,7 +103,9 @@ Settings is mentioned. German still unreviewed by a speaker.
 
 ### Title (30 max)
 
-> **Bruma: Madeira Walk Tracker** (27 characters) ✅ **decided 2026-09-25 (D-092)**
+> **Bruma: Madeira Levadas & Roads** (30 characters) ✅ **set 2026-12-01 by the project lead (D-092, amended)**
+>
+> ~~**Bruma: Madeira Walk Tracker** (27), decided 2026-09-25 (D-092)~~
 >
 > ~~**Proa - Madeira** — 14 characters, decided 2026-08-17 (D-074)~~
 

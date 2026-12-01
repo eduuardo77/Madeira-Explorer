@@ -18,7 +18,8 @@
  * **Bruma** is mist, in Portuguese and Spanish. The rules that chose it: it
  * sounds the same in Portuguese and English, and the name need not explain the
  * app because the store title's descriptor does. The **Play title is
- * "Bruma: Madeira Walk Tracker"**, set in Play Console, not here.
+ * "Bruma: Madeira Levadas & Roads"** (since 2026-12-01; it was "Bruma: Madeira
+ * Walk Tracker"), set in Play Console, not here.
  *
  * ⚠ **The package stays `com.proa.madeira`**, by the project lead's choice: it
  * shows only in the Play web address, and changing it would have orphaned the

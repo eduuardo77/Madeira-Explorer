@@ -5109,8 +5109,12 @@ They asked for *Bruma: Madeira Levadas & Roads Map* (34), over Play's 30 limit; 
 dropped, keeping *Madeira* (the search word, rule 3 below) and adding *Levadas*, the island's other
 big search term. This sets aside two things argued below: rule 1's *"the title never calls the app
 a map"* is kept only by the cut, and the descriptor no longer says what the app does (where you
-have been); the short description now carries that alone. The Portuguese and German titles were
-left as they were. The reasoning below is the September choice, kept as history.
+have been); the short description now carries that alone. The same day the Portuguese and
+German titles were made to match: *Bruma: Levadas e Estradas* (25) and *Bruma: Madeira Levadas &
+Wege* (29). Neither fits with both *Madeira* and the full word for roads (*Estradas* 33,
+*Straßen* 32). Portuguese drops *Madeira*, since to a Portuguese reader *levadas* already means
+the island; German keeps it, the search word for a German visitor, and says *Wege* (ways, paths).
+The reasoning below is the September choice, kept as history.
 
 | | Value | Changeable? |
 |---|---|---|

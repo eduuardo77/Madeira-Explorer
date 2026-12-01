@@ -1,5 +1,5 @@
 === APP NAME (30) ===
-Bruma: Madeira por onde passei
+Bruma: Levadas e Estradas
 
 === SHORT DESCRIPTION (80) ===
 Cada estrada que fazes a pé ou de carro na Madeira, destacada. Vê onde andaste.

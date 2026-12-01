@@ -212,7 +212,8 @@ Three changes to the approved listing, in all three languages:
 
 | | Draft | Length |
 |---|---|---|
-| Title, ✅ **approved by the lead 2026-10-07** | **Bruma: Madeira por onde passei** (first person, as the app's own *"Apagar tudo o que registei"*) | 30 |
+| Title, ✅ **since 2026-12-01, to match the English (D-092 amended)** | **Bruma: Levadas e Estradas** | 25 |
+| ~~Title, approved by the lead 2026-10-07~~ | ~~Bruma: Madeira por onde passei~~ (first person, as the app's own *"Apagar tudo o que registei"*) | 30 |
 | Title, alternative | Bruma: a tua Madeira no mapa | 28 |
 | Short | **Cada estrada que fazes a pé ou de carro na Madeira, destacada. Vê onde andaste.** | 79 |
 
@@ -233,7 +234,7 @@ language, and a literal one read like a trail guide, the misreading the English 
 
 | | Portuguese (Portugal) | German |
 |---|---|---|
-| **Title** (30) | **Bruma: Madeira, onde já esteve** (30). *"Madeira, where you have been"*; *já esteve* is the app's own word for a collected place. Literal fallback: *Bruma: Registo de passeios* (26), which drops Madeira | **Bruma: Ihre Wege auf Madeira** (28). *"Your routes on Madeira"* |
+| **Title** (30) | **Bruma: Madeira, onde já esteve** (30). *"Madeira, where you have been"*; *já esteve* is the app's own word for a collected place. Literal fallback: *Bruma: Registo de passeios* (26), which drops Madeira | ✅ **Bruma: Madeira Levadas & Wege** (29), since 2026-12-01 to match the English (D-092 amended). Was *Bruma: Ihre Wege auf Madeira* (28) |
 | **Short** (80) | **Cada estrada que faz a pé ou de carro na Madeira, destacada. Veja onde esteve.** (78) | **Jede Straße auf Madeira, zu Fuß oder im Auto, markiert. Sehen Sie, wo Sie waren.** (80) |
 | **Full** (4,000) | 2,371 characters, below | 2,632 characters, below |
 

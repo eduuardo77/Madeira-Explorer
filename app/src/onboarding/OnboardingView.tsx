@@ -60,6 +60,8 @@ export type OnboardingScreen =
 
 export type OnboardingViewProps = {
   screen: OnboardingScreen;
+  /** The tutorial came just before (T-320): the welcome says what is next instead of repeating it. */
+  afterTour?: boolean;
   /** The affirmative action. Triggers the system dialog where there is one. */
   onContinue: () => void;
   /** The decline. Moves on, like the affirmative (D-008). */
@@ -91,7 +93,9 @@ function copyFor(screen: OnboardingScreen, props: OnboardingViewProps): Copy {
       return {
         art: 'stamps',
         title: t('onboarding.welcome.title'),
-        body: [
+        body: props.afterTour === true
+          ? [t('onboarding.welcome.afterTour')]
+          : [
           // The pack's own facts (D-017): never the island's name in app/.
           t('onboarding.welcome.body1', {
             destination: getContentPack().destination ?? t('share.fallbackTitle'),

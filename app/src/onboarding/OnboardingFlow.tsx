@@ -59,7 +59,10 @@ const API_LEVEL = Platform.OS === 'android' && typeof Platform.Version === 'numb
 export default function OnboardingFlow({
   initialScreen,
   onFinished,
+  afterTour = false,
 }: {
+  /** The tutorial was just shown (T-320): the welcome card does not repeat it. */
+  afterTour?: boolean;
   /**
    * Show exactly this screen instead of running the first-run sequence.
    *
@@ -361,6 +364,7 @@ export default function OnboardingFlow({
       systemAsk={ask}
       opensSettings={alwaysOpensSettings({ android, apiLevel: API_LEVEL })}
       location={finalLocation}
+      afterTour={afterTour}
     />
   );
 }

@@ -485,6 +485,23 @@ permission, L3 privacy contact.
       beside the stamp (*Registo automático*, the lead's call). Nothing in `app/` changed.
       **Closed 1 Dec: the lead keeps it as it is.** The gain was 30 to 49 dp at best; don't reopen
       it without a new reason.
+- [ ] **T-331** **Short stamp names for the 11 cut on the band (draft for the lead, 1 Dec).** From
+      the polish walk on the P30 (`tools/out/polish-walk-2026-12-01-*.png`, item 7). Two viewpoints
+      fixed in code (`bandLabel` drops *Miradouro da* only when the name would be cut, tested).
+      The other 11 need a chosen name: drafted in `docs/stamp-band-names-draft.md`, each checked with
+      `labelFitsBand`; awaits the lead's veto, then a `bandName` content field.
+- [x] **T-332** **Polish from the walk of 1 Dec, items 1 to 8 (the lead: "I want everything done").**
+      858c709 and the commit after it. (1) a locked stamp's card frosted with the padlock, its link
+      gold on both tones (`colors.buyInk`, 5.05:1); (2) Settings' unlock row gold, a `buy` row tone;
+      (3) the version shows the build number, *0.1.0 (15)*; (4) the trip viewer's date on one line;
+      (5) the passport reminder stacks its button when the words would wrap; (6) *Último carimbo:
+      22 de novembro de 2026* in place of *Mais recente: 22/11/2026*; (7) see T-331; (8) after the
+      tutorial, the welcome card says what comes next instead of repeating it. **Not done on
+      purpose:** the *Ver tudo* grid keeps pack order (D-058's reasoning in `PassportView`), the
+      lead's to overrule. **Seen** on the P30 (field build, backup
+      `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
+      the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
+      locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

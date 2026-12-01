@@ -8,6 +8,12 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **1 Dec, a day of polish, all field builds on the P30, none in Play:** video colours fixed (T-329,
+  range probe); the buy button's hanging dot (T-307); a first-run tutorial (T-320, D-113), seen on
+  a fresh emulator install and on the P30; the battery card's broken badge; the walk's items 1 to 8
+  (T-332). Open for the lead: 11 stamp short names (T-331, `docs/stamp-band-names-draft.md`), the
+  *Ver tudo* order (kept, D-058). The P30 is **not battery-exempt**; automatic recording was turned
+  on at 09:46 while the app sat on its prompt, and the lead keeps it on.
 - **24 Nov, evening out, the first trip of T-315 and T-321** (field log): **94.1% of the route
   within 10 m**, by car 97.4%, on foot 63.1%; every stop slept, false *in vehicle* labels indoors
   raised nothing, no departure dropped to walking; a quiet night. No new fault. Backup

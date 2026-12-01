@@ -113,6 +113,8 @@ function AppScreens({ onShown }: { onShown: () => void }) {
   const [onboarding, setOnboarding] = useState<boolean | null>(null);
   // T-320, D-113: the tutorial before onboarding, on a fresh install only.
   const [tour, setTour] = useState(false);
+  // Whether the tutorial was shown in this run, so the welcome card does not repeat it.
+  const [tourShown, setTourShown] = useState(false);
   /** The Always upgrade or downgrade prompt, when one is due (T-043, T-044). */
   const [prompt, setPrompt] = useState<OnboardingScreen | null>(null);
   /**
@@ -265,6 +267,7 @@ function AppScreens({ onShown }: { onShown: () => void }) {
         <Tour
           onDone={() => {
             setTour(false);
+            setTourShown(true);
             // Seen or skipped, it is not shown again on its own; Settings has it.
             void appStateDao.setFlag(appStateDao.AppStateKey.TourSeen, true).catch(() => undefined);
           }}
@@ -277,7 +280,7 @@ function AppScreens({ onShown }: { onShown: () => void }) {
     return (
       <View style={styles.root}>
         <StatusBar style="dark" />
-        <OnboardingFlow onFinished={() => setOnboarding(false)} />
+        <OnboardingFlow afterTour={tourShown} onFinished={() => setOnboarding(false)} />
       </View>
     );
   }

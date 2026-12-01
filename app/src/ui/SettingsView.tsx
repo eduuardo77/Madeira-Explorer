@@ -186,11 +186,13 @@ function Group({
  * - `danger` destroys: red words, no chevron;
  * - `info` only says something (no `onPress`).
  */
-type Tone = 'link' | 'action' | 'danger';
+/** `buy` is gold, as buying is everywhere in the app (T-307 E). */
+type Tone = 'link' | 'action' | 'buy' | 'danger';
 
 const TONE_INK: Record<Tone, string> = {
   link: colors.text,
   action: colors.tint,
+  buy: colors.buyInk,
   danger: colors.bad,
 };
 
@@ -214,7 +216,9 @@ function ListRow({
 }) {
   const body = (
     <>
-      {icon === undefined ? null : <SettingsIcon name={icon} color={tone === 'danger' ? colors.bad : iconColor} />}
+      {icon === undefined ? null : (
+        <SettingsIcon name={icon} color={tone === 'danger' || tone === 'buy' ? TONE_INK[tone] : iconColor} />
+      )}
       {/* ⚠ With a value, the label keeps its own width and the value takes the
           rest: a long value such as "Automático (Português)" once squeezed
           "Idioma" to a letter a line on the P30. */}
@@ -508,7 +512,7 @@ export default function SettingsView({
                   key={row}
                   icon="unlock"
                   label={t('settings.passport.unlock')}
-                  tone="action"
+                  tone="buy"
                   onPress={onUnlockPassport}
                 />
               ) : (

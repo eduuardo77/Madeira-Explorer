@@ -63,6 +63,11 @@ export const colors = {
    * renaming it would be the change, not the fix.
    */
   surfaceRaised: '#E7E7EE',
+  /**
+   * Gold for buying on a light surface (T-307 E): the unlock sheet's gold is
+   * too pale to read on white, so a deep gold. 5.05:1 on `surfaceRaised`.
+   */
+  buyInk: '#805A00',
 
   /**
    * Primary text. Near-black rather than pure `#000000`.

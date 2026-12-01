@@ -348,6 +348,10 @@ test('T-203: everything on the dark passport album is readable', () => {
   assert.ok(contrastRatio(album.actionText, album.action) >= BODY, 'the button label');
   // The button is a tap target: its fill must stand out from the card it is on.
   assert.ok(contrastRatio(album.action, album.surface) >= BOUNDARY, 'the button against its card');
+  // T-307 E: the place card's unlock link is gold on both tones.
+  assert.ok(contrastRatio(reward.goldInk, album.surface) >= BODY, 'gold unlock link on the dark card');
+  assert.ok(contrastRatio(colors.buyInk, colors.surfaceRaised) >= BODY, 'gold unlock link on the light card');
+  assert.ok(contrastRatio(colors.buyInk, colors.surface) >= BODY, 'gold unlock row in Settings');
 });
 
 test('D-097: the reward palette (unlock sheet, reminders, celebrations) is readable', () => {

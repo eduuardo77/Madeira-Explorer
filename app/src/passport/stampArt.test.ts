@@ -674,6 +674,14 @@ test('a beach drops "Praia da" but keeps a bare "Praia"', () => {
   assert.equal(bandLabel('Praia Formosa', 'beach'), 'Praia Formosa');
 });
 
+test('1 Dec: a viewpoint drops "Miradouro da" only when its full name would be cut', () => {
+  assert.equal(bandLabel('Miradouro da Rocha do Navio', 'viewpoint'), 'Rocha do Navio');
+  assert.equal(bandLabel('Miradouro da Ribeira da Janela', 'viewpoint'), 'Ribeira da Janela');
+  assert.ok(!wrapLabel(bandLabel('Miradouro da Rocha do Navio', 'viewpoint')).some((line) => line.endsWith('…')));
+  // One that fits is untouched: its stamp looks as it always has.
+  assert.equal(bandLabel('Miradouro do Juncal', 'viewpoint'), 'Miradouro do Juncal');
+});
+
 test('categories without a repeated word are left completely alone', () => {
   for (const category of ['viewpoint', 'village', 'landmark'] as const) {
     assert.equal(bandLabel('Pico do Areeiro', category), 'Pico do Areeiro');

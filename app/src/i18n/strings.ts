@@ -642,7 +642,7 @@ export const STRINGS = {
   'passport.island.a11y.back': s('Back to the passport', 'Voltar ao passaporte', 'Zurück zum Reisepass'),
   'passport.seeAll': s('See all', 'Ver tudo', 'Alle ansehen'),
   // T-202: under the rows, the date of the newest stamp.
-  'passport.mostRecent': s('Most recent: {date}', 'Mais recente: {date}', 'Zuletzt: {date}'),
+  'passport.lastStamp': s('Last stamp: {date}', 'Último carimbo: {date}', 'Letzter Stempel: {date}'),
   'passport.showLess': s('Show less', 'Ver menos', 'Weniger anzeigen'),
   'passport.share': s('Share', 'Partilhar', 'Teilen'),
   'passport.share.failedTitle': s('Could not share', 'Não foi possível partilhar', 'Teilen nicht möglich'),

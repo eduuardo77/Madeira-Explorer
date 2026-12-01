@@ -53,7 +53,9 @@ import type { Category } from '../content/contentPack';
 import { designFor, TILT_FIT } from '../passport/stampArt';
 import type { PlaceCard } from '../places/placeCard';
 import StampArt from './StampArt';
-import { album, colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
+import Padlock from './Padlock';
+import { LOCKED_BLUR, LOCK_SHARE } from './PassportView';
+import { album, colors, fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
 import { t } from '../i18n';
 
 /** The stamp beside the name, in dp: big enough to read its name band. */
@@ -69,6 +71,8 @@ const TONES = {
     tint: colors.tint,
     action: colors.action,
     actionText: colors.actionText,
+    /** Buying is gold, everywhere (T-307 E). */
+    buy: colors.buyInk,
   },
   dark: {
     sheet: album.surface,
@@ -78,6 +82,7 @@ const TONES = {
     tint: album.tint,
     action: album.action,
     actionText: album.actionText,
+    buy: reward.goldInk,
   },
 } as const;
 
@@ -148,13 +153,24 @@ export default function PlaceCardView({
               a locked stamp shows its muted art there, so it does here. The
               name and state are in the text beside it, so the sticker is
               hidden from screen readers (StampArt). */}
-          <StampArt
-            placeId={stamp.placeId}
-            design={designFor(stamp.placeId, stamp.category)}
-            name={stamp.name}
-            collected={stamp.locked === true ? false : stamp.collected}
-            size={Math.floor(CARD_STAMP_SIZE * TILT_FIT)}
-          />
+          {/* A locked stamp as the passport draws it since A9: its art in
+              colour under frost, the padlock over it. It was drawn muted
+              here, the look of a place never visited (1 Dec, the lead). */}
+          <View>
+            <StampArt
+              placeId={stamp.placeId}
+              design={designFor(stamp.placeId, stamp.category)}
+              name={stamp.name}
+              collected={stamp.locked === true ? true : stamp.collected}
+              blur={stamp.locked === true ? LOCKED_BLUR : undefined}
+              size={Math.floor(CARD_STAMP_SIZE * TILT_FIT)}
+            />
+            {stamp.locked === true ? (
+              <View style={styles.lockOver} pointerEvents="none">
+                <Padlock size={Math.round(CARD_STAMP_SIZE * LOCK_SHARE)} />
+              </View>
+            ) : null}
+          </View>
           <View style={styles.heading}>
             {/* The category alone: whether it is collected is the status line's
                 to say, in words, and saying it twice is noise. */}
@@ -235,7 +251,7 @@ export default function PlaceCardView({
           onPress={onUnlock}
           style={({ pressed }) => [styles.plainButton, pressed && styles.pressed]}
         >
-          <Text style={[styles.plainButtonText, tint]}>{t('placeCard.unlock')}</Text>
+          <Text style={[styles.plainButtonText, { color: ink.buy }]}>{t('placeCard.unlock')}</Text>
         </Pressable>
       )}
 
@@ -282,6 +298,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.border,
     marginBottom: spacing.sm,
   },
+  lockOver: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   stampRow: {
     flexDirection: 'row',
     alignItems: 'center',

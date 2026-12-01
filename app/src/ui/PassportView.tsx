@@ -77,7 +77,8 @@ import StampArt from './StampArt';
 import { showcase } from '../entitlement/unlockSheet';
 import UnlockNudge from './UnlockNudge';
 import { postmarkFor } from './postmark';
-import { n, t } from '../i18n';
+import { deviceLanguage, n, t } from '../i18n';
+import { DATE_LOCALES } from '../i18n/languages';
 import type { StringKey } from '../i18n/strings';
 import ChevronMark from './ChevronMark';
 import PassportIsland, { IslandMark, type PassportIslandData } from './PassportIsland';
@@ -109,9 +110,9 @@ export function stripGeometry(measuredStrip: number | null, windowWidth: number)
  * proportion of the new-stamp pop-up's (56 dp on a 196 dp stamp), so a locked
  * stamp looks the same in the passport as when it was earned.
  */
-const LOCK_SHARE = 56 / 196;
+export const LOCK_SHARE = 56 / 196;
 /** The frost on a locked stamp, as on the pop-up, the medals and the unlock sheet. */
-const LOCKED_BLUR = 3.4;
+export const LOCKED_BLUR = 3.4;
 
 /**
  * What each row is called, in the user's words.
@@ -988,10 +989,13 @@ function PassportView({
           {/* ⚠ T-202: "Most recent:" was English on every phone, as JSX text
               beside an expression, which no check read until the gate that
               found it (i18nCoverage.test.ts). */}
-          {t('passport.mostRecent', {
-            date: new Date(
-              Math.max(...awards.map((award) => award.awarded_ts))
-            ).toLocaleDateString(),
+          {/* 1 Dec: "Mais recente: 22/11/2026" was the app's only numeric date,
+              and did not say most recent what. Now the last stamp, in words. */}
+          {t('passport.lastStamp', {
+            date: new Date(Math.max(...awards.map((award) => award.awarded_ts))).toLocaleDateString(
+              DATE_LOCALES[deviceLanguage()],
+              { day: 'numeric', month: 'long', year: 'numeric' }
+            ),
           })}
         </Text>
       ) : null}

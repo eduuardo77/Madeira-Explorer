@@ -9,6 +9,7 @@
  * it shows (not bought, not a beta build).
  */
 
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { n, t } from '../i18n';
@@ -47,7 +48,16 @@ export default function UnlockNudge({
     : t(freeLeft > 0 ? 'passport.nudge.freeBody' : 'passport.nudge.noneLeftBody');
   const shown = own ? waiting : showcase;
   // N16: at large text the button goes under the words, or German breaks mid-word.
-  const stacked = stacksNudgeButton(useWindowDimensions().fontScale);
+  // 1 Dec: also whenever the words would wrap beside it. At normal size on the
+  // P30, "27 carimbos teus à espera" broke with "espera" alone and "a cores"
+  // alone; under the words the button leaves them the card's width, and the
+  // card is about as tall as the four wrapped lines were.
+  const words = `${title}|${body}`;
+  const [wrappedFor, setWrappedFor] = useState<string | null>(null);
+  const stacked = stacksNudgeButton(useWindowDimensions().fontScale) || wrappedFor === words;
+  const onWords = (e: { nativeEvent: { lines: unknown[] } }) => {
+    if (!stacked && e.nativeEvent.lines.length > 1) setWrappedFor(words);
+  };
   const button = (
     <View style={[styles.button, stacked && styles.buttonStacked]}>
       <Text style={styles.buttonText}>{t('passport.nudge.button')}</Text>
@@ -91,8 +101,8 @@ export default function UnlockNudge({
         ))}
       </View>
       <View style={styles.text}>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.body}>{body}</Text>
+        <Text style={styles.title} onTextLayout={onWords}>{title}</Text>
+        <Text style={styles.body} onTextLayout={onWords}>{body}</Text>
         {stacked ? button : null}
       </View>
       {stacked ? null : button}

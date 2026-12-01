@@ -444,7 +444,12 @@ export default function TripViewerScreen({
             onPress={() => showDay(dayIndex - 1)}
           />
           <View style={styles.navText}>
-            <Text style={styles.title}>{dayTitle(day.startTs, language)}</Text>
+            {/* One line, so the card keeps its height from day to day: "Terça-feira,
+                24 de novembro" wrapped and "1 de dezembro" did not (1 Dec). It may
+                shrink to 14 sp, the app's floor, never lower. */}
+            <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={fontSize.small / fontSize.label}>
+              {dayTitle(day.startTs, language)}
+            </Text>
           </View>
           <Arrow
             direction="right"
@@ -598,7 +603,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   nav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  navText: { flex: 1, alignItems: 'center', paddingHorizontal: spacing.sm },
+  navText: { flex: 1, alignItems: 'center', paddingHorizontal: spacing.xs },
   title: { color: colors.text, fontSize: fontSize.label, fontWeight: '700', textAlign: 'center' },
   arrow: {
     width: ARROW,

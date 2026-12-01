@@ -447,13 +447,15 @@ export default function SettingsScreen({
         donating={donating}
         onDonateWalk={donateWalk}
         // T-202: the version a support email needs. From the manifest, never typed.
-        version={
-          Constants.expoConfig?.version === undefined
-            ? undefined
-            : BETA_BUILD
-              ? t('settings.about.betaVersion', { version: Constants.expoConfig.version })
-              : Constants.expoConfig.version
-        }
+        // With the build number (1 Dec): every build so far is "0.1.0", and only
+        // the version code tells version 11 from version 15.
+        version={(() => {
+          const name = Constants.expoConfig?.version;
+          if (name === undefined) return undefined;
+          const code = Constants.expoConfig?.android?.versionCode;
+          const full = code === undefined ? name : `${name} (${code})`;
+          return BETA_BUILD ? t('settings.about.betaVersion', { version: full }) : full;
+        })()}
         onContact={contactEmail === null ? undefined : () => sendFeedback(contactEmail)}
         onRate={BETA_BUILD || !canOpenStorePage() ? undefined : () => void openStorePage()}
         languageChoice={languageChoice}

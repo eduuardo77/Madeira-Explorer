@@ -732,6 +732,9 @@ export const MIN_EMBLEM_ROOM = 30;
  * name survives it: "Praia Formosa" keeps its *Praia*, because "FORMOSA" alone
  * is not the name of a beach anybody would recognise.
  */
+/** A viewpoint's own word, dropped only when the name would not fit (see `bandLabel`). */
+const VIEWPOINT_PREFIX = /^Miradouro\s+(d[aeo]s?\s+)?/i;
+
 const CATEGORY_PREFIX: Partial<Record<Category, RegExp>> = {
   levada: /^Levada\s+(d[aeo]s?\s+)?/i,
   beach: /^Praia\s+(d[aeo]s?\s+)/i,
@@ -743,6 +746,14 @@ const CATEGORY_PREFIX: Partial<Record<Category, RegExp>> = {
  * use — this is only the sticker.
  */
 export function bandLabel(name: string, category: Category): string {
+  // A viewpoint drops "Miradouro da" only when the whole name would be cut
+  // (1 Dec): "MIRADOURO DA ROCHA DO…" lost the part that names the place, while
+  // every viewpoint that fits keeps the stamp it has always had.
+  if (category === 'viewpoint') {
+    const trimmed = name.replace(VIEWPOINT_PREFIX, '').trim();
+    const cut = wrapLabel(name).some((line) => line.endsWith('…'));
+    return cut && trimmed !== name && trimmed.length >= 4 ? trimmed : name;
+  }
   const prefix = CATEGORY_PREFIX[category];
   if (prefix === undefined) {
     return name;

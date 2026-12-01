@@ -22,8 +22,8 @@ Recording needs no mobile data. It carries on under the laurel forest and deep i
 YOUR TRIPS ARE NEVER SENT TO US
 There is no account, no sign-up and no server behind Bruma, so there is nothing of yours for us to see, sell or lose. No ads, and no analytics of our own. Your phone's own backup can include your trips, under your own account, so a lost phone does not take your holiday with it. The map underneath comes from Google, which sees which part of the island is on your screen and how you move the map, never your trip.
 
-81 PLACES WORTH GOING TO
-20 viewpoints, 18 levadas, 19 villages, 8 beaches and 16 landmarks, chosen one at a time. Reach one and you collect its stamp. Your passport shows what you have found and what is still out there. Porto Santo has a passport of its own, with 9 places more.
+84 PLACES WORTH GOING TO
+20 viewpoints, 18 levadas, 19 villages, 11 beaches and 16 landmarks, chosen one at a time. Reach one and you collect its stamp. Your passport shows what you have found and what is still out there. Porto Santo has a passport of its own, with 9 places more.
 
 YOUR TRIP, DAY BY DAY
 Open any trip to see each day's roads and stamps, watch the whole trip back as a timelapse, and share a picture of it. Where you slept is found and removed first, every time, so your address never goes with it.
@@ -40,4 +40,4 @@ Bruma does not give directions or plan routes. It records where you have been an
 In English, Portuguese and German. Made in Madeira.
 
 === WHAT'S NEW (500) ===
-Bruma is here. Every levada and road you travel in Madeira lights up on your map, and 81 places on Madeira and 9 on Porto Santo wait in your passport. No account, and your trips are never sent to us.
+Bruma is here. Every levada and road you travel in Madeira lights up on your map, and 84 places on Madeira and 9 on Porto Santo wait in your passport. No account, and your trips are never sent to us.

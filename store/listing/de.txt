@@ -22,8 +22,8 @@ Die Aufzeichnung braucht keine mobilen Daten. Sie läuft im Lorbeerwald und tief
 IHRE REISEN WERDEN NIE AN UNS GESENDET
 Kein Konto, keine Anmeldung und kein Server hinter Bruma, also gibt es nichts von Ihnen, das wir sehen, verkaufen oder verlieren könnten. Keine Werbung und keine eigene Nutzungsanalyse. Die Sicherung Ihres Telefons kann Ihre Reisen enthalten, in Ihrem eigenen Konto, damit ein verlorenes Telefon nicht Ihren Urlaub mitnimmt. Die Karte darunter stammt von Google. Google sieht, welcher Teil der Insel auf Ihrem Bildschirm ist und wie Sie die Karte bewegen, aber nie Ihre Reise.
 
-81 ORTE, DIE SICH LOHNEN
-20 Aussichtspunkte, 18 Levadas, 19 Dörfer, 8 Strände und 16 Sehenswürdigkeiten, einzeln ausgewählt. Erreichen Sie einen Ort, erhalten Sie seinen Stempel. Ihr Reisepass zeigt, was Sie gefunden haben und was noch auf Sie wartet. Porto Santo hat einen eigenen Reisepass mit 9 weiteren Orten.
+84 ORTE, DIE SICH LOHNEN
+20 Aussichtspunkte, 18 Levadas, 19 Dörfer, 11 Strände und 16 Sehenswürdigkeiten, einzeln ausgewählt. Erreichen Sie einen Ort, erhalten Sie seinen Stempel. Ihr Reisepass zeigt, was Sie gefunden haben und was noch auf Sie wartet. Porto Santo hat einen eigenen Reisepass mit 9 weiteren Orten.
 
 IHRE REISE, TAG FÜR TAG
 Öffnen Sie eine Reise, um die Wege und Stempel jedes Tages zu sehen, die ganze Reise als Zeitraffer anzusehen und ein Bild davon zu teilen. Wo Sie übernachtet haben, wird vorher erkannt und entfernt, jedes Mal, damit Ihre Adresse nie mitgeht.
@@ -40,4 +40,4 @@ Bruma gibt keine Wegbeschreibungen und plant keine Routen. Es zeichnet auf, wo S
 Auf Englisch, Portugiesisch und Deutsch. Gemacht auf Madeira.
 
 === NEUIGKEITEN (500) ===
-Bruma ist da. Jede Levada und Straße, die Sie auf Madeira zurücklegen, leuchtet auf Ihrer Karte auf, und 81 Orte auf Madeira und 9 auf Porto Santo warten in Ihrem Reisepass. Kein Konto, und Ihre Reisen werden nie an uns gesendet.
+Bruma ist da. Jede Levada und Straße, die Sie auf Madeira zurücklegen, leuchtet auf Ihrer Karte auf, und 84 Orte auf Madeira und 9 auf Porto Santo warten in Ihrem Reisepass. Kein Konto, und Ihre Reisen werden nie an uns gesendet.

@@ -119,7 +119,9 @@ screenshots and both descriptions, but not the title. It had to be decided on pr
 
 ### Short description (80 max) — the most weighted field after the title, and what shows in search
 
-> **Every road you walk or drive in Madeira, highlighted. See where you've been.** (76 characters)
+> **Every levada and road you travel in Madeira, highlighted. See where you've been.** (80 characters) ✅ **since 2026-12-01, to match the title's levadas (D-092 amended)**
+>
+> ~~Every road you walk or drive in Madeira, highlighted. See where you've been.~~ (76)
 > ✅ **Chosen by the project lead, 2026-09-26** (candidate 1 of 4). It replaced D-092's first draft,
 > *"Every road you walk or drive is highlighted, so you can see where you've been."*, which did not
 > say Madeira.
@@ -215,7 +217,8 @@ Three changes to the approved listing, in all three languages:
 | Title, ✅ **since 2026-12-01, to match the English (D-092 amended)** | **Bruma: Levadas e Estradas** | 25 |
 | ~~Title, approved by the lead 2026-10-07~~ | ~~Bruma: Madeira por onde passei~~ (first person, as the app's own *"Apagar tudo o que registei"*) | 30 |
 | Title, alternative | Bruma: a tua Madeira no mapa | 28 |
-| Short | **Cada estrada que fazes a pé ou de carro na Madeira, destacada. Vê onde andaste.** | 79 |
+| Short, ✅ **since 2026-12-01** | **Cada levada e estrada que fazes na Madeira, destacada. Vê por onde andaste.** | 75 |
+| ~~Short, before~~ | ~~Cada estrada que fazes a pé ou de carro na Madeira, destacada. Vê onde andaste.~~ | 79 |
 
 Full descriptions after the revision: 2,335, 2,436, 2,744 characters (English, Portuguese, German), all
 within 4,000. The founder line is still not added: the founder window does not exist yet.
@@ -235,7 +238,7 @@ language, and a literal one read like a trail guide, the misreading the English 
 | | Portuguese (Portugal) | German |
 |---|---|---|
 | **Title** (30) | **Bruma: Madeira, onde já esteve** (30). *"Madeira, where you have been"*; *já esteve* is the app's own word for a collected place. Literal fallback: *Bruma: Registo de passeios* (26), which drops Madeira | ✅ **Bruma: Madeira Levadas & Wege** (29), since 2026-12-01 to match the English (D-092 amended). Was *Bruma: Ihre Wege auf Madeira* (28) |
-| **Short** (80) | **Cada estrada que faz a pé ou de carro na Madeira, destacada. Veja onde esteve.** (78) | **Jede Straße auf Madeira, zu Fuß oder im Auto, markiert. Sehen Sie, wo Sie waren.** (80) |
+| **Short** (80) | **Cada estrada que faz a pé ou de carro na Madeira, destacada. Veja onde esteve.** (78) | ✅ **Jede Levada und Straße auf Madeira, markiert. Sehen Sie, wo Sie waren.** (70), since 2026-12-01. Was *Jede Straße auf Madeira, zu Fuß oder im Auto, markiert. Sehen Sie, wo Sie waren.* (80) |
 | **Full** (4,000) | 2,371 characters, below | 2,632 characters, below |
 
 The FREE TO START paragraph is the compliance surface in both: no price, "no subscription"

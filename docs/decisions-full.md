@@ -5114,13 +5114,15 @@ German titles were made to match: *Bruma: Levadas e Estradas* (25) and *Bruma: M
 Wege* (29). Neither fits with both *Madeira* and the full word for roads (*Estradas* 33,
 *Straßen* 32). Portuguese drops *Madeira*, since to a Portuguese reader *levadas* already means
 the island; German keeps it, the search word for a German visitor, and says *Wege* (ways, paths).
-The reasoning below is the September choice, kept as history.
+The short descriptions followed in all three languages, naming levadas beside roads, and so did
+the website's tagline. The German one lost *zu Fuß oder im Auto* to fit. The reasoning below is the
+September choice, kept as history.
 
 | | Value | Changeable? |
 |---|---|---|
 | **On the device**, under the icon | **Bruma** | ✅ any time |
 | **Play title** (30 max) | **Bruma: Madeira Levadas & Roads** (30), since 2026-12-01; was *Bruma: Madeira Walk Tracker* (27) | ✅ any time |
-| **Play short description** (80 max) | ✅ *"Every road you walk or drive in Madeira, highlighted. See where you've been."* (76), chosen 2026-09-26 | ✅, and A/B testable |
+| **Play short description** (80 max) | ✅ *"Every levada and road you travel in Madeira, highlighted. See where you've been."* (80), since 2026-12-01; was *"Every road you walk or drive in Madeira, highlighted. See where you've been."* (76), chosen 2026-09-26 | ✅, and A/B testable |
 | **Package id** | **`com.proa.madeira`, kept** (project lead, 2026-09-25) | ❌ never, once published |
 
 **Why Proa went.** It still felt wrong to the project lead five weeks on. It was chosen by

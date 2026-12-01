@@ -2,7 +2,7 @@
 Bruma: Madeira Levadas & Roads
 
 === SHORT DESCRIPTION (80) ===
-Every road you walk or drive in Madeira, highlighted. See where you've been.
+Every levada and road you travel in Madeira, highlighted. See where you've been.
 
 === FULL DESCRIPTION (4000) ===
 Bruma highlights every road and trail you travel in Madeira, so you always know where you've been. Walk a levada or drive a mountain road: both show up.

@@ -5,10 +5,13 @@ Bruma: Madeira Levadas & Roads
 Every levada and road you travel in Madeira, highlighted. See where you've been.
 
 === FULL DESCRIPTION (4000) ===
-Bruma highlights every road and trail you travel in Madeira, so you always know where you've been. Walk a levada or drive a mountain road: both show up.
+Bruma highlights every levada and road you travel in Madeira, so you always know where you've been. Walk a levada through the laurel forest or drive a mountain road: both show up.
 
-YOUR ROADS, HIGHLIGHTED
-Every road, path and levada you travel is drawn over the map as you go. After a few days you can see at a glance which corners of the island you know, and which you have not seen yet.
+YOUR LEVADAS AND ROADS, HIGHLIGHTED
+Every levada, road and path you travel is drawn over the map as you go. After a few days you can see at a glance which corners of the island you know, and which you have not seen yet.
+
+18 LEVADAS, WALKED FOR REAL
+Bruma knows the course of each of the 18 levadas in its passport, so it can tell how much of one you walked. Walk it and its stamp is yours. If your trace covers only part of it, Bruma asks whether you walked it. Many show their official distance and difficulty, with a reminder to check the trail is open before you go.
 
 RECORDS IN YOUR POCKET
 Turn on automatic recording once and Bruma keeps recording while the app is closed. Prefer to be in charge? Press the button to start and stop a walk yourself. It works fine if you only allow location while the app is open. GPS is used only while recording.
@@ -37,4 +40,4 @@ Bruma does not give directions or plan routes. It records where you have been an
 In English, Portuguese and German. Made in Madeira.
 
 === WHAT'S NEW (500) ===
-Bruma is here. Every road you travel in Madeira lights up on your map, and 81 places on Madeira and 9 on Porto Santo wait in your passport. No account, and your trips are never sent to us.
+Bruma is here. Every levada and road you travel in Madeira lights up on your map, and 81 places on Madeira and 9 on Porto Santo wait in your passport. No account, and your trips are never sent to us.

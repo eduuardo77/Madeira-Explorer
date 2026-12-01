@@ -5,10 +5,13 @@ Bruma: Levadas e Estradas
 Cada levada e estrada que fazes na Madeira, destacada. Vê por onde andaste.
 
 === FULL DESCRIPTION (4000) ===
-O Bruma destaca cada estrada e trilho que percorres na Madeira, para saberes sempre por onde já passaste. Faz uma levada ou sobe uma estrada de montanha de carro: tudo aparece.
+O Bruma destaca cada levada e estrada que percorres na Madeira, para saberes sempre por onde já passaste. Faz uma levada pela Laurissilva ou sobe uma estrada de montanha de carro: tudo aparece.
 
-AS TUAS ESTRADAS, DESTACADAS
-Cada estrada, caminho e levada que percorres fica desenhado sobre o mapa, à medida que avanças. Ao fim de poucos dias vês de relance que cantos da ilha já conheces e quais ainda te faltam.
+AS TUAS LEVADAS E ESTRADAS, DESTACADAS
+Cada levada, estrada e caminho que percorres fica desenhado sobre o mapa, à medida que avanças. Ao fim de poucos dias vês de relance que cantos da ilha já conheces e quais ainda te faltam.
+
+18 LEVADAS, PERCORRIDAS A SÉRIO
+O Bruma conhece o percurso de cada uma das 18 levadas do passaporte, por isso sabe quanto dela fizeste. Faz a levada e o carimbo é teu. Se o teu registo só cobre parte dela, o Bruma pergunta-te se a percorreste. Muitas mostram a distância e a dificuldade oficiais, com um lembrete para confirmares o estado do percurso antes de ir.
 
 REGISTA NO TEU BOLSO
 Liga o registo automático uma vez e o Bruma continua a registar com a aplicação fechada. Preferes decidir tu? Carrega no botão para começar e terminar um passeio. Também funciona se só permitires a localização com a aplicação aberta. O GPS só é usado enquanto regista.
@@ -37,4 +40,4 @@ O Bruma não dá indicações nem planeia percursos. Regista por onde passaste e
 Em português, inglês e alemão. Feito na Madeira.
 
 === NOVIDADES (500) ===
-Chegou o Bruma. Cada estrada que percorres na Madeira acende-se no mapa, e 81 lugares na Madeira e 9 no Porto Santo esperam no teu passaporte. Sem conta, e as tuas viagens nunca nos são enviadas.
+Chegou o Bruma. Cada levada e estrada que percorres na Madeira acende-se no mapa, e 81 lugares na Madeira e 9 no Porto Santo esperam no teu passaporte. Sem conta, e as tuas viagens nunca nos são enviadas.

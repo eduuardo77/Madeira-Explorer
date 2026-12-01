@@ -5,10 +5,13 @@ Bruma: Madeira Levadas & Wege
 Jede Levada und Straße auf Madeira, markiert. Sehen Sie, wo Sie waren.
 
 === FULL DESCRIPTION (4000) ===
-Bruma markiert jede Straße und jeden Weg, den Sie auf Madeira zurücklegen, damit Sie immer wissen, wo Sie schon waren. Eine Levada zu Fuß oder eine Bergstraße mit dem Auto: beides erscheint.
+Bruma markiert jede Levada und jede Straße, die Sie auf Madeira zurücklegen, damit Sie immer wissen, wo Sie schon waren. Eine Levada durch den Lorbeerwald zu Fuß oder eine Bergstraße mit dem Auto: beides erscheint.
 
-IHRE WEGE, MARKIERT
-Jede Straße, jeder Pfad und jede Levada, die Sie zurücklegen, wird unterwegs auf der Karte eingezeichnet. Nach ein paar Tagen sehen Sie auf einen Blick, welche Ecken der Insel Sie kennen und welche noch nicht.
+IHRE LEVADAS UND WEGE, MARKIERT
+Jede Levada, jede Straße und jeder Pfad, die Sie zurücklegen, wird unterwegs auf der Karte eingezeichnet. Nach ein paar Tagen sehen Sie auf einen Blick, welche Ecken der Insel Sie kennen und welche noch nicht.
+
+18 LEVADAS, WIRKLICH GEGANGEN
+Bruma kennt den Verlauf jeder der 18 Levadas im Reisepass und erkennt so, wie viel davon Sie gegangen sind. Gehen Sie eine, und ihr Stempel gehört Ihnen. Deckt Ihre Aufzeichnung nur einen Teil ab, fragt Bruma, ob Sie sie gegangen sind. Viele zeigen die offizielle Länge und Schwierigkeit, mit dem Hinweis, vor dem Aufbruch zu prüfen, ob der Weg offen ist.
 
 ZEICHNET IN DER TASCHE AUF
 Schalten Sie die automatische Aufzeichnung einmal ein, und Bruma zeichnet weiter auf, auch wenn die App geschlossen ist. Lieber selbst entscheiden? Starten und beenden Sie einen Ausflug per Knopfdruck. Es funktioniert auch, wenn Sie den Standort nur bei geöffneter App erlauben. GPS wird nur während der Aufzeichnung genutzt.
@@ -37,4 +40,4 @@ Bruma gibt keine Wegbeschreibungen und plant keine Routen. Es zeichnet auf, wo S
 Auf Englisch, Portugiesisch und Deutsch. Gemacht auf Madeira.
 
 === NEUIGKEITEN (500) ===
-Bruma ist da. Jede Straße, die Sie auf Madeira zurücklegen, leuchtet auf Ihrer Karte auf, und 81 Orte auf Madeira und 9 auf Porto Santo warten in Ihrem Reisepass. Kein Konto, und Ihre Reisen werden nie an uns gesendet.
+Bruma ist da. Jede Levada und Straße, die Sie auf Madeira zurücklegen, leuchtet auf Ihrer Karte auf, und 81 Orte auf Madeira und 9 auf Porto Santo warten in Ihrem Reisepass. Kein Konto, und Ihre Reisen werden nie an uns gesendet.

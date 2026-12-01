@@ -282,7 +282,9 @@ async function exportVideo() {
       },
       error: (e) => { failure = e; },
     });
-    encoder.configure(await encoderConfig(outW, outH, job.fps));
+    const config = await encoderConfig(outW, outH, job.fps);
+    const range = await rangeCorrection(config);
+    encoder.configure(config);
 
     resetRoads();
     await settled(map, 8000);
@@ -296,6 +298,7 @@ async function exportVideo() {
       ctx.drawImage(map.getCanvas(), 0, 0, outW, outH);
       ctx.scale(ratio, ratio);
       paintOverlay(ctx, job.overlays[i]);
+      if (range) squeezeRange(ctx, outW, outH, range);
       const vf = new VideoFrame(frame, { timestamp: Math.round((i * 1e6) / job.fps), duration: Math.round(1e6 / job.fps) });
       encoder.encode(vf, { keyFrame: i % job.fps === 0 });
       vf.close();
@@ -331,6 +334,82 @@ async function encoderConfig(width, height, framerate) {
     if (supported) return config;
   }
   throw new Error('no H.264 encoder for this size');
+}
+
+/**
+ * Whether the phone's encoder writes full-range colour into a stream that says
+ * limited range (the P30 does: players stretch it, the sea 150,231,255 against
+ * the map's 145,216,238). Found by encoding two greys and decoding them the way
+ * a player would; if they come back stretched, each frame is squeezed by the
+ * inverse before it is encoded. A phone whose encoder is right gets null and
+ * its frames untouched; so does one whose decoder will not say.
+ */
+async function rangeCorrection(config) {
+  const LO = 48;
+  const HI = 208;
+  try {
+    const probe = document.createElement('canvas');
+    probe.width = config.width;
+    probe.height = config.height;
+    const pc = probe.getContext('2d');
+    pc.fillStyle = `rgb(${LO},${LO},${LO})`;
+    pc.fillRect(0, 0, config.width / 2, config.height);
+    pc.fillStyle = `rgb(${HI},${HI},${HI})`;
+    pc.fillRect(config.width / 2, 0, config.width / 2, config.height);
+
+    let chunk = null;
+    let decoderConfig = null;
+    const enc = new VideoEncoder({
+      output: (c, meta) => { chunk = c; if (meta && meta.decoderConfig) decoderConfig = meta.decoderConfig; },
+      error: () => {},
+    });
+    enc.configure(config);
+    const vf = new VideoFrame(probe, { timestamp: 0 });
+    enc.encode(vf, { keyFrame: true });
+    vf.close();
+    await enc.flush();
+    enc.close();
+    if (!chunk || !decoderConfig) return null;
+
+    let decoded = null;
+    const dec = new VideoDecoder({ output: (f) => { if (decoded) f.close(); else decoded = f; }, error: () => {} });
+    dec.configure(decoderConfig);
+    dec.decode(chunk);
+    await dec.flush();
+    dec.close();
+    if (!decoded) return null;
+    const look = document.createElement('canvas');
+    look.width = config.width;
+    look.height = config.height;
+    const lc = look.getContext('2d', { willReadFrequently: true });
+    lc.drawImage(decoded, 0, 0, config.width, config.height);
+    decoded.close();
+    const at = (x) => lc.getImageData(Math.round(x), Math.round(config.height / 2), 1, 1).data[1];
+    const lo = at(config.width / 4);
+    const hi = at((config.width * 3) / 4);
+    const gain = (hi - lo) / (HI - LO);
+    const offset = lo - gain * LO;
+    app.log(`range probe: ${LO}->${lo}, ${HI}->${hi}, gain ${gain.toFixed(3)}`);
+    // Full range read as limited stretches by 255/219 = 1.164; anything else is left alone.
+    if (gain < 1.08 || gain > 1.25) return null;
+    return { mul: Math.round(255 / gain), add: Math.max(0, Math.round(-offset / gain)) };
+  } catch (e) {
+    app.log(`range probe failed: ${e && e.message || e}`);
+    return null;
+  }
+}
+
+/** The inverse of the stretch, on the whole frame: times mul/255, plus add. */
+function squeezeRange(ctx, width, height, range) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = `rgb(${range.mul},${range.mul},${range.mul})`;
+  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = `rgb(${range.add},${range.add},${range.add})`;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
 }
 
 function base64(bytes) {

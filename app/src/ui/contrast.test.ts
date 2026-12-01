@@ -366,6 +366,11 @@ test('D-097: the reward palette (unlock sheet, reminders, celebrations) is reada
     }
   }
   assert.ok(contrastRatio(reward.goldButtonText, reward.goldButton) >= BODY, 'ink on the gold button');
+  // T-307 E: gold is what you buy, so the buy button has to stand out on the violet panel too.
+  for (const ground of [reward.panelTop, reward.panelBottom]) {
+    const ratio = contrastRatio(reward.goldButton, ground);
+    assert.ok(ratio >= BOUNDARY, `the gold button on ${ground} is ${ratio.toFixed(2)}:1`);
+  }
   assert.ok(contrastRatio(reward.actionText, reward.action) >= BODY, 'ink on the blue button');
   assert.ok(contrastRatio(reward.action, reward.panelBottom) >= BOUNDARY, 'the blue button against the panel');
   // The rank-up medal carries the count in dark ink (T-249).

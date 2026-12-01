@@ -275,7 +275,7 @@ permission, L3 privacy contact.
       ends in a check with two positions. Also seen at 19:49, before the install: a check at home
       stayed on *moved 111 m*, indoor jitter just over the 100 m threshold; the gate slept it
       at 19:53 (*within 88 m*). Not changed.
-- [ ] **T-307** **Visual consistency: "light map, dark passport, purple paywall"** (30 Oct review,
+- [x] **T-307** **Visual consistency: "light map, dark passport, purple paywall"** (30 Oct review,
       Visual 12). Not in the fix plan; the lead asked for options on 31 Oct, open to changing D-080
       and D-097 if an option looks better. `tools/preview-consistency-options.mjs` draws today and
       four directions with the real stamps and copy, the map unchanged in all: **A** one night (the
@@ -291,9 +291,11 @@ permission, L3 privacy contact.
       black with violet only as a glow behind the stamps, **H** the map's status pill and 26/81
       count in the passport's black. All pass. **The lead picked E** (31 Oct, D-097 amended). In the
       app it is two styles in `UnlockSheetView.tsx` (the sketch's blue *Ver* was wrong: the passport's
-      reminder already has a gold button). **Not built yet:** waiting on the lead's
-      go-ahead (they had said not to change the app while exploring); then a contrast test for the
-      gold button on the violet panel, and the sheet seen on the emulator and the P30.
+      reminder already has a gold button). **Built by T-319 without saying so** (23 Nov, 34bff1a): the
+      rewritten sheet's buy button is `reward.goldButton` and the green ticks are gone with the list.
+      1 Dec: the missing contrast test added (gold button on both panel ends), sheet seen on the P30.
+      Open only if the lead wants more: the label wraps as *Desbloquear o passaporte ·* / *2,99 €*,
+      the dot left hanging at the line's end.
 - [ ] **T-306** **A10 of the fix plan: levada length and difficulty were already on the card.** Found
       2026-10-31, nothing built: 11 of 18 levadas carry `walk` (route, km, return km, minutes,
       difficulty, desk E of 19 Oct) and both the map's card and the passport's draw it, e.g.
@@ -635,6 +637,15 @@ permission, L3 privacy contact.
       rendering the video with GL JS in a WebView (frames out of WebGL to the encoder, roads as
       map layers): a rebuild of the renderer, speed unmeasured; it would also drop the 13 MB
       native library. Not started; the lead's call.
+      **1 Dec, the video's colours fixed** (built on the 25 Nov evening as the WebView renderer): the
+      P30's encoder writes full-range YUV into a stream flagged limited, so players stretched it
+      (sea 151,233,255 against the map's 145,216,238). `rangeCorrection` in `renderer.js` encodes two
+      greys and decodes them as a player would; if they come back stretched (gain 1.08 to 1.25) every
+      frame is squeezed by the inverse before encoding (two canvas fills, multiply then add), so the
+      file stays limited range, which every player and app handles. A phone whose encoder is right
+      gets its frames untouched. On the P30: probe 48 to 37, 208 to 224, gain 1.169 (theory 1.164);
+      sea now 144,215,233; saving 28.1 s, unchanged. The blue is 5 short: one squeeze for all three
+      channels is 2% off for colour. Still not seen: the close camera's lowered centre.
       ⚠ MapLibre adds a native library to Bruma's
       download, and the tiles (19 MB) have to ship again; neither weighed yet.
 - [ ] **T-328** **The privacy policy's sharing section is out of date (held by the lead, 24 Nov:

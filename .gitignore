@@ -71,3 +71,7 @@ tools/out/build.log
 # The POI triage list is generated (tools/poi-candidates.mjs) and is not content.
 # `content/pois.json` — the curated result — IS committed.
 content/pois.candidates.json
+
+# The lead's original photos: large, and every one carries the GPS position it was taken at.
+# Only rendered, metadata-free derivatives are committed (marketing/instagram, marketing/reels).
+marketing/photos/

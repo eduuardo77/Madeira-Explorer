@@ -36,19 +36,20 @@
   // Panel 2 is the app's own onboarding promise (onboarding done screen). Headlines in the app's own words: carimbo, lugares, registar (PT, tu); Stempel, Orte (DE, Sie).
   const H = {
     en: [`Every road you travel, <em>lit up.</em>`, `Put your phone away.<br><em>Your map fills in by&nbsp;itself.</em>`,
-         `81 places worth a stamp. <em>Collect the island.</em>`, `Earn a stamp at every place <em>worth going to.</em>`,
+         `Places worth a stamp. <em>Collect the island.</em>`, `Earn a stamp at every place <em>worth going to.</em>`,
          `Relive any day, <em>then share it.</em>`],
     pt: [`Cada estrada por onde passas, <em>acesa.</em>`, `Guarda o telemóvel.<br><em>O mapa enche-se sozinho.</em>`,
-         `81 lugares que valem um carimbo. <em>Coleciona a ilha.</em>`, `Um carimbo em cada lugar <em>que vale a visita.</em>`,
+         `Lugares que valem um carimbo. <em>Coleciona a ilha.</em>`, `Um carimbo em cada lugar <em>que vale a visita.</em>`,
          `Revive qualquer dia <em>e partilha-o.</em>`],
     de: [`Jede Straße, die Sie fahren, <em>leuchtet auf.</em>`, `Telefon wegstecken.<br><em>Ihre Karte füllt sich von selbst.</em>`,
-         `81 Orte, die einen Stempel wert sind. <em>Sammeln Sie die Insel.</em>`, `Ein Stempel für jeden Ort, <em>der einen Besuch wert ist.</em>`,
+         `Orte, die einen Stempel wert sind. <em>Sammeln Sie die Insel.</em>`, `Ein Stempel für jeden Ort, <em>der einen Besuch wert ist.</em>`,
          `Jeden Tag noch einmal erleben, <em>dann teilen.</em>`],
   }[lang];
   const P = [
     ['1-map-zoom.png', 0],
     // Funchal's streets, closer than panel 1, with the app's own notification over them.
     ['2-map-close.png', 0, '', '2-card.png'],
+    // No place count in the headlines (D-114). The capture still shows the passport's total: recapture it scrolled below the total.
     ['3-passport.png', 0],
     ['4-stamp.png', 0],
     // The day viewer: the trip list opens it (tools/make-demo-db.mjs writes two trips for that).

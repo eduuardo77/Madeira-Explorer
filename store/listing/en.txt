@@ -10,8 +10,8 @@ Bruma highlights every levada and road you travel in Madeira, so you always know
 YOUR LEVADAS AND ROADS, HIGHLIGHTED
 Every levada, road and path you travel is drawn over the map as you go. After a few days you can see at a glance which corners of the island you know, and which you have not seen yet.
 
-18 LEVADAS, WALKED FOR REAL
-Bruma knows the course of each of the 18 levadas in its passport, so it can tell how much of one you walked. Walk it and its stamp is yours. If your trace covers only part of it, Bruma asks whether you walked it. Many show their official distance and difficulty, with a reminder to check the trail is open before you go.
+LEVADAS, WALKED FOR REAL
+Bruma knows the course of each levada in its passport, so it can tell how much of one you walked. Walk it and its stamp is yours. If your trace covers only part of it, Bruma asks whether you walked it. Many show their official distance and difficulty, with a reminder to check the trail is open before you go.
 
 RECORDS IN YOUR POCKET
 Turn on automatic recording once and Bruma keeps recording while the app is closed. Prefer to be in charge? Press the button to start and stop a walk yourself. It works fine if you only allow location while the app is open. GPS is used only while recording.
@@ -22,8 +22,8 @@ Recording needs no mobile data. It carries on under the laurel forest and deep i
 YOUR TRIPS ARE NEVER SENT TO US
 There is no account, no sign-up and no server behind Bruma, so there is nothing of yours for us to see, sell or lose. No ads, and no analytics of our own. Your phone's own backup can include your trips, under your own account, so a lost phone does not take your holiday with it. The map underneath comes from Google, which sees which part of the island is on your screen and how you move the map, never your trip.
 
-84 PLACES WORTH GOING TO
-20 viewpoints, 18 levadas, 19 villages, 11 beaches and 16 landmarks, chosen one at a time. Reach one and you collect its stamp. Your passport shows what you have found and what is still out there. Porto Santo has a passport of its own, with 9 places more.
+PLACES WORTH GOING TO
+Viewpoints, levadas, villages, beaches and landmarks, chosen one at a time. Reach one and you collect its stamp. Your passport shows what you have found and what is still out there. Porto Santo has a passport of its own.
 
 YOUR TRIP, DAY BY DAY
 Open any trip to see each day's roads and stamps, watch the whole trip back as a timelapse, and share a picture of it. Where you slept is found and removed first, every time, so your address never goes with it.
@@ -40,4 +40,4 @@ Bruma does not give directions or plan routes. It records where you have been an
 In English, Portuguese and German. Made in Madeira.
 
 === WHAT'S NEW (500) ===
-Bruma is here. Every levada and road you travel in Madeira lights up on your map, and 84 places on Madeira and 9 on Porto Santo wait in your passport. No account, and your trips are never sent to us.
+Bruma is here. Every levada and road you travel in Madeira lights up on your map, and the island's best places wait in your passport. No account, and your trips are never sent to us.

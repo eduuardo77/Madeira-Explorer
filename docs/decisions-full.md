@@ -6137,3 +6137,22 @@ Porto Santo: its own passport is found when the user gets there (D-109).
 **Seen again** from a Settings row, any time. Shown on its own once: an install that finished
 onboarding before it existed never sees it unless asked.
 
+## D-114 — No counts in public copy
+
+**Status: Accepted 2026-12-02** (the project lead: "we should not disclose the numbers like 84
+places, because with new updates that number can change a lot and it can be a hassle to always
+change the screenshots, websites and so on").
+
+**The decision.** Nothing outside the app states how many places, levadas, villages, beaches,
+landmarks or stamps Bruma has: not the Play listing, the screenshot headlines, bruma.lol, social
+posts, press material or print. Use *the island's best places*, *every great levada*. Inside the
+app, counts computed from `content/` are fine: they update themselves.
+
+**Why it was not the obvious thing.** A number reads as concrete and was used everywhere (T-317,
+T-322). But the count moved 60, 80, 81, 84 in three months, and on 2 December the live listing
+and the website both still showed *81* while the app had 84: exactly the stale claim this
+project treats as a broken promise.
+
+**Known gap.** The passport capture behind screenshot 3 still shows its own total (*43 / 81*).
+Recapture it scrolled below the total, or choose another screen, before the next upload.
+

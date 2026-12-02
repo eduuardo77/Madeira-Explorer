@@ -15,7 +15,7 @@ first. Render it again with `bash tools/render-photo-posts.sh` after any change 
 
 ## The one rule: alternate
 
-Every post is either a **flat colour** (an app post, or reels 1 to 3, whose first frame is a
+Every post is either a **flat colour** (an app post, or reels 1 to 3 and 5, whose first frame is a
 colour) or a **photo** (photography, stamp of the week, reel 4). Post them in turn, colour then
 photo then colour. With three columns, that alternation keeps the grid a checkerboard however
 many posts follow, so the order of the posts matters and the dates do not.

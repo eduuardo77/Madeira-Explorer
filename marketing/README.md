@@ -18,6 +18,31 @@ Both halves were failing: few people find the listing, and none of those who do 
 first installs have to come from outside the store (Instagram, partners, press), and the listing
 has to convert before paid reach is worth anything.
 
+## Progress
+
+**2 December 2026, day 1 on Instagram.** Started two days ahead of the plan.
+
+- **@bruma.madeira is set up:**
+  - Profile name *Bruma: Madeira Levadas & Roads*, the agreed bio, and a link to bruma.lol.
+  - Posts 1 to 3 are up: app post 1, photo 1 (Vereda do Areeiro), app post 2. Photo 1 was
+    first uploaded at 1:1, which cut its text, and was reposted at 4:5.
+  - **The four Highlights are up**, with the seal covers (option A). Left to right: *Como
+    usar* (renamed from *Como funciona*, which was cut off), *Carimbos*, *Porto Santo*,
+    *Privacidade*. Instagram puts the newest Highlight first, so they had to be remade in
+    reverse order.
+- **End of the day:** 3 posts, 0 followers, 26 following. Nobody outside the lead's contacts
+  has seen the account yet. That is expected for a new account, and why the next step is
+  outreach, not more posts.
+- **Made the same day:**
+  - Reel 5 (the app's own screens, demo month).
+  - The launch price post.
+  - Partner cards and their QR page.
+  - The photography posts.
+  - The feed calendar to 8 January.
+- **Next:**
+  - Friday 4 Dec: reel 4, on Instagram and TikTok.
+  - Every day: the growth steps under *Open*.
+
 ## The plan and the press release
 
 Two living docs in Claude Docs, the full text of each:
@@ -66,6 +91,8 @@ never by editing the output.
 - Instagram **@bruma.madeira**: created by the lead. Profile name "Bruma: Madeira Levadas &
   Roads".
 - Website: **bruma.lol** on Vercel. bruma.pt was taken; brumamadeira.com is the one to buy.
+- Instagram bio, 147 characters, and the TikTok name, handle (bruma.madeira) and bio: drafted in
+  `marketing/instagram/README.md`. The Instagram ones are live.
 - Not yet claimed: TikTok, Facebook, YouTube.
 
 ## Open, and whose
@@ -75,10 +102,15 @@ never by editing the output.
 | Play Console: paste the listing text, upload screenshot 3, developer name "Bruma", trader status | lead |
 | Five honest reviews from people who actually use it | lead |
 | ~~Instagram day 1~~ done 2 Dec (posts 1 to 3); then the calendar in `feed-plan.md` | lead |
+| ~~Instagram Highlights~~ up 2 Dec, in order; add the stamp of the week to *Carimbos* on Fridays (it moves that Highlight to the front) | lead |
+| First followers: send the profile to the lead's own contacts, ask them to share Friday's reel in their stories; finish Instagram's setup checklist and post a first story | lead |
+| Daily, about 15 minutes: real comments on Madeira hiking, guide and photography accounts; a location tag on every post | lead |
+| Reach beyond Instagram: the same reels on TikTok from 4 Dec; one helpful post each in Madeira hiking, expat and travel Facebook groups (rules first) and r/madeira; a Collab post with a local photographer or guide | lead (drafts of the WhatsApp message and the group post offered, declined for now) |
+| Measure installs, not followers: Play Console weekly, partner tags by referrer | lead |
 | Press release: fill the placeholders, send before 12 Dec | lead, then send |
 | Buy brumamadeira.com, a business email on it | lead |
 | Claim the TikTok, Facebook and YouTube names | lead |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |
-| The souvenir video in a Play release; then a reel from a demo trip | build, then lead |
+| The souvenir video in a Play release; then a reel from a demo trip, and reel 5 recorded again without its painted out *Fazer o vídeo* | build, then lead |
 | Launch price post, Mon 22 Feb (made: `marketing/instagram/post-launch-price.png`); change the Play price and the website line on 1 Mar | lead |

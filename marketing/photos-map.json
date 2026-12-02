@@ -1,25 +1,138 @@
 {
-  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear.",
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting.",
   "stampOfTheWeek": [
-    { "photo": "IMG_2665", "place": "pico-do-areeiro" },
-    { "photo": "IMG_1207", "place": "santana" },
-    { "photo": "IMG_2771", "place": "levada-do-alecrim" },
-    { "photo": "IMG_2785", "place": "piscinas-naturais-do-porto-moniz" },
-    { "photo": "IMG_4042", "place": "praia-do-garajau" },
-    { "photo": "IMG_3146", "place": "fanal" },
-    { "photo": "IMG_0142", "place": "vila-baleira" },
-    { "photo": "IMG_2174", "place": "miradouro-da-rocha-do-navio" },
-    { "photo": "IMG_2760", "place": "faja-dos-padres" },
-    { "photo": "IMG_1136", "place": "jardim-tropical-monte-palace" },
-    { "photo": "IMG_4032", "place": "ponta-do-rosto" },
-    { "photo": "IMG_2578", "place": "pico-do-facho" }
+    {
+      "photo": "IMG_2665",
+      "place": "pico-do-areeiro"
+    },
+    {
+      "photo": "IMG_1207",
+      "place": "santana"
+    },
+    {
+      "photo": "IMG_2771",
+      "place": "levada-do-alecrim"
+    },
+    {
+      "photo": "IMG_2785",
+      "place": "piscinas-naturais-do-porto-moniz"
+    },
+    {
+      "photo": "IMG_4042",
+      "place": "praia-do-garajau"
+    },
+    {
+      "photo": "IMG_3146",
+      "place": "fanal"
+    },
+    {
+      "photo": "IMG_0142",
+      "place": "vila-baleira"
+    },
+    {
+      "photo": "IMG_2174",
+      "place": "miradouro-da-rocha-do-navio"
+    },
+    {
+      "photo": "IMG_2760",
+      "place": "faja-dos-padres"
+    },
+    {
+      "photo": "IMG_1136",
+      "place": "jardim-tropical-monte-palace"
+    },
+    {
+      "photo": "IMG_4032",
+      "place": "ponta-do-rosto"
+    },
+    {
+      "photo": "IMG_2578",
+      "place": "pico-do-facho"
+    }
   ],
   "reel": [
-    { "photo": "IMG_2660", "place": "pico-do-areeiro" },
-    { "photo": "IMG_1207", "place": "santana" },
-    { "photo": "IMG_2771", "place": "levada-do-alecrim" },
-    { "photo": "IMG_3146", "place": "fanal" },
-    { "photo": "IMG_4032", "place": "ponta-do-rosto" },
-    { "photo": "IMG_2785", "place": "piscinas-naturais-do-porto-moniz" }
+    {
+      "photo": "IMG_2660",
+      "place": "pico-do-areeiro"
+    },
+    {
+      "photo": "IMG_1207",
+      "place": "santana"
+    },
+    {
+      "photo": "IMG_2771",
+      "place": "levada-do-alecrim"
+    },
+    {
+      "photo": "IMG_3146",
+      "place": "fanal"
+    },
+    {
+      "photo": "IMG_4032",
+      "place": "ponta-do-rosto"
+    },
+    {
+      "photo": "IMG_2785",
+      "place": "piscinas-naturais-do-porto-moniz"
+    }
+  ],
+  "photography": [
+    {
+      "photo": "IMG_2627",
+      "label": [
+        "Vereda do Areeiro (PR1)",
+        "Pico do Areeiro trail"
+      ]
+    },
+    {
+      "photo": "IMG_1219",
+      "label": [
+        "Costa norte, Santana",
+        "North coast, Santana"
+      ]
+    },
+    {
+      "photo": "IMG_2764",
+      "label": [
+        "Rabaçal",
+        "Rabaçal"
+      ]
+    },
+    {
+      "photo": "IMG_4036",
+      "label": [
+        "Ponta do Rosto, Caniçal",
+        "Ponta do Rosto, Caniçal"
+      ]
+    },
+    {
+      "photo": "IMG_2778",
+      "label": [
+        "Levada do Alecrim",
+        "Levada do Alecrim"
+      ]
+    },
+    {
+      "photo": "IMG_0050",
+      "label": [
+        "Funchal",
+        "Funchal"
+      ]
+    },
+    {
+      "photo": "IMG_1250",
+      "label": [
+        "Prainha, Caniçal",
+        "Prainha, Caniçal"
+      ]
+    },
+    {
+      "photo": "IMG_4086",
+      "label": [
+        "Funchal, luzes de Natal",
+        "Funchal, Christmas lights"
+      ],
+      "zoom": 1.36
+    }
   ]
 }

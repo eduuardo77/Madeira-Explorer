@@ -47,7 +47,12 @@ const sheet = (n) =>
 const { reel: REEL_PHOTOS } = JSON.parse(readFileSync(path.join(here, '..', 'marketing', 'photos-map.json'), 'utf8'));
 const photoBg = (photo, dim = false) =>
   `<img class="photo" src="photos/${photo}.jpg"><div class="shade${dim ? ' dim' : ''}"></div>`;
-const placeName = (id) => `<div class="place">${byId.get(id).name}</div>`;
+const KIND = { viewpoint: ['Miradouro', 'Viewpoint'], levada: ['Levada', 'Levada'], village: ['Aldeia', 'Village'],
+  beach: ['Praia', 'Beach'], landmark: ['Monumento', 'Landmark'] };
+const placeName = (id) => {
+  const [pt, en] = KIND[byId.get(id).category];
+  return `<div class="place"><div class="kind">${pt} · <span>${en}</span></div>${byId.get(id).name}</div>`;
+};
 
 const END = `<div class="end"><img class="icon" src="${ICON}"><div class="name">Bruma</div>
   <div class="line">Grátis no Google Play</div><div class="sub">Free on Google Play · Android</div>
@@ -75,10 +80,13 @@ const SCENES = {
   'quiet-relive': { bg: C.purple, body: head('Revive cada dia <em>e partilha-o.</em>', 'Relive every day, then share it.') + phone('5-viewer.png') },
 
   // Reel 4: the lead's photos (tools/out/photos/, metadata-free copies made by prep-photos.py).
+  // Each place is three layers the encoder moves separately: the photo (a slow drift), the name
+  // (rises in) and the stamp (lands with a small bounce), drawn on a transparent page.
   'photo-hook': { bg: C.ink, body: photoBg(REEL_PHOTOS[0].photo, true) + hook('Quantos destes <em>já conheces?</em>', 'How many of these have you been to?') },
   ...Object.fromEntries(REEL_PHOTOS.flatMap(({ photo, place }, i) => [
-    [`photo-${i + 1}`, { bg: C.ink, body: photoBg(photo) + placeName(place) }],
-    [`photo-${i + 1}-stamp`, { bg: C.ink, body: photoBg(photo) + placeName(place) + `<div class="pstamp">${stamp(place, 520)}</div>` }],
+    [`photo-${i + 1}`, { bg: C.ink, body: photoBg(photo) }],
+    [`photo-${i + 1}-text`, { bg: 'transparent', clear: true, body: placeName(place) }],
+    [`photo-${i + 1}-stampsolo`, { bg: 'transparent', clear: true, solo: true, body: `<div class="lone">${stamp(place, 520)}</div>` }],
   ])),
   'photo-app': { bg: C.blue, body: head('Liga o Bruma. <em>Coleciona-os todos.</em>', 'Turn Bruma on. Collect them all.') + phone('1-map-zoom.png') },
 };
@@ -103,7 +111,10 @@ body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .shade.dim { background: rgba(0,0,0,.45); }
 .hook { z-index: 2; }
 .place { position: absolute; left: 90px; right: 180px; top: 210px; font: 800 84px/1.05 Inter, sans-serif; letter-spacing: -2px; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
-.pstamp { position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; filter: drop-shadow(0 34px 50px rgba(0,0,0,.55)); }
+.place .kind { margin-bottom: 14px; font: 700 36px Inter, sans-serif; letter-spacing: 0; opacity: .92; }
+.place .kind span { font-weight: 600; opacity: .75; }
+.scene.solo { width: 680px; height: 680px; }
+.lone { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
 .pop { position: absolute; z-index: 3; left: 70px; width: 940px; top: 1230px; transform: rotate(-2.5deg); filter: drop-shadow(0 30px 46px rgba(0,0,0,.45)); }
 .hero { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; filter: drop-shadow(0 40px 60px rgba(0,0,0,.35)); }
 .sheet { position: absolute; left: 70px; right: 70px; top: 700px; display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 30px; justify-items: center; }
@@ -116,7 +127,7 @@ body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .end .made { margin-top: 70px; font: 600 38px Inter, sans-serif; opacity: .55; letter-spacing: 1px; }
 `;
 
-const scene = (s) => `<div class="scene${s.dark ? ' dark' : ''}" style="--bg:${s.bg}">${s.body}</div>`;
+const scene = (s) => `<div class="scene${s.dark ? ' dark' : ''}${s.solo ? ' solo' : ''}${s.clear ? ' clear' : ''}" style="--bg:${s.bg}">${s.body}</div>`;
 
 const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
@@ -125,6 +136,7 @@ const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">
   const SCENES = ${JSON.stringify(Object.fromEntries(Object.entries(SCENES).map(([id, s]) => [id, scene(s)])))};
   const id = new URLSearchParams(location.search).get('scene');
   document.getElementById('root').innerHTML = SCENES[id] ?? '<p style="color:#fff">' + Object.keys(SCENES).join(' ') + '</p>';
+  if (document.querySelector('.scene.clear')) document.body.style.background = 'transparent';
 </script></body></html>`;
 
 mkdirSync(path.join(here, 'out'), { recursive: true });

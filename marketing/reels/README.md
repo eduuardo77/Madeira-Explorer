@@ -1,6 +1,6 @@
 # Reels and TikTok: the first four videos
 
-Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 17 seconds each, no soundtrack.
+Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 18 seconds each, no soundtrack.
 Rendered by `python tools/render-reels.py` from `tools/preview-reels.mjs`; change the design
 there, never by editing the MP4s.
 
@@ -62,8 +62,10 @@ Grátis no Google Play, link na bio. / Free on Google Play, link in bio.
 ### `reel-4-how-many-have-you-been-to.mp4`
 
 Made from the project lead's own photos (`marketing/photos-map.json`, metadata-free copies):
-Pico do Areeiro, Santana, Levada do Alecrim, Fanal, Ponta do Rosto, the Porto Moniz pools,
-each followed by its stamp.
+Pico do Areeiro, Santana, Levada do Alecrim, Fanal, Ponta do Rosto, the Porto Moniz pools.
+Each place is built from three layers that move on their own: the photo drifts (in and out by
+turns, with a slight pan), the name rises in, and the stamp lands with a small bounce. Places
+swipe sideways into each other.
 
 ```
 Quantos destes já conheces? Pico do Areeiro, Santana, Levada do Alecrim, Fanal, Ponta do Rosto, Porto Moniz. Liga o Bruma e cada um vira um carimbo no teu passaporte.

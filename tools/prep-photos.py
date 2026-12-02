@@ -23,7 +23,7 @@ SRC = ROOT / 'marketing' / 'photos'
 OUT = ROOT / 'tools' / 'out' / 'photos'
 
 mapping = json.loads((ROOT / 'marketing' / 'photos-map.json').read_text(encoding='utf-8'))
-names = sorted({entry['photo'] for group in ('stampOfTheWeek', 'reel') for entry in mapping[group]})
+names = sorted({entry['photo'] for group in ('stampOfTheWeek', 'reel', 'photography') for entry in mapping[group]})
 
 OUT.mkdir(parents=True, exist_ok=True)
 for name in names:

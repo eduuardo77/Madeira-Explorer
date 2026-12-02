@@ -18,7 +18,12 @@ shot() {
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size="$1" \
     --virtual-time-budget=6000 --screenshot="$(cygpath -w "$PWD/$OUT/$3")" "$PAGE?$2" 2>/dev/null
 }
-for id in $COVERS; do shot 1080,1080 "cover=$id" "cover-$id.png"; done
+# Covers: style A, the seals (tools/preview-highlight-covers.mjs), chosen by the lead on 2 Dec.
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/preview-highlight-covers.mjs >/dev/null
+COVERPAGE="file:///$(cygpath -m "$PWD/tools/out/highlight-covers.html")"
+for id in $COVERS; do
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1080,1080     --virtual-time-budget=6000 --screenshot="$(cygpath -w "$PWD/$OUT/cover-$id.png")" "$COVERPAGE?c=A-$id" 2>/dev/null
+done
 for id in $STORIES; do shot 1080,1920 "story=$id" "$id.png"; done
 shot 1160,1150 sheet overview.png
 # Stories with a photo compress badly as PNG; JPEG at high quality is what Instagram keeps anyway.

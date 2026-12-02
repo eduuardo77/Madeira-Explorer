@@ -239,7 +239,8 @@ const story = (s) => `<div class="story${s.dark ? ' dark' : ''}" style="--bg:${s
 const cover = (h) => `<div class="cover"><svg viewBox="0 0 100 100">${h.cover}</svg></div>`;
 const STORIES = Object.fromEntries(Object.entries(HIGHLIGHTS).flatMap(([id, h]) => h.stories.map((s, i) => [`${id}-${i + 1}`, story(s)])));
 const COVERS = Object.fromEntries(Object.entries(HIGHLIGHTS).map(([id, h]) => [id, cover(h)]));
-const SHEET = Object.keys(HIGHLIGHTS).map((id) => `<div class="row"><div class="c">${COVERS[id]}</div>${
+// The covers are style A, the seals the lead chose on 2 Dec (tools/preview-highlight-covers.mjs).
+const SHEET = Object.keys(HIGHLIGHTS).map((id) => `<div class="row"><div class="c"><img src="../../marketing/highlights/cover-${id}.png" width="160" height="160"></div>${
   HIGHLIGHTS[id].stories.map((_, i) => `<div class="s">${STORIES[`${id}-${i + 1}`]}</div>`).join('')}</div>`).join('');
 
 const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">

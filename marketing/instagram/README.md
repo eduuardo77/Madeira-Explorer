@@ -38,13 +38,13 @@ in two languages, so one line in each:
 | Profile picture | `profile-picture.png` |
 | Link | `https://bruma.lol`. If TikTok does not offer the website field yet (it depends on the account type and followers), switch to a Business account, which is free |
 
-Later: one Highlight per theme (Como funciona / How it works, Carimbos / Stamps, Porto Santo)
-once there are stories to put in them.
+Highlights: made, see `marketing/highlights/README.md` (Como funciona, Carimbos, Porto Santo,
+Privacidade).
 
 ## Posting order
 
 **Superseded on 2 December by `marketing/feed-plan.md`**: these nine posts now alternate with
-photos, stamps and reels, starting on Friday 4 December. Post them in their own order, 1 to 9,
+photos, stamps and reels; the account started on Wednesday 2 December. Post them in their own order, 1 to 9,
 in the slots that plan gives them. `grid-preview.png` shows the nine on their own, not the feed.
 
 The grid now crops posts to 3:4, which takes about 3% off each side of these 4:5 images. Every

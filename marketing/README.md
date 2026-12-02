@@ -53,7 +53,8 @@ Two living docs in Claude Docs, the full text of each:
 | Stamp of the week, twelve posts | `marketing/stamp-of-the-week/` | `bash tools/render-stamp-week.sh` |
 | Photography, eight posts | `marketing/photography/` | `bash tools/render-photo-posts.sh` |
 | Four reels for Instagram and TikTok | `marketing/reels/` | `python tools/render-reels.py` |
-| Feed calendar, 4 Dec to 26 Feb | `marketing/feed-plan.md` | |
+| Feed calendar, 2 Dec to 26 Feb | `marketing/feed-plan.md` | |
+| Instagram Highlights, covers and stories | `marketing/highlights/` | `bash tools/render-highlights.sh` |
 | Partner cards (A6, print ready) and their QR page | `marketing/partners/`, `site/get.html` | `python tools/render-partner-cards.py` |
 
 Each folder's README has the captions and the posting notes. Change a design in its generator,
@@ -72,7 +73,7 @@ never by editing the output.
 | --- | --- |
 | Play Console: paste the listing text, upload screenshot 3, developer name "Bruma", trader status | lead |
 | Five honest reviews from people who actually use it | lead |
-| Instagram day 1, Fri 4 Dec: posts 1 to 3 | lead |
+| ~~Instagram day 1~~ done 2 Dec (posts 1 to 3); then the calendar in `feed-plan.md` | lead |
 | Press release: fill the placeholders, send before 12 Dec | lead, then send |
 | Buy brumamadeira.com, a business email on it | lead |
 | Claim the TikTok, Facebook and YouTube names | lead |

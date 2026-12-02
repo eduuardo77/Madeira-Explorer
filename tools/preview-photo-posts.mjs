@@ -31,7 +31,7 @@ const post = ({ photo, label: [pt, en], zoom = 1 }) =>
 // Posts alternate between a flat colour (app posts, reels 1 to 3) and a photo (photography,
 // stamps, reel 4). With three columns that alternation makes a checkerboard, whatever the date.
 const FEED = [
-  'photo:5', 'ig:9', 'stamp:5', 'ig:8', 'photo:4', 'ig:7', 'stamp:4', 'ig:6', 'photo:8', 'reel:3', 'stamp:3', 'ig:5', 'photo:3', 'reel:2', 'stamp:2', 'ig:4', 'photo:2', 'reel:1', 'stamp:1', 'ig:3', 'reel:4', 'ig:2', 'photo:1', 'ig:1',
+  'stamp:5', 'ig:9', 'photo:6', 'ig:8', 'stamp:4', 'ig:7', 'photo:8', 'ig:6', 'stamp:3', 'reel:3', 'photo:4', 'ig:5', 'stamp:2', 'reel:2', 'photo:3', 'ig:4', 'stamp:1', 'reel:1', 'photo:2', 'ig:3', 'reel:4', 'ig:2', 'photo:1', 'ig:1',
 ];
 const REEL_COVER = { 1: 'seen-hook', 2: 'collect-hook', 3: 'quiet-hook', 4: 'photo-hook' };
 const tile = (entry) => {

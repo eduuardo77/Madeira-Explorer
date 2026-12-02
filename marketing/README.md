@@ -41,7 +41,10 @@ has to convert before paid reach is worth anything.
   - The feed calendar to 8 January.
 - **TikTok's first post, the same evening:** the montage (`trends/madeira-em-15-segundos.mp4`) on
   @bruma.madeira, posted from the P30 at the lead's go. TikTok added its own sound ("Extraordinary
-  Moment"). Camera and contacts access declined. The TikTok profile still has no bio or photo.
+  Moment"). Camera and contacts access declined. Then the profile: the app icon as the photo (not
+  posted as a story) and the bio *Cada estrada e levada da Madeira, no teu mapa. Every road and
+  levada, mapped.* The name stays "Bruma": TikTok allows one change a week and it was changed
+  on 2 Dec, so the longer name waits until 9 Dec.
 - **Next:**
   - Friday 4 Dec: reel 4, on Instagram and TikTok.
   - Every day: the growth steps under *Open*.
@@ -97,7 +100,8 @@ never by editing the output.
 - Website: **bruma.lol** on Vercel. bruma.pt was taken; brumamadeira.com is the one to buy.
 - Instagram bio, 147 characters, and the TikTok name, handle (bruma.madeira) and bio: drafted in
   `marketing/instagram/README.md`. The Instagram ones are live.
-- TikTok **@bruma.madeira** exists (created by the lead), first video 2 Dec; name, bio and photo not set yet.
+- TikTok **@bruma.madeira** exists (created by the lead), first video 2 Dec; photo and bio set 2 Dec. Name "Bruma" for now; from 9 Dec it can become
+  "Bruma: Madeira Levadas & Roads" (TikTok's once a week limit).
 - Not yet claimed: Facebook, YouTube.
 
 ## Open, and whose

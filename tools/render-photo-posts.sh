@@ -18,7 +18,7 @@ shot() {
     --virtual-time-budget=6000 --screenshot="$(cygpath -w "$PWD/$OUT/$3")" "$PAGE?$2" 2>/dev/null
 }
 for n in $(seq 1 "$N"); do shot 1080,1350 "post=$n" "$(printf 'photo-%02d.png' "$n")"; done
-shot 1086,4350 feed feed-preview.png
+shot 1086,3870 feed feed-preview.png
 # Photos compress badly as PNG (about 2 MB a post); a high quality JPEG is what Instagram keeps anyway.
 python -c "
 import pathlib; from PIL import Image

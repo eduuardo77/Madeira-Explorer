@@ -9,58 +9,61 @@ Prepared 2 December 2026. Four kinds of post take turns so the grid never reads 
 | Stamp of the week | `marketing/stamp-of-the-week/week-01..12.jpg` | one place, its photo and its stamp |
 | Reels | `marketing/reels/*.mp4` | reach: also posted to TikTok |
 
-`marketing/photography/feed-preview.jpg` shows the grid as it will look on 15 January, newest
+`marketing/photography/feed-preview.jpg` shows the grid as it will look on 11 January, newest
 first. Render it again with `bash tools/render-photo-posts.sh` after any change to the plan
 (the `FEED` list in `tools/preview-photo-posts.mjs`).
 
+## The one rule: alternate
+
+Every post is either a **flat colour** (an app post, or reels 1 to 3, whose first frame is a
+colour) or a **photo** (photography, stamp of the week, reel 4). Post them in turn, colour then
+photo then colour. With three columns, that alternation keeps the grid a checkerboard however
+many posts follow, so the order of the posts matters and the dates do not.
+
 ## The weekly rhythm
 
-All at about 19:00 Madeira time.
+All at about 19:00 Madeira time. Four slots a week while there are app posts and reels left:
 
-- **Monday:** an app post (until post 9 is used, then a reel or nothing).
-- **Wednesday:** a photography post.
+- **Monday:** a photo (photography, or reel 4 once).
+- **Wednesday:** an app post.
 - **Friday:** the stamp of the week.
-- **Saturday:** a reel, while there are reels left, posted to Instagram and TikTok.
+- **Saturday:** a reel or an app post. Reels also go to TikTok.
 
-Three posts a week is enough. Missing a day is fine; posting something weak to fill it is not.
+Missing a day is fine, as long as the next post keeps the alternation. Posting something weak to
+fill a slot is not.
 
 ## The calendar
 
-| Date | Post |
-| --- | --- |
-| Fri 4 Dec | Day 1: app posts 1, 2 and 3, an hour apart, before the account is shared |
-| Mon 7 Dec | App post 4 |
-| Wed 9 Dec | Photo 1, Vereda do Areeiro (PR1) |
-| Fri 11 Dec | Stamp 1, Pico do Areeiro |
-| Sat 12 Dec | Reel 4, "Quantos destes já conheces?" |
-| Mon 14 Dec | App post 5 |
-| Wed 16 Dec | Photo 2, north coast, Santana |
-| Fri 18 Dec | Stamp 2, Santana |
-| Sat 19 Dec | Reel 1, "Quanto da Madeira já viste mesmo?" |
-| Mon 21 Dec | App post 6 |
-| Wed 23 Dec | Photo 3, Rabaçal |
-| Fri 25 Dec | Stamp 3, Levada do Alecrim |
-| Sat 26 Dec | Reel 2, "Coleciona a Madeira" |
-| Mon 28 Dec | App post 7 |
-| Wed 30 Dec | Photo 8, Funchal Christmas lights (kept for the New Year week) |
-| Fri 1 Jan | Stamp 4, Piscinas Naturais do Porto Moniz |
-| Sat 2 Jan | Reel 3, "Numa levada, sem rede?" |
-| Mon 4 Jan | App post 8 |
-| Wed 6 Jan | Photo 4, Ponta do Rosto |
-| Fri 8 Jan | Stamp 5, Praia do Garajau |
-| Mon 11 Jan | App post 9 |
-| Wed 13 Jan | Photo 5, Levada do Alecrim |
-| Fri 15 Jan | Stamp 6, Fanal |
-| Wed 20 Jan | Photo 6, Funchal |
-| Fri 22 Jan | Stamp 7, Vila Baleira (Porto Santo) |
-| Wed 27 Jan | Photo 7, Prainha |
-| Fri 29 Jan | Stamp 8, Miradouro da Rocha do Navio |
-| Fri 5, 12, 19, 26 Feb | Stamps 9 to 12 |
+| # | Date | Post | Kind |
+| --- | --- | --- | --- |
+| 1 to 3 | Fri 4 Dec | Day 1, an hour apart, before the account is shared: app post 1, photo 1 (Vereda do Areeiro), app post 2 | colour, photo, colour |
+| 4 | Mon 7 Dec | Reel 4, "Quantos destes já conheces?" | photo |
+| 5 | Wed 9 Dec | App post 3 | colour |
+| 6 | Fri 11 Dec | Stamp 1, Pico do Areeiro | photo |
+| 7 | Sat 12 Dec | Reel 1, "Quanto da Madeira já viste mesmo?" | colour |
+| 8 | Mon 14 Dec | Photo 2, north coast, Santana | photo |
+| 9 | Wed 16 Dec | App post 4 | colour |
+| 10 | Fri 18 Dec | Stamp 2, Santana | photo |
+| 11 | Sat 19 Dec | Reel 2, "Coleciona a Madeira" | colour |
+| 12 | Mon 21 Dec | Photo 3, Rabaçal | photo |
+| 13 | Wed 23 Dec | App post 5 | colour |
+| 14 | Fri 25 Dec | Stamp 3, Levada do Alecrim | photo |
+| 15 | Sat 26 Dec | Reel 3, "Numa levada, sem rede?" | colour |
+| 16 | Mon 28 Dec | Photo 8, Funchal Christmas lights (kept for the New Year week) | photo |
+| 17 | Wed 30 Dec | App post 6 | colour |
+| 18 | Fri 1 Jan | Stamp 4, Piscinas Naturais do Porto Moniz | photo |
+| 19 | Sat 2 Jan | App post 7 | colour |
+| 20 | Mon 4 Jan | Photo 4, Ponta do Rosto | photo |
+| 21 | Wed 6 Jan | App post 8 | colour |
+| 22 | Fri 8 Jan | Stamp 5, Praia do Garajau | photo |
+| 23 | Sat 9 Jan | App post 9 | colour |
+| 24 | Mon 11 Jan | Photo 5, Levada do Alecrim | photo |
 
-From mid January the Mondays are free: that is where new material goes (the souvenir video
-once it is in Play, a story from a real user with their permission, more of the lead's photos).
-**Before 28 February** the launch price ends: one post in the week of 22 February saying so,
-and the website line changes on 1 March.
+After that the flat colour posts run out and the stamps carry on every Friday (stamps 6 to 12,
+15 Jan to 26 Feb), with photos 6 (Funchal) and 7 (Prainha) on two of the Mondays. New colour
+posts are what keeps the checkerboard going from there: the souvenir video once it is in Play,
+and **one post in the week of 22 February saying the launch price ends on 28 February** (the
+website line changes on 1 March).
 
 ## Photography captions
 

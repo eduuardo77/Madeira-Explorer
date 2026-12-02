@@ -30,14 +30,9 @@ once there are stories to put in them.
 
 ## Posting order
 
-Post 1 goes up first. Instagram shows the newest first, so post 9 ends at the top left and the
-grid reads as in `grid-preview.png`.
-
-- **Day 1:** posts 1, 2 and 3, an hour apart, before the account is shared anywhere. A profile
-  with three posts looks started; a profile with one looks abandoned.
-- **Then Monday, Wednesday and Friday,** around 19:00 Madeira time: posts 4 to 9 over two weeks.
-- After post 9: one stamp of the week every Friday, and real trip videos once the souvenir
-  video is in Play.
+**Superseded on 2 December by `marketing/feed-plan.md`**: these nine posts now alternate with
+photos, stamps and reels, starting on Friday 4 December. Post them in their own order, 1 to 9,
+in the slots that plan gives them. `grid-preview.png` shows the nine on their own, not the feed.
 
 The grid now crops posts to 3:4, which takes about 3% off each side of these 4:5 images. Every
 text and stamp sits inside that margin.

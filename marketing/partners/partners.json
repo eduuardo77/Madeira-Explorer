@@ -1,0 +1,7 @@
+{
+  "_note": "One entry per partner. 'tag' goes into the QR link (bruma.lol/get?p=<tag>) and from there into Play's install referrer, so the Play Console can tell installs apart by partner. Lowercase letters, digits and hyphens only, and never change a tag once its cards are printed. 'name' prints on the back of the card as 'Oferecido por'; leave it empty for a card with no partner name.",
+  "partners": [
+    { "tag": "geral", "name": "" },
+    { "tag": "exemplo", "name": "Quinta Exemplo" }
+  ]
+}

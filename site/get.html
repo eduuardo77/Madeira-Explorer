@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Bruma</title>
+<meta name="description" content="Bruma highlights every levada and road you travel in Madeira. On Google Play.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+  .get { max-width: 460px; margin: 0 auto; padding: 64px 16px 40px; text-align: center; }
+  .get img.icon { width: 96px; height: 96px; border-radius: 22px; }
+  .get h1 { margin-top: 20px; }
+  .get .stores { justify-content: center; margin: 28px 0 12px; }
+  .get .note { color: var(--muted); font-size: 15px; }
+  .get .ios { display: none; margin-top: 28px; padding: 16px 18px; border-radius: 14px; background: var(--card); text-align: left; }
+  .get.is-ios .ios { display: block; }
+  .get.is-ios .stores, .get.is-ios .android { display: none; }
+  .get .more { display: inline-block; margin-top: 28px; font-size: 15px; }
+</style>
+</head>
+<body>
+<!--
+  The page a partner card's QR code opens: bruma.lol/get?p=<partner tag> (marketing/partners/).
+  On Android it goes straight on to Google Play, carrying the tag in Play's install referrer so the
+  Play Console can tell which partner an install came from. On an iPhone it says, politely, that
+  Bruma is Android only for now. Everywhere else it is a plain page with the store button.
+  Same rules as index.html: nothing the app does not do, no counts (D-114), no dashes.
+-->
+<main class="get" id="get">
+  <img class="icon" src="icon.png" alt="">
+  <h1>Bruma</h1>
+  <p class="tagline" data-t="tagline">Every levada and road you travel in Madeira, highlighted</p>
+  <div class="stores">
+    <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.proa.madeira">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="gpB" x1="11.66" y1="2.13" x2="-3.03" y2="16.82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00A0FF"/><stop offset=".26" stop-color="#00BEFF"/><stop offset=".512" stop-color="#00D2FF"/><stop offset="1" stop-color="#00E3FF"/></linearGradient>
+          <linearGradient id="gpO" x1="22.94" y1="12.03" x2="2.43" y2="12.03" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE000"/><stop offset=".409" stop-color="#FFBD00"/><stop offset=".775" stop-color="#FFA500"/><stop offset="1" stop-color="#FF9C00"/></linearGradient>
+          <linearGradient id="gpR" x1="19.13" y1="13.98" x2="-5.61" y2="38.72" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3A44"/><stop offset="1" stop-color="#C31162"/></linearGradient>
+          <linearGradient id="gpG" x1="-.61" y1="-9.89" x2="10.44" y2="1.16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#32A071"/><stop offset=".476" stop-color="#15CF74"/><stop offset="1" stop-color="#00F076"/></linearGradient>
+        </defs>
+        <path fill="url(#gpB)" d="M3.18 1.27c-.3.32-.47.81-.47 1.45v18.56c0 .64.17 1.13.47 1.45l.06.06L13.6 12.13v-.25L3.24 1.21z"/>
+        <path fill="url(#gpO)" d="M17.07 15.62l-3.47-3.49v-.25l3.47-3.49.08.05 4.11 2.34c1.17.66 1.17 1.75 0 2.42l-4.11 2.34z"/>
+        <path fill="url(#gpR)" d="M17.15 15.57L13.6 12.01 3.18 22.39c.39.41 1.02.46 1.74.05l12.23-6.87"/>
+        <path fill="url(#gpG)" d="M17.15 8.45L4.92 1.58c-.72-.41-1.35-.36-1.74.05L13.6 12.01z"/>
+      </svg>
+      Google Play
+    </a>
+  </div>
+  <p class="note android" data-t="android">Opening Google Play. Free to download.</p>
+  <div class="ios">
+    <p data-t="ios">Bruma is on Android only for now. An iPhone version is not ready yet, and we would rather say so than send you to an empty store page.</p>
+  </div>
+  <a class="more" href="/" data-t="more">What is Bruma?</a>
+</main>
+<script>
+  // Text in the visitor's language: Portuguese, German or English.
+  var T = {
+    pt: { tagline: 'Cada levada e estrada que percorres na Madeira, desenhada no teu mapa',
+          android: 'A abrir o Google Play. Grátis para descarregar.',
+          ios: 'Por agora o Bruma só existe para Android. A versão para iPhone ainda não está pronta, e preferimos dizê-lo a mandar-te para uma loja vazia.',
+          more: 'O que é o Bruma?' },
+    de: { tagline: 'Jede Levada und jede Straße, die du auf Madeira zurücklegst, auf deiner Karte',
+          android: 'Google Play wird geöffnet. Kostenlos herunterladen.',
+          ios: 'Bruma gibt es vorerst nur für Android. Eine iPhone Version ist noch nicht fertig, und wir sagen das lieber, als dich in einen leeren Store zu schicken.',
+          more: 'Was ist Bruma?' }
+  };
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (T[lang]) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.dataset.t]; });
+  }
+
+  // The partner's tag, from the QR code. Only letters, digits and hyphens get through.
+  var tag = (new URLSearchParams(location.search).get('p') || 'card').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'card';
+  var play = 'https://play.google.com/store/apps/details?id=com.proa.madeira&referrer=' +
+    encodeURIComponent('utm_source=' + tag + '&utm_medium=card&utm_campaign=partners');
+  document.getElementById('play').href = play;
+
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+    document.getElementById('get').className = 'get is-ios';
+  } else if (/Android/.test(ua)) {
+    // A short pause lets the visit be counted before the page hands over to the store.
+    window.addEventListener('load', function () { setTimeout(function () { location.replace(play); }, 400); });
+  } else {
+    document.querySelector('[data-t="android"]').style.display = 'none';
+  }
+</script>
+</body>
+</html>

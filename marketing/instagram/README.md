@@ -12,18 +12,31 @@ Rules kept in every post and caption: no count of places, levadas or stamps (D-1
 | --- | --- |
 | Profile picture | `profile-picture.png` (the app icon, so the store and the profile match) |
 | Name | `Bruma: Madeira Levadas & Roads` (30 characters; the name field is searchable, the handle is not enough) |
-| Bio | see below, 123 of 150 characters |
+| Bio | see below, 147 of 150 characters |
 | Link | `https://bruma.lol` until the new domain is live, then the new one |
 | Account type | Professional, category "App page". It is free and unlocks Insights: reach, profile visits and link taps, the only numbers we will get from Instagram |
 | Contact button | Email, once the business address exists. Not the personal Gmail |
 
-Bio, three lines:
+Bio, three lines (revised 2 Dec: says levadas, which people search for, and where to get it):
 
 ```
-Cada caminho que fazes na Madeira, desenhado no teu mapa.
-Every road you take on Madeira, lit up.
-Feito na Madeira · Android
+Cada estrada e levada que percorres, desenhada no teu mapa.
+Every road and levada you travel, on your map.
+Grátis no Google Play · Feito na Madeira
 ```
+
+## TikTok: @bruma.madeira
+
+The same name, so a search finds both. TikTok's bio is 80 characters, too short for three lines
+in two languages, so one line in each:
+
+| Field | Value |
+| --- | --- |
+| Name | `Bruma: Madeira Levadas & Roads` (30 characters, TikTok's limit) |
+| Username | `bruma.madeira`, the same as Instagram |
+| Bio | `Cada estrada e levada da Madeira, no teu mapa. Every road and levada, mapped.` (77 of 80) |
+| Profile picture | `profile-picture.png` |
+| Link | `https://bruma.lol`. If TikTok does not offer the website field yet (it depends on the account type and followers), switch to a Business account, which is free |
 
 Later: one Highlight per theme (Como funciona / How it works, Carimbos / Stamps, Porto Santo)
 once there are stories to put in them.
@@ -164,3 +177,23 @@ Alt text: The Bruma app icon, the flag of Madeira with the island in green, over
   trust a face more than a logo.
 - Real photographs of the places, taken by you, for the stamp of the week. No stock images.
 - Claiming @bruma.madeira on TikTok, Facebook and YouTube.
+
+## Later posts
+
+### `post-launch-price.png`: the week of 22 February 2027
+
+A flat colour post, so it keeps the feed's alternation (`marketing/feed-plan.md`). Post it on
+Monday 22 or Wednesday 24 February, and again as a Story on Friday 26 with a link sticker to the
+listing. **On 1 March** the price changes in Play Console and the website line changes with it:
+check both before this post goes up, so it never promises something the store does not do.
+
+```
+Últimos dias do preço de lançamento. Até 28 de fevereiro, desbloqueias a Madeira e o Porto Santo por 2,99 €, para sempre. Depois passa a 5,99 €. O mapa continua grátis, sem subscrição e sem anúncios.
+
+Last days of the launch price. Until 28 February, unlock Madeira and Porto Santo for €2.99, for good. Then it goes up to €5.99. The map stays free, with no subscription and no ads.
+
+Link na bio. / Link in bio.
+
+#Madeira #PortoSanto #Levadas #MadeiraIsland
+```
+

@@ -62,8 +62,8 @@ fill a slot is not.
 After that the flat colour posts run out and the stamps carry on every Friday (stamps 6 to 12,
 15 Jan to 26 Feb), with photos 6 (Funchal) and 7 (Prainha) on two of the Mondays. New colour
 posts are what keeps the checkerboard going from there: the souvenir video once it is in Play,
-and **one post in the week of 22 February saying the launch price ends on 28 February** (the
-website line changes on 1 March).
+and **the launch price post** (`marketing/instagram/post-launch-price.png`, caption in that
+folder's README) on Monday 22 February. The price in Play and the website line change on 1 March.
 
 ## Photography captions
 

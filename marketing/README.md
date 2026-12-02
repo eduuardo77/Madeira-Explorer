@@ -79,4 +79,4 @@ never by editing the output.
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |
 | The souvenir video in a Play release; then a reel from a demo trip | build, then lead |
-| One post in the week of 22 Feb: the launch price ends | draft |
+| Launch price post, Mon 22 Feb (made: `marketing/instagram/post-launch-price.png`); change the Play price and the website line on 1 Mar | lead |

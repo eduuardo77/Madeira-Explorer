@@ -96,7 +96,32 @@ const POSTS = [
   },
 ];
 
+/**
+ * Posts for later dates, outside the opening nine: extra.html?extra=<id>, rendered to
+ * marketing/instagram/post-<id>.png. Their dates are in marketing/feed-plan.md.
+ */
+const EXTRA = {
+  // The week of 22 Feb 2027: the launch price ends on 28 February (site/index.html says the same).
+  'launch-price': {
+    bg: C.purple,
+    body: head('Preço de lançamento <em>só até 28 de fevereiro.</em>', 'Launch price, until 28 February only.') +
+      `<div class="price"><div class="now">2,99 €</div><div class="then">depois, 5,99 €<span>then €5.99</span></div></div>
+      <div class="pair">${stamp('pico-do-areeiro', 300)}${stamp('pico-do-castelo', 300)}</div>
+      <div class="deal"><b>Madeira e Porto Santo, para sempre. Um só pagamento.</b>
+        <span>Both islands, for good. One payment.</span></div>` + mark(),
+  },
+};
+
 const CSS = `
+.price { position: absolute; left: 88px; right: 88px; top: 400px; display: flex; align-items: flex-end; gap: 34px; }
+.price .now { flex: none; white-space: nowrap; font: 800 186px/0.9 Inter, sans-serif; letter-spacing: -6px; }
+.price .then { padding-bottom: 14px; white-space: nowrap; font: 700 42px/1.2 Inter, sans-serif; opacity: .85; }
+.price .then span { display: block; margin-top: 6px; font: 600 32px Inter, sans-serif; opacity: .85; }
+.pair { position: absolute; left: 0; right: 0; top: 660px; display: flex; justify-content: center; gap: 60px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.35)); }
+.pair svg:first-child { transform: rotate(-6deg); } .pair svg:last-child { transform: rotate(6deg); }
+.deal { position: absolute; left: 88px; right: 88px; top: 1030px; }
+.deal b { display: block; font: 800 44px/1.2 Inter, sans-serif; letter-spacing: -.8px; }
+.deal span { display: block; margin-top: 8px; font: 600 32px Inter, sans-serif; opacity: .8; }
 * { box-sizing: border-box; margin: 0; }
 body { background: #e9e9ec; font-family: Inter, system-ui, sans-serif; }
 .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: #fff; flex: none; }
@@ -138,9 +163,11 @@ const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">
 <div id="root"></div>
 <script>
   const POSTS = ${JSON.stringify(POSTS.map(post))};
+  const EXTRA = ${JSON.stringify(Object.fromEntries(Object.entries(EXTRA).map(([id, p]) => [id, post(p)])))};
   const q = new URLSearchParams(location.search);
   const root = document.getElementById('root');
   if (q.has('avatar')) root.innerHTML = '<div class="avatar"><img src="${ICON}"></div>';
+  else if (q.has('extra')) root.innerHTML = EXTRA[q.get('extra')];
   else if (q.has('post')) root.innerHTML = POSTS[Number(q.get('post')) - 1];
   else {
     document.body.className = 'grid';

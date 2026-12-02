@@ -22,6 +22,7 @@ shot() { # <window> <query> <file>
 }
 
 for n in 1 2 3 4 5 6 7 8 9; do shot 1080,1350 "post=$n" "post-$n.png"; done
+for id in launch-price; do shot 1080,1350 "extra=$id" "post-$id.png"; done
 shot 1080,1080 avatar profile-picture.png
 shot 1136,1426 grid grid-preview.png
 ls -1 "$OUT"

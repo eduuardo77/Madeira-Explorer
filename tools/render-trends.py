@@ -38,6 +38,31 @@ def chrome(url, size, target):
                '--default-background-color=00000000', '--virtual-time-budget=6000', f'--screenshot={target}', url])
 
 
+def push(photo, secs, target):
+    """A photo pushed in slowly, drawn frame by frame at sub-pixel precision.
+
+    ffmpeg's scale and crop work in whole pixels, so a zoom made with them moves in steps and
+    wobbles (the lead saw it on 2 Dec). Here each frame is one affine resample of the original,
+    so the push glides. Always in, at a constant rate: changing direction shot to shot read as odd.
+    """
+    im = Image.open(PHOTOS / f'{photo}.jpg').convert('RGB')
+    w, h = im.size
+    base = max(1080 / w, 1920 / h)
+    frames = round(secs * FPS)
+    amount = 0.035 if secs < 1 else 0.05
+    proc = subprocess.Popen([reels.FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                             '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'fast',
+                             '-crf', '14', '-pix_fmt', 'yuv420p', str(target)], stdin=subprocess.PIPE)
+    for f in range(frames):
+        scale = base * (1 + amount) ** (f / max(1, frames - 1))
+        inv = 1 / scale
+        data = (inv, 0, w / 2 - 540 * inv, 0, inv, h / 2 - 960 * inv)
+        proc.stdin.write(im.transform((1080, 1920), Image.AFFINE, data, resample=Image.BICUBIC).tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise SystemExit(f'{photo}: encoding the push failed')
+
+
 def segment(shot, k, target, page):
     secs = shot['secs']
     inputs, chains = [], []
@@ -47,12 +72,14 @@ def segment(shot, k, target, page):
             size = '1080:1920' if len(shot['src']) == 1 else '1080:960'
             chains.append(f'[{i}:v]scale={size}:force_original_aspect_ratio=increase,crop={size},setsar=1[p{i}]')
         else:
-            inputs += ['-loop', '1', '-framerate', str(FPS), '-t', f'{secs:.2f}', '-i', str(PHOTOS / f'{src}.jpg')]
             if len(shot['src']) == 1:
-                # A slow push, in on even shots and out on odd ones, 6% over the shot.
-                z = f'(1+0.06*t/{secs})' if k % 2 == 0 else f'(1.06-0.06*t/{secs})'
-                chains.append(f"[{i}:v]scale=w=-2:h='2*trunc(960*{z})':eval=frame,crop=1080:1920,setsar=1[p{i}]")
+                moving = target.with_name(target.stem + '-push.mp4')
+                push(src, secs, moving)
+                inputs += ['-i', str(moving)]
+                chains.append(f'[{i}:v]setsar=1[p{i}]')
             else:
+                # The halves of a split stay still: two pushes side by side fight each other.
+                inputs += ['-loop', '1', '-framerate', str(FPS), '-t', f'{secs:.2f}', '-i', str(PHOTOS / f'{src}.jpg')]
                 chains.append(f'[{i}:v]scale=1080:-2,crop=1080:960,setsar=1[p{i}]')
     base = 'p0' if len(shot['src']) == 1 else 'st'
     if len(shot['src']) == 2:

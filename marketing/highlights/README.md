@@ -29,7 +29,14 @@ A Highlight is made of stories, so each image goes up as a story first:
 2. On the profile, tap **Novo** under the bio, select the six stories, **Seguinte**, name it
    `Como funciona`.
 3. **Editar capa**, choose `cover-como.png` from the camera roll, keep it centred, **Concluído**.
-4. The same for the other three, in the order of the table, so *Como funciona* sits first.
+4. The same for the other three. **Instagram puts the newest Highlight on the left** and has
+   no way to drag them, so create them in reverse: *Privacidade* first, then *Porto Santo*,
+   *Carimbos*, and *Como funciona* last, which lands it first. (Learnt on 2 Dec: made in the
+   table's order, they came out backwards.)
+5. To fix the order later: delete the Highlights that are out of place (the stories stay in
+   the archive) and make them again from the archive, in the reverse order above. Adding a new
+   story to a Highlight also moves it to the front, so the Friday stamp in *Carimbos* will
+   pull it left of *Como funciona* each week unless *Como funciona* gets something after it.
 
 Stories leave the story ring after 24 hours but stay in their Highlight for good. Putting all
 four up on one evening is fine; followers only see a long story once.

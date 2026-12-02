@@ -1,5 +1,5 @@
 {
-  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting.",
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show.",
   "stampOfTheWeek": [
     {
       "photo": "IMG_2665",
@@ -133,6 +133,360 @@
         "Funchal, Christmas lights"
       ],
       "zoom": 1.36
+    }
+  ],
+  "trends": [
+    {
+      "photo": "IMG_0054",
+      "label": [
+        "Lido, Funchal",
+        "Lido, Funchal"
+      ]
+    },
+    {
+      "photo": "IMG_0073",
+      "label": [
+        "Machico",
+        "Machico"
+      ]
+    },
+    {
+      "photo": "IMG_0118",
+      "label": [
+        "Porto Santo",
+        "Porto Santo"
+      ]
+    },
+    {
+      "photo": "IMG_0121",
+      "label": [
+        "Porto Santo",
+        "Porto Santo"
+      ]
+    },
+    {
+      "photo": "IMG_0134",
+      "label": [
+        "Porto Santo",
+        "Porto Santo"
+      ]
+    },
+    {
+      "photo": "IMG_0135",
+      "label": [
+        "Porto Santo",
+        "Porto Santo"
+      ]
+    },
+    {
+      "photo": "IMG_0137",
+      "label": [
+        "Porto Santo",
+        "Porto Santo"
+      ]
+    },
+    {
+      "photo": "IMG_0145",
+      "label": [
+        "Porto Santo",
+        "Porto Santo"
+      ]
+    },
+    {
+      "photo": "IMG_0244",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_0255",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_1074",
+      "label": [
+        "Fanal",
+        "Fanal"
+      ]
+    },
+    {
+      "photo": "IMG_2640",
+      "label": [
+        "Vereda do Areeiro",
+        "Pico do Areeiro trail"
+      ]
+    },
+    {
+      "photo": "IMG_2651",
+      "label": [
+        "Vereda do Areeiro",
+        "Pico do Areeiro trail"
+      ]
+    },
+    {
+      "photo": "IMG_2706",
+      "label": [
+        "Curral das Freiras",
+        "Curral das Freiras"
+      ]
+    },
+    {
+      "photo": "IMG_3092",
+      "label": [
+        "Funchal",
+        "Funchal"
+      ]
+    },
+    {
+      "photo": "IMG_3167",
+      "label": [
+        "Penha d'Águia, Porto da Cruz",
+        "Penha d'Águia, Porto da Cruz"
+      ]
+    },
+    {
+      "photo": "IMG_3190",
+      "label": [
+        "Miradouro do Guindaste",
+        "Guindaste viewpoint"
+      ]
+    },
+    {
+      "photo": "IMG_3195",
+      "label": [
+        "Casas de Santana",
+        "Santana houses"
+      ]
+    },
+    {
+      "photo": "IMG_3265",
+      "label": [
+        "Garajau",
+        "Garajau"
+      ]
+    },
+    {
+      "photo": "IMG_3266",
+      "label": [
+        "Garajau",
+        "Garajau"
+      ]
+    },
+    {
+      "photo": "IMG_3315",
+      "label": [
+        "Câmara de Lobos",
+        "Câmara de Lobos"
+      ]
+    },
+    {
+      "photo": "IMG_3316",
+      "label": [
+        "Câmara de Lobos",
+        "Câmara de Lobos"
+      ]
+    },
+    {
+      "photo": "IMG_3428",
+      "label": [
+        "Túnel da Praia Formosa",
+        "Praia Formosa tunnel"
+      ]
+    },
+    {
+      "photo": "IMG_3502",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_3506",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_4037",
+      "label": [
+        "Nuvens na serra",
+        "Clouds in the mountains"
+      ]
+    },
+    {
+      "photo": "IMG_7338",
+      "label": [
+        "Teleférico do Monte",
+        "Monte cable car"
+      ]
+    },
+    {
+      "photo": "IMG_7423",
+      "label": [
+        "Monte Palace",
+        "Monte Palace"
+      ]
+    },
+    {
+      "photo": "IMG_7436",
+      "label": [
+        "Monte Palace",
+        "Monte Palace"
+      ]
+    },
+    {
+      "photo": "IMG_7518",
+      "label": [
+        "Monte Palace",
+        "Monte Palace"
+      ]
+    },
+    {
+      "photo": "IMG_7522",
+      "label": [
+        "Monte Palace",
+        "Monte Palace"
+      ]
+    },
+    {
+      "photo": "IMG_7524",
+      "label": [
+        "Monte Palace",
+        "Monte Palace"
+      ]
+    },
+    {
+      "photo": "IMG_7548",
+      "label": [
+        "Teleférico do Monte",
+        "Monte cable car"
+      ]
+    },
+    {
+      "photo": "IMG_7588",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_7711",
+      "label": [
+        "Teleférico do Garajau",
+        "Garajau cable car"
+      ]
+    },
+    {
+      "photo": "IMG_7770",
+      "label": [
+        "Calheta",
+        "Calheta"
+      ]
+    },
+    {
+      "photo": "IMG_7960",
+      "label": [
+        "Baloiço da Ribeira da Janela",
+        "Ribeira da Janela swing"
+      ]
+    },
+    {
+      "photo": "IMG_8196",
+      "label": [
+        "Teatro Baltazar Dias, Funchal",
+        "Baltazar Dias Theatre, Funchal"
+      ]
+    },
+    {
+      "photo": "IMG_8485",
+      "label": [
+        "Prainha, Caniçal",
+        "Prainha, Caniçal"
+      ]
+    },
+    {
+      "photo": "IMG_8584",
+      "label": [
+        "Forte de São Tiago, Funchal",
+        "São Tiago Fort, Funchal"
+      ]
+    },
+    {
+      "photo": "IMG_8612",
+      "label": [
+        "Marina do Funchal",
+        "Funchal marina"
+      ]
+    },
+    {
+      "photo": "IMG_9890",
+      "label": [
+        "Jardim do Mar",
+        "Jardim do Mar"
+      ]
+    },
+    {
+      "photo": "IMG_9983",
+      "label": [
+        "Cascata do Paul do Mar",
+        "Paul do Mar waterfall"
+      ]
+    }
+  ],
+  "trendVideos": [
+    {
+      "photo": "IMG_3176",
+      "label": [
+        "Penha d'Águia",
+        "Penha d'Águia"
+      ]
+    },
+    {
+      "photo": "IMG_3477",
+      "label": [
+        "Aeroporto da Madeira",
+        "Madeira airport"
+      ]
+    },
+    {
+      "photo": "IMG_7514",
+      "label": [
+        "Carros de cesto do Monte",
+        "Monte toboggans"
+      ]
+    },
+    {
+      "photo": "IMG_7687",
+      "label": [
+        "Aeroporto da Madeira",
+        "Madeira airport"
+      ]
+    },
+    {
+      "photo": "IMG_8142",
+      "label": [
+        "Aeroporto da Madeira",
+        "Madeira airport"
+      ]
+    },
+    {
+      "photo": "IMG_8281",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_9908",
+      "label": [
+        "Cascata do Paul do Mar",
+        "Paul do Mar waterfall"
+      ]
     }
   ]
 }

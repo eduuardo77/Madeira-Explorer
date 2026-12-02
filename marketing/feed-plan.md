@@ -20,6 +20,10 @@ colour) or a **photo** (photography, stamp of the week, reel 4). Post them in tu
 photo then colour. With three columns, that alternation keeps the grid a checkerboard however
 many posts follow, so the order of the posts matters and the dates do not.
 
+The trend videos in `marketing/trends/` go to TikTok first and to Instagram as Reels with
+*Mostrar na grelha do perfil* off, so they stay out of this grid. Their carousels count as
+photo posts.
+
 ## The weekly rhythm
 
 All at about 19:00 Madeira time. Four slots a week while there are app posts and reels left:

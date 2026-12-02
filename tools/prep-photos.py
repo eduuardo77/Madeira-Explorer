@@ -8,6 +8,9 @@ the long side to 2000 px and writes tools/out/photos/<photo>.jpg with no EXIF at
 The page renderers (preview-stamp-week.mjs, preview-reels.mjs) only ever see these copies.
 
 Needs pillow-heif: pip install pillow-heif
+
+Videos (the `trendVideos` group) become tools/out/photos/<video>.mp4: upright, 1080 x 1920,
+no sound (voices and other people's talk stay out) and no metadata (the MOV carries the place).
 """
 
 import json
@@ -23,7 +26,7 @@ SRC = ROOT / 'marketing' / 'photos'
 OUT = ROOT / 'tools' / 'out' / 'photos'
 
 mapping = json.loads((ROOT / 'marketing' / 'photos-map.json').read_text(encoding='utf-8'))
-names = sorted({entry['photo'] for group in ('stampOfTheWeek', 'reel', 'photography') for entry in mapping[group]})
+names = sorted({entry['photo'] for group in ('stampOfTheWeek', 'reel', 'photography', 'trends') for entry in mapping[group]})
 
 OUT.mkdir(parents=True, exist_ok=True)
 for name in names:
@@ -37,3 +40,25 @@ for name in names:
     clean.paste(image)
     clean.save(OUT / f'{name}.jpg', quality=90)
     print(f'{name}: {clean.size[0]} x {clean.size[1]}')
+
+import subprocess
+import imageio_ffmpeg
+
+for entry in mapping.get('trendVideos', []):
+    name = entry['photo']
+    original = next(SRC.glob(name + '.*'), None)
+    if original is None:
+        raise SystemExit(f'{name}: not found in {SRC}')
+    target = OUT / f'{name}.mp4'
+    if target.exists() and target.stat().st_mtime > original.stat().st_mtime:
+        continue
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', str(original),
+                    # iPhone video is HDR (HLG): mapped to ordinary colour, or it posts grey and flat.
+                    '-vf', 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,'
+                           'zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
+                           'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30',
+                    '-an', '-map_metadata', '-1', '-map_chapters', '-1', '-c:v', 'libx264', '-crf', '17',
+                    '-preset', 'medium', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709',
+                    '-color_trc', 'bt709', '-colorspace', 'bt709', str(target)], check=True)
+    print(f'{name}: video')
+

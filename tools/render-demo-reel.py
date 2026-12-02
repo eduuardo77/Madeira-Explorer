@@ -35,7 +35,7 @@ SHOTS = [
     ('demo-passport', 'passport', 5.4, 17.9, 2.0, 0.3),
     ('demo-stamp', 'stamp', 3.7, 5.7, 1.0, 1.6),
     ('demo-film', 'film', 5.0, 20.1, 2.2, 0.4),
-    ('end', None, 0, 0, 1, 2.8),
+    ('end', None, 0, 0, 1, 3.6),
 ]
 
 # Painted out of a clip, in the recording's own pixels: the film's "Fazer o vídeo" button is
@@ -61,6 +61,11 @@ def main():
     count = lambda: sum(1 for a in inputs if a == '-i') - 1
     for i, (sid, clip, t0, t1, speed, hold) in enumerate(SHOTS):
         tail = f'setsar=1,format=yuv420p,fps={FPS},settb=1/{FPS}[v{i}]'
+        if sid == 'end':
+            inputs += ['-i', str(reels.END_SHOT)]
+            filters.append(f'[{count()}:v]trim=0:{hold},setpts=PTS-STARTPTS,{tail}')
+            lengths.append(hold)
+            continue
         if clip is None:
             inputs += ['-loop', '1', '-framerate', str(FPS), '-t', f'{hold:.2f}', '-i', str(reels.FRAMES / f'{sid}.png')]
             filters.append(f"[{count()}:v]scale=w='1080*(1+0.04*t/{hold})':h=-2:eval=frame,crop=1080:1920,{tail}")
@@ -83,6 +88,11 @@ def main():
         lengths.append(secs)
     last, offset = 'v0', lengths[0]
     for k in range(1, len(SHOTS)):
+        if SHOTS[k][0] == 'end':
+            # The end shot has its own entrance: a cut, not a fade that doubles the phone.
+            filters.append(f'[{last}][v{k}]concat=n=2:v=1:a=0[x{k}]')
+            last, offset = f'x{k}', offset + lengths[k]
+            continue
         offset -= FADE
         filters.append(f'[{last}][v{k}]xfade=transition=fade:duration={FADE}:offset={offset:.3f}[x{k}]')
         last, offset = f'x{k}', offset + lengths[k]

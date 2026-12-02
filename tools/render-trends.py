@@ -6,7 +6,7 @@
 The plan and every word on screen live in tools/preview-trends.mjs. Here: each shot's text is
 drawn by headless Chrome on a transparent page, laid over its photo (a slow push in or out) or
 its video clip, and the shots are joined by hard cuts, the way trend videos are cut. Each video
-ends on the reels' own end card (tools/preview-reels.mjs, scene `end`). The carousels are
+ends on the animated end shot shared with the reels (tools/render-end-shot.py). The carousels are
 drawn whole by Chrome and saved as JPEG.
 """
 
@@ -27,7 +27,6 @@ PHOTOS = ROOT / 'tools' / 'out' / 'photos'
 FRAMES = ROOT / 'tools' / 'out' / 'trends-frames'
 OUT = ROOT / 'marketing' / 'trends'
 FPS = 30
-END_SECS = 2.4
 # Stills the carousels need from a video: (clean copy, second).
 STILLS = {'IMG_7514-still': ('IMG_7514', 0.8), 'IMG_3477-still': ('IMG_3477', 11.0)}
 ENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
@@ -102,12 +101,8 @@ def main(only):
     for name, (video, at) in STILLS.items():
         reels.run([reels.FFMPEG, '-y', '-ss', str(at), '-i', str(PHOTOS / f'{video}.mp4'), '-frames:v', '1', '-q:v', '2', str(PHOTOS / f'{name}.jpg')])
 
-    # The end card shared with the other reels, and a short clip of it.
-    subprocess.run(['node', '--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', str(ROOT / 'tools' / 'preview-reels.mjs')], check=True, stdout=subprocess.DEVNULL)
-    reels.draw_scenes({'end'})
-    end = FRAMES / 'end.mp4'
-    reels.run([reels.FFMPEG, '-y', '-loop', '1', '-framerate', str(FPS), '-t', str(END_SECS), '-i', str(reels.FRAMES / 'end.png'),
-               '-vf', f"scale=w='2*trunc(540*(1+0.04*t/{END_SECS}))':h=-2:eval=frame,crop=1080:1920,setsar=1,format=yuv420p", *ENC, str(end)])
+    # The end shot shared with the other reels (tools/render-end-shot.py).
+    end = reels.END_SHOT
 
     OUT.mkdir(parents=True, exist_ok=True)
     for reel in plan['reels']:
@@ -128,7 +123,7 @@ def main(only):
         reels.run([reels.FFMPEG, '-y', '-f', 'concat', '-safe', '0', '-i', str(listing), '-c:v', 'libx264', '-preset', 'slow',
                    '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', str(FPS),
                    '-movflags', '+faststart', str(out)])
-        print(f"{out.name}: {sum(s['secs'] for s in reel['shots']) + END_SECS:.1f} s")
+        print(f"{out.name}: {sum(s['secs'] for s in reel['shots']) + 3.6:.1f} s")
 
     for car in plan['carousels']:
         if only and f"carousel-{car['id']}" not in only and car['id'] not in only:

@@ -21,26 +21,29 @@ FRAMES = ROOT / 'tools' / 'out' / 'reels-frames'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FPS = 30
+END_SHOT = ROOT / 'marketing' / 'reels' / 'source' / 'end-shot.mp4'
 FADE = 0.35
 
 # Each video: (file, [(scene id, seconds on screen), ...]). Seconds include the fade out.
 VIDEOS = [
     ('reel-1-how-much-have-you-seen.mp4', [
         ('seen-hook', 2.2), ('seen-island', 2.4), ('seen-close', 2.6),
-        ('seen-zoom', 2.4), ('seen-stamp', 2.6), ('end', 2.8)]),
+        ('seen-zoom', 2.4), ('seen-stamp', 2.6), ('end', 3.6)]),
     ('reel-2-collect-the-island.mp4', [
         ('collect-hook', 2.0), ('collect-1', 1.0), ('collect-2', 0.7), ('collect-3', 0.7),
-        ('collect-4', 0.7), ('collect-5', 0.7), ('collect-6', 1.4), ('collect-kinds', 2.8), ('end', 2.8)]),
+        ('collect-4', 0.7), ('collect-5', 0.7), ('collect-6', 1.4), ('collect-kinds', 2.8), ('end', 3.6)]),
     ('reel-4-how-many-have-you-been-to.mp4', [('photo-hook', 2.2)] + [
-        (f'photo-{i}', 2.1) for i in range(1, 7)] + [('photo-app', 2.6), ('end', 2.8)]),
+        (f'photo-{i}', 2.1) for i in range(1, 7)] + [('photo-app', 2.6), ('end', 3.6)]),
     ('reel-3-no-signal-no-account.mp4', [
         ('quiet-hook', 2.2), ('quiet-record', 2.6), ('quiet-private', 2.8),
-        ('quiet-relive', 2.6), ('end', 2.8)]),
+        ('quiet-relive', 2.6), ('end', 3.6)]),
 ]
 
 # Stamps arriving one by one should cut, not fade: a fade reads as a slideshow.
 HARD_CUT = {('collect-1', 'collect-2'), ('collect-2', 'collect-3'), ('collect-3', 'collect-4'),
-            ('collect-4', 'collect-5'), ('collect-5', 'collect-6')}
+            ('collect-4', 'collect-5'), ('collect-5', 'collect-6'),
+            # The end shot has its own entrance; a fade into it doubled the phone and the words.
+            ('seen-stamp', 'end'), ('collect-kinds', 'end'), ('photo-app', 'end'), ('quiet-relive', 'end')}
 
 # One place's photo pushes the last one off sideways, like a swipe through a camera roll.
 SLIDE = {(f'photo-{i}', f'photo-{i + 1}') for i in range(1, 6)}
@@ -104,6 +107,12 @@ def encode(name, shots):
 
     for i, (sid, secs) in enumerate(shots):
         tail = f'setsar=1,format=yuv420p,fps={FPS},settb=1/{FPS}[v{i}]'
+        if sid == 'end':
+            # The animated end shot (tools/render-end-shot.py), since 2 Dec.
+            inputs.extend(['-i', str(END_SHOT)])
+            n = sum(1 for a in inputs if a == '-i') - 1
+            filters.append(f'[{n}:v]trim=0:{secs},setpts=PTS-STARTPTS,{tail}')
+            continue
         if not is_layered(sid):
             n = still(sid, secs)
             # A slow push in, 4% over the shot, centred: the stills breathe instead of sitting still.

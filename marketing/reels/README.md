@@ -1,6 +1,6 @@
 # Reels and TikTok: the first five videos
 
-Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 18 seconds each, no soundtrack.
+Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 29 seconds each, no soundtrack. All end on the same animated shot (`python tools/render-end-shot.py`, `source/end-shot.mp4`): the phone rises on the app's map with its lit roads, the line and a gold Play button arrive.
 Rendered by `python tools/render-reels.py` from `tools/preview-reels.mjs`; change the design
 there, never by editing the MP4s.
 
@@ -81,7 +81,7 @@ Fotos: Bruma. Grátis no Google Play, link na bio. / Free on Google Play, link i
 
 The app's own screens, recorded on the emulator with the demo month (never the P30: it holds
 the lead's real trips, D-016): the map zooming into lit roads, the passport, a stamp opening,
-and the timelapse of the whole trip. 27.8 seconds. `bash tools/record-demo-reel.sh` records
+and the timelapse of the whole trip. 29 seconds. `bash tools/record-demo-reel.sh` records
 the clips, `python tools/render-demo-reel.py` cuts them; the cut points are in that script.
 
 - **Counts show.** The real screens carry them (47/84, "7 de 20", "4 de 12 lugares"). D-114

@@ -90,6 +90,15 @@ const SCENES = {
   ])),
   'photo-app': { bg: C.blue, body: head('Liga o Bruma. <em>Coleciona-os todos.</em>', 'Turn Bruma on. Collect them all.') + phone('1-map-zoom.png') },
 
+  // The end shot every video closes on (tools/render-end-shot.py animates these layers): the
+  // phone rises with the island's roads lighting up on it, the line and the button arrive.
+  // Replaced the still end card on 2 Dec, which the lead found weak.
+  'endshot-bg': { bg: 'radial-gradient(120% 70% at 50% 78%, #2f8f63 0%, #1f6f4a 45%, #0f3d2a 100%)', body: '<div class="glow"></div>' },
+  'endshot-text': { bg: 'transparent', clear: true, body: `<div class="eshot"><div class="brand"><img src="${ICON}">Bruma</div>
+    <div class="pt">Cada estrada que percorres, <em>no teu mapa.</em></div><div class="en">Every road you travel, on your map.</div></div>` },
+  'endshot-cta': { bg: 'transparent', clear: true, body: `<div class="ecta"><svg width="40" height="44" viewBox="0 0 20 22"><path d="M2 1.2 L18 11 L2 20.8 Z" fill="#13202b"/></svg>Grátis no Google Play</div>` },
+  'endshot-phone': { bg: 'transparent', clear: true, body: '<div class="phone"></div>' },
+
   // Reel 5: screen recordings of the app on the emulator with the demo month
   // (tools/record-demo-reel.sh). The phone here is empty; tools/render-demo-reel.py plays the
   // recording inside it. The real screens show counts (D-114 is about our own copy); a
@@ -121,6 +130,15 @@ body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 100%); }
 .shade.dim { background: rgba(0,0,0,.45); }
 .hook { z-index: 2; }
+.glow { position: absolute; left: 90px; right: 90px; top: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,197,66,.28), rgba(245,197,66,0)); }
+.eshot { position: absolute; left: 90px; right: 180px; top: 150px; }
+.eshot .brand { display: flex; align-items: center; gap: 22px; font: 800 60px Inter, sans-serif; letter-spacing: -1px; }
+.eshot .brand img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.eshot .pt { margin-top: 44px; font: 800 86px/1.06 Inter, sans-serif; letter-spacing: -2.5px; }
+.eshot .pt em { font-style: normal; color: #f5c542; }
+.eshot .en { margin-top: 22px; font: 600 38px/1.3 Inter, sans-serif; opacity: .8; }
+.ecta { position: absolute; left: 90px; top: 668px; display: inline-flex; align-items: center; gap: 20px; padding: 0 44px 0 38px; height: 104px;
+  border-radius: 52px; background: #f5c542; color: #13202b; font: 800 46px Inter, sans-serif; box-shadow: 0 14px 34px rgba(0,0,0,.3); }
 .note { position: absolute; left: 90px; right: 180px; bottom: 470px; font: 600 34px/1.4 Inter, sans-serif; opacity: .6; }
 .place { position: absolute; left: 90px; right: 180px; top: 210px; font: 800 84px/1.05 Inter, sans-serif; letter-spacing: -2px; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
 .place .kind { margin-bottom: 14px; font: 700 36px Inter, sans-serif; letter-spacing: 0; opacity: .92; }

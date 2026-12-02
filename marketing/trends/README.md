@@ -1,7 +1,7 @@
 # Trend formats: videos and carousels from the lead's own photos and videos
 
 Made 2 December 2026 from the photos and videos the lead added that day. Each one is about the
-island first; Bruma comes in only on the end card. That is what these formats are for:
+island first; Bruma comes in only on the end shot (the phone on the app's map and the Play button, `tools/render-end-shot.py`). That is what these formats are for:
 they reach people who have never heard of the app, so they have to be worth watching on
 their own.
 
@@ -48,7 +48,7 @@ Lists do better once a few people follow.
 
 ## The videos
 
-### `madeira-em-15-segundos.mp4`: the montage, 17.7 s
+### `madeira-em-15-segundos.mp4`: the montage, 18.4 s
 
 ```
 A Madeira em 15 segundos 🌋 Qual destes sítios já conheces?
@@ -58,7 +58,7 @@ Madeira in 15 seconds. Which of these have you been to?
 #Madeira #MadeiraIsland #VisitMadeira #Portugal #TravelTok
 ```
 
-### `a-aterragem.mp4`: the airport landing, 18.0 s
+### `a-aterragem.mp4`: the airport landing, 19.0 s
 
 ```
 A aterragem de que toda a gente fala ✈️ Já aterraste na Madeira?
@@ -68,7 +68,7 @@ The landing everyone talks about. Have you landed in Madeira?
 #Madeira #MadeiraAirport #AvGeek #VisitMadeira #Portugal
 ```
 
-### `qual-escolhes.mp4`: this or that, 15.8 s
+### `qual-escolhes.mp4`: this or that, 16.8 s
 
 Comment bait on purpose: replying to every comment is what makes it travel.
 
@@ -80,7 +80,7 @@ Which one would you pick? Tell us in the comments.
 #Madeira #MadeiraIsland #ThisOrThat #VisitMadeira
 ```
 
-### `nao-e-o-japao.mp4`: "Isto não é o Japão", 13.2 s
+### `nao-e-o-japao.mp4`: "Isto não é o Japão", 14.3 s
 
 ```
 Isto não é o Japão. É o Jardim Tropical Monte Palace, no Monte, Funchal 🌿
@@ -90,7 +90,7 @@ This isn't Japan. It's Monte Palace Tropical Garden, in Monte, Funchal.
 #Madeira #Funchal #MontePalace #VisitMadeira #Portugal
 ```
 
-### `joias-escondidas.mp4`: hidden gems, 18.4 s
+### `joias-escondidas.mp4`: hidden gems, 19.3 s
 
 ```
 Joias escondidas da Madeira 💎 Prainha, o túnel da Praia Formosa, o teleférico do Garajau, o baloiço da Ribeira da Janela, a cascata do Paul do Mar e o Miradouro do Guindaste. Guarda para a tua viagem.
@@ -100,7 +100,7 @@ Madeira's hidden gems. Save it for your trip.
 #Madeira #HiddenGems #MadeiraIsland #VisitMadeira #Portugal
 ```
 
-### `5-coisas-para-fazer.mp4`: five things to do, 16.4 s
+### `5-coisas-para-fazer.mp4`: five things to do, 17.3 s
 
 ```
 5 coisas para fazer na Madeira. Qual falta na lista? 👇
@@ -110,7 +110,7 @@ Madeira's hidden gems. Save it for your trip.
 #Madeira #MadeiraIsland #Levadas #VisitMadeira #Portugal
 ```
 
-### `porto-santo.mp4`: the other island, 12.2 s
+### `porto-santo.mp4`: the other island, 13.3 s
 
 ```
 A Madeira também é isto 🏝️ Porto Santo.
@@ -120,7 +120,7 @@ Madeira is this too. Porto Santo.
 #PortoSanto #Madeira #VisitMadeira #Portugal
 ```
 
-### `um-dia-no-funchal.mp4`: a day in Funchal, 19.2 s
+### `um-dia-no-funchal.mp4`: a day in Funchal, 20.1 s
 
 ```
 Um dia no Funchal, do forte ao teatro. Guarda para a tua viagem 📌

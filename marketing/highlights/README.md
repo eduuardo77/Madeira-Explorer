@@ -7,7 +7,7 @@ from the lead's P30 and the lead's photos; rendered by `bash tools/render-highli
 
 | Highlight | Title (shown under the circle) | Cover | Stories |
 | --- | --- | --- | --- |
-| How it works | `Como funciona` | `cover-como.png` | `como-1` to `como-6` |
+| How it works | `Como usar` (renamed 2 Dec: "Como funciona" was cut off) | `cover-como.png` | `como-1` to `como-6` |
 | Stamps | `Carimbos` | `cover-carimbos.png` | `carimbos-1` to `carimbos-4` |
 | Porto Santo | `Porto Santo` | `cover-porto-santo.png` | `porto-santo-1` to `porto-santo-4` |
 | Privacy | `Privacidade` | `cover-privacidade.png` | `privacidade-1` to `privacidade-4` |

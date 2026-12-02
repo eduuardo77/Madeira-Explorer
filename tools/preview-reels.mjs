@@ -44,6 +44,11 @@ const COLLECTION = ['ponta-de-sao-lourenco', 'levada-das-25-fontes', 'porto-moni
 const sheet = (n) =>
   `<div class="sheet">${COLLECTION.map((id, i) => `<div class="${i < n ? 'on' : 'off'}">${stamp(id, 300)}</div>`).join('')}</div>`;
 
+const { reel: REEL_PHOTOS } = JSON.parse(readFileSync(path.join(here, '..', 'marketing', 'photos-map.json'), 'utf8'));
+const photoBg = (photo, dim = false) =>
+  `<img class="photo" src="photos/${photo}.jpg"><div class="shade${dim ? ' dim' : ''}"></div>`;
+const placeName = (id) => `<div class="place">${byId.get(id).name}</div>`;
+
 const END = `<div class="end"><img class="icon" src="${ICON}"><div class="name">Bruma</div>
   <div class="line">Grátis no Google Play</div><div class="sub">Free on Google Play · Android</div>
   <div class="made">Feito na Madeira</div></div>`;
@@ -68,6 +73,14 @@ const SCENES = {
   'quiet-record': { bg: C.blue, body: head('O Bruma continua <em>a gravar.</em>', 'Bruma keeps recording.') + phone('1-map-zoom.png') },
   'quiet-private': { bg: C.ink, body: hook('Sem conta. <em>A tua viagem nunca nos é enviada.</em>', 'No account. Your trip is never sent to us.') },
   'quiet-relive': { bg: C.purple, body: head('Revive cada dia <em>e partilha-o.</em>', 'Relive every day, then share it.') + phone('5-viewer.png') },
+
+  // Reel 4: the lead's photos (tools/out/photos/, metadata-free copies made by prep-photos.py).
+  'photo-hook': { bg: C.ink, body: photoBg(REEL_PHOTOS[0].photo, true) + hook('Quantos destes <em>já conheces?</em>', 'How many of these have you been to?') },
+  ...Object.fromEntries(REEL_PHOTOS.flatMap(({ photo, place }, i) => [
+    [`photo-${i + 1}`, { bg: C.ink, body: photoBg(photo) + placeName(place) }],
+    [`photo-${i + 1}-stamp`, { bg: C.ink, body: photoBg(photo) + placeName(place) + `<div class="pstamp">${stamp(place, 520)}</div>` }],
+  ])),
+  'photo-app': { bg: C.blue, body: head('Liga o Bruma. <em>Coleciona-os todos.</em>', 'Turn Bruma on. Collect them all.') + phone('1-map-zoom.png') },
 };
 
 const CSS = `
@@ -85,6 +98,12 @@ body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .phone { position: absolute; z-index: 1; left: 170px; top: 720px; width: 740px; height: 1600px; border-radius: 96px;
          border: 18px solid #111; background: #111; overflow: hidden; box-shadow: 0 60px 110px -30px rgba(0,0,0,.55); }
 .phone img { display: block; width: 100%; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 100%); }
+.shade.dim { background: rgba(0,0,0,.45); }
+.hook { z-index: 2; }
+.place { position: absolute; left: 90px; right: 180px; top: 210px; font: 800 84px/1.05 Inter, sans-serif; letter-spacing: -2px; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+.pstamp { position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; filter: drop-shadow(0 34px 50px rgba(0,0,0,.55)); }
 .pop { position: absolute; z-index: 3; left: 70px; width: 940px; top: 1230px; transform: rotate(-2.5deg); filter: drop-shadow(0 30px 46px rgba(0,0,0,.45)); }
 .hero { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; filter: drop-shadow(0 40px 60px rgba(0,0,0,.35)); }
 .sheet { position: absolute; left: 70px; right: 70px; top: 700px; display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 30px; justify-items: center; }

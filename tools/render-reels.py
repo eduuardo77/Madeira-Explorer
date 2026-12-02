@@ -31,6 +31,9 @@ VIDEOS = [
     ('reel-2-collect-the-island.mp4', [
         ('collect-hook', 2.0), ('collect-1', 1.0), ('collect-2', 0.7), ('collect-3', 0.7),
         ('collect-4', 0.7), ('collect-5', 0.7), ('collect-6', 1.4), ('collect-kinds', 2.8), ('end', 2.8)]),
+    ('reel-4-how-many-have-you-been-to.mp4', [('photo-hook', 2.2)] + [
+        shot for i in range(1, 7) for shot in ((f'photo-{i}', 0.8), (f'photo-{i}-stamp', 1.2))]
+        + [('photo-app', 2.6), ('end', 2.8)]),
     ('reel-3-no-signal-no-account.mp4', [
         ('quiet-hook', 2.2), ('quiet-record', 2.6), ('quiet-private', 2.8),
         ('quiet-relive', 2.6), ('end', 2.8)]),
@@ -38,7 +41,8 @@ VIDEOS = [
 
 # Stamps arriving one by one should cut, not fade: a fade reads as a slideshow.
 HARD_CUT = {('collect-1', 'collect-2'), ('collect-2', 'collect-3'), ('collect-3', 'collect-4'),
-            ('collect-4', 'collect-5'), ('collect-5', 'collect-6')}
+            ('collect-4', 'collect-5'), ('collect-5', 'collect-6')} | {
+            (f'photo-{i}', f'photo-{i}-stamp') for i in range(1, 7)}
 
 
 def run(cmd):

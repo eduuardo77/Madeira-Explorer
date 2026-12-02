@@ -1,10 +1,11 @@
-# Reels and TikTok: the first three videos
+# Reels and TikTok: the first four videos
 
-Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 13 seconds each, no soundtrack.
+Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 17 seconds each, no soundtrack.
 Rendered by `python tools/render-reels.py` from `tools/preview-reels.mjs`; change the design
 there, never by editing the MP4s.
 
 Same rules as the posts: no counts (D-114), demo captures only and never a real trip (D-016),
+the lead's photos only through metadata-free copies (`tools/prep-photos.py`),
 stamps drawn by the app's own artwork code, no dashes. All text stays out of the bottom 420 px
 and the right 180 px, where TikTok and Reels draw their buttons and captions.
 
@@ -56,6 +57,22 @@ On a levada with no signal? Bruma keeps recording, and your trip appears on the 
 Grátis no Google Play, link na bio. / Free on Google Play, link in bio.
 
 #Levadas #Laurissilva #Madeira #MadeiraHiking
+```
+
+### `reel-4-how-many-have-you-been-to.mp4`
+
+Made from the project lead's own photos (`marketing/photos-map.json`, metadata-free copies):
+Pico do Areeiro, Santana, Levada do Alecrim, Fanal, Ponta do Rosto, the Porto Moniz pools,
+each followed by its stamp.
+
+```
+Quantos destes já conheces? Pico do Areeiro, Santana, Levada do Alecrim, Fanal, Ponta do Rosto, Porto Moniz. Liga o Bruma e cada um vira um carimbo no teu passaporte.
+
+How many of these have you been to? Turn Bruma on and each one becomes a stamp in your passport.
+
+Fotos: Bruma. Grátis no Google Play, link na bio. / Free on Google Play, link in bio.
+
+#Madeira #MadeiraIsland #Levadas #VisitMadeira
 ```
 
 ## Next videos, once there is material

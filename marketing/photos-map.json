@@ -1,0 +1,25 @@
+{
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear.",
+  "stampOfTheWeek": [
+    { "photo": "IMG_2665", "place": "pico-do-areeiro" },
+    { "photo": "IMG_1207", "place": "santana" },
+    { "photo": "IMG_2771", "place": "levada-do-alecrim" },
+    { "photo": "IMG_2785", "place": "piscinas-naturais-do-porto-moniz" },
+    { "photo": "IMG_4042", "place": "praia-do-garajau" },
+    { "photo": "IMG_3146", "place": "fanal" },
+    { "photo": "IMG_0142", "place": "vila-baleira" },
+    { "photo": "IMG_2174", "place": "miradouro-da-rocha-do-navio" },
+    { "photo": "IMG_2760", "place": "faja-dos-padres" },
+    { "photo": "IMG_1136", "place": "jardim-tropical-monte-palace" },
+    { "photo": "IMG_4032", "place": "ponta-do-rosto" },
+    { "photo": "IMG_2578", "place": "pico-do-facho" }
+  ],
+  "reel": [
+    { "photo": "IMG_2660", "place": "pico-do-areeiro" },
+    { "photo": "IMG_1207", "place": "santana" },
+    { "photo": "IMG_2771", "place": "levada-do-alecrim" },
+    { "photo": "IMG_3146", "place": "fanal" },
+    { "photo": "IMG_4032", "place": "ponta-do-rosto" },
+    { "photo": "IMG_2785", "place": "piscinas-naturais-do-porto-moniz" }
+  ]
+}

@@ -1,0 +1,171 @@
+# Instagram: @bruma.madeira
+
+Prepared 2 December 2026. Images are rendered by `bash tools/render-instagram.sh` from
+`tools/preview-instagram.mjs`; change the design there, never by editing the PNGs.
+
+Rules kept in every post and caption: no count of places, levadas or stamps (D-114); never
+"works offline" or "nothing leaves your phone"; Portuguese first, English after; no dashes.
+
+## Profile
+
+| Field | Value |
+| --- | --- |
+| Profile picture | `profile-picture.png` (the app icon, so the store and the profile match) |
+| Name | `Bruma: Madeira Levadas & Roads` (30 characters; the name field is searchable, the handle is not enough) |
+| Bio | see below, 123 of 150 characters |
+| Link | `https://bruma.lol` until the new domain is live, then the new one |
+| Account type | Professional, category "App page". It is free and unlocks Insights: reach, profile visits and link taps, the only numbers we will get from Instagram |
+| Contact button | Email, once the business address exists. Not the personal Gmail |
+
+Bio, three lines:
+
+```
+Cada caminho que fazes na Madeira, desenhado no teu mapa.
+Every road you take on Madeira, lit up.
+Feito na Madeira · Android
+```
+
+Later: one Highlight per theme (Como funciona / How it works, Carimbos / Stamps, Porto Santo)
+once there are stories to put in them.
+
+## Posting order
+
+Post 1 goes up first. Instagram shows the newest first, so post 9 ends at the top left and the
+grid reads as in `grid-preview.png`.
+
+- **Day 1:** posts 1, 2 and 3, an hour apart, before the account is shared anywhere. A profile
+  with three posts looks started; a profile with one looks abandoned.
+- **Then Monday, Wednesday and Friday,** around 19:00 Madeira time: posts 4 to 9 over two weeks.
+- After post 9: one stamp of the week every Friday, and real trip videos once the souvenir
+  video is in Play.
+
+The grid now crops posts to 3:4, which takes about 3% off each side of these 4:5 images. Every
+text and stamp sits inside that margin.
+
+## Captions
+
+Paste each block as it is. Alt text goes in Advanced settings, Accessibility.
+
+### Post 1: `post-1.png`
+
+```
+Chegou o Bruma. Cada estrada e levada que percorres na Madeira fica desenhada no teu mapa. Ao fim de poucos dias, vês de relance que cantos da ilha já conheces e quais ainda te faltam.
+
+Bruma is here. Every road and levada you travel on Madeira is drawn on your map. After a few days you can see which corners of the island you know, and which you have not seen yet.
+
+Grátis no Google Play, link na bio.
+Free on Google Play, link in bio.
+
+#Madeira #MadeiraIsland #Levadas #Funchal
+```
+
+Alt text: The Bruma app on a phone, showing a map of Madeira with the roads travelled drawn in red.
+
+### Post 2: `post-2.png`
+
+```
+Liga a gravação automática uma vez e esquece. As viagens de carro, as caminhadas e as levadas aparecem no mapa sem carregares em nada.
+
+Turn on automatic recording once and forget about it. Drives, walks and levadas appear on the map without pressing a thing.
+
+#Madeira #MadeiraIsland #RoadTrip #VisitMadeira
+```
+
+Alt text: A map of the north of Madeira with roads drawn in red, and the Bruma notification saying it is recording the trip.
+
+### Post 3: `post-3.png`
+
+```
+Pico do Areeiro. Terceiro pico mais alto da ilha e início do PR1 até ao Pico Ruivo. Chega lá e o carimbo é teu.
+
+Pico do Areeiro. The island's third highest peak, and the start of the PR1 trail to Pico Ruivo. Get there and the stamp is yours.
+
+#PicoDoAreeiro #Madeira #MadeiraIsland #PR1
+```
+
+Alt text: The Bruma stamp for Pico do Areeiro: mountains and a sun in orange, red and gold.
+
+### Post 4: `post-4.png`
+
+```
+Levada do Caldeirão Verde, das Queimadas até uma cascata que cai numa lagoa. O Bruma conhece o percurso de cada levada do passaporte: faz a levada e o carimbo é teu.
+
+Levada do Caldeirão Verde, from Queimadas to a waterfall that falls into a pool. Bruma knows the course of every levada in its passport: walk it and the stamp is yours.
+
+Confirma sempre se o percurso está aberto antes de ir.
+Always check the trail is open before you go.
+
+#Levadas #CaldeiraoVerde #Madeira #MadeiraHiking
+```
+
+Alt text: The Bruma stamp for Levada do Caldeirão Verde, a green shield with a water channel and a leaf.
+
+### Post 5: `post-5.png`
+
+```
+Abre qualquer viagem e revive cada dia: as estradas, os carimbos, o caminho todo. Depois partilha a imagem. O sítio onde dormiste é retirado sempre, para a tua morada nunca ir com ela.
+
+Open any trip and relive each day: the roads, the stamps, the whole way. Then share the picture. Where you slept is always removed first, so your address never goes with it.
+
+#Madeira #MadeiraIsland #TravelMemories
+```
+
+Alt text: The Bruma day viewer on a phone, showing one day's drive along the west coast of Madeira.
+
+### Post 6: `post-6.png`
+
+```
+Sem conta, sem registo, sem servidor. A app nunca nos envia a tua viagem, por isso não há nada teu para vermos, vendermos ou perdermos.
+
+No account, no sign up, no server. The app never sends your trip to us, so there is nothing of yours for us to see, sell or lose.
+
+#Privacy #Madeira #MadeiraIsland
+```
+
+Alt text: White text on dark blue: No account. Your trip is never sent to us.
+
+### Post 7: `post-7.png`
+
+```
+Miradouros, levadas, aldeias, praias e monumentos, escolhidos um a um porque valem a viagem. E o Porto Santo tem um passaporte só seu.
+
+Viewpoints, levadas, villages, beaches and landmarks, each one chosen because it is worth the trip. And Porto Santo has a passport of its own.
+
+#Madeira #PortoSanto #MadeiraIsland #VisitMadeira
+```
+
+Alt text: Six Bruma stamps: Ponta de São Lourenço, Levada das 25 Fontes, Porto Moniz, Praia do Porto do Seixal, Cabo Girão and Pico do Castelo.
+
+### Post 8: `post-8.png`
+
+```
+Na Laurissilva ou no fundo de um vale, sem rede, o Bruma continua a gravar. A viagem aparece no mapa quando voltares a ter ligação. O mapa em si precisa de ligação para carregar.
+
+Under the laurel forest or deep in a valley, with no signal, Bruma keeps recording. Your trip appears on the map once you are back online. The map itself needs a connection to load.
+
+#Laurissilva #Levadas #Madeira #MadeiraHiking
+```
+
+Alt text: A close map of Madeira's roads in red on the Bruma app.
+
+### Post 9: `post-9.png`
+
+```
+O Bruma é feito na Madeira, por quem quis guardar a sua própria ilha num mapa. O mapa e a gravação são grátis para sempre. Os primeiros cinco carimbos e a primeira levada também.
+
+Bruma is made in Madeira, by someone who wanted to keep their own island on a map. The map and the recording are free forever, and so are your first five stamps and your first levada.
+
+Grátis no Google Play, link na bio. Só Android, por agora.
+Free on Google Play, link in bio. Android only, for now.
+
+#Madeira #FeitoNaMadeira #MadeiraIsland #Android
+```
+
+Alt text: The Bruma app icon, the flag of Madeira with the island in green, over the words Feito na Madeira.
+
+## What is still yours
+
+- A photo of yourself on the island for a later "who made this" post; press and partners
+  trust a face more than a logo.
+- Real photographs of the places, taken by you, for the stamp of the week. No stock images.
+- Claiming @bruma.madeira on TikTok, Facebook and YouTube.

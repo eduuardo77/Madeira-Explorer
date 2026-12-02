@@ -45,6 +45,11 @@ has to convert before paid reach is worth anything.
   posted as a story) and the bio *Cada estrada e levada da Madeira, no teu mapa. Every road and
   levada, mapped.* The name stays "Bruma": TikTok allows one change a week and it was changed
   on 2 Dec, so the longer name waits until 9 Dec.
+- **A weekly task, the same evening:** every Sunday at 18:00 a scheduled task on the lead's PC
+  prepares the next week's three TikTok videos (Monday, Wednesday, Friday) from
+  `trends/queue.md`, writes their captions in `trends/weeks/`, and copies them to the P30 if it
+  is plugged in. It never publishes: the lead schedules them in TikTok Studio. How it works:
+  `trends/weekly.md`. The queue holds about three weeks; after that it needs new photos.
 - **Next:**
   - Friday 4 Dec: reel 4, on Instagram and TikTok.
   - Every day: the growth steps under *Open*.

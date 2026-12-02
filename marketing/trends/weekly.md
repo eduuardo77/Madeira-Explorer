@@ -1,0 +1,74 @@
+# The weekly task: three TikTok videos ready every Sunday
+
+Set up 2 Dec 2026 at the lead's request. A scheduled task on the lead's PC (Claude app,
+*Scheduled*, `bruma-weekly-videos`) runs every **Sunday at 18:00** and follows this file. It
+prepares; **it never publishes**. The lead schedules the three posts in TikTok Studio
+(tiktok.com/tiktokstudio, *Carregar*, *Agendar*) and Instagram in Meta Business Suite, about five
+minutes a week. Change the procedure here, not in the task.
+
+## What a run does
+
+1. `git pull` on `main`. If the working tree has changes in `marketing/trends/` that are not
+   this task's, stop and say so in the week sheet's place (the summary): never overwrite.
+2. Read `marketing/trends/queue.md`. Take the next three rows that are *queued*, in order.
+3. **If fewer than three are left, make new ones** (below). If there is not enough material for
+   them either, take what there is and say in the sheet, first line, how many are missing and
+   that new photos or clips are needed in `marketing/photos/`.
+4. Check each chosen file exists and plays: `ffprobe` duration between 8 and 60 s, 1080 x 1920.
+5. Write `marketing/trends/weeks/<Monday's date>.md` (template below): for each day the file,
+   the caption copied **exactly** from `marketing/trends/README.md` or `marketing/reels/README.md`,
+   and the sound advice from those files.
+6. Mark the three rows *ready week of D Mon* in `queue.md`.
+7. If the P30 is connected (`adb devices` lists `XPHDU19C02001808`), copy the three MP4s to
+   `/sdcard/DCIM/Bruma/` and run a media scan on each
+   (`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Bruma/<name>`).
+   Nothing else on the phone: no app is opened, nothing is posted, no other file touched.
+8. Commit only `queue.md`, the week sheet and any new trend files it made, message written to a
+   file and `git commit -F`, subject `Marketing: week of <date>, three TikTok videos ready`,
+   ending `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Push to `origin main`.
+9. End the run with three lines: the three videos, whether they are on the P30, and anything the
+   lead must look at.
+
+## Making new ones when the queue runs dry
+
+Material: `marketing/photos-map.json` (`trends`, `trendVideos`) and any file in
+`marketing/photos/` not named in the map. Run `python tools/prep-photos.py` first.
+
+- A new video is a new entry in `REELS` in `tools/preview-trends.mjs`, rendered with
+  `python tools/render-trends.py <id>`. Follow the formats already there; the ideas list is at
+  the end of `marketing/trends/README.md`. Write its caption into that README.
+- **Never reuse a photo already the hook (first shot) of another video**, and do not make a video
+  whose shots are mostly ones already used.
+- Look at it before queuing it: a frame strip of every shot, read once. Reject on a recognisable
+  face, a readable number plate, a brand, or text over the bottom 420 px or right 180 px.
+- New ones go into the sheet marked **NEW, look before scheduling**, and into the queue as
+  *ready*, never *posted*.
+
+## Rules that never bend (from the marketing record)
+
+- Only the clean copies in `tools/out/photos/` go out: no GPS, no sound from the lead's videos.
+- Nobody recognisable who has not agreed. No counts of the app's places (D-114). Never "works
+  offline" or "nothing leaves your phone". Only what the photo plainly shows: no prices,
+  distances or timetables.
+- Portuguese first, English after. **No dash (— or –) in any caption or sheet.**
+- Never a real trip from the lead's phone (D-016). Never footage from other creators.
+- Never publish, schedule, comment or message on any platform. Never open TikTok or Instagram.
+
+## Week sheet template
+
+```
+# Semana de 7 Dez 2026
+
+Agendar em TikTok Studio às 19:00. Instagram (Reel, sem grelha) um ou dois dias depois.
+
+## Segunda 7 Dez: `trends/a-aterragem.mp4` (19.0 s)
+
+Som: um que esteja em Tendências, calmo ou épico.
+
+    <caption, exactly as in the README>
+
+## Quarta 9 Dez: ...
+## Sexta 11 Dez: ...
+
+Na P30: sim, em DCIM/Bruma.
+```

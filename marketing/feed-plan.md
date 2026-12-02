@@ -60,8 +60,9 @@ Started on Wednesday 2 December, two days early; the dates below follow from tha
 | 22 | Mon 4 Jan | Photo 6, Funchal | photo |
 | 23 | Wed 6 Jan | App post 9 | colour |
 | 24 | Fri 8 Jan | Stamp 5, Praia do Garajau | photo |
+| 25 | Wed 13 Jan | Reel 5, "O Bruma, como ele é" (the app's own screens) | colour |
 
-After that the flat colour posts run out. The stamps carry on every Friday (stamps 6 to 12,
+After that the flat colour posts run out; reel 5 is the first colour item to sit between the photos. The stamps carry on every Friday (stamps 6 to 12,
 15 Jan to 26 Feb), and photos 5 (Levada do Alecrim) and 7 (Prainha) wait for colour posts to sit
 between them, so the checkerboard holds: the souvenir video once it is in Play, and **the launch
 price post** (`marketing/instagram/post-launch-price.png`, caption in that folder's README) on

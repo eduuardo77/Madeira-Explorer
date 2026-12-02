@@ -1,4 +1,4 @@
-# Reels and TikTok: the first four videos
+# Reels and TikTok: the first five videos
 
 Prepared 2 December 2026. 1080 x 1920, 30 fps, 12 to 18 seconds each, no soundtrack.
 Rendered by `python tools/render-reels.py` from `tools/preview-reels.mjs`; change the design
@@ -73,6 +73,32 @@ Quantos destes já conheces? Pico do Areeiro, Santana, Levada do Alecrim, Fanal,
 How many of these have you been to? Turn Bruma on and each one becomes a stamp in your passport.
 
 Fotos: Bruma. Grátis no Google Play, link na bio. / Free on Google Play, link in bio.
+
+#Madeira #MadeiraIsland #Levadas #VisitMadeira
+```
+
+### `reel-5-the-app-as-it-is.mp4`
+
+The app's own screens, recorded on the emulator with the demo month (never the P30: it holds
+the lead's real trips, D-016): the map zooming into lit roads, the passport, a stamp opening,
+and the timelapse of the whole trip. 27.8 seconds. `bash tools/record-demo-reel.sh` records
+the clips, `python tools/render-demo-reel.py` cuts them; the cut points are in that script.
+
+- **Counts show.** The real screens carry them (47/84, "7 de 20", "4 de 12 lugares"). D-114
+  keeps counts out of our own copy; a recording of the app as it is cannot avoid them. The
+  film is cut before its closing card, which is only a big count.
+- **Only what is in Play.** The film screen's "Fazer o vídeo" button (T-329) is on the
+  emulator's build but not in version 15, so it is painted out. Record again once the video
+  is in a Play release and drop that line from the script.
+- The hook says it is a screen recording with demo data, so nobody takes the month for ours.
+
+```
+O Bruma, como ele é: o mapa acende cada estrada que percorres, há um carimbo em cada lugar que vale a visita, e a viagem inteira fica para reviver.
+
+Bruma, as it really is: the map lights up every road you travel, there is a stamp at every place worth going to, and the whole trip is there to relive.
+
+Gravação do ecrã com dados de demonstração. / Screen recording, demo data.
+Grátis no Google Play, link na bio. / Free on Google Play, link in bio.
 
 #Madeira #MadeiraIsland #Levadas #VisitMadeira
 ```

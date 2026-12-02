@@ -53,6 +53,7 @@ Two living docs in Claude Docs, the full text of each:
 | Stamp of the week, twelve posts | `marketing/stamp-of-the-week/` | `bash tools/render-stamp-week.sh` |
 | Photography, eight posts | `marketing/photography/` | `bash tools/render-photo-posts.sh` |
 | Four reels for Instagram and TikTok | `marketing/reels/` | `python tools/render-reels.py` |
+| Reel 5, the app's own screens recorded on the emulator with the demo month | `marketing/reels/` | `bash tools/record-demo-reel.sh`, then `python tools/render-demo-reel.py` |
 | Feed calendar, 2 Dec to 26 Feb | `marketing/feed-plan.md` | |
 | Instagram Highlights, covers and stories | `marketing/highlights/` | `bash tools/render-highlights.sh` |
 | Partner cards (A6, print ready) and their QR page | `marketing/partners/`, `site/get.html` | `python tools/render-partner-cards.py` |

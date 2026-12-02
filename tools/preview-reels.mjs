@@ -89,6 +89,17 @@ const SCENES = {
     [`photo-${i + 1}-stampsolo`, { bg: 'transparent', clear: true, solo: true, body: `<div class="lone">${stamp(place, 520)}</div>` }],
   ])),
   'photo-app': { bg: C.blue, body: head('Liga o Bruma. <em>Coleciona-os todos.</em>', 'Turn Bruma on. Collect them all.') + phone('1-map-zoom.png') },
+
+  // Reel 5: screen recordings of the app on the emulator with the demo month
+  // (tools/record-demo-reel.sh). The phone here is empty; tools/render-demo-reel.py plays the
+  // recording inside it. The real screens show counts (D-114 is about our own copy); a
+  // recording of the app as it is cannot avoid them, and the lead was told so on 2 Dec.
+  'demo-hook': { bg: C.ink, body: hook('O Bruma, <em>como ele é.</em>', 'Bruma, as it really is.')
+    + '<div class="note">Gravação do ecrã com dados de demonstração<br>Screen recording, demo data</div>' },
+  'demo-map': { bg: C.blue, body: head('Cada estrada que percorres <em>fica acesa.</em>', 'Every road you travel stays lit.') + '<div class="phone"></div>' },
+  'demo-passport': { bg: C.teal, body: head('Cada lugar <em>no teu passaporte.</em>', 'Every place, in your passport.') + '<div class="phone"></div>' },
+  'demo-stamp': { bg: C.orange, body: head('Chega lá. <em>O carimbo é teu.</em>', 'Get there. The stamp is yours.') + '<div class="phone"></div>' },
+  'demo-film': { bg: C.purple, body: head('Revive a viagem <em>inteira.</em>', 'Relive the whole trip.') + '<div class="phone"></div>' },
 };
 
 const CSS = `
@@ -110,6 +121,7 @@ body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 100%); }
 .shade.dim { background: rgba(0,0,0,.45); }
 .hook { z-index: 2; }
+.note { position: absolute; left: 90px; right: 180px; bottom: 470px; font: 600 34px/1.4 Inter, sans-serif; opacity: .6; }
 .place { position: absolute; left: 90px; right: 180px; top: 210px; font: 800 84px/1.05 Inter, sans-serif; letter-spacing: -2px; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
 .place .kind { margin-bottom: 14px; font: 700 36px Inter, sans-serif; letter-spacing: 0; opacity: .92; }
 .place .kind span { font-weight: 600; opacity: .75; }

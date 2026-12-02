@@ -32,7 +32,10 @@ minutes a week. Change the procedure here, not in the task.
 ## Making new ones when the queue runs dry
 
 Material: `marketing/photos-map.json` (`trends`, `trendVideos`) and any file in
-`marketing/photos/` not named in the map. Run `python tools/prep-photos.py` first.
+`marketing/photos/` not named in the map. `prep-photos.py` only cleans files the map names, so
+first look at each new one (a small preview, once) and add it to the map: photos to `trends`
+with a `[pt, en]` label of what it plainly shows, clips to `trendVideos`; leave out anything the
+rules below reject and say why in the map's `_note`. Then run `python tools/prep-photos.py`.
 
 - A new video is a new entry in `REELS` in `tools/preview-trends.mjs`, rendered with
   `python tools/render-trends.py <id>`. Follow the formats already there; the ideas list is at

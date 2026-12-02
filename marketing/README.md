@@ -39,6 +39,9 @@ has to convert before paid reach is worth anything.
   - Partner cards and their QR page.
   - The photography posts.
   - The feed calendar to 8 January.
+- **TikTok's first post, the same evening:** the montage (`trends/madeira-em-15-segundos.mp4`) on
+  @bruma.madeira, posted from the P30 at the lead's go. TikTok added its own sound ("Extraordinary
+  Moment"). Camera and contacts access declined. The TikTok profile still has no bio or photo.
 - **Next:**
   - Friday 4 Dec: reel 4, on Instagram and TikTok.
   - Every day: the growth steps under *Open*.
@@ -94,7 +97,8 @@ never by editing the output.
 - Website: **bruma.lol** on Vercel. bruma.pt was taken; brumamadeira.com is the one to buy.
 - Instagram bio, 147 characters, and the TikTok name, handle (bruma.madeira) and bio: drafted in
   `marketing/instagram/README.md`. The Instagram ones are live.
-- Not yet claimed: TikTok, Facebook, YouTube.
+- TikTok **@bruma.madeira** exists (created by the lead), first video 2 Dec; name, bio and photo not set yet.
+- Not yet claimed: Facebook, YouTube.
 
 ## Open, and whose
 

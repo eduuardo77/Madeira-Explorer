@@ -27,6 +27,10 @@ the weekly task (`trends/weekly.md`).
 
 ## The weekly rhythm
 
+**How they go up (3 Dec):** the image posts below are scheduled from the PC in Meta Business
+Suite, by Claude once the lead is signed in there. Reels, these and the trend videos, are
+scheduled in the Instagram app, which has the trending audio.
+
 All at about 19:00 Madeira time. Four slots a week while there are app posts and reels left:
 
 - **Monday:** a photo.

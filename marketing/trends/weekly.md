@@ -2,7 +2,7 @@
 
 Set up 2 Dec 2026 at the lead's request. A scheduled task on the lead's PC (Claude app,
 *Scheduled*, `bruma-weekly-videos`) runs every **Sunday at 18:00** and follows this file. It
-prepares; **it never publishes**. The lead schedules the week's posts in TikTok Studio
+prepares; **it never publishes**. (Since 3 Dec: a scheduled TikTok cannot be edited and the web studio lacks the app's trending sounds, so silent videos are posted from the phone as drafts with a sound; only videos with a voice are scheduled in TikTok Studio. The week sheet says which is which.) The lead schedules the week's posts in TikTok Studio
 (tiktok.com/tiktokstudio, *Carregar*, *Agendar*) and Instagram in Meta Business Suite, about five
 minutes a week. Change the procedure here, not in the task.
 
@@ -62,7 +62,7 @@ rules below reject and say why in the map's `_note`. Then run `python tools/prep
 ```
 # Semana de 7 Dez 2026
 
-Agendar em TikTok Studio às 19:00. Instagram (Reel, sem grelha) um ou dois dias depois.
+Mudos: rascunho no telemóvel com um som em tendência, publicar à hora. Com voz: podem ser agendados em TikTok Studio. Instagram (Reel, sem grelha) um ou dois dias depois, agendado na app do Instagram com o áudio dela.
 
 ## Segunda 7 Dez: `trends/a-aterragem.mp4` (19.0 s)
 

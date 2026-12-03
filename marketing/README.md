@@ -50,7 +50,7 @@ has to convert before paid reach is worth anything.
   `trends/queue.md`, writes their captions in `trends/weeks/`, and copies them to the P30 if it
   is plugged in. It never publishes: the lead schedules them in TikTok Studio. How it works:
   `trends/weekly.md`. The queue holds about three weeks; after that it needs new photos.
-- **Next:**
+- **Next** (as of 2 Dec):
   - Friday 4 Dec: reel 4, on Instagram and TikTok.
   - Every day: the growth steps under *Open*.
 
@@ -71,6 +71,26 @@ the account is new, controversy included, and a video that sells the app with an
 - **Cadence:** two a day until 13 Dec, then one a day (`trends/queue.md`, `trends/weekly.md`).
   Thursday to Sunday is in `trends/weeks/2026-12-03.md`; all fourteen new files are on the P30
   in `DCIM/Bruma`. Captions and why each works: `trends/README.md`, *Batch 2*.
+- *Madeira ou Açores* was toned down the same day: the lead found "A Madeira ganha" too
+  offensive. It now names no winner and invites the Azoreans to show their favourite spot.
+- **Scheduling, and what TikTok does not allow.** Claude uploaded and scheduled all eight of
+  Thursday to Sunday in TikTok Studio from the lead's Chrome. Then the lead wanted a trending
+  sound on them, and **a scheduled TikTok cannot be edited**, and the web studio's sounds are
+  not the app's trending ones. So the six silent ones were deleted from the schedule and are
+  posted by hand from the P30: prepared as drafts with a sound, published at their time (the
+  app cannot schedule). Only the two voice videos stay scheduled on the web (*Dia 1* Sat 13:00,
+  the app video Sun 19:00, both labelled AI generated). The lead had three drafts ready by the
+  afternoon. **The rule from now on:** silent videos go through the phone app with a sound;
+  videos with a voice can be scheduled in TikTok Studio. Guide: `trends/weeks/2026-12-03.md`.
+  Captions for the phone: `Download/legendas-bruma.txt` on the P30.
+- TikTok's upload in Chrome takes 10 MB a file, so web uploads are re-encodes in
+  `tools/out/tiktok-upload/` (not in git). The montage of 2 Dec stood at 576 views and 15 likes
+  a day later.
+- **Next, Instagram.** Feed posts (photos, stamps, app posts, carousels: images, so no sound
+  problem) can be scheduled from the PC in Meta Business Suite; Claude does it once the lead
+  signs in there (Continuar com o Instagram, @bruma.madeira). **Reels are better scheduled in
+  the Instagram app** itself (Definições avançadas, Agendar esta publicação), where the
+  trending audio is; whether Business Suite can add Instagram music to a Reel was not checked.
 
 ## The plan and the press release
 
@@ -144,7 +164,8 @@ never by editing the output.
 | Buy brumamadeira.com, a business email on it | lead |
 | ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
-| Every week: schedule the videos in that Sunday's `trends/weeks/` sheet in TikTok Studio (two a day to 13 Dec, then one at 19:00); Instagram Reels a day or two later. Reply to every comment in the first hour | lead |
+| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: can be scheduled in TikTok Studio. Instagram Reels a day or two later, scheduled in the Instagram app with its audio. Reply to every comment in the first hour | lead |
+| Sign in to Meta Business Suite (Continuar com o Instagram); then Claude schedules the feed posts from `feed-plan.md` | lead, then Claude |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |

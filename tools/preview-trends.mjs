@@ -133,6 +133,114 @@ const REELS = {
     ],
   },
 
+  // 3 Dec: a second batch, made to start arguments in the comments. Opinions said as opinions;
+  // nothing claimed about the Azores, only what Madeira's photos show.
+  'madeira-ou-acores': {
+    title: ['Madeira ou Açores?', 'Madeira or the Azores?'],
+    shots: [
+      ['IMG_1074', 2.0, hook('Madeira ou Açores? Eu já escolhi', 'Madeira or the Azores? I picked')],
+      ['IMG_4037', 1.9, item(1, 'Caminhar acima das nuvens', 'Walking above the clouds')],
+      ['IMG_2778', 1.9, item(2, 'Levadas pela floresta', 'Levadas through the forest')],
+      ['IMG_0118', 1.9, item(3, 'Uma ilha de areia dourada ao lado', 'A golden sand island next door')],
+      ['IMG_7768', 1.9, item(4, 'A banana', 'The bananas')],
+      ['IMG_3167', 2.2, cta('A Madeira ganha. Mudem-me a opinião', 'Madeira wins. Change my mind')],
+    ],
+  },
+
+  // Red flags: the trip mistakes, said as a joke at the visitor's expense.
+  'red-flags': {
+    title: ['Red flags numa viagem à Madeira', 'Red flags on a Madeira trip'],
+    shots: [
+      ['IMG_3316', 2.0, hook('Red flags numa viagem à Madeira 🚩', 'Red flags on a Madeira trip')],
+      ['IMG_8612', 2.0, item('🚩', 'Só saíste do Funchal para ir ao aeroporto', 'You only left Funchal for the airport')],
+      ['IMG_2778', 1.9, item('🚩', 'Nem uma levada', 'Not a single levada')],
+      ['IMG_4037', 2.1, item('🚩', 'Viste nuvens no Areeiro e desististe', 'Saw clouds on Areeiro and gave up')],
+      ['IMG_7768', 1.9, item('🚩', 'Não provaste a banana da Madeira', 'Never tried a Madeira banana')],
+      ['IMG_0145', 1.9, item('🚩', 'O Porto Santo ficou para a próxima', 'Porto Santo? Next time')],
+      ['IMG_1074', 2.0, cta('Quantas tens? 👇', 'How many do you have?')],
+    ],
+  },
+
+  // Honest ratings. The marks are opinions for the lead to veto; one low one is the bait.
+  'notas-honestas': {
+    title: ['Notas honestas', 'Honest ratings'],
+    shots: [
+      ['IMG_9890', 2.0, hook('Dei nota a sítios da Madeira. Sem filtro', 'Rating Madeira spots, no filter')],
+      ['IMG_3190', 1.9, item('10/10', 'Miradouro do Guindaste', 'The Guindaste glass viewpoint')],
+      ['IMG_7711', 1.9, item('8/10', 'Teleférico do Garajau', 'The Garajau cable car')],
+      ['IMG_8485', 1.9, item('9/10', 'Prainha, Caniçal', 'A black sand cove')],
+      ['IMG_8612', 1.9, item('6/10', 'Marina do Funchal', 'Funchal marina')],
+      ['IMG_1074', 2.1, item('11/10', 'Fanal', 'Fanal')],
+      ['IMG_3266', 2.0, cta('Concordas? Qual merecia mais? 👇', 'Agree? Which one deserves more?')],
+    ],
+  },
+
+  // A short loop with one hot take.
+  'banana': {
+    title: ['A banana da Madeira', 'The Madeira banana'],
+    shots: [
+      ['IMG_7492', 2.2, hook('A banana da Madeira é mais pequena', 'Madeira bananas are smaller')],
+      ['IMG_7768', 2.2, hook('E é a melhor do mundo', 'And the best in the world')],
+      ['IMG_7768', 1.8, cta('Mudem-me a opinião 👇', 'Change my mind')],
+    ],
+  },
+
+  // Gatekeeping: the quieter corners, "before I delete it".
+  'nao-devia-partilhar': {
+    title: ['Não devia partilhar isto', "I shouldn't be sharing this"],
+    shots: [
+      ['IMG_7704', 2.0, hook('Eu não devia partilhar isto 🤫', "I shouldn't be sharing this")],
+      ...['IMG_1722', 'IMG_2706', 'IMG_9890', 'IMG_7764', 'IMG_3266', 'IMG_3315'].map((p) => [p, 1.3, pin]),
+      ['IMG_3167', 2.0, cta('Guarda antes que eu apague', 'Save it before I delete it')],
+    ],
+  },
+
+  // Part twos, for the first week at two a day: same formats, other places.
+  'red-flags-2': {
+    title: ['Red flags, parte 2', 'Red flags, part 2'],
+    shots: [
+      ['IMG_3265', 2.0, hook('Red flags numa viagem à Madeira, parte 2 🚩', 'Red flags on a Madeira trip, part 2')],
+      ['IMG_3092', 1.9, item('🚩', 'Achaste que a Madeira era só o Funchal', 'You thought Madeira was just Funchal')],
+      ['IMG_7338', 1.9, item('🚩', 'Não subiste ao Monte', 'You never went up to Monte')],
+      ['IMG_3190', 1.9, item('🚩', 'Medo do vidro do Guindaste', 'Too scared for the Guindaste glass')],
+      ['IMG_2785', 2.0, item('🚩', 'Nem molhaste os pés no Porto Moniz', 'Not even your feet in the Porto Moniz pools')],
+      ['IMG_7770', 2.0, cta('Quantas tens agora? 👇', 'How many now?')],
+    ],
+  },
+
+  'notas-honestas-2': {
+    title: ['Notas honestas, parte 2', 'Honest ratings, part 2'],
+    shots: [
+      ['IMG_0255', 2.0, hook('Mais notas honestas à Madeira', 'More honest Madeira ratings')],
+      ['IMG_7514', 1.9, item('10/10', 'Carros de cesto do Monte', 'The Monte toboggans'), 0],
+      ['IMG_3195', 1.9, item('7/10', 'Casas de Santana', 'The Santana houses')],
+      ['IMG_3315', 1.9, item('9/10', 'Câmara de Lobos', 'Câmara de Lobos')],
+      ['IMG_7338', 1.9, item('9/10', 'Teleférico do Monte', 'The Monte cable car')],
+      ['IMG_0145', 2.1, item('10/10', 'Porto Santo', 'Porto Santo')],
+      ['IMG_7588', 2.0, cta('Santana com 7? Discute comigo 👇', 'Santana a 7? Fight me')],
+    ],
+  },
+
+  'porto-santo-vs-algarve': {
+    title: ['Porto Santo ou Algarve?', 'Porto Santo or the Algarve?'],
+    shots: [
+      ['IMG_0137', 2.2, hook('Opinião impopular: o Porto Santo é melhor que o Algarve', 'Unpopular opinion: Porto Santo beats the Algarve')],
+      ['IMG_0121', 2.0, hook('E nem é perto', "And it's not even close")],
+      ['IMG_0134', 2.0, cta('Mudem-me a opinião 👇', 'Change my mind')],
+    ],
+  },
+
+  // Expectation and reality, and where the app's name comes from.
+  'isto-e-bruma': {
+    title: ['Isto tem nome: bruma', 'This has a name: bruma'],
+    shots: [
+      ['IMG_2665', 1.8, hook('Expectativa: a serra da Madeira', 'Expectation: Madeira mountains')],
+      ['IMG_4037', 1.6, hook('Realidade', 'Reality')],
+      ['IMG_4037', 2.4, cta('Isto tem nome: bruma', 'This has a name: bruma, the mist')],
+      ['IMG_4037', 2.2, cta('E é o nome da nossa app', 'It is also our app’s name')],
+    ],
+  },
+
   // The other island.
   'porto-santo': {
     title: ['A Madeira também é isto', 'Madeira is this too'],

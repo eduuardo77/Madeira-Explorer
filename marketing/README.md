@@ -54,6 +54,24 @@ has to convert before paid reach is worth anything.
   - Friday 4 Dec: reel 4, on Instagram and TikTok.
   - Every day: the growth steps under *Open*.
 
+**3 December 2026: fourteen more videos, and two a day.** The lead asked for volume while
+the account is new, controversy included, and a video that sells the app with an AI voice.
+
+- **Nine text videos** in the trend engine, built to start arguments in the comments: *Madeira
+  ou Açores*, two *red flags*, two *notas honestas* (scores are a draft for the lead to veto),
+  the banana hot take, Porto Santo against the Algarve, *não devia partilhar isto*, and *isto é
+  bruma* (expectation against reality, then where the app's name comes from).
+- **Four with an AI voice and word by word captions**, a new tool,
+  `tools/render-voice-reels.py` (Microsoft neural voices through `edge-tts`): the app sold
+  straight in Portuguese and in English, on its own screens with the demo month; *Dia 1*, a
+  build in public opener using November's real Play Console numbers (376 shown, 0 installed);
+  and five mistakes in Portuguese and English.
+- Five new photos in the map (Caniço, a banana tree at Monte, Ponta do Garajau, Ribeira Brava,
+  its bananas). Two left out: a shop sign, sunbathers in front.
+- **Cadence:** two a day until 13 Dec, then one a day (`trends/queue.md`, `trends/weekly.md`).
+  Thursday to Sunday is in `trends/weeks/2026-12-03.md`; all fourteen new files are on the P30
+  in `DCIM/Bruma`. Captions and why each works: `trends/README.md`, *Batch 2*.
+
 ## The plan and the press release
 
 Two living docs in Claude Docs, the full text of each:
@@ -90,7 +108,8 @@ Two living docs in Claude Docs, the full text of each:
 | Photography, eight posts | `marketing/photography/` | `bash tools/render-photo-posts.sh` |
 | Four reels for Instagram and TikTok | `marketing/reels/` | `python tools/render-reels.py` |
 | Reel 5, the app's own screens recorded on the emulator with the demo month | `marketing/reels/` | `bash tools/record-demo-reel.sh`, then `python tools/render-demo-reel.py` |
-| Eight trend videos and three carousels from the lead's photos and videos (montage, lists, this or that, the landing) | `marketing/trends/` | `python tools/prep-photos.py`, then `python tools/render-trends.py` |
+| Seventeen trend videos and three carousels from the lead's photos and videos (montage, lists, this or that, the landing, red flags, ratings, hot takes) | `marketing/trends/` | `python tools/prep-photos.py`, then `python tools/render-trends.py` |
+| Five voice over videos (AI voice, word by word captions): the app sold in PT and EN, build in public day 1, five mistakes PT and EN | `marketing/trends/vo-*.mp4` | `python tools/render-voice-reels.py` (needs `pip install edge-tts` and the internet) |
 | Feed calendar, 2 Dec to 26 Feb | `marketing/feed-plan.md` | |
 | Instagram Highlights, covers and stories | `marketing/highlights/` | `bash tools/render-highlights.sh` |
 | Partner cards (A6, print ready) and their QR page | `marketing/partners/`, `site/get.html` | `python tools/render-partner-cards.py` |
@@ -125,7 +144,7 @@ never by editing the output.
 | Buy brumamadeira.com, a business email on it | lead |
 | ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
-| Every week: schedule the three videos in that Sunday's `trends/weeks/` sheet, in TikTok Studio at 19:00; Instagram Reels a day or two later | lead |
+| Every week: schedule the videos in that Sunday's `trends/weeks/` sheet in TikTok Studio (two a day to 13 Dec, then one at 19:00); Instagram Reels a day or two later. Reply to every comment in the first hour | lead |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |

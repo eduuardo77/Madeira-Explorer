@@ -1,20 +1,34 @@
-# TikTok queue: three videos a week
+# TikTok queue: one video a day
 
 Read and updated by the weekly task (`weekly.md`) every Sunday at 18:00. The lead can reorder
 lines, add or remove rows: the task takes whatever is next and not yet *ready* or *posted*.
 
-Days are Monday, Wednesday and Friday at 19:00 Lisbon time. Instagram gets the same video as a
+One a day at 19:00 Lisbon time since 3 Dec 2026 (the lead asked for volume while the account is new; it was Monday, Wednesday and Friday). Instagram gets the same video as a
 Reel a day or two later, *Mostrar na grelha do perfil* off (`README.md`), unless the feed plan
 already has it.
 
 | Video | Status |
 | --- | --- |
 | `trends/madeira-em-15-segundos.mp4` | posted 2 Dec 2026 |
+| `trends/madeira-ou-acores.mp4` | ready week of 3 Dec (two a day) |
 | `reels/reel-4-how-many-have-you-been-to.mp4` | planned Fri 4 Dec, posted by the lead |
-| `trends/a-aterragem.mp4` | queued |
-| `trends/qual-escolhes.mp4` | queued |
+| `trends/red-flags.mp4` | ready week of 3 Dec (two a day) |
+| `trends/a-aterragem.mp4` | ready week of 3 Dec (two a day) |
+| `trends/vo-dia-1.mp4` | ready week of 3 Dec (two a day) |
+| `trends/banana.mp4` | ready week of 3 Dec (two a day) |
+| `trends/qual-escolhes.mp4` | ready week of 3 Dec (two a day) |
+| `trends/vo-app-pt.mp4` | ready week of 3 Dec (two a day) |
+| `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
+| `trends/vo-5-erros.mp4` | queued |
+| `trends/nao-devia-partilhar.mp4` | queued |
 | `trends/joias-escondidas.mp4` | queued |
+| `trends/vo-app-en.mp4` | queued |
+| `trends/red-flags-2.mp4` | queued |
+| `trends/notas-honestas-2.mp4` | queued |
+| `trends/porto-santo-vs-algarve.mp4` | queued |
+| `trends/vo-5-mistakes-en.mp4` | queued |
+| `trends/isto-e-bruma.mp4` | queued |
 | `reels/reel-1-how-much-have-you-seen.mp4` | queued |
 | `trends/5-coisas-para-fazer.mp4` | queued |
 | `trends/porto-santo.mp4` | queued |

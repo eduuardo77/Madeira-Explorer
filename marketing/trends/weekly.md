@@ -1,8 +1,8 @@
-# The weekly task: three TikTok videos ready every Sunday
+# The weekly task: a week of TikTok videos ready every Sunday
 
 Set up 2 Dec 2026 at the lead's request. A scheduled task on the lead's PC (Claude app,
 *Scheduled*, `bruma-weekly-videos`) runs every **Sunday at 18:00** and follows this file. It
-prepares; **it never publishes**. The lead schedules the three posts in TikTok Studio
+prepares; **it never publishes**. The lead schedules the week's posts in TikTok Studio
 (tiktok.com/tiktokstudio, *Carregar*, *Agendar*) and Instagram in Meta Business Suite, about five
 minutes a week. Change the procedure here, not in the task.
 
@@ -10,23 +10,23 @@ minutes a week. Change the procedure here, not in the task.
 
 1. `git pull` on `main`. If the working tree has changes in `marketing/trends/` that are not
    this task's, stop and say so in the week sheet's place (the summary): never overwrite.
-2. Read `marketing/trends/queue.md`. Take the next three rows that are *queued*, in order.
-3. **If fewer than three are left, make new ones** (below). If there is not enough material for
+2. Read `marketing/trends/queue.md`. Take the next rows that are *queued*, in order: **two a day (13:00 and 19:00) on the run of Sun 6 Dec, so fourteen; one a day from the run of Sun 13 Dec, so seven.** The lead asked for volume while the account is new (3 Dec 2026); it was three a week, Monday, Wednesday and Friday.
+3. **If fewer than the run needs are left, make new ones** (below). If there is not enough material for
    them either, take what there is and say in the sheet, first line, how many are missing and
    that new photos or clips are needed in `marketing/photos/`.
 4. Check each chosen file exists and plays: `ffprobe` duration between 8 and 60 s, 1080 x 1920.
 5. Write `marketing/trends/weeks/<Monday's date>.md` (template below): for each day the file,
    the caption copied **exactly** from `marketing/trends/README.md` or `marketing/reels/README.md`,
    and the sound advice from those files.
-6. Mark the three rows *ready week of D Mon* in `queue.md`.
-7. If the P30 is connected (`adb devices` lists `XPHDU19C02001808`), copy the three MP4s to
+6. Mark the chosen rows *ready week of D Mon* in `queue.md`.
+7. If the P30 is connected (`adb devices` lists `XPHDU19C02001808`), copy the week's MP4s to
    `/sdcard/DCIM/Bruma/` and run a media scan on each
    (`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Bruma/<name>`).
    Nothing else on the phone: no app is opened, nothing is posted, no other file touched.
 8. Commit only `queue.md`, the week sheet and any new trend files it made, message written to a
-   file and `git commit -F`, subject `Marketing: week of <date>, three TikTok videos ready`,
+   file and `git commit -F`, subject `Marketing: week of <date>, TikTok videos ready`,
    ending `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Push to `origin main`.
-9. End the run with three lines: the three videos, whether they are on the P30, and anything the
+9. End the run with three lines: the week's videos, whether they are on the P30, and anything the
    lead must look at.
 
 ## Making new ones when the queue runs dry
@@ -70,8 +70,8 @@ Som: um que esteja em Tendências, calmo ou épico.
 
     <caption, exactly as in the README>
 
-## Quarta 9 Dez: ...
-## Sexta 11 Dez: ...
+## Terça 8 Dez: ...
+## Quarta 9 Dez: ... (and so on to Sunday)
 
 Na P30: sim, em DCIM/Bruma.
 ```

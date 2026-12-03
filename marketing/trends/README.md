@@ -130,6 +130,193 @@ A day in Funchal, from the fort to the theatre. Save it for your trip.
 #Funchal #Madeira #VisitMadeira #Portugal #TravelTips
 ```
 
+## Batch 2, 3 December: built to start arguments
+
+The lead asked for more volume while the account is new, and for formats that get people
+commenting, controversy included. Nine text videos, same engine as above (`REELS` in
+`tools/preview-trends.mjs`), and five with an AI voice (`tools/render-voice-reels.py`, below).
+
+**Why these work:** every one ends on something people want to answer: a rivalry (Madeira or
+the Azores), a score they disagree with, a list they can count themselves against. The
+comments are the reach. **Reply to every comment in the first hour**, and to the angry ones
+best of all, kindly and with a joke. A good reply can become a *Responder com vídeo* (Reply
+with video), which is a free next video.
+
+**The lead decides before posting:**
+
+- **The scores in *notas-honestas* are a draft.** Change any you do not believe; Marina do
+  Funchal at 6/10 is there on purpose as the one people will argue with.
+- *madeira-ou-acores* will bring Azoreans into the comments. That is the point; reply with
+  humour, never a put down. Nothing in it is said about the Azores, only about Madeira.
+
+### `madeira-ou-acores.mp4`: Madeira or the Azores, 15.4 s
+
+```
+Madeira ou Açores? Eu já escolhi 🌋 Açorianos, a palavra é vossa 👇
+
+Madeira or the Azores? I've picked. Azoreans, over to you.
+
+#Madeira #Acores #Azores #MadeiraIsland #Portugal
+```
+
+### `red-flags.mp4`: red flags on a Madeira trip, 17.4 s
+
+```
+Red flags numa viagem à Madeira 🚩 Quantas tens? Sê honesto 👇
+
+Red flags on a Madeira trip. How many do you have? Be honest.
+
+#Madeira #RedFlags #VisitMadeira #MadeiraIsland #Levadas
+```
+
+### `notas-honestas.mp4`: honest ratings, 17.3 s
+
+```
+Dei nota a sítios da Madeira, sem filtro. Concordas? Qual merecia mais? 👇
+
+Rating Madeira spots, no filter. Agree? Which one deserves more?
+
+#Madeira #MadeiraIsland #VisitMadeira #Portugal #Rating
+```
+
+### `banana.mp4`: one hot take, 9.8 s
+
+Short on purpose: it loops, and loops count as watch time.
+
+```
+A banana da Madeira é mais pequena. E é a melhor do mundo. Mudem-me a opinião 🍌
+
+Madeira bananas are smaller. And the best in the world. Change my mind.
+
+#Madeira #Banana #BananaDaMadeira #MadeiraIsland #Portugal
+```
+
+### `nao-devia-partilhar.mp4`: "I shouldn't be sharing this", 15.4 s
+
+```
+Eu não devia partilhar isto 🤫 Ponta do Garajau, Caniço, Curral das Freiras, Jardim do Mar, Ribeira Brava, Garajau, Câmara de Lobos. Guarda antes que eu apague.
+
+I shouldn't be sharing this. Save it before I delete it.
+
+#Madeira #HiddenGems #MadeiraIsland #VisitMadeira #Portugal
+```
+
+### `isto-e-bruma.mp4`: expectation, reality, and the app's name, 11.6 s
+
+```
+Expectativa vs realidade na serra 😅 Isto tem nome: bruma. E foi daí que veio o nome da nossa app.
+
+Expectation vs reality in the mountains. This has a name: bruma, the mist. It's where our app got its name.
+
+#Madeira #ExpectationVsReality #MadeiraIsland #Levadas #Portugal
+```
+
+## Voice over videos
+
+Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech
+(the `edge-tts` package, `pip install edge-tts`), Portuguese from Portugal (Raquel, Duarte) and
+British English (Sonia). The captions are drawn from the voice's own word timings, a few
+words at a time, the way TikTok's auto captions look. Every word is in `VIDEOS` in that script.
+
+**Sound:** these already have the voice. Add a trending sound **at low volume** under it in
+TikTok (*Sons*, then *Volume*, the added sound at about 10 to 15%). Never one with lyrics: it
+fights the voice. On TikTok, tick the *AI generated content* label in *Mais opções*: TikTok asks
+for it on synthetic voices, and it does not hurt reach.
+
+### `vo-app-pt.mp4`: the app, sold straight, 37.3 s
+
+The one that sells: what Bruma does, on its own screens (emulator, demo month, D-016).
+
+```
+A app que a Madeira não sabia que precisava. Cada estrada e levada por onde passas, desenhada no teu mapa, e um carimbo em cada sítio que vale a visita. Sem conta.
+
+Bruma draws every road and levada you travel on your own map, with a stamp at every place worth going to. No account.
+
+Gravação do ecrã com dados de demonstração. Para Android, link na bio.
+
+#Madeira #MadeiraIsland #Levadas #VisitMadeira #App
+```
+
+### `vo-app-en.mp4`: the same, in English for visitors, 31.6 s
+
+```
+Going to Madeira? Save this. Bruma draws every road and levada you travel on your own map, and gives you a stamp at every place worth going to. No account, and your trip is never sent to us.
+
+Screen recording, demo data. Android, link in bio.
+
+#Madeira #MadeiraIsland #Levadas #VisitMadeira #TravelTok
+```
+
+### `vo-dia-1.mp4`: build in public, day 1, 28.0 s
+
+The indie maker format: an honest number, a goal, and a reason to follow. **Check before
+posting:** the 376 and the zero are Play Console's figures for 2 to 29 November (marketing
+README). The video says "em novembro", so it stays true; if someone asks about today, answer
+with today's number. If it works, it becomes a series: day 7, day 14, with the real count
+each time.
+
+```
+Dia 1 de tentar chegar às primeiras 100 pessoas com uma app feita na Madeira 🇵🇹 Diz-me o que falta 👇
+
+Day 1 of trying to reach the first 100 people with an app made in Madeira. Tell me what's missing.
+
+#BuildInPublic #IndieDev #Madeira #App #Portugal
+```
+
+### `vo-5-erros.mp4`: five mistakes everyone makes in Madeira, 36.7 s
+
+```
+5 erros que toda a gente comete na Madeira. Qual destes já fizeste? 👇
+
+5 mistakes everyone makes in Madeira. Which have you made?
+
+#Madeira #MadeiraIsland #TravelTips #VisitMadeira #Levadas
+```
+
+### `vo-5-mistakes-en.mp4`: the five mistakes, in English, 30.9 s
+
+```
+5 mistakes everyone makes in Madeira. Which one did you make? 👇
+
+#Madeira #MadeiraIsland #TravelTips #VisitMadeira #Levadas
+```
+
+### Part twos, for the first week at two a day
+
+The lead asked for more than one a day in the first week, same formats allowed. A part two
+reads as a series, which brings people back for the next one.
+
+`red-flags-2.mp4`, 15.3 s:
+
+```
+Red flags numa viagem à Madeira, parte 2 🚩 Quantas tens agora? 👇
+
+Red flags on a Madeira trip, part 2. How many now?
+
+#Madeira #RedFlags #VisitMadeira #MadeiraIsland #Funchal
+```
+
+`notas-honestas-2.mp4`, 17.3 s. Santana at 7/10 is the bait; the lead changes any score they
+do not believe.
+
+```
+Mais notas honestas à Madeira. Santana com 7? Discute comigo 👇
+
+More honest Madeira ratings. Santana a 7? Fight me.
+
+#Madeira #MadeiraIsland #VisitMadeira #Santana #PortoSanto
+```
+
+`porto-santo-vs-algarve.mp4`, 9.8 s, a loop like the banana:
+
+```
+Opinião impopular: o Porto Santo é melhor que o Algarve. E nem é perto 🏝️ Mudem-me a opinião 👇
+
+Unpopular opinion: Porto Santo beats the Algarve. Not even close. Change my mind.
+
+#PortoSanto #Algarve #Madeira #Portugal #Praia
+```
+
 ## The carousels (Instagram feed, 1080 x 1350)
 
 Each is the list from its video, one place per slide, a cover first and Bruma last. Upload

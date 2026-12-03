@@ -1,5 +1,5 @@
 {
-  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show.",
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground).",
   "stampOfTheWeek": [
     {
       "photo": "IMG_2665",
@@ -435,6 +435,41 @@
       "label": [
         "Cascata do Paul do Mar",
         "Paul do Mar waterfall"
+      ]
+    },
+    {
+      "photo": "IMG_1722",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_7492",
+      "label": [
+        "Bananeira, Monte",
+        "A banana tree, Monte"
+      ]
+    },
+    {
+      "photo": "IMG_7704",
+      "label": [
+        "Ponta do Garajau",
+        "Ponta do Garajau"
+      ]
+    },
+    {
+      "photo": "IMG_7764",
+      "label": [
+        "Ribeira Brava",
+        "Ribeira Brava"
+      ]
+    },
+    {
+      "photo": "IMG_7768",
+      "label": [
+        "Banana da Madeira, Ribeira Brava",
+        "Madeira bananas, Ribeira Brava"
       ]
     }
   ],

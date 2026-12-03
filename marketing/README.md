@@ -94,6 +94,9 @@ the account is new, controversy included, and a video that sells the app with an
   **trend video** Reel from the grid once live. At the lead's request (they wanted the account
   current, not waiting three days) those run **one a day at 21:00, Thu 3 to Sun 20 Dec**,
   eighteen Reels, each with a library sound; the list is in `feed-plan.md`.
+- **Two new trend videos, 3 Dec, to post at once** on TikTok and as Instagram Reels:
+  `nao-e-a-irlanda` (part two of the Japan one) and `levada-ou-vereda`, from photos never used in a
+  trend video. Captions in `trends/README.md` and the week sheet.
 
 ## The plan and the press release
 
@@ -167,10 +170,11 @@ never by editing the output.
 | Buy brumamadeira.com, a business email on it | lead |
 | ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
-| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: can be scheduled in TikTok Studio. Instagram Reels a day or two later, scheduled in the Instagram app with its audio. Reply to every comment in the first hour | lead |
+| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: can be scheduled in TikTok Studio. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
 | Schedule the January grid posts (from Fri 1 Jan, `feed-plan.md`) in Business Suite | Claude, late December |
 | Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |
+| Post `nao-e-a-irlanda` and `levada-ou-vereda` now, TikTok and Instagram Reels (off the grid), with a sound | lead |
 | Schedule the next trend Reels, daily at 21:00 from Mon 21 Dec | Claude |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |

@@ -3,8 +3,8 @@
 Set up 2 Dec 2026 at the lead's request. A scheduled task on the lead's PC (Claude app,
 *Scheduled*, `bruma-weekly-videos`) runs every **Sunday at 18:00** and follows this file. It
 prepares; **it never publishes**. (Since 3 Dec: a scheduled TikTok cannot be edited and the web studio lacks the app's trending sounds, so silent videos are posted from the phone as drafts with a sound; only videos with a voice are scheduled in TikTok Studio. The week sheet says which is which.) The lead schedules the week's posts in TikTok Studio
-(tiktok.com/tiktokstudio, *Carregar*, *Agendar*) and Instagram in Meta Business Suite, about five
-minutes a week. Change the procedure here, not in the task.
+(tiktok.com/tiktokstudio, *Carregar*, *Agendar*). Instagram Reels are scheduled by Claude in Meta
+Business Suite, one a day at 21:00 (`feed-plan.md`); the lead only removes each from the grid once live. Change the procedure here, not in the task.
 
 ## What a run does
 

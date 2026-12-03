@@ -214,6 +214,40 @@ Expectation vs reality in the mountains. This has a name: bruma, the mist. It's 
 #Madeira #ExpectationVsReality #MadeiraIsland #Levadas #Portugal
 ```
 
+## Batch 3, 3 December: two to post at once
+
+The lead asked for two videos to go up straight away on TikTok and Instagram. Both are made
+only from photos never used in a trend video before (stamp and photography photos), so neither
+repeats a shot the account has already shown.
+
+### `nao-e-a-irlanda.mp4`: part two of "Isto não é o Japão", 15.8 s
+
+Places that look like somewhere else, each pinned to where it really is: Ponta do Rosto, the
+north coast at Santana, Vereda do Areeiro, Fanal, Porto Santo, then Rocha do Navio. The
+comparisons are said as looks, not facts. Sound: something epic or dreamy that builds.
+
+```
+Isto não é a Irlanda. Nem o Havai, nem os Dolomitas, nem as Caraíbas. É tudo a Madeira 💚 Qual te enganou? 👇
+
+This isn't Ireland. Or Hawaii, the Dolomites or the Caribbean. It's all Madeira. Which one fooled you?
+
+#Madeira #MadeiraIsland #VisitMadeira #Portugal #TravelTok
+```
+
+### `levada-ou-vereda.mp4`: a two word explainer, 14.8 s
+
+A levada is a water channel with the path beside it (Levada do Alecrim); a vereda is a footpath
+over the mountains (Vereda do Areeiro). Ends on Rabaçal asking which one you are. Sound:
+something calm, acoustic.
+
+```
+Levada ou vereda? Muita gente confunde 👀 A levada é um canal de água com o caminho ao lado. A vereda é um trilho a pé pela serra. E tu, és mais de qual? 👇 O Bruma desenha as duas no teu mapa.
+
+Levada or vereda? A levada is a water channel with the path beside it; a vereda is a footpath over the mountains. Which one are you? Bruma draws both on your map.
+
+#Madeira #Levadas #MadeiraIsland #Hiking #VisitMadeira
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

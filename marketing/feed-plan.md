@@ -117,6 +117,9 @@ AI label there, so the voice videos say *Voz gerada por IA* in the caption.
 | Sat 19 Dec | `trends/porto-santo.mp4` | Three Little Birds, Bob Marley and The Wailers |
 | Sun 20 Dec | `trends/um-dia-no-funchal.mp4` | Sunday Best, Surfaces |
 
+Also on 3 Dec, posted by the lead from the phone (off the grid, which the app allows):
+`trends/nao-e-a-irlanda.mp4` and `trends/levada-ou-vereda.mp4`, made that day for it.
+
 Left out on purpose: `notas-honestas-2.mp4` (its scores wait for the lead's check, see
 `trends/README.md`) and the English duplicates. Several of the later ones reach Instagram before
 TikTok's queue gets to them, which is fine. Uploaded from the under 10 MB copies in

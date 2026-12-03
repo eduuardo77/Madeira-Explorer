@@ -24,6 +24,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const map = JSON.parse(readFileSync(path.join(here, '..', 'marketing', 'photos-map.json'), 'utf8'));
 const LABEL = new Map([...map.trends, ...map.trendVideos, ...map.photography].map((e) => [e.photo, e.label]));
 LABEL.set('IMG_2785', ['Piscinas do Porto Moniz', 'Porto Moniz pools']);
+// 3 Dec: stamp and reel photos used in a trend video for the first time (their place from the map).
+LABEL.set('IMG_4032', ['Ponta do Rosto, Caniçal', 'Ponta do Rosto, Caniçal']);
+LABEL.set('IMG_2660', ['Vereda do Areeiro', 'Pico do Areeiro trail']);
+LABEL.set('IMG_3146', ['Fanal', 'Fanal']);
+LABEL.set('IMG_0142', ['Vila Baleira, Porto Santo', 'Vila Baleira, Porto Santo']);
+LABEL.set('IMG_2174', ['Rocha do Navio, Santana', 'Rocha do Navio, Santana']);
+LABEL.set('IMG_2771', ['Levada do Alecrim', 'Levada do Alecrim']);
 const VIDEOS = new Set(map.trendVideos.map((e) => e.photo));
 const label = (photo) => {
   const l = LABEL.get(photo);
@@ -249,6 +256,32 @@ const REELS = {
       ['IMG_0135', 2.0, hook('A Madeira também é isto', 'Madeira is this too')],
       ['IMG_0121', 1.4, none], ['IMG_0134', 1.4, none], ['IMG_0118', 1.4, none], ['IMG_0137', 1.4, none],
       ['IMG_0145', 2.2, cta('Porto Santo', 'Porto Santo')],
+    ],
+  },
+
+  // 3 Dec, made to go up at once: photos never used in a trend video before.
+  // Part two of "Isto não é o Japão": places that look like somewhere else, each pinned to where it is.
+  'nao-e-a-irlanda': {
+    title: ['Isto não é a Irlanda', "This isn't Ireland"],
+    shots: [
+      ['IMG_4032', 2.2, hook('Isto não é a Irlanda', "This isn't Ireland")],
+      ['IMG_1219', 1.9, item('🌺', 'Nem o Havai', 'Nor Hawaii')],
+      ['IMG_2651', 1.9, item('🏔️', 'Nem os Dolomitas', 'Nor the Dolomites')],
+      ['IMG_3146', 1.9, item('🌳', 'Nem um conto de fadas', 'Nor a fairy tale')],
+      ['IMG_0142', 1.9, item('🏝️', 'Nem as Caraíbas', 'Nor the Caribbean')],
+      ['IMG_2174', 2.4, cta('É tudo a Madeira 💚', "It's all Madeira")],
+    ],
+  },
+
+  // A two word explainer that settles an argument, and ends on the walk itself.
+  'levada-ou-vereda': {
+    title: ['Levada ou vereda?', 'Levada or vereda?'],
+    shots: [
+      ['IMG_2627', 2.2, hook('Levada ou vereda? Muita gente confunde', 'Levada or vereda? People mix them up')],
+      ['IMG_2778', 2.6, item('1', 'Levada: um canal de água, com o caminho ao lado', 'Levada: a water channel, with the path beside it')],
+      ['IMG_2771', 1.6, pin],
+      ['IMG_2660', 2.6, item('2', 'Vereda: um trilho a pé pela serra', 'Vereda: a footpath over the mountains')],
+      ['IMG_2764', 2.2, cta('E tu, és mais de qual? 👇', 'Which one are you?')],
     ],
   },
 };

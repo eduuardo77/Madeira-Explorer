@@ -5,7 +5,8 @@ lines, add or remove rows: the task takes whatever is next and not yet *ready* o
 
 One a day at 19:00 Lisbon time since 3 Dec 2026 (the lead asked for volume while the account is new; it was Monday, Wednesday and Friday). Instagram gets the same video as a
 Reel a day or two later, *Mostrar na grelha do perfil* off (`README.md`), unless the feed plan
-already has it.
+already has it. **Since 3 Dec the Instagram side is scheduled by Claude in Business Suite, one
+Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead of this queue.
 
 | Video | Status |
 | --- | --- |
@@ -18,6 +19,8 @@ already has it.
 | `trends/banana.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
 | `trends/qual-escolhes.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
 | `trends/vo-app-pt.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
+| `trends/nao-e-a-irlanda.mp4` | ready 3 Dec, NEW, the lead posts it at once on TikTok and as an Instagram Reel (off the grid) |
+| `trends/levada-ou-vereda.mp4` | ready 3 Dec, NEW, the lead posts it at once on TikTok and as an Instagram Reel (off the grid) |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | queued |

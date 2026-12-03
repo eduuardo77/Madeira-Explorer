@@ -87,26 +87,42 @@ between them, so the checkerboard holds: the souvenir video once it is in Play, 
 price post** (`marketing/instagram/post-launch-price.png`, caption in that folder's README) on
 Monday 22 February. The price in Play and the website line change on 1 March.
 
-### The TikTok videos as Reels, off the grid (scheduled 3 Dec)
+### The trend videos as Reels, off the grid: one a day at 21:00 (3 Dec)
 
-Seven trend videos already on TikTok, scheduled in Business Suite at 19:00 on the days with no
-grid post (Tuesday, Thursday, Sunday). Business Suite puts them in the grid, so **the lead removes
-each from the grid once it is live** (in the app: the Reel, the three dots, *Remove from profile
-grid*); it stays in the Reels tab and keeps its reach. Each carries a sound from Business Suite's
-library. There is no AI label there, so the voice video says *Voz gerada por IA* in its caption.
+One trend Reel **every day at 21:00**, from Thu 3 Dec, so the account is current every day rather
+than waiting for the grid slots (the lead asked on 3 Dec). 21:00 keeps them two hours clear of the
+19:00 grid posts. Business Suite puts them in the grid, so **the lead removes each from the grid
+once it is live** (in the app: the Reel, the three dots, *Remove from profile grid*); it stays in
+the Reels tab and keeps its reach. Each carries a sound from Business Suite's library. There is no
+AI label there, so the voice videos say *Voz gerada por IA* in the caption.
 
-| Date | Video | Sound |
+| Date, 21:00 | Video | Sound |
 | --- | --- | --- |
-| Sun 6 Dec | `trends/a-aterragem.mp4` | Time, Hans Zimmer |
-| Tue 8 Dec | `trends/red-flags.mp4` | Espresso, Sabrina Carpenter |
-| Thu 10 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
-| Sun 13 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
-| Tue 15 Dec | `trends/qual-escolhes.mp4` | golden hour, JVKE |
-| Thu 17 Dec | `trends/vo-app-pt.mp4` | its own voice, no music |
-| Sun 20 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
+| Thu 3 Dec | `trends/a-aterragem.mp4` | Time, Hans Zimmer |
+| Fri 4 Dec | `trends/red-flags.mp4` | Espresso, Sabrina Carpenter |
+| Sat 5 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
+| Sun 6 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
+| Mon 7 Dec | `trends/qual-escolhes.mp4` | golden hour, JVKE |
+| Tue 8 Dec | `trends/vo-app-pt.mp4` | its own voice, no music |
+| Wed 9 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
+| Thu 10 Dec | `trends/nao-e-o-japao.mp4` | Merry Christmas Mr. Lawrence, Ryuichi Sakamoto |
+| Fri 11 Dec | `trends/vo-5-erros.mp4` | its own voice, no music |
+| Sat 12 Dec | `trends/nao-devia-partilhar.mp4` | BIRDS OF A FEATHER, Billie Eilish |
+| Sun 13 Dec | `trends/joias-escondidas.mp4` | Sunflower, Post Malone and Swae Lee |
+| Mon 14 Dec | `trends/madeira-em-15-segundos.mp4` | Houdini, Dua Lipa |
+| Tue 15 Dec | `trends/red-flags-2.mp4` | Espresso, as part 1 |
+| Wed 16 Dec | `trends/porto-santo-vs-algarve.mp4` | the banana's Banana remix (same loop format) |
+| Thu 17 Dec | `trends/isto-e-bruma.mp4` | Oh No, Kreepa |
+| Fri 18 Dec | `trends/5-coisas-para-fazer.mp4` | Here Comes The Sun, The Beatles |
+| Sat 19 Dec | `trends/porto-santo.mp4` | Three Little Birds, Bob Marley and The Wailers |
+| Sun 20 Dec | `trends/um-dia-no-funchal.mp4` | Sunday Best, Surfaces |
 
-Uploaded from the under 10 MB copies in `tools/out/tiktok-upload/` (not in git). Next batch from
-Tue 22 Dec, from `trends/queue.md`.
+Left out on purpose: `notas-honestas-2.mp4` (its scores wait for the lead's check, see
+`trends/README.md`) and the English duplicates. Several of the later ones reach Instagram before
+TikTok's queue gets to them, which is fine. Uploaded from the under 10 MB copies in
+`tools/out/tiktok-upload/` (not in git; made with ffmpeg, libx264 crf 22, maxrate 4M, the voice
+video at crf 25, maxrate 1.8M). Next batch from Mon 21 Dec: `notas-honestas-2` once the lead has
+checked it, `vo-dia-1`, new trend videos.
 
 ### How Business Suite was driven (3 Dec)
 

@@ -146,15 +146,18 @@ with video), which is a free next video.
 
 - **The scores in *notas-honestas* are a draft.** Change any you do not believe; Marina do
   Funchal at 6/10 is there on purpose as the one people will argue with.
-- *madeira-ou-acores* will bring Azoreans into the comments. That is the point; reply with
-  humour, never a put down. Nothing in it is said about the Azores, only about Madeira.
+- *madeira-ou-acores* invites Azoreans into the comments, friendly: no winner is declared
+  (the lead found the first cut, "Madeira wins", too offensive). Reply warmly.
 
 ### `madeira-ou-acores.mp4`: Madeira or the Azores, 15.4 s
 
-```
-Madeira ou Açores? Eu já escolhi 🌋 Açorianos, a palavra é vossa 👇
+Toned down on 3 Dec at the lead's word: the first cut declared Madeira the winner, which read
+as offensive. Now it names no winner and invites the Azoreans to show their own places.
 
-Madeira or the Azores? I've picked. Azoreans, over to you.
+```
+Madeira ou Açores? Não é preciso escolher 💚💙 Açorianos, mostrem-nos o vosso sítio preferido 👇
+
+Madeira or the Azores? No need to choose. Azoreans, show us your favourite spot.
 
 #Madeira #Acores #Azores #MadeiraIsland #Portugal
 ```

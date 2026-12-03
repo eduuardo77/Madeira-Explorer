@@ -133,17 +133,18 @@ const REELS = {
     ],
   },
 
-  // 3 Dec: a second batch, made to start arguments in the comments. Opinions said as opinions;
-  // nothing claimed about the Azores, only what Madeira's photos show.
+  // 3 Dec: a second batch, made to start arguments in the comments. Opinions said as opinions.
+  // Madeira ou Açores was toned down at the lead's word ("too offensive"): now a friendly
+  // invitation to the Azoreans, no winner declared.
   'madeira-ou-acores': {
     title: ['Madeira ou Açores?', 'Madeira or the Azores?'],
     shots: [
-      ['IMG_1074', 2.0, hook('Madeira ou Açores? Eu já escolhi', 'Madeira or the Azores? I picked')],
+      ['IMG_1074', 2.0, hook('Madeira ou Açores? Não é preciso escolher', 'Madeira or the Azores? No need to choose')],
       ['IMG_4037', 1.9, item(1, 'Caminhar acima das nuvens', 'Walking above the clouds')],
       ['IMG_2778', 1.9, item(2, 'Levadas pela floresta', 'Levadas through the forest')],
       ['IMG_0118', 1.9, item(3, 'Uma ilha de areia dourada ao lado', 'A golden sand island next door')],
       ['IMG_7768', 1.9, item(4, 'A banana', 'The bananas')],
-      ['IMG_3167', 2.2, cta('A Madeira ganha. Mudem-me a opinião', 'Madeira wins. Change my mind')],
+      ['IMG_3167', 2.2, cta('Açorianos, qual é o vosso sítio preferido? 👇', 'Azoreans, what is your favourite spot?')],
     ],
   },
 

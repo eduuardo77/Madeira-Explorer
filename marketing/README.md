@@ -90,7 +90,7 @@ the account is new, controversy included, and a video that sells the app with an
   Claude in Meta Business Suite: the image posts and reels 1 to 4, each Reel with a sound from
   Business Suite's own music library (it has one; the earlier worry was unfounded). The order was
   reshuffled so no place repeats within a fortnight; the calendar and the reasons are in
-  `feed-plan.md`. Business Suite cannot keep a Reel off the grid, so the **trend videos** for
+  `feed-plan.md`. Business Suite cannot keep a Reel off the grid, so the **trend videos** (seven, scheduled the same day) for
   Instagram wait on how the lead wants them handled (below).
 
 ## The plan and the press release
@@ -167,7 +167,8 @@ never by editing the output.
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
 | Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: can be scheduled in TikTok Studio. Instagram Reels a day or two later, scheduled in the Instagram app with its audio. Reply to every comment in the first hour | lead |
 | Schedule the January grid posts (from Fri 1 Jan, `feed-plan.md`) in Business Suite | Claude, late December |
-| Trend videos as Instagram Reels, off the grid: from the app with the grid toggle off, or scheduled from the PC and then *Remove from profile grid* | lead decides |
+| Remove each TikTok Reel from the Instagram grid once it is live (seven, Sun 6 to Sun 20 Dec, list in `feed-plan.md`) | lead |
+| Schedule the next TikTok Reels, from Tue 22 Dec | Claude |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |

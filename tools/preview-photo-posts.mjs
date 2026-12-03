@@ -27,13 +27,14 @@ const post = ({ photo, label: [pt, en], zoom = 1 }) =>
     <div class="where">${PIN}<div><div class="pt">${pt}</div>${en !== pt ? `<div class="en">${en}</div>` : ''}</div></div>
     <div class="mark"><img src="${ICON}">Bruma</div></div>`;
 
-// The feed after the plan, newest first, as Instagram shows it (marketing/feed-plan.md).
-// Posts alternate between a flat colour (app posts, reels 1 to 3) and a photo (photography,
-// stamps, reel 4). With three columns that alternation makes a checkerboard, whatever the date.
+// The feed as scheduled in Business Suite on 3 Dec, to Wed 30 Dec, newest first
+// (marketing/feed-plan.md). Posts alternate between a flat colour (app posts, reels 1 to 3) and
+// a photo (photography, stamps, reel 4). With three columns that makes a checkerboard.
 const FEED = [
-  'stamp:5', 'ig:9', 'photo:6', 'ig:8', 'stamp:4', 'ig:7', 'photo:8', 'ig:6', 'stamp:3', 'reel:3', 'photo:4', 'ig:5', 'stamp:2', 'reel:2', 'photo:3', 'ig:4', 'stamp:1', 'reel:1', 'photo:2', 'ig:3', 'reel:4', 'ig:2', 'photo:1', 'ig:1',
+  'ig:7', 'photo:8', 'ig:6', 'stamp:7', 'reel:3', 'photo:4', 'ig:3', 'stamp:4', 'reel:2', 'photo:3', 'ig:5', 'stamp:5', 'reel:1', 'photo:2', 'ig:4', 'reel:4', 'ig:2', 'photo:1', 'ig:1',
 ];
-const REEL_COVER = { 1: 'seen-hook', 2: 'collect-hook', 3: 'quiet-hook', 4: 'photo-hook' };
+// Reel 4's cover is its Fanal frame (8.4 s), chosen so Areeiro does not sit beside photo 1.
+const REEL_COVER = { 1: 'seen-hook', 2: 'collect-hook', 3: 'quiet-hook', 4: 'reel4-fanal' };
 const tile = (entry) => {
   const [kind, n] = entry.split(':');
   if (kind === 'photo') return `<div class="cell">${post(photography[n - 1])}</div>`;

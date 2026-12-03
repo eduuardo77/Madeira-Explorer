@@ -9,7 +9,7 @@ Prepared 2 December 2026. Four kinds of post take turns so the grid never reads 
 | Stamp of the week | `marketing/stamp-of-the-week/week-01..12.jpg` | one place, its photo and its stamp |
 | Reels | `marketing/reels/*.mp4` | reach: also posted to TikTok |
 
-`marketing/photography/feed-preview.jpg` shows the grid as it will look on 8 January, newest
+`marketing/photography/feed-preview.jpg` shows the grid as scheduled, to 30 December, newest
 first. Render it again with `bash tools/render-photo-posts.sh` after any change to the plan
 (the `FEED` list in `tools/preview-photo-posts.mjs`).
 
@@ -86,6 +86,27 @@ After that the flat colour posts run out; reel 5 is the first colour item to sit
 between them, so the checkerboard holds: the souvenir video once it is in Play, and **the launch
 price post** (`marketing/instagram/post-launch-price.png`, caption in that folder's README) on
 Monday 22 February. The price in Play and the website line change on 1 March.
+
+### The TikTok videos as Reels, off the grid (scheduled 3 Dec)
+
+Seven trend videos already on TikTok, scheduled in Business Suite at 19:00 on the days with no
+grid post (Tuesday, Thursday, Sunday). Business Suite puts them in the grid, so **the lead removes
+each from the grid once it is live** (in the app: the Reel, the three dots, *Remove from profile
+grid*); it stays in the Reels tab and keeps its reach. Each carries a sound from Business Suite's
+library. There is no AI label there, so the voice video says *Voz gerada por IA* in its caption.
+
+| Date | Video | Sound |
+| --- | --- | --- |
+| Sun 6 Dec | `trends/a-aterragem.mp4` | Time, Hans Zimmer |
+| Tue 8 Dec | `trends/red-flags.mp4` | Espresso, Sabrina Carpenter |
+| Thu 10 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
+| Sun 13 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
+| Tue 15 Dec | `trends/qual-escolhes.mp4` | golden hour, JVKE |
+| Thu 17 Dec | `trends/vo-app-pt.mp4` | its own voice, no music |
+| Sun 20 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
+
+Uploaded from the under 10 MB copies in `tools/out/tiktok-upload/` (not in git). Next batch from
+Tue 22 Dec, from `trends/queue.md`.
 
 ### How Business Suite was driven (3 Dec)
 

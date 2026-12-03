@@ -90,8 +90,8 @@ the account is new, controversy included, and a video that sells the app with an
   Claude in Meta Business Suite: the image posts and reels 1 to 4, each Reel with a sound from
   Business Suite's own music library (it has one; the earlier worry was unfounded). The order was
   reshuffled so no place repeats within a fortnight; the calendar and the reasons are in
-  `feed-plan.md`. Business Suite cannot keep a Reel off the grid, so the **trend videos** (seven, scheduled the same day) for
-  Instagram wait on how the lead wants them handled (below).
+  `feed-plan.md`. Business Suite cannot keep a Reel off the grid, so the seven **trend videos**
+  scheduled the same day go out between them and the lead removes each from the grid once live.
 
 ## The plan and the press release
 

@@ -27,9 +27,10 @@ the weekly task (`trends/weekly.md`).
 
 ## The weekly rhythm
 
-**How they go up (3 Dec):** the image posts below are scheduled from the PC in Meta Business
-Suite, by Claude once the lead is signed in there. Reels, these and the trend videos, are
-scheduled in the Instagram app, which has the trending audio.
+**How they go up (3 Dec):** everything in the calendar below, Reels included, is scheduled from
+the PC in Meta Business Suite, which has its own music library for Reels. The trend videos are
+the exception: they must stay off the grid, and only the Instagram app can do that (the grid
+toggle when sharing, or *Remove from profile grid* on a live Reel).
 
 All at about 19:00 Madeira time. Four slots a week while there are app posts and reels left:
 
@@ -45,37 +46,53 @@ fill a slot is not.
 
 Started on Wednesday 2 December, two days early; the dates below follow from that.
 
-| # | Date | Post | Kind |
-| --- | --- | --- | --- |
-| 1 to 3 | Wed 2 Dec | Day 1: app post 1, photo 1 (Vereda do Areeiro), app post 2. **Posted.** | colour, photo, colour |
-| 4 | Fri 4 Dec | Reel 4, "Quantos destes já conheces?" | photo |
-| 5 | Sat 5 Dec | App post 3 | colour |
-| 6 | Mon 7 Dec | Photo 2, north coast, Santana | photo |
-| 7 | Wed 9 Dec | Reel 1, "Quanto da Madeira já viste mesmo?" | colour |
-| 8 | Fri 11 Dec | Stamp 1, Pico do Areeiro | photo |
-| 9 | Sat 12 Dec | App post 4 | colour |
-| 10 | Mon 14 Dec | Photo 3, Rabaçal | photo |
-| 11 | Wed 16 Dec | Reel 2, "Coleciona a Madeira" | colour |
-| 12 | Fri 18 Dec | Stamp 2, Santana | photo |
-| 13 | Sat 19 Dec | App post 5 | colour |
-| 14 | Mon 21 Dec | Photo 4, Ponta do Rosto | photo |
-| 15 | Wed 23 Dec | Reel 3, "Numa levada, sem rede?" | colour |
-| 16 | Fri 25 Dec | Stamp 3, Levada do Alecrim | photo |
-| 17 | Sat 26 Dec | App post 6 | colour |
-| 18 | Mon 28 Dec | Photo 8, Funchal Christmas lights (kept for the New Year week) | photo |
-| 19 | Wed 30 Dec | App post 7 | colour |
-| 20 | Fri 1 Jan | Stamp 4, Piscinas Naturais do Porto Moniz | photo |
-| 21 | Sat 2 Jan | App post 8 | colour |
-| 22 | Mon 4 Jan | Photo 6, Funchal | photo |
-| 23 | Wed 6 Jan | App post 9 | colour |
-| 24 | Fri 8 Jan | Stamp 5, Praia do Garajau | photo |
-| 25 | Wed 13 Jan | Reel 5, "O Bruma, como ele é" (the app's own screens) | colour |
+**Rescheduled and scheduled on 3 December.** Everything to 30 December is now scheduled in Meta
+Business Suite at 19:00 (Lisbon time, the browser's zone). The order changed from the first draft
+so no place comes back too soon: photo 1 is already Vereda do Areeiro, so post 3 (the Areeiro
+stamp) moved to 19 Dec and stamp 1 (Areeiro) to January; stamp 2 (Santana) also moved, since
+photo 2 is Santana; the Friday stamps in December are Garajau, Porto Moniz and Vila Baleira.
+Reel 4's cover is its Fanal frame, not the Areeiro one, for the same reason. The Reels carry a
+sound from Business Suite's own library: reel 4 *Experience* and reel 1 *Nuvole Bianche*
+(Ludovico Einaudi), reel 2 *Una Mattina* (Einaudi), reel 3 *River Flows in You* (Yiruma).
 
-After that the flat colour posts run out; reel 5 is the first colour item to sit between the photos. The stamps carry on every Friday (stamps 6 to 12,
+| # | Date | Post | Kind | State |
+| --- | --- | --- | --- | --- |
+| 1 to 3 | Wed 2 Dec | App post 1, photo 1 (Vereda do Areeiro), app post 2 | colour, photo, colour | posted |
+| 4 | Fri 4 Dec | Reel 4, "Quantos destes já conheces?" (cover: Fanal) | photo | scheduled |
+| 5 | Sat 5 Dec | App post 4, Levada do Caldeirão Verde | colour | scheduled |
+| 6 | Mon 7 Dec | Photo 2, north coast, Santana | photo | scheduled |
+| 7 | Wed 9 Dec | Reel 1, "Quanto da Madeira já viste mesmo?" | colour | scheduled |
+| 8 | Fri 11 Dec | Stamp 5, Praia do Garajau | photo | scheduled |
+| 9 | Sat 12 Dec | App post 5, the day viewer | colour | scheduled |
+| 10 | Mon 14 Dec | Photo 3, Rabaçal | photo | scheduled |
+| 11 | Wed 16 Dec | Reel 2, "Coleciona a Madeira" | colour | scheduled |
+| 12 | Fri 18 Dec | Stamp 4, Piscinas Naturais do Porto Moniz | photo | scheduled |
+| 13 | Sat 19 Dec | App post 3, Pico do Areeiro stamp | colour | scheduled |
+| 14 | Mon 21 Dec | Photo 4, Ponta do Rosto | photo | scheduled |
+| 15 | Wed 23 Dec | Reel 3, "Numa levada, sem rede?" | colour | scheduled |
+| 16 | Fri 25 Dec | Stamp 7, Vila Baleira (caption opens with Feliz Natal) | photo | scheduled |
+| 17 | Sat 26 Dec | App post 6, privacy | colour | scheduled |
+| 18 | Mon 28 Dec | Photo 8, Funchal Christmas lights (caption: boas festas e bom ano) | photo | scheduled |
+| 19 | Wed 30 Dec | App post 7, the kinds of place | colour | scheduled |
+| 20 | Fri 1 Jan | Stamp 6, Fanal | photo | to schedule |
+| 21 | Sat 2 Jan | App post 8 | colour | to schedule |
+| 22 | Mon 4 Jan | Photo 6, Funchal | photo | to schedule |
+| 23 | Wed 6 Jan | App post 9 | colour | to schedule |
+| 24 | Fri 8 Jan | Stamp 2, Santana | photo | to schedule |
+| 25 | Wed 13 Jan | Reel 5, "O Bruma, como ele é" (the app's own screens) | colour | to schedule |
+
+After that the flat colour posts run out; reel 5 is the first colour item to sit between the photos. The stamps carry on every Friday (stamps 1 Areeiro, 3 Alecrim and 8 to 12,
 15 Jan to 26 Feb), and photos 5 (Levada do Alecrim) and 7 (Prainha) wait for colour posts to sit
 between them, so the checkerboard holds: the souvenir video once it is in Play, and **the launch
 price post** (`marketing/instagram/post-launch-price.png`, caption in that folder's README) on
 Monday 22 February. The price in Play and the website line change on 1 March.
+
+### How Business Suite was driven (3 Dec)
+
+Create post (or Create reel), upload, caption, *Set date and time*, Schedule. Reels get their sound
+in the reel composer's Edit step (Audio, search the library) and their cover in Thumbnail. Business
+Suite has **no option to keep a Reel off the grid**: anything scheduled there lands in it. A scheduled
+post can be edited or deleted under Content, Scheduled.
 
 ## Photography captions
 

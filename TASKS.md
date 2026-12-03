@@ -502,6 +502,19 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [ ] **T-333** **Turn on R8 for release builds. ⚠ Play's deadline: February 2027 (seen 3 Dec).**
+      Play Console on vc15: *"A otimização de código DEX está abaixo do nosso limite"*, obfuscation
+      1%; any category under 25% may cost visibility and publishing features after the deadline.
+      Cause: `enableMinifyInReleaseBuilds` defaults to false (`app/android/app/build.gradle:69`,
+      Expo's default), so 42.4 MB of DEX ships unshrunk. Fix: set `android.enableMinifyInReleaseBuilds`
+      (and resource shrinking) through the Expo config so prebuild keeps it, **with obfuscation on**
+      (`-dontobfuscate` would leave the failing category at 1%). The AAB carries the mapping file,
+      so Play's crash reports stay readable. ⚠ The risk: R8 drops code reached only by name at
+      runtime and the crash appears only in release. Most exposed: the recorder, the Android alarms
+      (T-295), the motion wake (D-106), the location service, the film module (T-329). Order:
+      build and `smoke-release.mjs` on the P30, then **two or three real trips as a field build**
+      against SensorLogger, then Play. Start in December. Play also suggests AGP 9 (we are on
+      8.12): not needed for the deadline, leave it.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

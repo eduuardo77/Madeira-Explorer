@@ -10,13 +10,13 @@ already has it.
 | Video | Status |
 | --- | --- |
 | `trends/madeira-em-15-segundos.mp4` | posted 2 Dec 2026 |
-| `trends/madeira-ou-acores.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
-| `reels/reel-4-how-many-have-you-been-to.mp4` | scheduled on TikTok 3 Dec for Fri 4 Dec 19:00 |
-| `trends/red-flags.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
-| `trends/a-aterragem.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
+| `trends/madeira-ou-acores.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
+| `reels/reel-4-how-many-have-you-been-to.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound |
+| `trends/red-flags.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
+| `trends/a-aterragem.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
 | `trends/vo-dia-1.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
-| `trends/banana.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
-| `trends/qual-escolhes.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
+| `trends/banana.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
+| `trends/qual-escolhes.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
 | `trends/vo-app-pt.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |

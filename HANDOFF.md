@@ -12,6 +12,10 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   Instagram @bruma.madeira is live with posts and Highlights; the record, rules (no counts,
   D-114) and open items are in `marketing/README.md`, the calendar in `marketing/feed-plan.md`.
   Reel 5 records the app on the emulator (`tools/record-demo-reel.sh`), never the P30.
+  TikTok @bruma.madeira has its first video, photo and bio. Eight trend videos from the lead's
+  own photos are in `marketing/trends/`; a scheduled task on the lead's PC (Sundays 18:00,
+  `marketing/trends/weekly.md`) readies three a week from `trends/queue.md` and never posts.
+  New photos and clips go in `marketing/photos/` (kept out of git: they carry GPS).
 - **1 Dec, a day of polish, all field builds on the P30, none in Play:** video colours fixed (T-329,
   range probe); the buy button's hanging dot (T-307); a first-run tutorial (T-320, D-113), seen on
   a fresh emulator install and on the P30; the battery card's broken badge; the walk's items 1 to 8

@@ -141,6 +141,12 @@ the slides in their numbered order.
 | `carousel-5-coisas-para-fazer/` | 7 | the five things caption above |
 | `carousel-um-dia-no-funchal/` | 9 | the day in Funchal caption above |
 
+## The weekly task
+
+Every Sunday at 18:00 a scheduled task readies the next three from `queue.md` (Monday,
+Wednesday, Friday) with a caption sheet in `weeks/`, and makes new ones from unused photos when
+the queue runs dry. It never posts. How it works: `weekly.md`.
+
 ## More of these
 
 The engine takes any photo or video in `marketing/photos-map.json` (`trends`, `trendVideos`).

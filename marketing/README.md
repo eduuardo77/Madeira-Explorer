@@ -123,7 +123,10 @@ never by editing the output.
 | Measure installs, not followers: Play Console weekly, partner tags by referrer | lead |
 | Press release: fill the placeholders, send before 12 Dec | lead, then send |
 | Buy brumamadeira.com, a business email on it | lead |
-| Claim the TikTok, Facebook and YouTube names | lead |
+| ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
+| TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
+| Every week: schedule the three videos in that Sunday's `trends/weeks/` sheet, in TikTok Studio at 19:00; Instagram Reels a day or two later | lead |
+| New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |
 | The souvenir video in a Play release; then a reel from a demo trip, and reel 5 recorded again without its painted out *Fazer o vídeo* | build, then lead |

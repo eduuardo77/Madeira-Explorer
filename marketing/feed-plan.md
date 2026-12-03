@@ -22,7 +22,8 @@ many posts follow, so the order of the posts matters and the dates do not.
 
 The trend videos in `marketing/trends/` go to TikTok first and to Instagram as Reels with
 *Mostrar na grelha do perfil* off, so they stay out of this grid. Their carousels count as
-photo posts.
+photo posts. Their TikTok order is `trends/queue.md`, three a week, readied every Sunday by
+the weekly task (`trends/weekly.md`).
 
 ## The weekly rhythm
 

@@ -514,7 +514,34 @@ permission, L3 privacy contact.
       (T-295), the motion wake (D-106), the location service, the film module (T-329). Order:
       build and `smoke-release.mjs` on the P30, then **two or three real trips as a field build**
       against SensorLogger, then Play. Start in December. Play also suggests AGP 9 (we are on
-      8.12): not needed for the deadline, leave it.
+      8.12): not needed for the deadline, leave it. **Not in vc16** (lead, 3 Dec): its own version.
+      ⚠ **Found 4 Dec, needs a keep rule:** expo-task-manager saves the consumer's class name and
+      restores it with `Class.forName` (`TaskService.java:561`). expo-location keeps its own
+      consumers; our `MotionWakeTaskConsumer` has no rule, so R8 would rename it and the saved
+      motion wake would not come back. Receivers in the manifest, Expo `Module` classes and `Record`s
+      are already kept by AAPT and expo-modules-core's rules.
+      **Plan (4 Dec):**
+      1. *Baseline* (desk, before any change): from the current release build, DEX size, APK size
+         for arm64, and the AAB size, so the gain is measured, not guessed.
+      2. *Config* (desk): in `app.json`'s `expo-build-properties`: `enableMinifyInReleaseBuilds`,
+         `enableShrinkResourcesInReleaseBuilds`, and `extraProguardRules` keeping
+         `expo.modules.activitytransitions.MotionWakeTaskConsumer` by name. `android/` is
+         generated, so nothing is edited there; prebuild, then check `build.gradle` carries it.
+         Build; read R8's `missing_rules.txt` and warnings; confirm `mapping.txt` and that the AAB
+         holds `BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`. Tests stay green
+         (they do not see R8; that is why steps 3 and 4 exist).
+      3. *Play's score first* (lead uploads): the AAB to **internal testing** only, to read the
+         new DEX percentages before spending trips on a build Play still flags.
+      4. *P30, desk* (backup first): install **over** the live version, not fresh, to test the
+         saved motion wake across the update. `smoke-release.mjs`, then by hand: the wake armed
+         (logcat, no *"Task consumer … failed"*), a follow-up alarm firing, the location service,
+         the film export, the paid unlock and restore (expo-iap), notifications, *Licenças*, the map.
+         A fresh install on the emulator for the first run.
+      5. *Field* (lead): two or three real trips against SensorLogger. Pass: within-10 m in the
+         range of recent trips (86 to 97%), every stop sleeps, quiet nights, no crash.
+      6. *Release*: version bump, AAB, smoke, the lead's upload; watch Play's crash reports for a week.
+      Undo: drop the two flags and rebuild. Target: steps 1 to 4 by mid December, trips over the
+      holidays, release early January, a month before the deadline.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

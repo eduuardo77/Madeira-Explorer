@@ -605,6 +605,12 @@ permission, L3 privacy contact.
       `p30-2026-12-04-before-r8-namefix`): the file became *…a 4 de dezembro de 2026.mp4*, still one.
       **Step 5 started 4 Dec:** that build is on the P30 for the trips; what to do is the field
       log's *Next test*.
+      **Overall check, 4 Dec 16:10:** 1,374 tests pass, typecheck clean; both backups pass
+      `integrity_check` (31 trips, 61,326 fixes, 32 stamps). Every class named by string in the
+      merged manifest (startup initialisers, Firebase registrars, the app loader) and in the P30's
+      `shared_prefs` (the three task consumers) maps to itself. ⚠ The P30's last real trip was
+      24 Nov: the next one is version 16's first outing too, so a failure there needs a field
+      build without the flags before it is put on R8.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

@@ -818,4 +818,7 @@ break is code Android reaches by name, and the desk could not reach all of it.
 Passes if: the route within 10 m in the range of recent trips (86 to 97%), every stop sleeps, a
 follow-up alarm seen firing, a quiet night, and no crash. Then the release (T-333 step 6).
 
+⚠ The P30 has not been on a trip since 24 Nov, so this is also the first outing for version 16's
+own changes. If something fails, a field build without R8 goes on next, to tell the two apart.
+
 *Superseded, the October plan (a day out after a quiet day; airplane mode): done 18 Oct.*

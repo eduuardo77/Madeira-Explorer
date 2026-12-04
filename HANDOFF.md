@@ -8,6 +8,14 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **4 Dec: R8 under test for Play's February deadline** (T-333, *Requer atenção* in the Console:
+  obfuscation 1%). The P30 runs an **R8 field build** of version 16 plus the video name fix, for
+  the lead's trips from 5 Dec (field log, *Next test*). R8 is switched on by `-P` flags on the
+  command line, **not in `app.json`**, so a rebuild of 16 stays as it was; its two keep rules sit
+  in the generated `app/android/app/proguard-rules.pro`, and **a prebuild drops them**: move both
+  into `expo-build-properties` before any R8 build after a prebuild. ⚠ The P30's last real trip
+  was 24 Nov, so the next one is also version 16's first outing: if it fails, install a field
+  build without the flags before blaming R8.
 - **4 Dec: version 16 built** (T-334) from e5edce8, `bruma-0.1.0-vc16.aab`, SHA-256
   `f0de8f0e…2bb3a6`, upload key, permissions unchanged from 15. Carries the video (T-329), the
   tutorial, the rating ask, the five beaches. Notes `store/release-notes/vc16.txt`. Smoke test

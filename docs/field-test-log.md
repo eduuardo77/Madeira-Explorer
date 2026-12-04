@@ -802,22 +802,20 @@ report are the first look), and the iPhone, where the app has never run.
 
 ## Next test
 
-**A day out with stops, after at least one quiet day at home.** The build of 18 Oct on the P30.
+**T-333, the R8 build: two or three ordinary trips (from 4 Dec).** The P30 runs a field build of
+version 16 with R8 on (code shrunk and renamed for Play's February deadline). The app is meant to
+behave exactly as before, so these are ordinary days out, not a special route. What R8 could
+break is code Android reaches by name, and the desk could not reach all of it.
 
-1. **The day before:** leave the phone on the desk, off the cable, so Huawei's 24 hours start
-   clean. If a warning shows that day, screenshot it: that would be the home profile's doing.
-2. **The day out:** Equilibrado, the app swiped away and never opened, SensorLogger from the
-   door. Several stops of 10 minutes or more (a café, a viewpoint) and some short drives between
-   them: that is what the 17 Oct fixes are about (no flip back to still after a wake; walking
-   raised to driving; stops ending after 5 still minutes). One walk of 15 minutes or more on its
-   own, if it fits.
-3. **Note:** the time you leave, each stop roughly, any Huawei warning (screenshot before
-   clearing it), and the battery % when you leave and come back.
-4. **Back home:** plugged in, then open the app: the day view, the film of the day, a medal.
+1. **Each trip as usual:** automatic recording, the app not opened on the way, SensorLogger from
+   the door. At least **one stop of 10 minutes or more** per trip: the follow-up alarm (T-295)
+   only fires at a real stop, and it has not been seen under R8.
+2. **One night at home** off the cable between trips, for the quiet night.
+3. **Once, back home:** open the trip, make the video and save it (the file name should now carry
+   today's date), and look at the passport. If a stamp is due, its notification counts too.
+4. **Note:** leaving time, each stop roughly, any crash or Huawei warning (screenshot first).
 
-What it answers: the route within 10 m back near 90% or above, the first minutes after each stop
-recorded, a third battery figure, and whether a day out alone draws Huawei's warning.
+Passes if: the route within 10 m in the range of recent trips (86 to 97%), every stop sleeps, a
+follow-up alarm seen firing, a quiet night, and no crash. Then the release (T-333 step 6).
 
-✅ *Done 18 Oct, with Wi-Fi off as well.* **After that, one day in airplane mode, with Wi-Fi switched back on** (location stays on, so
-does the GPS): the P30 without a SIM spends about half its battery looking for a network; with
-the cell radio off, what is left is mostly Bruma and the screen. Same route style, so it compares.
+*Superseded, the October plan (a day out after a quiet day; airplane mode): done 18 Oct.*

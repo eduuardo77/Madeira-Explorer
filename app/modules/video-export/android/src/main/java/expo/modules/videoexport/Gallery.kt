@@ -27,12 +27,23 @@ object Gallery {
     if (Build.VERSION.SDK_INT < 29) return null
     val resolver = context.contentResolver
     if (replace != null) {
-      try {
+      val written = try {
         resolver.openOutputStream(replace, "wt")?.use { out -> file.inputStream().use { it.copyTo(out) } }
           ?: throw IllegalStateException("no stream")
-        return Pair(replace, true)
+        true
       } catch (e: Exception) {
-        // Gone, or no longer ours: make a new one.
+        false // Gone, or no longer ours: make a new one.
+      }
+      if (written) {
+        // The trip may have grown since, and the name carries its dates (T-333,
+        // found 4 Dec: a replaced video kept its old end date). The video is
+        // already saved, so a refused rename only leaves the old name; it must
+        // not fall through and make a second copy.
+        try {
+          resolver.update(replace, ContentValues().apply { put(MediaStore.Video.Media.DISPLAY_NAME, displayName) }, null, null)
+        } catch (e: Exception) {
+        }
+        return Pair(replace, true)
       }
     }
     val values = ContentValues().apply {

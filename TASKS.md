@@ -598,7 +598,13 @@ permission, L3 privacy contact.
       frames, 20.4 s, 1080×1920, as the one it replaced) and a frame shows the trip drawn. The
       replaced video is kept in the backup's `gallery-videos/`. ⚠ **Found along the way, not R8:** a
       replaced video keeps its old file name (`Gallery.kt:31` writes into the old entry), so it
-      reads *…a 25 de novembro* while the video says *…a 4 de dezembro*. Small; the lead's call.
+      reads *…a 25 de novembro* while the video says *…a 4 de dezembro*. **Fixed the same day**
+      (the lead: "fix the video file name too"): after writing over the old entry, `Gallery.save`
+      renames it to the new name; a refused rename keeps the old name and never makes a second
+      copy. Seen on the P30 (R8 field build with the fix, 15:48, backup
+      `p30-2026-12-04-before-r8-namefix`): the file became *…a 4 de dezembro de 2026.mp4*, still one.
+      **Step 5 started 4 Dec:** that build is on the P30 for the trips; what to do is the field
+      log's *Next test*.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

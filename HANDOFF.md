@@ -10,8 +10,9 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 - **4 Dec: version 16 built** (T-334) from e5edce8, `bruma-0.1.0-vc16.aab`, SHA-256
   `f0de8f0e…2bb3a6`, upload key, permissions unchanged from 15. Carries the video (T-329), the
-  tutorial, the rating ask, the five beaches. Notes `store/release-notes/vc16.txt`. Left: the
-  smoke test on the P30, then the lead uploads.
+  tutorial, the rating ask, the five beaches. Notes `store/release-notes/vc16.txt`. Smoke test
+  passes on the P30 (field build, same JavaScript, backup `p30-2026-12-04-before-vc16`). Left: the
+  lead uploads it.
 - **2 Dec: the marketing push began**, nine days after Play launch (0 installs in November).
   Instagram @bruma.madeira is live with posts and Highlights; the record, rules (no counts,
   D-114) and open items are in `marketing/README.md`, the calendar in `marketing/feed-plan.md`.

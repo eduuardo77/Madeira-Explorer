@@ -483,8 +483,10 @@ permission, L3 privacy contact.
       form needs nothing new. Since 15: T-322 beaches (84 places), T-326 rating ask, T-327 shares
       removed, T-329 the video you keep, T-320 tutorial, T-307 and T-332 polish, viewer opens
       faster. 1,374 tests, typecheck clean. Notes `store/release-notes/vc16.txt`, three
-      languages, each under 500 characters. **Open:** `smoke-release.mjs` on the P30 (it was not
-      attached), then the lead uploads. ⚠ T-328: the privacy policy still says the app makes a
+      languages, each under 500 characters. `smoke-release.mjs` **passes without `--internal`** on
+      the P30 (field build, JavaScript byte-identical to the AAB's, backup
+      `p30-2026-12-04-before-vc16`), recorder's foreground service running after. **Open:** the
+      lead uploads it. ⚠ T-328: the privacy policy still says the app makes a
       *picture* of your map; the video follows the same rule (where you slept is cut, refused
       when it cannot be found), so only the word is out of date. R8 (T-333) is not in it.
 - [x] **T-330** **The map's bottom edge, sketched (1 Dec, the lead: "tidy the map's bottom edge").**

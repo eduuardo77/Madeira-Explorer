@@ -566,6 +566,20 @@ permission, L3 privacy contact.
       6. *Release*: version bump, AAB, smoke, the lead's upload; watch Play's crash reports for a week.
       Undo: drop the two flags and rebuild. Target: steps 1 to 4 by mid December, trips over the
       holidays, release early January, a month before the deadline.
+      **Steps 1 and 2 done (4 Dec, from 0570787, the vc16 source).** Baseline vc16: AAB 71.2 MB,
+      DEX 40.5 MiB in 4 files (Play's 42.4 MB). With R8: **AAB 64.7 MB, DEX 11.3 MiB in 2 files
+      (−72%)**, 92% of classes renamed (15,352 of 16,729), so obfuscation should clear 25%.
+      `MotionWakeTaskConsumer` and `RNHeadlessAppLoader` map to themselves in `mapping.txt`; no
+      `missing_rules.txt`; the AAB carries `BUNDLE-METADATA/…/obfuscation/proguard.map`. The only
+      build warnings are the release manifest's old `tools:remove` notes. 1 min 44 s.
+      ⚠ **Not in `app.json` yet, on purpose:** vc16 awaits upload, and a rebuild of it from `main`
+      must not pick R8 up. This build passed `-Pandroid.enableMinifyInReleaseBuilds=true
+      -Pandroid.enableShrinkResourcesInReleaseBuilds=true` on the command line, and the two keep
+      rules sit in the generated `android/app/proguard-rules.pro` (inert while minify is off; a
+      prebuild would drop them). Once vc16 is live, both move into `expo-build-properties`
+      (`extraProguardRules`). Saved: `Madeira-fieldwork/apks/r8-test/` (AAB and mapping), versionCode
+      16, **not for Play**: step 3 needs versionCode 17, and if the trips pass that same 17 can be
+      promoted from internal testing to production.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

@@ -580,6 +580,19 @@ permission, L3 privacy contact.
       (`extraProguardRules`). Saved: `Madeira-fieldwork/apks/r8-test/` (AAB and mapping), versionCode
       16, **not for Play**: step 3 needs versionCode 17, and if the trips pass that same 17 can be
       promoted from internal testing to production.
+      **Step 4 done at the desk (4 Dec, 15:35, P30).** Field build with R8 (arm64 APK 39.1 MB
+      against 50.3), backup `p30-2026-12-04-before-r8` (database and `TaskManagerModule.xml`),
+      installed with `install -r` over the vc16 field build, data kept. The saved tasks name their
+      consumers by class (`"consumerClass":"expo.modules.activitytransitions.MotionWakeTaskConsumer"`
+      in `shared_prefs/TaskManagerModule.xml`): all three came back, geofencing jobs ran at
+      15:35:22, a `madeira-motion-wake` intent was handled at 15:35:30, the location service
+      foreground, no error-level line from the app's process. `smoke-release.mjs` passes (every
+      screen). The film's *Fazer o vídeo* opens and its MapLibre preview draws (one screenshot);
+      **not pressed: *Guardar na Galeria***, which would replace one of the two videos the lead
+      saved, so the encoder and MediaStore save are still unseen. **Also still unseen:** a
+      follow-up alarm firing under R8 (needs a real stop), the paid unlock's purchase and
+      restore, a notification. The P30 now runs the R8 field build; to put vc16 back, rebuild the
+      field APK without the two `-P` flags (no vc16 field APK was kept) and `install -r` it.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

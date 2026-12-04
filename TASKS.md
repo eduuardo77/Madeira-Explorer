@@ -593,6 +593,12 @@ permission, L3 privacy contact.
       follow-up alarm firing under R8 (needs a real stop), the paid unlock's purchase and
       restore, a notification. The P30 now runs the R8 field build; to put vc16 back, rebuild the
       field APK without the two `-P` flags (no vc16 field APK was kept) and `install -r` it.
+      **Video save seen under R8 (4 Dec 15:43, the lead's yes):** *Guardar na Galeria* on the whole
+      trip encoded and saved, *Substituiu o vídeo desta viagem*; the file decodes end to end (613
+      frames, 20.4 s, 1080×1920, as the one it replaced) and a frame shows the trip drawn. The
+      replaced video is kept in the backup's `gallery-videos/`. ⚠ **Found along the way, not R8:** a
+      replaced video keeps its old file name (`Gallery.kt:31` writes into the old entry), so it
+      reads *…a 25 de novembro* while the video says *…a 4 de dezembro*. Small; the lead's call.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

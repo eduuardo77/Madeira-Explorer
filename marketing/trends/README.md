@@ -248,6 +248,60 @@ Levada or vereda? A levada is a water channel with the path beside it; a vereda 
 #Madeira #Levadas #MadeiraIsland #Hiking #VisitMadeira
 ```
 
+## Batch 4, 4 December: more volume
+
+The lead asked for more posts on both platforms. Four more, again from photos new to these
+videos (the radar on Pico do Areeiro, the flamingos at Monte Palace, the bananas at Fajã dos
+Padres, Garajau beach, Pico do Facho). On Instagram they are a second daily Reel at 13:00.
+
+### `onde-vais-a-banhos.mp4`: 15.4 s
+
+The kinds of shore, numbered: Garajau pebbles, Prainha's dark sand, Funchal's sea pools, Porto Santo's golden sand. Sound on Instagram: Sunroof, Nicky Youre.
+
+```
+Praia na Madeira: calhau, areia escura, piscinas no mar ou areia dourada? Qual é a tua? 👇
+
+A beach in Madeira: pebbles, dark sand, sea pools or golden sand? Which is yours?
+
+#Madeira #MadeiraIsland #PortoSanto #Praia #VisitMadeira
+```
+
+### `coisas-muito-madeira.mp4`: 15.3 s
+
+A list of what the island is like, said as that and not as a claim that it is alone in it. Sound on Instagram: Walking On Sunshine, Katrina and The Waves.
+
+```
+Coisas muito Madeira 🍌 Casas de colmo em Santana, caminhar ao lado de uma levada, descer o Monte num cesto, subir ao Pico do Areeiro. O que falta? 👇
+
+Very Madeira things. What is missing?
+
+#Madeira #MadeiraIsland #VisitMadeira #Levadas #Portugal
+```
+
+### `da-nota-a-vista.mp4`: 14.2 s
+
+Four views with no score given: the comments give them. Sound on Instagram: Comptine d'un autre été, Yann Tiersen.
+
+```
+Dá nota de 0 a 10 a cada vista 👇 Pico do Facho, Penha d'Águia, Ponta do Rosto e Caniço. Qual levou 10?
+
+Rate each view from 0 to 10. Which one got a 10?
+
+#Madeira #MadeiraIsland #Miradouro #VisitMadeira #Portugal
+```
+
+### `flamingos.mp4`: 8.6 s
+
+A short loop, the surprise first. Sound on Instagram: Flamingo, Kero Kero Bonito.
+
+```
+Não sabia que havia flamingos na Madeira 🦩 Estão no Jardim Tropical Monte Palace, no Funchal.
+
+Didn't know Madeira had flamingos. They're in Monte Palace Tropical Garden, Funchal.
+
+#Madeira #Funchal #MontePalace #Flamingos #VisitMadeira
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

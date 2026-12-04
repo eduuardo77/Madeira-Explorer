@@ -31,6 +31,13 @@ LABEL.set('IMG_3146', ['Fanal', 'Fanal']);
 LABEL.set('IMG_0142', ['Vila Baleira, Porto Santo', 'Vila Baleira, Porto Santo']);
 LABEL.set('IMG_2174', ['Rocha do Navio, Santana', 'Rocha do Navio, Santana']);
 LABEL.set('IMG_2771', ['Levada do Alecrim', 'Levada do Alecrim']);
+// 4 Dec, the second fresh batch.
+LABEL.set('IMG_4042', ['Praia do Garajau', 'Garajau beach']);
+LABEL.set('IMG_2578', ['Pico do Facho, Machico', 'Pico do Facho, Machico']);
+LABEL.set('IMG_2618', ['Pico do Areeiro', 'Pico do Areeiro']);
+LABEL.set('IMG_1136', ['Monte Palace, Funchal', 'Monte Palace, Funchal']);
+LABEL.set('IMG_2760', ['Fajã dos Padres', 'Fajã dos Padres']);
+LABEL.set('IMG_1207', ['Casas de Santana', 'Santana houses']);
 const VIDEOS = new Set(map.trendVideos.map((e) => e.photo));
 const label = (photo) => {
   const l = LABEL.get(photo);
@@ -282,6 +289,52 @@ const REELS = {
       ['IMG_2771', 1.6, pin],
       ['IMG_2660', 2.6, item('2', 'Vereda: um trilho a pé pela serra', 'Vereda: a footpath over the mountains')],
       ['IMG_2764', 2.2, cta('E tu, és mais de qual? 👇', 'Which one are you?')],
+    ],
+  },
+
+  // 4 Dec, the lead asked for more volume: four more, again from photos new to these videos.
+  // Where you swim: the kinds of shore, each pinned.
+  'onde-vais-a-banhos': {
+    title: ['Onde vais a banhos?', 'Where do you swim?'],
+    shots: [
+      ['IMG_3506', 2.2, hook('Praia na Madeira: qual é a tua?', 'A beach in Madeira: which is yours?')],
+      ['IMG_4042', 1.9, item('1', 'Calhau', 'Pebbles')],
+      ['IMG_1250', 1.9, item('2', 'Areia escura', 'Dark sand')],
+      ['IMG_0050', 1.9, item('3', 'Piscinas no mar', 'Sea pools')],
+      ['IMG_0118', 1.9, item('4', 'Areia dourada', 'Golden sand')],
+      ['IMG_0054', 2.0, cta('1, 2, 3 ou 4? 👇', '1, 2, 3 or 4?')],
+    ],
+  },
+
+  // Rate the view: no scores given, the comments give them.
+  'da-nota-a-vista': {
+    title: ['Dá nota à vista', 'Rate the view'],
+    shots: [
+      ['IMG_7770', 2.2, hook('Dá nota de 0 a 10 a cada vista 👇', 'Rate each view from 0 to 10')],
+      ...['IMG_2578', 'IMG_3167', 'IMG_4036', 'IMG_0244'].map((p) => [p, 1.6, pin]),
+      ['IMG_7770', 2.0, cta('Qual levou 10? 👇', 'Which one got a 10?')],
+    ],
+  },
+
+  // A short loop, the surprise first.
+  'flamingos': {
+    title: ['Flamingos na Madeira', 'Flamingos in Madeira'],
+    shots: [
+      ['IMG_1136', 2.6, hook('Não sabia que havia flamingos na Madeira 🦩', "Didn't know Madeira had flamingos")],
+      ['IMG_1136', 2.4, cta('Jardim Tropical Monte Palace, Funchal', 'Monte Palace Tropical Garden, Funchal')],
+    ],
+  },
+
+  // Very Madeira things: said as a list of what the island is like, not a claim that it is alone in it.
+  'coisas-muito-madeira': {
+    title: ['Coisas muito Madeira', 'Very Madeira things'],
+    shots: [
+      ['IMG_2760', 2.0, hook('Coisas muito Madeira', 'Very Madeira things')],
+      ['IMG_1207', 1.9, item('1', 'Casas de colmo em Santana', 'Thatched houses in Santana')],
+      ['IMG_2778', 1.9, item('2', 'Caminhar ao lado da água', 'Walking beside the water')],
+      ['IMG_7514', 2.0, item('3', 'Descer o Monte num cesto', 'Riding down Monte in a basket'), 0],
+      ['IMG_2618', 1.9, item('4', 'Subir ao Pico do Areeiro', 'Going up Pico do Areeiro')],
+      ['IMG_2760', 2.0, cta('O que falta? 👇', 'What is missing?')],
     ],
   },
 };

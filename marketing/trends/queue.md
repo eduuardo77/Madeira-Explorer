@@ -21,6 +21,10 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/vo-app-pt.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
 | `trends/nao-e-a-irlanda.mp4` | ready 3 Dec, NEW, the lead posts it at once on TikTok and as an Instagram Reel (off the grid) |
 | `trends/levada-ou-vereda.mp4` | ready 3 Dec, NEW, the lead posts it at once on TikTok and as an Instagram Reel (off the grid) |
+| `trends/onde-vais-a-banhos.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sat 5 Dec 13:00 |
+| `trends/coisas-muito-madeira.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sun 6 Dec 13:00 |
+| `trends/da-nota-a-vista.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Mon 7 Dec 13:00 |
+| `trends/flamingos.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Tue 8 Dec 13:00 |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | queued |

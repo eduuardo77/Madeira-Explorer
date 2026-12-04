@@ -533,6 +533,15 @@ permission, L3 privacy contact.
       consumers; our `MotionWakeTaskConsumer` has no rule, so R8 would rename it and the saved
       motion wake would not come back. Receivers in the manifest, Expo `Module` classes and `Record`s
       are already kept by AAPT and expo-modules-core's rules.
+      ⚠ **Second check (4 Dec), every native library swept** for lookups by name: one more at risk.
+      `AppLoaderProvider.kt:34` reads `expo.modules.adapters.react.apploader.RNHeadlessAppLoader`
+      from a manifest `meta-data` value and calls `Class.forName`; that is how a background task
+      starts the app with no screen open. Its only rule keeps the constructor, not the class name,
+      and manifest `meta-data` values are not kept by AAPT. Keep it by name too, in the same rule
+      file. The rest are safe: Expo's autolinking, React's delegate fields and SQLite's native
+      bindings have rules, expo-localization reads an Android system class, and a constant string
+      in `Class.forName` is followed by R8 itself. **After the build, look both names up in
+      `mapping.txt`**: each must map to itself, or the rule did not take.
       **Plan (4 Dec):**
       1. *Baseline* (desk, before any change): from the current release build, DEX size, APK size
          for arm64, and the AAB size, so the gain is measured, not guessed.

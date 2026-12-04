@@ -259,9 +259,9 @@ Padres, Garajau beach, Pico do Facho). On Instagram they are a second daily Reel
 The kinds of shore, numbered: Garajau pebbles, Prainha's dark sand, Funchal's sea pools, Porto Santo's golden sand. Sound on Instagram: Sunroof, Nicky Youre.
 
 ```
-Praia na Madeira: calhau, areia escura, piscinas no mar ou areia dourada? Qual é a tua? 👇
+Praias na Madeira: calhau, areia escura, piscinas no mar ou areia dourada? Qual é a tua? 👇
 
-A beach in Madeira: pebbles, dark sand, sea pools or golden sand? Which is yours?
+Beaches in Madeira: pebbles, dark sand, sea pools or golden sand? Which is yours?
 
 #Madeira #MadeiraIsland #PortoSanto #Praia #VisitMadeira
 ```
@@ -271,9 +271,9 @@ A beach in Madeira: pebbles, dark sand, sea pools or golden sand? Which is yours
 A list of what the island is like, said as that and not as a claim that it is alone in it. Sound on Instagram: Walking On Sunshine, Katrina and The Waves.
 
 ```
-Coisas muito Madeira 🍌 Casas de colmo em Santana, caminhar ao lado de uma levada, descer o Monte num cesto, subir ao Pico do Areeiro. O que falta? 👇
+Coisas típicas da Madeira 🍌 Casas de colmo em Santana, caminhar ao lado de uma levada, descer o Monte num cesto, subir ao Pico do Areeiro. O que falta? 👇
 
-Very Madeira things. What is missing?
+Typical Madeira things. What is missing?
 
 #Madeira #MadeiraIsland #VisitMadeira #Levadas #Portugal
 ```

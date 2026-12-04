@@ -297,7 +297,7 @@ const REELS = {
   'onde-vais-a-banhos': {
     title: ['Onde vais a banhos?', 'Where do you swim?'],
     shots: [
-      ['IMG_3506', 2.2, hook('Praia na Madeira: qual é a tua?', 'A beach in Madeira: which is yours?')],
+      ['IMG_3506', 2.2, hook('Praias na Madeira: qual é a tua?', 'Beaches in Madeira: which is yours?')],
       ['IMG_4042', 1.9, item('1', 'Calhau', 'Pebbles')],
       ['IMG_1250', 1.9, item('2', 'Areia escura', 'Dark sand')],
       ['IMG_0050', 1.9, item('3', 'Piscinas no mar', 'Sea pools')],
@@ -325,11 +325,11 @@ const REELS = {
     ],
   },
 
-  // Very Madeira things: said as a list of what the island is like, not a claim that it is alone in it.
+  // Typical Madeira things: said as a list of what the island is like, not a claim that it is alone in it.
   'coisas-muito-madeira': {
-    title: ['Coisas muito Madeira', 'Very Madeira things'],
+    title: ['Coisas típicas da Madeira', 'Typical Madeira things'],
     shots: [
-      ['IMG_2760', 2.0, hook('Coisas muito Madeira', 'Very Madeira things')],
+      ['IMG_2760', 2.0, hook('Coisas típicas da Madeira', 'Typical Madeira things')],
       ['IMG_1207', 1.9, item('1', 'Casas de colmo em Santana', 'Thatched houses in Santana')],
       ['IMG_2778', 1.9, item('2', 'Caminhar ao lado da água', 'Walking beside the water')],
       ['IMG_7514', 2.0, item('3', 'Descer o Monte num cesto', 'Riding down Monte in a basket'), 0],

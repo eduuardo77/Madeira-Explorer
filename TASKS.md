@@ -474,6 +474,19 @@ permission, L3 privacy contact.
       before and after; `smoke-release.mjs` passes on the P30 (field build of the same JavaScript,
       backup `p30-2026-11-23-before-footnote`). The 8d10129 bundle renamed
       `…-vc15-OLD-footnote-do-not-upload.aab`. The notes' fixes line names the footnote.
+- [ ] **T-334** **Version 16 for the Play Store (4 Dec, the lead: "prepare me version 16").**
+      Built from e5edce8 (versionCode 16; 730d398 landed during the build but touched only
+      `TASKS.md`, and no app, content or `android/` source file changed while Gradle ran):
+      `Madeira-fieldwork/apks/bruma-0.1.0-vc16.aab`, SHA-256 `f0de8f0e…2bb3a6`, 71.2 MB (vc15
+      64.8, the video's map and GL JS assets), upload key `87:5F:7F…47:61`, four ABIs, store
+      flavour (no beta variable). Manifest permissions **identical to vc15**, so the Data safety
+      form needs nothing new. Since 15: T-322 beaches (84 places), T-326 rating ask, T-327 shares
+      removed, T-329 the video you keep, T-320 tutorial, T-307 and T-332 polish, viewer opens
+      faster. 1,374 tests, typecheck clean. Notes `store/release-notes/vc16.txt`, three
+      languages, each under 500 characters. **Open:** `smoke-release.mjs` on the P30 (it was not
+      attached), then the lead uploads. ⚠ T-328: the privacy policy still says the app makes a
+      *picture* of your map; the video follows the same rule (where you slept is cut, refused
+      when it cannot be found), so only the word is out of date. R8 (T-333) is not in it.
 - [x] **T-330** **The map's bottom edge, sketched (1 Dec, the lead: "tidy the map's bottom edge").**
       The foot of the map stacks the stamp row, the status or progress strip and *Começar passeio*:
       239 of 780 dp on the P30. Each piece is already the size agreed (D-090, D-095), so the

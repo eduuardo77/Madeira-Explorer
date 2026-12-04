@@ -1,0 +1,21 @@
+<pt-PT>
+• Novo: faz um vídeo da tua viagem ou de um dia, sobre um mapa 3D da ilha, guarda-o na Galeria e partilha-o.
+• Cinco praias novas no passaporte, agora com 84 lugares na Madeira.
+• Uma pequena apresentação na primeira vez que abres a app.
+• A viagem abre mais depressa.
+• Pequenas melhorias: cartões de carimbos por desbloquear, data do último carimbo, número da versão nas Definições e uma forma de avaliar a Bruma.
+</pt-PT>
+<en-US>
+• New: make a video of your trip or of one day, on a 3D map of the island, save it to your Gallery and share it.
+• Five new beaches in the passport, now 84 places on Madeira.
+• A short tour the first time you open the app.
+• The trip viewer opens faster.
+• Small improvements: cards for locked stamps, the date of your last stamp, the build number in Settings and a way to rate Bruma.
+</en-US>
+<de-DE>
+• Neu: Machen Sie ein Video Ihrer Reise oder eines Tages auf einer 3D Karte der Insel, speichern Sie es in der Galerie und teilen Sie es.
+• Fünf neue Strände im Reisepass, jetzt 84 Orte auf Madeira.
+• Eine kurze Einführung beim ersten Öffnen der App.
+• Die Reiseansicht öffnet schneller.
+• Kleine Verbesserungen: Karten für gesperrte Stempel, das Datum Ihres letzten Stempels, die Build Nummer in den Einstellungen und eine Möglichkeit, Bruma zu bewerten.
+</de-DE>

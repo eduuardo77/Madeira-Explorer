@@ -553,6 +553,52 @@ const REELS = {
       ['IMG_5906', 2.2, cta('Qual escolhes? 👇', 'Which one would you pick?')],
     ],
   },
+
+  // The 21:00 week from Mon 28 Dec (5 Dec, late), from the last untouched photos and older ones in
+  // new company.
+  'levada-do-rei-agua-ou-vista': {
+    title: ['Levada do Rei: a água ou a vista?', 'Levada do Rei: the water or the view?'],
+    shots: [
+      ['IMG_2340|IMG_7608', 2.8, { kind: 'split', pt: 'Levada do Rei: a água ou a vista?', en: 'Levada do Rei: the water or the view?', a: 'A levada', b: 'A vista' }],
+      ['IMG_2340', 2.2, pin],
+      ['IMG_7608', 2.2, pin],
+      ['IMG_7608', 2.2, cta('A água ou a vista? 👇', 'The water or the view?')],
+    ],
+  },
+
+  'um-dia-no-monte': {
+    title: ['Um dia no Monte', 'A day in Monte'],
+    shots: [
+      ['IMG_2842', 2.6, hook('Um dia no Monte 🌿', 'A day in Monte')],
+      ['IMG_7548', 2.3, item('1', 'Sobe de teleférico 🚡', 'Go up by cable car')],
+      ['IMG_7514', 2.0, item('2', 'Desce de carro de cesto 😄', 'Come down by toboggan'), 0],
+      ['IMG_1136', 2.3, item('3', 'E pelo meio, flamingos 🦩', 'And flamingos along the way')],
+      ['IMG_2842', 2.2, cta('Já fizeste as três? 👇', 'Have you done all three?')],
+    ],
+  },
+
+  'em-2027-na-madeira': {
+    title: ['Em 2027, na Madeira', 'In 2027, in Madeira'],
+    shots: [
+      ['IMG_2665', 2.6, hook('Em 2027, na Madeira: 5 coisas para fazer ✨', 'In 2027, in Madeira: 5 things to do')],
+      ['IMG_2660', 2.0, item('1', 'Subir ao Pico do Areeiro', 'Climb Pico do Areeiro')],
+      ['IMG_3270', 2.0, item('2', 'Ver o Fanal no nevoeiro', 'See Fanal in the fog')],
+      ['IMG_4032', 2.0, item('3', 'Ir até ao fim da Ponta de São Lourenço', 'Walk to the end of Ponta de São Lourenço')],
+      ['IMG_2785', 2.0, item('4', 'Nadar no Porto Moniz', 'Swim at Porto Moniz')],
+      ['IMG_0134', 2.0, item('5', 'Atravessar para o Porto Santo', 'Cross over to Porto Santo')],
+      ['IMG_2665', 2.2, cta('Qual fazes primeiro? 👇', 'Which one first?')],
+    ],
+  },
+
+  'serra-ou-mar': {
+    title: ['Sábado: serra ou mar?', 'Saturday: mountains or sea?'],
+    shots: [
+      ['IMG_0766|IMG_6023', 2.8, { kind: 'split', pt: 'Sábado: serra ou mar?', en: 'Saturday: mountains or sea?' }],
+      ['IMG_0766', 2.2, pin],
+      ['IMG_6023', 2.2, pin],
+      ['IMG_0766', 2.2, cta('Serra ou mar? 👇', 'Mountains or sea?')],
+    ],
+  },
 };
 
 // Carousels, 1080 x 1350: the lists again, as save-for-later slides.

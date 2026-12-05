@@ -40,6 +40,9 @@ SERIF = 'C:/Windows/Fonts/SitkaVF.ttf'
 ITALIC = 'C:/Windows/Fonts/georgiai.ttf'
 TEXT, SOFT = (252, 250, 242), (214, 228, 232)
 
+MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro',
+          'outubro', 'novembro', 'dezembro']
+
 REELS = {
     'inverno-na-madeira': dict(kind='dated',
         title=('Inverno na Madeira.', 'Winter in Madeira.'),
@@ -59,6 +62,26 @@ REELS = {
         shots=[('IMG_6207', 'Costa norte', 'Faial', None), ('IMG_6229', 'Costa norte', 'Santana', None),
                ('IMG_7637', 'Costa norte', 'Levada do Rei', None)],
         close=('Norte ou sul?', 'North or south?')),
+    # The 21:00 week from Mon 28 Dec.
+    'ver-o-mar': dict(kind='dated', top=0.75, bottom=0.7, mid=0.18,
+        title=('Ver o mar.', 'Watching the sea.'),
+        shots=[('IMG_6313', 'Caniço', 'Ponta do Garajau', None), ('IMG_6573', 'Funchal', 'Praia Formosa', None),
+               ('IMG_3506', 'Caniço', 'Reis Magos', None)],
+        close=('Qual destes?', 'Which one?')),
+    # New Year's Eve: one photo a month, each month the one its EXIF records.
+    '2026-mes-a-mes': dict(kind='dated', top=0.75, bottom=0.7, mid=0.18, each=1.15, first=2.2,
+        title=('2026 na Madeira.', '2026 in Madeira.'),
+        shots=[(p, place, MONTHS[i], None) for i, (p, place) in enumerate([
+            ('IMG_7960', 'Ribeira da Janela'), ('IMG_8485', 'Prainha'), ('IMG_9890', 'Jardim do Mar'),
+            ('IMG_0137', 'Porto Santo'), ('IMG_2387', 'Cabo Girão'), ('IMG_3681', 'Reis Magos'),
+            ('IMG_1722', 'Caniço'), ('IMG_7626', 'Levada do Rei'), ('IMG_0773', 'Pico do Areeiro'),
+            ('IMG_3146', 'Fanal'), ('IMG_6158', 'Paul do Mar'), ('IMG_4086', 'Funchal')])],
+        close=('Feliz 2027.', 'Happy 2027.')),
+    'domingo-em-porto-santo': dict(kind='dated', top=0.75, bottom=0.7, mid=0.18,
+        title=('Domingo em Porto Santo.', 'Sunday on Porto Santo.'),
+        shots=[('IMG_0121', 'Porto Santo', 'A praia', 'The beach'), ('IMG_0142', 'Porto Santo', 'Vila Baleira', None),
+               ('IMG_0135', 'Porto Santo', 'Mais praia', 'More beach')],
+        close=('Já atravessaste?', 'Have you made the crossing?')),
 }
 # Replaced 5 Dec: the lead found the serif driving tips too serious; the relaxed version is a
 # boxed trend video in tools/preview-trends.mjs under the same name. Kept for the 'tips' kind.
@@ -72,10 +95,7 @@ RETIRED = {
               ('Na serra, o nevoeiro chega em minutos.', 'In the mountains, fog rolls in within minutes.')]),
 }
 # Part of a photo kept, as fractions (left, top, right, bottom): a shoe at the foot of IMG_1639.
-CROP = {'IMG_1639': (0, 0, 1, 0.92)}
-MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro',
-          'outubro', 'novembro', 'dezembro']
-
+CROP = {'IMG_1639': (0, 0, 1, 0.92), 'IMG_4086': (0, 0, 1, 0.6)}  # 4086: the fireworks, not the crowd
 
 def font(size, style='Subheading'):
     f = ImageFont.truetype(SERIF, size)
@@ -190,8 +210,7 @@ def tips(name, photo_name, title, tips):
     finish(name, proc, film, total / FPS)
 
 
-def dated(name, title, shots, close, top=0.6, bottom=0.6, mid=0.0):
-    each, first = 1.9, 2.4
+def dated(name, title, shots, close, top=0.6, bottom=0.6, mid=0.0, each=1.9, first=2.4):
     proc, film = encoder(name)
     seconds = 0.0
     for n, shot in enumerate(shots):

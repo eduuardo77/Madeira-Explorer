@@ -488,11 +488,12 @@ São Jorge, on the north coast. Have you stopped here? Save it for your next dri
 
 ## The map Reel, 5 December: `mapa-72-dias.mp4`
 
-The lead's own 72 days (24 Sep to 4 Dec) as Bruma drew them: the video the app made on the P30,
-not redrawn, with one serif headline in the style of @madeirafunapp, which the lead pointed to as
-the reference (one real clip, one quiet headline held the whole time, the substance in the
-caption). `python tools/render-map-reel.py`. The close's line with the app's place total is
-painted over (D-114). Not scheduled yet.
+The lead's own 72 days (24 Sep to 4 Dec): the island lighting up road by road. First cut was the
+video the app makes; the lead: the idea is nice but that timelapse "is a bit weird", needs polish.
+Redrawn for the Reel: the whole island still and centred, only the roads move, paced by new ground,
+a date running under it, serif type in the style of @madeirafunapp, no counters (D-114), the home
+area masked as every export is (D-040). `node tools/map-reel-data.mjs --db <copy> --trip 31 --until
+2026-12-04`, then `python tools/render-map-reel.py`. Not scheduled yet.
 
 ```
 72 dias na Madeira, cada estrada desenhada sozinha no mapa. Liga o Bruma uma vez e esquece: as tuas viagens aparecem no mapa. Grátis no Google Play.

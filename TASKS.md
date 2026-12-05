@@ -517,6 +517,14 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-342** ✅ **Seen on the P30 5 Dec, 20:10** (field build, R8). **The trip viewer's day names
+      its stamps** (content review item 12; the lead: "take it on"). A screenshot of a day said
+      *1 CARIMBO* and never which. Under the numbers, one line: the first stamp earned that day,
+      and *e mais 4* for the rest (`dayStampsLine`, `trip.stamps.more`). Not on the map: the lead
+      took the stamps' marks off it on 19 Oct 2026. A day without a stamp keeps the line empty so
+      the card keeps its height from day to day. Seen: 5 Dec *Levada dos Tornos*, 22 Nov *Praia
+      do Garajau e mais 4* (`tools/out/t342-day-card-p30.png`). Noticed, not touched: 22 Nov's
+      road reaches the map's left edge at Paul do Mar (the viewer's own camera fit).
 - [x] **T-341** ✅ **Seen on the P30 5 Dec, 20:05** (field build, R8). **Two small video fixes**
       (content review items 8 and 9; the lead: "Yes, fix them"). (1) With *Discreta* the closing
       line counted from 0 (*32 carimbos*, then *0 de 84 lugares*, climbing back): it now rises

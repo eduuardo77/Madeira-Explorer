@@ -221,3 +221,14 @@ export function sameDays(a: readonly TripDay[], b: readonly TripDay[]): boolean 
     `${day.startTs}:${day.runs.length}:${Math.round(day.litM)}:${day.stamps.length}`;
   return a.length === b.length && a.every((day, index) => key(day) === key(b[index]));
 }
+
+/**
+ * The day's stamps as one line under its numbers: the first earned, and how
+ * many more (T-342). A screenshot of a day said *1 CARIMBO* and never which;
+ * the map keeps no mark where a stamp was (the lead, 19 Oct 2026), so the
+ * name goes in the card. Null for a day without one.
+ */
+export function dayStampsLine(stamps: readonly ViewerStamp[]): { first: string; more: number } | null {
+  if (stamps.length === 0) return null;
+  return { first: stamps[0].name, more: stamps.length - 1 };
+}

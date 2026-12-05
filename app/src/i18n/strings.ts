@@ -738,6 +738,8 @@ export const STRINGS = {
   'trip.a11y.previous': s('Previous day', 'Dia anterior', 'Vorheriger Tag'),
   'trip.a11y.next': s('Next day', 'Dia seguinte', 'Nächster Tag'),
   'trip.stampAt': s('{name}, at {time}', '{name}, às {time}', '{name}, um {time}'),
+  // T-342: the day's stamps under its numbers, "Fanal and 5 more".
+  'trip.stamps.more': s('{name} and {count} more', '{name} e mais {count}', '{name} und {count} weitere'),
   // The lead, 19 Oct 2026: the times make the picture less pleasing, so they
   // are off until this pill asks for them.
   'trip.times': s('Times', 'Horas', 'Uhrzeiten'),

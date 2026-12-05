@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { TimedRun } from '../matching/roadTrace.ts';
-import { dayTitle, formatClock, openingDay, sameDays, tripDayCount, tripDays, type ViewerStamp } from './tripDays.ts';
+import { dayStampsLine, dayTitle, formatClock, openingDay, sameDays, tripDayCount, tripDays, type ViewerStamp } from './tripDays.ts';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -149,4 +149,11 @@ test('two readings of the same trip are the same; a new run or stamp is not', ()
   assert.equal(sameDays(first, tripDays(runs, [], startOfDay)), true);
   assert.equal(sameDays(first, tripDays([...runs, run(D0 + 17 * HOUR, 5)], [], startOfDay)), false);
   assert.equal(sameDays(first, tripDays(runs, [stamp('camacha', D0 + 11 * HOUR)], startOfDay)), false);
+});
+
+test('a day names its first stamp and counts the rest; a day without one has no line (T-342)', () => {
+  const stamp = (placeId: string, name: string): ViewerStamp => ({ placeId, name, lat: 32.65, lon: -16.9, awardedTs: D0 } as ViewerStamp);
+  assert.equal(dayStampsLine([]), null);
+  assert.deepEqual(dayStampsLine([stamp('a', 'Levada dos Tornos')]), { first: 'Levada dos Tornos', more: 0 });
+  assert.deepEqual(dayStampsLine([stamp('a', 'Fanal'), stamp('b', 'Rabaçal'), stamp('c', 'Paul da Serra')]), { first: 'Fanal', more: 2 });
 });

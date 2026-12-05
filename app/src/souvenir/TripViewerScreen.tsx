@@ -58,6 +58,7 @@ import { AppStateKey } from '../storage/dao/appStateDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import { colors, fontSize, mapChrome, MIN_TAP_TARGET, radius, spacing } from '../ui/theme';
 import {
+  dayStampsLine,
   dayTitle,
   formatClock,
   openingDay,
@@ -169,6 +170,7 @@ export default function TripViewerScreen({
 
   const days = view !== null && view !== 'loading' ? view.days : [];
   const day = days[dayIndex] ?? null;
+  const stampsLine = day === null ? null : dayStampsLine(day.stamps);
 
   const camera: CameraFit | null = useMemo(
     () => (day?.bounds == null ? null : fitBounds(day.bounds, viewport)),
@@ -467,6 +469,16 @@ export default function TripViewerScreen({
           <Stat value={formatDistance(day.litM, language)} label={t('trip.stat.lit')} />
           <Stat value={formatDistance(view.litM, language)} label={t('trip.stat.trip')} />
         </View>
+        {/* Which stamps, by name (T-342): the day's screenshot said *1 CARIMBO* and
+            never which. The line is kept on a day without one, so the card
+            keeps its height from day to day. */}
+        <Text style={styles.stampsLine} numberOfLines={1}>
+          {stampsLine === null
+            ? ' '
+            : stampsLine.more === 0
+              ? stampsLine.first
+              : t('trip.stamps.more', { name: stampsLine.first, count: stampsLine.more })}
+        </Text>
         <View style={styles.dots} importantForAccessibility="no-hide-descendants">
           {days.map((d, index) => (
             <View key={d.startTs} style={[styles.dot, index === dayIndex && styles.dotOn]} />
@@ -627,6 +639,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
+  stampsLine: { color: colors.text, fontSize: fontSize.small, fontWeight: '600', textAlign: 'center', marginTop: spacing.sm },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xs, marginTop: spacing.md },
   dot: {
     flexShrink: 1,

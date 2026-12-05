@@ -701,8 +701,8 @@ permission, L3 privacy contact.
       obfuscation 90% (was 1%), uncompressed DEX 11.8 MB (was 42.4).** R8: full mode and resource
       shrinking ticked; *optimised resource shrinking* and *class repackaging* not, both optional
       (Play ties the best results to AGP 9, which the deadline does not need). Play found the
-      mapping inside the bundle by itself. **Left:** promote 17 to production, then a week of
-      Play's crash reports.
+      mapping inside the bundle by itself. **The lead promoted 17 to production on 5 Dec.** Left: a
+      week of Play's crash reports (*Falhas e ANRs*), then close this task.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

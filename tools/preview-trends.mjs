@@ -423,6 +423,69 @@ const REELS = {
       ['IMG_1405', 2.6, cta('Já desceste à Fajã dos Padres? 👇', 'Have you been down to Fajã dos Padres?')],
     ],
   },
+
+  // 5 Dec, the second set from the lead's new photos. A quiz: the valley with no name on it,
+  // then the answer.
+  'onde-e-isto-curral': {
+    title: ['Sabes onde é isto?', 'Do you know where this is?'],
+    shots: [
+      ['IMG_0974', 3.0, hook('Sabes onde é isto?', 'Do you know where this is?')],
+      ['IMG_0971', 2.6, cta('Curral das Freiras', 'Curral das Freiras')],
+      ['IMG_0974', 2.4, cta('Acertaste? 👇', 'Did you get it?')],
+    ],
+  },
+
+  // A drive, west to east, the stops numbered in the order you reach them.
+  'costa-norte-de-carro': {
+    title: ['Costa norte, de carro', 'The north coast by car'],
+    shots: [
+      ['IMG_6866', 2.4, hook('Costa norte, de carro: 4 paragens', 'The north coast by car: 4 stops')],
+      ['IMG_2455', 1.9, item('1', 'Miradouro do Véu da Noiva', 'Véu da Noiva viewpoint')],
+      ['IMG_3119', 1.9, item('2', 'São Vicente', 'São Vicente')],
+      ['IMG_6892', 1.9, item('3', 'São Jorge', 'São Jorge')],
+      ['IMG_6763', 2.0, item('4', 'Rocha do Navio', 'Rocha do Navio')],
+      ['IMG_6866', 2.0, cta('Que paragem juntavas? 👇', 'Which stop would you add?')],
+    ],
+  },
+
+  // The same coast at three hours, each the time the photo itself records.
+  'canico-a-qualquer-hora': {
+    title: ['Caniço, a qualquer hora', 'Caniço, any time of day'],
+    shots: [
+      ['IMG_1038', 2.6, hook('Caniço às 11h45 ☀️', 'Caniço at 11:45 am')],
+      ['IMG_1011', 2.4, hook('19h15', '7:15 pm')],
+      ['IMG_8779', 2.8, hook('20h26', '8:26 pm')],
+      ['IMG_8784', 2.2, cta('A que horas preferes? 👇', 'Which time do you prefer?')],
+    ],
+  },
+
+  // Clouds below the ridge, the one thing the photo shows plainly.
+  'acima-das-nuvens': {
+    title: ['Acima das nuvens', 'Above the clouds'],
+    shots: [
+      ['IMG_0802', 2.6, hook('Acima das nuvens', 'Above the clouds')],
+      ...['IMG_0766', 'IMG_2651', 'IMG_0794'].map((p) => [p, 1.8, pin]),
+      ['IMG_0802', 2.2, cta('Já subiste ao Areeiro? 👇', 'Have you been up Pico do Areeiro?')],
+    ],
+  },
+
+  'costa-oeste': {
+    title: ['A costa oeste', 'The west coast'],
+    shots: [
+      ['IMG_6158', 2.6, hook('A costa oeste tem outras cores', 'The west coast has other colours')],
+      ...['IMG_9983', 'IMG_9890', 'IMG_6309'].map((p) => [p, 1.8, pin]),
+      ['IMG_6158', 2.2, cta('Já foste à costa oeste? 👇', 'Have you been to the west coast?')],
+    ],
+  },
+
+  'sao-jorge': {
+    title: ['São Jorge', 'São Jorge'],
+    shots: [
+      ['IMG_6890', 2.6, hook('Já paraste em São Jorge?', 'Have you stopped at São Jorge?')],
+      ...['IMG_6894', 'IMG_6887'].map((p) => [p, 2.0, pin]),
+      ['IMG_6890', 2.2, cta('Guarda para a próxima volta 📌', 'Save it for your next drive')],
+    ],
+  },
 };
 
 // Carousels, 1080 x 1350: the lists again, as save-for-later slides.
@@ -436,11 +499,14 @@ const STILL = { IMG_7514: 'IMG_7514-still', IMG_3477: 'IMG_3477-still', IMG_9908
 
 const PIN_SVG = '<svg width="34" height="42" viewBox="0 0 24 30"><path d="M12 1a10 10 0 0 1 10 10c0 7.5-10 18-10 18S2 18.5 2 11A10 10 0 0 1 12 1z" fill="#fff"/><circle cx="12" cy="11" r="4" fill="#e0452b"/></svg>';
 
+// The English line is left out when it would only repeat the Portuguese, as with a place name (5 Dec).
+const enLine = (o) => (o.en && o.en !== o.pt ? `<br><span class="tk en">${o.en}</span>` : '');
+
 const overlay = (o, photo) => {
   if (o.kind === 'none') return '';
-  if (o.kind === 'hook') return `<div class="hook"><span class="tk big">${o.pt}</span><br><span class="tk en">${o.en}</span></div>`;
-  if (o.kind === 'item') return `<div class="item"><span class="num">${o.n}</span><div><span class="tk">${o.pt}</span><br><span class="tk en">${o.en}</span></div></div>${pinHtml(photo)}`;
-  if (o.kind === 'cta') return `<div class="hook low"><span class="tk big">${o.pt}</span><br><span class="tk en">${o.en}</span></div>`;
+  if (o.kind === 'hook') return `<div class="hook"><span class="tk big">${o.pt}</span>${enLine(o)}</div>`;
+  if (o.kind === 'item') return `<div class="item"><span class="num">${o.n}</span><div><span class="tk">${o.pt}</span>${enLine(o)}</div></div>${pinHtml(photo)}`;
+  if (o.kind === 'cta') return `<div class="hook low"><span class="tk big">${o.pt}</span>${enLine(o)}</div>`;
   if (o.kind === 'pin') return pinHtml(photo);
   if (o.kind === 'split') {
     const [a, b] = photo.split('|');

@@ -1,5 +1,5 @@
 {
-  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground). Added 5 Dec from the lead's new batch (matched by GPS, checked by eye): food, Fanal, Levada do Rei, Cabo Girão, Porto da Cruz, Fajã dos Padres. Left out of that batch: IMG_0746 and IMG_0756 (the flower parade, people), IMG_1061 and IMG_2440 (a pub's and a bar's branding), IMG_1221 and IMG_6331 (street crowds, shop signs).",
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground). Added 5 Dec from the lead's new batch (matched by GPS, checked by eye): food, Fanal, Levada do Rei, Cabo Girão, Porto da Cruz, Fajã dos Padres. Left out of that batch: IMG_0746 and IMG_0756 (the flower parade, people), IMG_1061 and IMG_2440 (a pub's and a bar's branding), IMG_1221 and IMG_6331 (street crowds, shop signs). Second set from that batch (5 Dec): Curral das Freiras, the north coast road, São Jorge, Caniço, the Areeiro, the west coast. Left out: IMG_1672 (bathers close at Porto Moniz), IMG_3163 to IMG_3165 (a concrete building in every frame), IMG_6930 (a railing across the view).",
   "stampOfTheWeek": [
     {
       "photo": "IMG_2665",
@@ -666,6 +666,153 @@
       "label": [
         "Levada do Rei",
         "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_1011",
+      "label": [
+        "Reis Magos, Caniço",
+        "Reis Magos, Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_1038",
+      "label": [
+        "Reis Magos, Caniço",
+        "Reis Magos, Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_2455",
+      "label": [
+        "Miradouro do Véu da Noiva",
+        "Véu da Noiva viewpoint"
+      ]
+    },
+    {
+      "photo": "IMG_3119",
+      "label": [
+        "São Vicente",
+        "São Vicente"
+      ]
+    },
+    {
+      "photo": "IMG_6158",
+      "label": [
+        "Paul do Mar",
+        "Paul do Mar"
+      ]
+    },
+    {
+      "photo": "IMG_6309",
+      "label": [
+        "Calheta",
+        "Calheta"
+      ]
+    },
+    {
+      "photo": "IMG_6763",
+      "label": [
+        "Rocha do Navio, Santana",
+        "Rocha do Navio, Santana"
+      ]
+    },
+    {
+      "photo": "IMG_6866",
+      "label": [
+        "Rocha do Navio, Santana",
+        "Rocha do Navio, Santana"
+      ]
+    },
+    {
+      "photo": "IMG_6887",
+      "label": [
+        "São Jorge",
+        "São Jorge"
+      ]
+    },
+    {
+      "photo": "IMG_6890",
+      "label": [
+        "São Jorge",
+        "São Jorge"
+      ]
+    },
+    {
+      "photo": "IMG_6892",
+      "label": [
+        "São Jorge",
+        "São Jorge"
+      ]
+    },
+    {
+      "photo": "IMG_6894",
+      "label": [
+        "São Jorge",
+        "São Jorge"
+      ]
+    },
+    {
+      "photo": "IMG_8779",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_8784",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ]
+    },
+    {
+      "photo": "IMG_0971",
+      "label": [
+        "Curral das Freiras",
+        "Curral das Freiras"
+      ]
+    },
+    {
+      "photo": "IMG_0974",
+      "label": [
+        "Curral das Freiras",
+        "Curral das Freiras"
+      ]
+    },
+    {
+      "photo": "IMG_0985",
+      "label": [
+        "Curral das Freiras",
+        "Curral das Freiras"
+      ]
+    },
+    {
+      "photo": "IMG_0766",
+      "label": [
+        "Pico do Areeiro",
+        "Pico do Areeiro"
+      ]
+    },
+    {
+      "photo": "IMG_0773",
+      "label": [
+        "Pico do Areeiro",
+        "Pico do Areeiro"
+      ]
+    },
+    {
+      "photo": "IMG_0794",
+      "label": [
+        "Vereda do Areeiro",
+        "Pico do Areeiro trail"
+      ]
+    },
+    {
+      "photo": "IMG_0802",
+      "label": [
+        "Vereda do Areeiro",
+        "Pico do Areeiro trail"
       ]
     }
   ],

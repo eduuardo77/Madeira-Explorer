@@ -178,9 +178,9 @@ never by editing the output.
 | Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |
 | Post `nao-e-a-irlanda` and `levada-ou-vereda` now, TikTok and Instagram Reels (off the grid), with a sound | lead |
-| Schedule the next trend Reels, daily at 21:00 from Mon 21 Dec, and fill the 13:00 slot from Wed 9 Dec as new videos are made | Claude |
+| Schedule the next trend Reels, daily at 21:00 from Mon 21 Dec, and fill the 13:00 slot from Tue 15 Dec as new videos are made | Claude |
 | Post the four of 4 Dec on TikTok by hand (they are already scheduled on Instagram) | lead |
-| New photos and short clips in `marketing/photos/`: the fresh ones are nearly used up, and recycled shots are what makes volume look like spam | lead |
+| ~~New photos~~ 95 added 5 Dec; six videos made from them, more to come. Short vertical clips are still welcome | lead |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
 | Delete the two voice videos still scheduled: TikTok Studio, *Dia 1* (Sat 5 Dec 13:00) and *A app que a Madeira* (Sun 6 Dec 19:00), Publicações, the three dots, Eliminar; Business Suite, *A app que a Madeira* (Tue 8 Dec) and *5 erros* (Fri 11 Dec), both showing *Failed to publish* | lead, before 13:00 on 5 Dec |
 | Voice over videos (`vo-*.mp4`): on hold since 5 Dec. Re-paced the same day with a new English voice, but the lead finds the AI voices not good enough yet; the Portuguese voice cannot improve in edge-tts. Only revisit if the lead records the lines or a better voice turns up | lead decides |

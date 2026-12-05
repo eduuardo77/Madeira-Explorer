@@ -130,6 +130,12 @@ publish*; the lead deletes them to be sure.
 | Sun 6 Dec | `trends/coisas-muito-madeira.mp4` | Walking On Sunshine, Katrina and The Waves |
 | Mon 7 Dec | `trends/da-nota-a-vista.mp4` | Comptine d'un autre été, Yann Tiersen |
 | Tue 8 Dec | `trends/flamingos.mp4` | Flamingo, Kero Kero Bonito |
+| Wed 9 Dec | `trends/comida-da-madeira.mp4` (from the lead's photos of 5 Dec) | Put Your Records On, Corinne Bailey Rae |
+| Thu 10 Dec | `trends/fanal-nevoeiro-ou-sol.mp4` (from the lead's photos of 5 Dec) | Holocene, Bon Iver |
+| Fri 11 Dec | `trends/levada-do-rei.mp4` (from the lead's photos of 5 Dec) | Bloom, The Paper Kites |
+| Sat 12 Dec | `trends/cabo-girao.mp4` (from the lead's photos of 5 Dec) | Cornfield Chase, Hans Zimmer |
+| Sun 13 Dec | `trends/porto-da-cruz.mp4` (from the lead's photos of 5 Dec) | Riptide, Vance Joy |
+| Mon 14 Dec | `trends/faja-dos-padres.mp4` (from the lead's photos of 5 Dec) | ocean eyes, Billie Eilish |
 
 Also on 3 Dec, posted by the lead from the phone (off the grid, which the app allows):
 `trends/nao-e-a-irlanda.mp4` and `trends/levada-ou-vereda.mp4`, made that day for it.

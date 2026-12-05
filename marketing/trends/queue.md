@@ -27,6 +27,12 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/flamingos.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Tue 8 Dec 13:00 |
 | `trends/medo-de-alturas.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Tue 8 Dec 21:00 |
 | `trends/ceus-da-madeira.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Fri 11 Dec 21:00 |
+| `trends/comida-da-madeira.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Wed 9 Dec 13:00 |
+| `trends/fanal-nevoeiro-ou-sol.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Thu 10 Dec 13:00 |
+| `trends/levada-do-rei.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Fri 11 Dec 13:00 |
+| `trends/cabo-girao.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sat 12 Dec 13:00 |
+| `trends/porto-da-cruz.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sun 13 Dec 13:00 |
+| `trends/faja-dos-padres.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Mon 14 Dec 13:00 |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |

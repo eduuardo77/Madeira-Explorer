@@ -334,6 +334,82 @@ Nobody talks about Madeira's skies. Which one is your favourite?
 #Madeira #MadeiraIsland #VisitMadeira #Portugal #TravelTok
 ```
 
+## Batch 6, 5 December: the lead's new photos
+
+From 95 photos the lead added on 5 Dec. Every shot was looked at full size before scheduling (the lead asked for clean, professional videos), and the formats vary: a list, this or that, one walk, a POV, a village, a reveal.
+
+### `comida-da-madeira.mp4`
+
+A list, each dish named only as what the plate plainly is. The fish photo is cropped from the top so a diner's hand stays out. Sound on Instagram: Put Your Records On, Corinne Bailey Rae.
+
+```
+Comida da Madeira que tens de provar 🍽️ Espada com banana, lapas, bolo do caco e fruta do Mercado dos Lavradores. Qual provavas primeiro? 👇
+
+Madeira food you have to try: black scabbard fish with banana, limpets, bolo do caco and fruit from the market. Which would you try first?
+
+#Madeira #MadeiraIsland #MadeiraFood #Funchal #Portugal
+```
+
+### `fanal-nevoeiro-ou-sol.mp4`
+
+This or that: a split screen, then each side full. Sound on Instagram: Holocene, Bon Iver.
+
+```
+Fanal com nevoeiro ou com sol? O mesmo campo, dois dias diferentes. Qual preferes? 👇
+
+Fanal in fog or in sun? The same field on two different days. Which do you prefer?
+
+#Madeira #Fanal #MadeiraIsland #VisitMadeira #Portugal
+```
+
+### `levada-do-rei.mp4`
+
+One walk, in the order it was walked. Sound on Instagram: Bloom, The Paper Kites.
+
+```
+Levada do Rei 🌿 Segue a placa e entras na floresta. Já fizeste esta levada? 👇
+
+Levada do Rei: follow the sign into the forest. Have you walked it?
+
+#Madeira #Levadas #LevadaDoRei #Hiking #VisitMadeira
+```
+
+### `cabo-girao.mp4`
+
+POV, the straight down view first. Sound on Instagram: Cornfield Chase, Hans Zimmer.
+
+```
+POV: olhas para baixo no Cabo Girão 😳 Tinhas coragem? 👇
+
+POV: you look down at Cabo Girão. Would you dare?
+
+#Madeira #CaboGirao #MadeiraIsland #VisitMadeira #Portugal
+```
+
+### `porto-da-cruz.mp4`
+
+One village, a save for later ending. The big cliff is not named: which rock it is was not checked. Sound on Instagram: Riptide, Vance Joy.
+
+```
+Já foste ao Porto da Cruz? 🌊 Calhau, piscinas no mar e falésias enormes. Guarda para a próxima volta 📌
+
+Have you been to Porto da Cruz? Pebbles, sea pools and huge cliffs. Save it for your next drive.
+
+#Madeira #PortoDaCruz #MadeiraIsland #VisitMadeira #Portugal
+```
+
+### `faja-dos-padres.mp4`
+
+A reveal: the cliff from the top, then what sits at its foot. Sound on Instagram: ocean eyes, Billie Eilish.
+
+```
+Lá em baixo, ao pé desta falésia, fica a Fajã dos Padres 🌊 Já desceste? 👇
+
+Down there, at the foot of this cliff, is Fajã dos Padres. Have you been down?
+
+#Madeira #FajaDosPadres #MadeiraIsland #VisitMadeira #Portugal
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

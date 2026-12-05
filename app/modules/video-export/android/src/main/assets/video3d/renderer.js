@@ -157,10 +157,13 @@ function settled(m, ms) {
 let roadData = null;
 /** [endMs, id] in the order the pen reaches them. */
 let segments = [];
+/** Each segment's two ends, [lon, lat], by id: which terrain tiles to redraw when it changes. */
+let segmentEnds = [];
 
 function buildRoads() {
   const features = [];
   segments = [];
+  segmentEnds = [];
   let id = 0;
   for (const stroke of job.strokes) {
     for (let k = 1; k < stroke.c.length; k += 1) {
@@ -168,6 +171,7 @@ function buildRoads() {
       const b = stroke.c[k];
       features.push({ type: 'Feature', id, properties: {}, geometry: { type: 'LineString', coordinates: [[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]] } });
       segments.push([stroke.t[k], id]);
+      segmentEnds.push([[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]]);
       id += 1;
     }
   }
@@ -184,6 +188,7 @@ function resetRoads() {
   shownTo = 0;
   fresh = new Map();
   lastT = -1;
+  pendingRedrape = new Set();
   redrapeRoads();
 }
 
@@ -196,13 +201,40 @@ function resetRoads() {
  * trip's only when the camera brought in new tiles. Measured in a browser with
  * this build: switched on 0 road pixels, after this call 3,378.
  *
- * `terrain.sourceCache.freeRtt()` is MapLibre's own, not public API: safe
- * because the library is vendored here (`lib/maplibre-gl.js`, 4.7.1). If it is
- * ever upgraded, check that this still exists, or roads go dark again.
+ * Only the terrain tiles under the pieces that changed are redrawn: clearing
+ * every tile each frame cost the whole trip's preview its smoothness on the
+ * P30 (janky frames 6% to 33%), when the pen touches one or two.
+ *
+ * `terrain.sourceCache.freeRtt()` and its `_tiles` are MapLibre's own, not
+ * public API: safe because the library is vendored here (`lib/maplibre-gl.js`,
+ * 4.7.1). If it is ever upgraded, check both still exist, or roads go dark.
+ *
+ * `ids`: the segments that changed; absent, every tile (a reset).
  */
-function redrapeRoads() {
-  if (map && map.terrain) map.terrain.sourceCache.freeRtt();
+function redrapeRoads(ids) {
+  if (!map || !map.terrain) return;
+  const cache = map.terrain.sourceCache;
+  if (ids === undefined) { cache.freeRtt(); return; }
+  for (const key in cache._tiles) {
+    const tileID = cache._tiles[key].tileID;
+    const { x, y, z } = tileID.canonical;
+    const n = 2 ** z;
+    // A line drawn near a tile's edge spills into its neighbour: a margin.
+    const touches = ids.some((id) => segmentEnds[id].some(([lon, lat]) => {
+      const tx = ((lon + 180) / 360) * n;
+      const rad = (lat * Math.PI) / 180;
+      const ty = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+      return tx >= x - EDGE_MARGIN && tx <= x + 1 + EDGE_MARGIN && ty >= y - EDGE_MARGIN && ty <= y + 1 + EDGE_MARGIN;
+    }));
+    if (touches) cache.freeRtt(tileID);
+  }
 }
+/** How far past a tile's edge, as a share of the tile, a changed piece still redraws it. */
+const EDGE_MARGIN = 0.05;
+/** The preview redraws changed roads at most this often, ms; saving, every frame. */
+const REDRAPE_MS = 100;
+let pendingRedrape = new Set();
+let lastRedrape = 0;
 
 /** The roads as the pen has them at `t`: new ones switched on, fresh ones fading. */
 function roadsAt(t) {
@@ -213,13 +245,21 @@ function roadsAt(t) {
     fresh.set(id, end);
     shownTo += 1;
   }
-  const changed = fresh.size > 0;
+  for (const id of fresh.keys()) pendingRedrape.add(id);
   for (const [id, end] of fresh) {
     const age = Math.min(1, (t - end) / FRESH_MS);
     map.setFeatureState({ source: 'trip', id }, { on: true, age });
     if (age >= 1) fresh.delete(id);
   }
-  if (changed) redrapeRoads();
+  // Saving redraws every frame; the preview at most every REDRAPE_MS, which is
+  // what keeps it smooth on the P30. The pen's head is on the overlay, so the
+  // road catching up behind it a beat later does not show.
+  const now = performance.now();
+  if (pendingRedrape.size > 0 && (exporting || now - lastRedrape >= REDRAPE_MS)) {
+    redrapeRoads([...pendingRedrape]);
+    pendingRedrape.clear();
+    lastRedrape = now;
+  }
 }
 
 /** The road's colour: fresh orange settling to red; at the close, red warming toward lit. */

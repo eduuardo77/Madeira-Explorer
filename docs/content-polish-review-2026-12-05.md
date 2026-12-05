@@ -127,7 +127,12 @@ today's 497 road pieces (road coloured pixels, 360 x 640 frame):
 - The 24 Nov day video drew its road: it was made at 19:46, before the move to the 3D map
   (`f9181d2`, 21:34).
 
-**The fix, not made** (the lead: no changes): after `roadsAt` switches anything on or off, or a
+**Fixed the same evening (T-337, on the P30 since 19:08)**, in a cheaper form than below: only
+the terrain tiles under the changed pieces are cleared, at most every 100 ms in the preview.
+Clearing every tile every frame made the whole trip's preview janky (28 to 30% of frames against
+7 to 30% without the fix); the shipped form measured 8 to 13%. Details in TASKS T-337.
+
+**The fix as first proposed** (the lead had said: no changes): after `roadsAt` switches anything on or off, or a
 fresh piece ages, clear the terrain cache: `map.terrain.sourceCache.freeRtt()`. Measured above: 0
 to 3,378. It is MapLibre's internal call, safe here because the library is vendored at 4.7.1, and
 it should carry a comment saying so. The public way is a paint change each frame (the time as a

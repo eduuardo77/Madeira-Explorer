@@ -142,6 +142,12 @@ publish*; the lead deletes them to be sure.
 | Fri 18 Dec | `trends/acima-das-nuvens.mp4` (batch 7, 5 Dec) | Nuvole Bianche, Ludovico Einaudi |
 | Sat 19 Dec | `trends/costa-oeste.mp4` (batch 7, 5 Dec) | Sunset Lover, Petit Biscuit |
 | Sun 20 Dec | `trends/sao-jorge.mp4` (batch 7, 5 Dec) | Banana Pancakes, Jack Johnson |
+| Mon 21 Dec | `trends/mapa-3-dias.mp4` (the map Reel, 5 Dec; cover: the headline over Penha d'Águia) | Home, Edward Sharpe and The Magnetic Zeros |
+| Thu 24 Dec | `trends/mapa-2-dias.mp4` (the map Reel, 5 Dec; cover: Ponta de São Lourenço) | On Top of the World, Imagine Dragons |
+
+The two map Reels are kept apart on purpose (the lead, 5 Dec: shuffled with other formats): between
+them run the photo post (Mon 21), the colour Reel "Numa levada, sem rede?" (Wed 23) and whatever
+fills 21:00 and Tue 22 / Wed 23 at 13:00. Keep any new map Reel away from these two.
 
 Also on 3 Dec, posted by the lead from the phone (off the grid, which the app allows):
 `trends/nao-e-a-irlanda.mp4` and `trends/levada-ou-vereda.mp4`, made that day for it.

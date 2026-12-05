@@ -39,7 +39,9 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/acima-das-nuvens.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Fri 18 Dec 13:00 |
 | `trends/costa-oeste.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sat 19 Dec 13:00 |
 | `trends/sao-jorge.mp4` | ready 5 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sun 20 Dec 13:00 |
-| `trends/mapa-72-dias.mp4` | ready 5 Dec, NEW, the map Reel; not scheduled, awaits the lead's slot |
+| `trends/mapa-72-dias.mp4` | made 5 Dec, superseded by the trip Reels below; not for posting |
+| `trends/mapa-3-dias.mp4` | ready 5 Dec, NEW, the map Reel for a 3 day trip; the lead posts it on TikTok with a sound (upload copy in tools/out/tiktok-upload); Instagram scheduled Mon 21 Dec 13:00 |
+| `trends/mapa-2-dias.mp4` | ready 5 Dec, NEW, the map Reel for a 2 day trip; on TikTok not the day after the 3 day one, other formats between; Instagram scheduled Thu 24 Dec 13:00 |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |

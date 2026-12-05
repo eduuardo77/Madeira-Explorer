@@ -6,6 +6,7 @@
      and the image back to that server (Chrome's virtual time does not wait for the tiles). -->
 <meta charset="utf-8">
 <style>html, body { margin: 0; } #map { width: 2160px; height: 1100px; }</style>
+<!-- ?w=&h= set the drawing's size; the camera Reel (5 Dec) draws it twice as wide, to zoom into. -->
 <script src="/app/modules/video-export/android/src/main/assets/video3d/lib/maplibre-gl.js"></script>
 <script src="/app/modules/video-export/android/src/main/assets/video3d/lib/pmtiles.js"></script>
 <div id="map"></div>
@@ -22,6 +23,8 @@ const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
 for (const name of ['madeira.pmtiles', 'madeira-terrain.pmtiles']) protocol.add(new pmtiles.PMTiles(new MemorySource(`${BASE}/${name}`)));
 
+const box = document.getElementById('map');
+if (P.w) { box.style.width = `${P.w}px`; box.style.height = `${P.h}px`; }
 const SEA = P.sea, LAND = P.land, FOREST = P.forest, GRASS = P.grass, TOWN = P.town;
 const KEEP_ROADS = new Set(['roads_major', 'roads_highway', 'roads_tunnels_major', 'roads_tunnels_highway',
   'roads_bridges_major', 'roads_bridges_highway']);

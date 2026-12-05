@@ -528,6 +528,14 @@ of the screen Instagram's caption covers, then fades back to the map as the line
 drawing itself is shorter (6 to 6.5 s), so the photos carry more of the Reel: 3 dias about 23 s,
 2 dias about 21 s with the end shot.
 
+**Then, the lead: "a bit boring".** What the frames showed: the first seconds were a still map
+under a block of text, where most viewers leave; only a thin line moved on a small island; every
+photo was a still. Now each opens on the lead's own clip of Penha d'Águia from Portela with the
+headline over it, which folds into its pin on the map; a camera follows the line close over the
+relief, then pulls back to the whole route with the headline and dates; Paul do Mar plays the
+lead's waterfall clip (2 dias); the text on the map is one small line. 3 dias 24 s, 2 dias 22 s,
+plus the end shot. `mapa-72-dias` stays as the earlier script made it.
+
 ```
 3 dias na Madeira, de carro. Cabo Girão, Porto Moniz, Fanal, Ponta de São Lourenço e Santana. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
 

@@ -524,7 +524,7 @@ permission, L3 privacy contact.
       shipped build: switched on 0 road pixels, after clearing the cache 3,378 (control 3,378).
       Fix: `map.terrain.sourceCache.freeRtt()` after `roadsAt` changes anything; measure preview
       fps and save time on the P30 after. Full account: `docs/content-polish-review-2026-12-05.md`.
-- [ ] **T-336** **Three small fixes from the 5 Dec polish review** (`docs/polish-review-2026-12-05.md`,
+- [x] **T-336** ✅ **Seen on the P30 5 Dec** (field build of version 17, a934024, with R8). **Three small fixes from the 5 Dec polish review** (`docs/polish-review-2026-12-05.md`,
       items 1 to 3; the lead: "can you still do the fix?"). Desk only: **not built, not on the P30**,
       which carries the R8 build for its trips. (1) A free stamp's trophy card drew the locked
       stamps of its medal row in full colour (Cabo Girão on Câmara de Lobos's card), giving away
@@ -537,6 +537,11 @@ permission, L3 privacy contact.
       waits for the next store build. **To see:** the trophy of a free stamp whose medal row holds
       a locked one, on the next field build. **The lead, 5 Dec: build it after the R8 trips** (T-333),
       as a field build with the R8 flags, so the phone keeps testing what version 17 would ship.
+      **Seen on the P30, 5 Dec evening:** Câmara de Lobos's trophy draws Cabo Girão frosted under
+      the padlock; *Próximo carimbo* reads *a 3,5 km deste lugar, em linha reta*; Cabo Girão's
+      locked sheet says *Visitaste a 16 de outubro de 2026*. Item 4 came with version 17 (1.0.0,
+      ae10050). One small cost: the longer distance line now wraps on the P30, *reta* alone on
+      the second line.
 - [x] **T-335** **A still phone stores a fix every 6.6 s whenever another app runs the GPS (found 5 Dec).**
       The burst of 05:50 (field log, 5 Dec) and ten in October (7, 8, 18, 19, 23 Oct): at home,
       still, fixes every 6.6 s for 3 to 11 minutes against a stationary request of 5 min and 100 m;

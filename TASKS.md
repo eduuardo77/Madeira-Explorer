@@ -528,7 +528,8 @@ permission, L3 privacy contact.
       contracts *de* with it (*do Funchal*, *da Calheta*). (3) A locked stamp's sheet dated the
       visit without the year; every other visit date carries it. Item 4 (version 0.1.0 to 1.0.x)
       waits for the next store build. **To see:** the trophy of a free stamp whose medal row holds
-      a locked one, on the next field build.
+      a locked one, on the next field build. **The lead, 5 Dec: build it after the R8 trips** (T-333),
+      as a field build with the R8 flags, so the phone keeps testing what version 17 would ship.
 - [x] **T-335** **A still phone stores a fix every 6.6 s whenever another app runs the GPS (found 5 Dec).**
       The burst of 05:50 (field log, 5 Dec) and ten in October (7, 8, 18, 19, 23 Oct): at home,
       still, fixes every 6.6 s for 3 to 11 minutes against a stationary request of 5 min and 100 m;

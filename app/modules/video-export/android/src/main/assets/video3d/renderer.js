@@ -184,6 +184,24 @@ function resetRoads() {
   shownTo = 0;
   fresh = new Map();
   lastT = -1;
+  redrapeRoads();
+}
+
+/**
+ * ⚠ T-337 (5 Dec 2026): with terrain on, MapLibre draws the line layers into a
+ * texture per terrain tile and keeps it until the style, the tiles under it or
+ * the relief change (`freeRtt` in maplibre-gl.js 4.7.1). A feature state change
+ * is none of those, so roads switched on by `roadsAt` stayed off on screen: a
+ * day's road appeared only when the close's glow changed the paint, the whole
+ * trip's only when the camera brought in new tiles. Measured in a browser with
+ * this build: switched on 0 road pixels, after this call 3,378.
+ *
+ * `terrain.sourceCache.freeRtt()` is MapLibre's own, not public API: safe
+ * because the library is vendored here (`lib/maplibre-gl.js`, 4.7.1). If it is
+ * ever upgraded, check that this still exists, or roads go dark again.
+ */
+function redrapeRoads() {
+  if (map && map.terrain) map.terrain.sourceCache.freeRtt();
 }
 
 /** The roads as the pen has them at `t`: new ones switched on, fresh ones fading. */
@@ -195,11 +213,13 @@ function roadsAt(t) {
     fresh.set(id, end);
     shownTo += 1;
   }
+  const changed = fresh.size > 0;
   for (const [id, end] of fresh) {
     const age = Math.min(1, (t - end) / FRESH_MS);
     map.setFeatureState({ source: 'trip', id }, { on: true, age });
     if (age >= 1) fresh.delete(id);
   }
+  if (changed) redrapeRoads();
 }
 
 /** The road's colour: fresh orange settling to red; at the close, red warming toward lit. */

@@ -23,6 +23,8 @@ import { REFUSAL_KEYS, shareCardImage } from '../souvenir/shareTrip';
 import StampSheen from './StampSheen';
 import StampArt from './StampArt';
 import ChevronMark from './ChevronMark';
+import Padlock from './Padlock';
+import { LOCK_SHARE, LOCKED_BLUR } from './PassportView';
 import { postmarkFor } from './postmark';
 import { fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
 import { useReduceMotion } from './useReduceMotion';
@@ -72,7 +74,8 @@ export default function TrophyCard({
   medal: {
     title: string;
     progress: string;
-    stamps: Array<TrophyStamp & { collected: boolean }>;
+    /** `locked`: earned on a passport not yet unlocked, frosted as the passport draws it. */
+    stamps: Array<TrophyStamp & { collected: boolean; locked: boolean }>;
   } | null;
   /** The nearest stamp not collected yet, or null with everything collected. */
   next: TrophyStamp & { distance: string; countsForMedal: boolean } | null;
@@ -183,26 +186,35 @@ export default function TrophyCard({
                   </View>
                 </View>
                 <View style={styles.setRow} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                  {medal.stamps.map((each, i) => (
-                    <Animated.View
-                      key={each.placeId}
-                      style={[
-                        styles.mini,
-                        each.collected
-                          ? { opacity: anim.lit[i], transform: [{ scale: anim.litScale[i] }] }
-                          : styles.miniDim,
-                      ]}
-                    >
-                      <StampArt
-                        placeId={`trophy-set-${each.placeId}`}
-                        design={designFor(each.placeId, each.category)}
-                        name={each.name}
-                        collected={each.collected}
-                        postmark={null}
-                        size={medal.stamps.length > MINI_ROW ? MINI_SMALL : MINI}
-                      />
-                    </Animated.View>
-                  ))}
+                  {medal.stamps.map((each, i) => {
+                    const size = medal.stamps.length > MINI_ROW ? MINI_SMALL : MINI;
+                    return (
+                      <Animated.View
+                        key={each.placeId}
+                        style={[
+                          styles.mini,
+                          each.collected
+                            ? { opacity: anim.lit[i], transform: [{ scale: anim.litScale[i] }] }
+                            : styles.miniDim,
+                        ]}
+                      >
+                        <StampArt
+                          placeId={`trophy-set-${each.placeId}`}
+                          design={designFor(each.placeId, each.category)}
+                          name={each.name}
+                          collected={each.collected}
+                          blur={each.locked ? LOCKED_BLUR : undefined}
+                          postmark={null}
+                          size={size}
+                        />
+                        {each.locked ? (
+                          <View style={styles.lockOver} pointerEvents="none">
+                            <Padlock size={Math.round(size * LOCK_SHARE)} />
+                          </View>
+                        ) : null}
+                      </Animated.View>
+                    );
+                  })}
                 </View>
               </Animated.View>
             )}
@@ -452,6 +464,7 @@ const styles = StyleSheet.create({
   miniDim: {
     opacity: 0.55,
   },
+  lockOver: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   nextCard: {
     flexDirection: 'row',
     alignItems: 'center',

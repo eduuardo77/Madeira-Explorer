@@ -1442,12 +1442,18 @@ export const STRINGS = {
     '{total} von {total} Orten · vollständig'
   ),
   'trophy.next.label': s('NEXT STAMP', 'PRÓXIMO CARIMBO', 'NÄCHSTER STEMPEL'),
-  'trophy.next.distance': s('{distance} away, in a straight line', 'a {distance} daqui, em linha reta', '{distance} entfernt, Luftlinie'),
+  // Measured from the stamp's own place, not from the phone (places/trophy.ts),
+  // so never "from here": the card is often opened at home, days later.
+  'trophy.next.distance': s(
+    '{distance} from this place, in a straight line',
+    'a {distance} deste lugar, em linha reta',
+    '{distance} von diesem Ort, Luftlinie'
+  ),
   'trophy.next.medal': s('counts for the medal', 'conta para a medalha', 'zählt für die Medaille'),
   'trophy.a11y.next': s(
-    'Next stamp: {name}, {distance} away. Show it on the map',
-    'Próximo carimbo: {name}, a {distance}. Ver no mapa',
-    'Nächster Stempel: {name}, {distance} entfernt. Auf der Karte zeigen'
+    'Next stamp: {name}, {distance} from this place. Show it on the map',
+    'Próximo carimbo: {name}, a {distance} deste lugar. Ver no mapa',
+    'Nächster Stempel: {name}, {distance} von diesem Ort. Auf der Karte zeigen'
   ),
   // The set line, one per category so each language can decline its noun.
   'stampNews.set.viewpoint': s('{count} of {total} viewpoints', '{count} de {total} miradouros', '{count} von {total} Aussichtspunkten'),

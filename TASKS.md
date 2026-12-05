@@ -517,6 +517,18 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [ ] **T-336** **Three small fixes from the 5 Dec polish review** (`docs/polish-review-2026-12-05.md`,
+      items 1 to 3; the lead: "can you still do the fix?"). Desk only: **not built, not on the P30**,
+      which carries the R8 build for its trips. (1) A free stamp's trophy card drew the locked
+      stamps of its medal row in full colour (Cabo Girão on Câmara de Lobos's card), giving away
+      what the passport sells; they are now frosted under the padlock, as in the passport
+      (`TrophyCard`, the lock passed from `PassportScreen`). (2) *Próximo carimbo* said *a 3,5 km
+      daqui*, but the distance runs from the stamp's own place (`places/trophy.ts`); now *deste
+      lugar* / *from this place* / *von diesem Ort*. Naming the place was rejected: Portuguese
+      contracts *de* with it (*do Funchal*, *da Calheta*). (3) A locked stamp's sheet dated the
+      visit without the year; every other visit date carries it. Item 4 (version 0.1.0 to 1.0.x)
+      waits for the next store build. **To see:** the trophy of a free stamp whose medal row holds
+      a locked one, on the next field build.
 - [x] **T-335** **A still phone stores a fix every 6.6 s whenever another app runs the GPS (found 5 Dec).**
       The burst of 05:50 (field log, 5 Dec) and ten in October (7, 8, 18, 19, 23 Oct): at home,
       still, fixes every 6.6 s for 3 to 11 minutes against a stationary request of 5 min and 100 m;

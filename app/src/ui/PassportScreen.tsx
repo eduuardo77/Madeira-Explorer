@@ -557,11 +557,14 @@ export default function PassportScreen({
           : new Date(award.awarded_ts).toLocaleDateString(DATE_LOCALES[language], {
               day: 'numeric',
               month: 'long',
+              year: 'numeric',
             });
 
       // T-251: a collected stamp the user can see is a trophy, not a card.
       if (stamp.collected && stamp.locked !== true) {
-        setTrophy(trophyView(stamp, place, awards, language));
+        // A locked stamp in its medal row is frosted, as in the passport.
+        const locked = new Set(stamps.filter((each) => each.locked === true).map((each) => each.placeId));
+        setTrophy(trophyView(stamp, place, awards, locked, language));
         return;
       }
 
@@ -585,7 +588,7 @@ export default function PassportScreen({
         })
       );
     })();
-  }, [awards]);
+  }, [awards, stamps]);
 
   const closeCard = () => {
     setCard(null);
@@ -1030,13 +1033,19 @@ type TrophyView = {
   medal: {
     title: string;
     progress: string;
-    stamps: Array<{ placeId: string; name: string; category: Category; collected: boolean }>;
+    stamps: Array<{ placeId: string; name: string; category: Category; collected: boolean; locked: boolean }>;
   } | null;
   next: { placeId: string; name: string; category: Category; distance: string; countsForMedal: boolean } | null;
   nextPlace: Place | null;
 };
 
-function trophyView(stamp: PassportStamp, place: Place, awards: StampAward[], language: Language): TrophyView {
+function trophyView(
+  stamp: PassportStamp,
+  place: Place,
+  awards: StampAward[],
+  locked: ReadonlySet<string>,
+  language: Language
+): TrophyView {
   // Suggests only places in the same passport (D-109), and none on an island
   // still hidden (T-067a).
   const places = placesIn(visiblePlacesNow(), getIslandByRegion(), getIslandByRegion().get(place.regionId) ?? null);
@@ -1079,7 +1088,15 @@ function trophyView(stamp: PassportStamp, place: Place, awards: StampAward[], la
               const each = byId.get(id);
               return each === undefined
                 ? []
-                : [{ placeId: id, name: each.name, category: each.category, collected: collected.has(id) }];
+                : [
+                    {
+                      placeId: id,
+                      name: each.name,
+                      category: each.category,
+                      collected: collected.has(id),
+                      locked: locked.has(id),
+                    },
+                  ];
             }),
           },
     next:

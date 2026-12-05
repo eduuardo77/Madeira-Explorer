@@ -1,0 +1,21 @@
+<pt-PT>
+• A app ficou mais leve e gasta menos bateria quando o telemóvel está parado.
+• Ao guardares outra vez o vídeo de uma viagem, o ficheiro passa a ter as datas certas.
+• Os carimbos por desbloquear já não aparecem a cores no cartão de outro carimbo.
+• A distância ao próximo carimbo diz agora de onde é medida, e as datas das visitas mostram o ano.
+• O ícone volta a ser o da loja.
+</pt-PT>
+<en-US>
+• The app is smaller and uses less battery while your phone is still.
+• Saving a trip's video again now gives the file the right dates.
+• Locked stamps no longer show in colour on another stamp's card.
+• The distance to the next stamp now says where it is measured from, and visit dates show the year.
+• The icon matches the one in the store again.
+</en-US>
+<de-DE>
+• Die App ist kleiner und verbraucht weniger Akku, wenn Ihr Telefon stillliegt.
+• Wenn Sie das Video einer Reise erneut speichern, trägt die Datei jetzt die richtigen Daten.
+• Gesperrte Stempel erscheinen auf der Karte eines anderen Stempels nicht mehr in Farbe.
+• Die Entfernung zum nächsten Stempel sagt jetzt, von wo sie gemessen wird, und Besuchsdaten zeigen das Jahr.
+• Das Symbol entspricht wieder dem im Store.
+</de-DE>

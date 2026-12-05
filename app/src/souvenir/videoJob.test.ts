@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -134,8 +134,16 @@ test('the close holds the whole trip clear of the sides as seen tilted, the drif
     for (const [t, lon, lat, zoom] of job.frames) {
       if (t < film.durationMs - 1) continue;
       // MapLibre zoom is one less than Google's.
-      const room = zoomToHold({ lon, lat, zoom: zoom + 1 }, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { left: 27, right: 27 }, PITCH.normal);
+      const room = zoomToHold({ lon, lat, zoom: zoom + 1 }, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { left: 27, right: 27 }, cameraSetup('normal', 2).pitch, cameraSetup('normal', 2).lower);
       assert.ok(zoom + 1 <= room + 1e-6, `${info}: cut at ${t}`);
     }
   }
+});
+
+test('the whole trip is framed flatter and lower (option C, T-340); a day and the close camera keep theirs', () => {
+  const trip = buildVideoJob(input());
+  assert.ok(trip.frames.every((f) => f[5] === 35 && f[6] === 120));
+  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 0 });
+  const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
+  assert.ok(close.frames.every((f) => f[5] === 60 && f[6] === 150));
 });

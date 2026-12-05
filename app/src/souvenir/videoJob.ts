@@ -92,6 +92,24 @@ export const PITCH: Record<CameraChoice, number> = { normal: 50, close: 60 };
 export const LOWER: Record<CameraChoice, number> = { normal: 0, close: 150 };
 
 /**
+ * The whole trip with *Câmara normal* (the lead chose option C, 5 Dec 2026,
+ * T-340): Madeira is wide and the frame tall, so at 50° the island was a thin
+ * band high in a frame of sea. Tilted less it stands taller, the relief still
+ * reads; closer on each day, and set lower, between the title and the mark.
+ * A day's video keeps the 50° frame.
+ */
+export const TRIP_PITCH = 35;
+export const TRIP_LOWER = 120;
+const TRIP_CAMERA = { ...DAY_CAMERA, zoomInMax: 1.0 };
+
+/** The camera's tilt, lowering and pacing for these choices; `days`: the days drawn. */
+export function cameraSetup(camera: CameraChoice, days: number): { pitch: number; lower: number; options: typeof DAY_CAMERA } {
+  if (camera === 'close') return { pitch: PITCH.close, lower: LOWER.close, options: CLOSE_CAMERA };
+  if (days > 1) return { pitch: TRIP_PITCH, lower: TRIP_LOWER, options: TRIP_CAMERA };
+  return { pitch: PITCH.normal, lower: LOWER.normal, options: DAY_CAMERA };
+}
+
+/**
  * Where the day's road must stay, points: under the title and the day, above the
  * card (*Completa*). The sides were 12, and the road's glow is 16 wide at zoom
  * 12: a day ending at the side (where the mask cuts it near home) looked cut
@@ -182,6 +200,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
   const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: { top: 120, bottom, left: 24, right: 24 } };
   const whole = boundsOf(paced.strokes.flatMap((stroke) => stroke.coordinates));
   const stepMs = 1000 / VIDEO_FPS;
+  const setup = cameraSetup(choices.camera, paced.days.length);
   const camera = cameraPath();
 
   function cameraPath() {
@@ -191,13 +210,13 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
       viewport,
       durationMs: film.durationMs,
       stepMs,
-      options: choices.camera === 'close' ? CLOSE_CAMERA : DAY_CAMERA,
+      options: setup.options,
       follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
       // The day's road stays on screen: below the title, above the card, clear of the sides.
       keep:
         choices.camera === 'close'
           ? undefined
-          : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier), pitch: PITCH[choices.camera] },
+          : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier), pitch: setup.pitch, lower: setup.lower },
     });
     const restPadding = { top: 120, bottom: bottom + 20, left: SIDE, right: SIDE };
     const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: restPadding });
@@ -207,7 +226,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     // end cut off (25 Nov). It joins the path as the pen starts. Fitted as seen
     // tilted: from straight above, the near corners went to the frame's edge (T-339).
     const centre = { lon: rest.coordinates.longitude, lat: rest.coordinates.latitude, zoom: rest.zoom };
-    const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, PITCH[choices.camera]);
+    const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
     // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
     const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
     return settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500);
@@ -221,7 +240,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     const t = i * stepMs;
     const cam = videoCameraAt(camera, Math.min(t, film.durationMs));
     if (cam === null) break;
-    frames.push([Math.round(t), cam.lon, cam.lat, cam.zoom + cameraBreath(t, breath) - 1, 0, PITCH[choices.camera], LOWER[choices.camera]]);
+    frames.push([Math.round(t), cam.lon, cam.lat, cam.zoom + cameraBreath(t, breath) - 1, 0, setup.pitch, setup.lower]);
     overlays.push(overlayAt(plan, t));
   }
 

@@ -517,6 +517,19 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-340** ✅ **Seen on the P30 5 Dec, 19:55** (field build, R8). **The whole trip video's
+      frame, option C** (content review items 5 and 6; four framings tried live in the phone's
+      renderer, `tools/out/whole-trip-frame-options.png`; the lead: "Go with C"). At 50° Madeira
+      was a thin band high in a frame of sea. The whole trip with *Câmara normal* is now tilted
+      35° (the island stands taller, the relief still reads), closer on each day (`zoomInMax`
+      1.0, from 0.5) and set lower (top padding 120: between the title and the mark). A day
+      video keeps 50°; *Mais perto* is unchanged (`cameraSetup`). `zoomToHold` takes the
+      lowering. **Measured** against MapLibre on the P30: the sides within 2 points, heights
+      within 6 (the relief, left out of the fit). Earlier days leave the frame while the camera
+      is close on the current one, as option C showed; at the close the whole island is in,
+      west end included. North up and the whole island in a 9:16 frame still leave sea above
+      and below: only turning the island would fill it. Before and after:
+      `tools/out/t340-whole-trip-p30.png`.
 - [x] **T-339** ✅ **Seen on the P30 5 Dec, 19:40** (field build, R8). **A day video's road ran out at
       the frame's left edge** (5 Dec, Caniço, *Discreta*; the lead: "fix the road being cut off at
       Caniço too"). Two causes, measured in the preview's WebView over the debugger: (1) the

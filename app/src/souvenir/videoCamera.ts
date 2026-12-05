@@ -76,7 +76,7 @@ export function videoCameraPath(input: {
    * inside `padding`. Without it a smoothed camera cropped the day's own road
    * in 8% of frames on the lead's trip, a third of it at worst (T-329, 25 Nov 2026).
    */
-  keep?: { boundsAt: (atMs: number) => Bounds | null; padding: Padding; pitch?: number };
+  keep?: { boundsAt: (atMs: number) => Bounds | null; padding: Padding; pitch?: number; lower?: number };
 }): CameraSample[] {
   const { viewport, stepMs, options } = input;
   const wholeFit = fitBounds(input.whole, viewport);
@@ -140,8 +140,8 @@ export function videoCameraPath(input: {
   // What must stay in view: zoom out enough, never past the speed limit, so
   // the limit is met by starting earlier rather than by cropping.
   if (input.keep) {
-    const { boundsAt, padding, pitch = 0 } = input.keep;
-    const ceiling = out.map((camera, i) => zoomToHold(camera, boundsAt(i * stepMs), input.viewport, padding, pitch));
+    const { boundsAt, padding, pitch = 0, lower = 0 } = input.keep;
+    const ceiling = out.map((camera, i) => zoomToHold(camera, boundsAt(i * stepMs), input.viewport, padding, pitch, lower));
     for (let i = 1; i < count; i += 1) ceiling[i] = Math.min(ceiling[i], ceiling[i - 1] + zoomStep);
     for (let i = count - 2; i >= 0; i -= 1) ceiling[i] = Math.min(ceiling[i], ceiling[i + 1] + zoomStep);
     out.forEach((camera, i) => {
@@ -246,13 +246,17 @@ const CAMERA_FOV = 0.6435011087932844;
  * ⚠ The video is tilted 50° (T-339): its near half, the bottom of the frame, is
  * magnified. Held as if seen from straight above, a day on the south coast went
  * out at the left edge at Caniço (5 Dec 2026). The relief's height is left out.
+ *
+ * `lower`: the frame's top padding as sent to MapLibre (the job's frames), which
+ * puts the centre half that far below the frame's middle.
  */
-export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport: Viewport, padding: Padding, pitchDeg = 0): number {
+export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport: Viewport, padding: Padding, pitchDeg = 0, lower = 0): number {
   if (bounds === null) return Infinity;
-  if (pitchDeg > 0) return zoomToHoldTilted(camera, bounds, viewport, padding, pitchDeg);
+  if (pitchDeg > 0) return zoomToHoldTilted(camera, bounds, viewport, padding, pitchDeg, lower);
   const [west, south, east, north] = bounds;
   const halfW = viewport.width / 2;
   const halfH = viewport.height / 2;
+  const below = lower / 2;
   const cx = mercX(camera.lon);
   const cy = mercY(camera.lat);
   // World width in points that each edge allows; the smallest wins.
@@ -262,12 +266,13 @@ export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport:
   };
   allow(mercX(east) - cx, halfW - (padding.right ?? 0));
   allow(cx - mercX(west), halfW - (padding.left ?? 0));
-  allow(mercY(south) - cy, halfH - (padding.bottom ?? 0));
-  allow(cy - mercY(north), halfH - (padding.top ?? 0));
+  allow(mercY(south) - cy, halfH - below - (padding.bottom ?? 0));
+  allow(cy - mercY(north), halfH + below - (padding.top ?? 0));
   return world === Infinity ? Infinity : Math.log2(world / 256);
 }
 
-function zoomToHoldTilted(camera: VideoCamera, bounds: Bounds, viewport: Viewport, padding: Padding, pitchDeg: number): number {
+function zoomToHoldTilted(camera: VideoCamera, bounds: Bounds, viewport: Viewport, padding: Padding, pitchDeg: number, lower: number): number {
+  const below = lower / 2;
   const [west, south, east, north] = bounds;
   const halfW = viewport.width / 2;
   const halfH = viewport.height / 2;
@@ -294,7 +299,7 @@ function zoomToHoldTilted(camera: VideoCamera, bounds: Bounds, viewport: Viewpor
       const x = (distance * gx) / depth;
       const y = (distance * gy * cos) / depth;
       if (x > halfW - (padding.right ?? 0) || -x > halfW - (padding.left ?? 0)) return false;
-      if (y > halfH - (padding.bottom ?? 0) || -y > halfH - (padding.top ?? 0)) return false;
+      if (y > halfH - below - (padding.bottom ?? 0) || -y > halfH + below - (padding.top ?? 0)) return false;
     }
     return true;
   };

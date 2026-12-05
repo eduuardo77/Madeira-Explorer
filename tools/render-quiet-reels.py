@@ -41,6 +41,28 @@ ITALIC = 'C:/Windows/Fonts/georgiai.ttf'
 TEXT, SOFT = (252, 250, 242), (214, 228, 232)
 
 REELS = {
+    'inverno-na-madeira': dict(kind='dated',
+        title=('Inverno na Madeira.', 'Winter in Madeira.'),
+        shots=[('IMG_7338', 'Teleférico do Monte'), ('IMG_7492', 'Bananeira, Monte'),
+               ('IMG_7588', 'Caniço'), ('IMG_7770', 'Calheta')],
+        close=('Onde passavas o inverno?', 'Where would you spend the winter?')),
+    # The 21:00 week from Mon 21 Dec (5 Dec evening). A shot may carry its own big line in place
+    # of the date: (photo, place, line, English line).
+    'levada-do-alecrim': dict(kind='dated', top=0.75, bottom=0.7, mid=0.18,  # brighter photos than winter's
+        title=('Segue a levada.', 'Follow the levada.'),
+        shots=[('IMG_1612', 'Paul da Serra', 'Rabaçal', None),
+               ('IMG_1635', 'Levada do Alecrim', 'Segue a água', 'Follow the water'),
+               ('IMG_1639', 'Levada do Alecrim', 'Até ao fim', 'All the way to the end')],
+        close=('Já foste até ao fim?', 'Have you walked to the end?')),
+    'um-dia-no-norte': dict(kind='dated', top=0.75, bottom=0.7, mid=0.18,  # brighter photos than winter's
+        title=('Um dia no norte.', 'A day up north.'),
+        shots=[('IMG_6207', 'Costa norte', 'Faial', None), ('IMG_6229', 'Costa norte', 'Santana', None),
+               ('IMG_7637', 'Costa norte', 'Levada do Rei', None)],
+        close=('Norte ou sul?', 'North or south?')),
+}
+# Replaced 5 Dec: the lead found the serif driving tips too serious; the relaxed version is a
+# boxed trend video in tools/preview-trends.mjs under the same name. Kept for the 'tips' kind.
+RETIRED = {
     'conduzir-na-madeira': dict(kind='tips', photo_name='IMG_3119',
         title=('Conduzir na Madeira.', 'Driving in Madeira.'),
         tips=[('Túneis por todo o lado: luzes ligadas.', 'Tunnels everywhere: lights on.'),
@@ -48,12 +70,9 @@ REELS = {
               ('A via rápida poupa tempo. As estradas antigas têm as vistas.',
                'The expressway saves time. The old roads have the views.'),
               ('Na serra, o nevoeiro chega em minutos.', 'In the mountains, fog rolls in within minutes.')]),
-    'inverno-na-madeira': dict(kind='dated',
-        title=('Inverno na Madeira.', 'Winter in Madeira.'),
-        shots=[('IMG_7338', 'Teleférico do Monte'), ('IMG_7492', 'Bananeira, Monte'),
-               ('IMG_7588', 'Caniço'), ('IMG_7770', 'Calheta')],
-        close=('Onde passavas o inverno?', 'Where would you spend the winter?')),
 }
+# Part of a photo kept, as fractions (left, top, right, bottom): a shoe at the foot of IMG_1639.
+CROP = {'IMG_1639': (0, 0, 1, 0.92)}
 MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro',
           'outubro', 'novembro', 'dezembro']
 
@@ -74,6 +93,9 @@ def photo(name, zoom=0.08):
     im = Image.open(path)
     taken = im.getexif().get_ifd(0x8769).get(36867)
     im = ImageOps.exif_transpose(im).convert('RGB')
+    if name in CROP:
+        l, t, r, b = CROP[name]
+        im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
     return ImageOps.fit(im, (round(W * (1 + zoom)), round(H * (1 + zoom))), Image.LANCZOS), taken
 
 
@@ -168,20 +190,21 @@ def tips(name, photo_name, title, tips):
     finish(name, proc, film, total / FPS)
 
 
-def dated(name, title, shots, close):
+def dated(name, title, shots, close, top=0.6, bottom=0.6, mid=0.0):
     each, first = 1.9, 2.4
     proc, film = encoder(name)
     seconds = 0.0
-    for n, (photo_name, place) in enumerate(shots):
+    for n, shot in enumerate(shots):
+        photo_name, place, line, line_en = (*shot, None, None)[:4]
         img, taken = photo(photo_name)
         y, m, d_ = taken[:10].split(':')
-        stamp = f'{int(d_)} de {MONTHS[int(m) - 1]}'
+        stamp = line or f'{int(d_)} de {MONTHS[int(m) - 1]}'
         secs = first if n == 0 else each
         last = n == len(shots) - 1
         if last:
             secs += 1.6
         frames = round(secs * FPS)
-        dark = shade(top=0.6 if n == 0 or last else 0.0, bottom=0.6)
+        dark = shade(top=top if n == 0 or last else 0.0, bottom=bottom, mid=mid)
         for f in range(frames):
             t = f / FPS
             frame = pushed(img, f / (frames - 1))
@@ -196,7 +219,9 @@ def dated(name, title, shots, close):
                 dr.text((W / 2, 380), close[0], font=font(70, 'Display'), fill=TEXT + (a,), anchor='ms')
                 dr.text((W / 2, 444), close[1], font=ImageFont.truetype(ITALIC, 34), fill=SOFT + (a,), anchor='ms')
             # The date the photo records, large; the place small under it.
-            dr.text((W / 2, H - 470), stamp, font=font(88, 'Display'), fill=TEXT + (255,), anchor='ms')
+            dr.text((W / 2, H - (530 if line_en else 470)), stamp, font=font(88, 'Display'), fill=TEXT + (255,), anchor='ms')
+            if line_en:
+                dr.text((W / 2, H - 470), line_en, font=ImageFont.truetype(ITALIC, 34), fill=SOFT + (255,), anchor='ms')
             dr.text((W / 2, H - 405), place, font=font(38), fill=SOFT + (255,), anchor='ms')
             frame.paste(layer, mask=layer)
             proc.stdin.write(frame.tobytes())

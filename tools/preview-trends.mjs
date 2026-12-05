@@ -486,6 +486,73 @@ const REELS = {
       ['IMG_6890', 2.2, cta('Guarda para a próxima volta 📌', 'Save it for your next drive')],
     ],
   },
+
+  // 5 Dec evening, the 21:00 week from Mon 21 Dec, from photos not used before. The lead found the
+  // serif "Conduzir na Madeira" too serious; this one says the same things the relaxed way, in
+  // the boxed format, and replaces it on Tue 22 Dec at 13:00.
+  'conduzir-na-madeira': {
+    title: ['Conduzir na Madeira', 'Driving in Madeira'],
+    shots: [
+      ['IMG_3119', 2.8, hook('Conduzir na Madeira: o guia descontraído 🚗', 'Driving in Madeira: the relaxed guide')],
+      ['IMG_6866', 2.5, item('1', 'O GPS diz 20 minutos. As vistas dizem uma hora 😅', 'The GPS says 20 minutes. The views say an hour')],
+      ['IMG_2455', 2.5, item('2', 'Vês um miradouro? Para. Ninguém tem pressa ☕', 'See a viewpoint? Stop. Nobody is in a hurry')],
+      ['IMG_1208', 2.5, item('3', 'A descer, mudança baixa. Os travões agradecem 🙏', 'Downhill, low gear. Your brakes will thank you')],
+      ['IMG_0771', 2.5, item('4', 'Nevoeiro na serra? Faz parte do passeio 😌', 'Fog in the mountains? Part of the ride')],
+      ['IMG_1219', 2.2, cta('Guarda para a viagem 📌', 'Save it for your trip')],
+    ],
+  },
+
+  'parque-tematico-santana': {
+    title: ['Parque Temático, Santana', 'Santana theme park'],
+    shots: [
+      ['IMG_2719', 2.8, hook('Um lago com barcos a remos. Em Santana 🛶', 'A lake with rowing boats. In Santana')],
+      ['IMG_2762', 2.3, hook('Os peixes vêm dizer olá 🐟', 'The fish come to say hello')],
+      ['IMG_2775', 2.3, hook('E um pavão a passear 🦚', 'And a peacock out for a walk')],
+      ['IMG_2719', 2.2, cta('Já conhecias? 👇', 'Did you know it?')],
+    ],
+  },
+
+  // The radar dome on the summit; the sign on it says whose it is, the caption says what it is.
+  'bola-do-areeiro': {
+    title: ['A bola do Areeiro', 'The ball on Pico do Areeiro'],
+    shots: [
+      ['IMG_0764', 3.0, hook('No topo do Areeiro há uma bola gigante 👀', 'On top of Pico do Areeiro there is a giant ball')],
+      ['IMG_0771', 2.6, hook('E mesmo ao lado, isto 👇', 'And right next to it, this')],
+      ['IMG_0764', 2.2, cta('Sabias o que era? 👇', 'Did you know what it is?')],
+    ],
+  },
+
+  'praias-de-calhau': {
+    title: ['Praias de calhau', 'Pebble beaches'],
+    shots: [
+      ['IMG_2532', 2.8, hook('Na Madeira, a praia é assim 🪨', 'In Madeira, a beach looks like this')],
+      ['IMG_6044', 1.9, pin],
+      ['IMG_2830', 1.9, pin],
+      ['IMG_5883', 2.4, hook('E sim, também há areia ⛱️', 'And yes, there is sand too')],
+      ['IMG_2532', 2.2, cta('Calhau ou areia? 👇', 'Pebbles or sand?')],
+    ],
+  },
+
+  'machico-de-cima-ou-de-baixo': {
+    title: ['Machico: de cima ou de baixo?', 'Machico: from above or below?'],
+    shots: [
+      ['IMG_9804|IMG_5883', 2.8, { kind: 'split', pt: 'Machico: de cima ou cá em baixo?', en: 'Machico: from above or down below?' }],
+      ['IMG_9804', 2.2, pin],
+      ['IMG_5883', 2.2, pin],
+      ['IMG_9858', 2.2, cta('De cima ou de baixo? 👇', 'Above or below?')],
+    ],
+  },
+
+  // The same view a month apart, the dates the photos record.
+  'ponta-do-rosto-dois-dias': {
+    title: ['Ponta do Rosto: outubro ou novembro?', 'Ponta do Rosto: October or November?'],
+    shots: [
+      ['IMG_3306|IMG_5906', 2.8, { kind: 'split', pt: 'Ponta do Rosto: outubro ou novembro?', en: 'Ponta do Rosto: October or November?', a: '18 de outubro', b: '21 de novembro' }],
+      ['IMG_3306', 2.2, pin],
+      ['IMG_5906', 2.2, pin],
+      ['IMG_5906', 2.2, cta('Qual escolhes? 👇', 'Which one would you pick?')],
+    ],
+  },
 };
 
 // Carousels, 1080 x 1350: the lists again, as save-for-later slides.
@@ -512,8 +579,8 @@ const overlay = (o, photo) => {
     const [a, b] = photo.split('|');
     return `${o.pt ? `<div class="item"><div><span class="tk">${o.pt}</span><br><span class="tk en">${o.en}</span></div></div>` : ''}
       <div class="or">ou<small>or</small></div>
-      <div class="pin" style="top:${o.pt ? 780 : 700}px">${PIN_SVG}<span>${label(a)[0]}</span></div>
-      <div class="pin" style="top:1380px">${PIN_SVG}<span>${label(b)[0]}</span></div>`;
+      <div class="pin" style="top:${o.pt ? 780 : 700}px">${PIN_SVG}<span>${o.a ?? label(a)[0]}</span></div>
+      <div class="pin" style="top:1380px">${PIN_SVG}<span>${o.b ?? label(b)[0]}</span></div>`;
   }
   throw new Error(o.kind);
 };

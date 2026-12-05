@@ -178,7 +178,8 @@ never by editing the output.
 | Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |
 | Post `nao-e-a-irlanda` and `levada-ou-vereda` now, TikTok and Instagram Reels (off the grid), with a sound | lead |
-| Schedule the next trend Reels, daily at 21:00 from Mon 21 Dec, and fill the 13:00 slot from Tue 22 Dec as new videos are made (filled to Thu 24 Dec on 5 Dec: map Reels Mon 21 and Thu 24, quiet serif Reels Tue 22 and Wed 23; never two of one format back to back) | Claude |
+| Schedule the next trend Reels, daily at 21:00 from Mon 28 Dec, and fill the 13:00 slot from Fri 25 Dec as new videos are made (21:00 filled to Sun 27 Dec and 13:00 to Thu 24 Dec on 5 Dec; three looks, serif, split and boxed, never two of one kind back to back) | Claude |
+| Delete the first, serious cut of *Conduzir na Madeira* in Business Suite (Tue 22 Dec 13:00, caption opens "Conduzir na Madeira: o que convém saber"); the relaxed one ("o guia descontraído") stays at the same time | lead |
 | Post the four of 4 Dec on TikTok by hand (they are already scheduled on Instagram) | lead |
 | ~~New photos~~ 95 added 5 Dec; six videos made from them, more to come. Short vertical clips are still welcome | lead |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |

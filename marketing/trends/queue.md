@@ -42,8 +42,15 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/mapa-72-dias.mp4` | made 5 Dec, superseded by the trip Reels below; not for posting |
 | `trends/mapa-3-dias.mp4` | ready 5 Dec, NEW, the map Reel for a 3 day trip; the lead posts it on TikTok with a sound (upload copy in tools/out/tiktok-upload); Instagram scheduled Mon 21 Dec 13:00 |
 | `trends/mapa-2-dias.mp4` | ready 5 Dec, NEW, the map Reel for a 2 day trip; on TikTok not the day after the 3 day one, other formats between; Instagram scheduled Thu 24 Dec 13:00 |
-| `trends/conduzir-na-madeira.mp4` | ready 5 Dec, NEW, quiet serif format: four driving tips over one photo; Instagram scheduled Tue 22 Dec 13:00 |
+| `trends/conduzir-na-madeira.mp4` | ready 5 Dec, NEW, redone the same evening in a relaxed boxed format (the serif cut was too serious); Instagram scheduled Tue 22 Dec 13:00 |
 | `trends/inverno-na-madeira.mp4` | ready 5 Dec, NEW, quiet serif format: January photos dated by their own EXIF; Instagram scheduled Wed 23 Dec 13:00; best on TikTok before Christmas |
+| `trends/levada-do-alecrim.mp4` | ready 5 Dec, NEW, serif, Rabaçal to the waterfall; Instagram scheduled Mon 21 Dec 21:00 |
+| `trends/machico-de-cima-ou-de-baixo.mp4` | ready 5 Dec, NEW, split; Instagram scheduled Tue 22 Dec 21:00 |
+| `trends/parque-tematico-santana.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Wed 23 Dec 21:00 |
+| `trends/bola-do-areeiro.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Thu 24 Dec 21:00 |
+| `trends/ponta-do-rosto-dois-dias.mp4` | ready 5 Dec, NEW, split; Instagram scheduled Fri 25 Dec 21:00 |
+| `trends/um-dia-no-norte.mp4` | ready 5 Dec, NEW, serif; Instagram scheduled Sat 26 Dec 21:00 |
+| `trends/praias-de-calhau.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Sun 27 Dec 21:00 |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |

@@ -121,6 +121,13 @@ publish*; the lead deletes them to be sure.
 | Fri 18 Dec | `trends/5-coisas-para-fazer.mp4` | Here Comes The Sun, The Beatles |
 | Sat 19 Dec | `trends/porto-santo.mp4` | Three Little Birds, Bob Marley and The Wailers |
 | Sun 20 Dec | `trends/um-dia-no-funchal.mp4` | Sunday Best, Surfaces |
+| Mon 21 Dec | `trends/levada-do-alecrim.mp4` (5 Dec evening, serif) | Clair de Lune, Debussy |
+| Tue 22 Dec | `trends/machico-de-cima-ou-de-baixo.mp4` (split) | Upside Down, Jack Johnson |
+| Wed 23 Dec | `trends/parque-tematico-santana.mp4` (boxed) | Better Together, Jack Johnson |
+| Thu 24 Dec | `trends/bola-do-areeiro.mp4` (boxed) | Fly Me To The Moon, Frank Sinatra and Count Basie |
+| Fri 25 Dec | `trends/ponta-do-rosto-dois-dias.mp4` (split) | Last Christmas, Wham! |
+| Sat 26 Dec | `trends/um-dia-no-norte.mp4` (serif) | Re: Stacks, Bon Iver |
+| Sun 27 Dec | `trends/praias-de-calhau.mp4` (boxed) | Kokomo, The Beach Boys |
 
 **A second slot at 13:00 since 4 Dec** (the lead asked for more volume), new videos only:
 
@@ -143,7 +150,7 @@ publish*; the lead deletes them to be sure.
 | Sat 19 Dec | `trends/costa-oeste.mp4` (batch 7, 5 Dec) | Sunset Lover, Petit Biscuit |
 | Sun 20 Dec | `trends/sao-jorge.mp4` (batch 7, 5 Dec) | Banana Pancakes, Jack Johnson |
 | Mon 21 Dec | `trends/mapa-3-dias.mp4` (the map Reel, 5 Dec; cover: the headline over Penha d'Águia) | Home, Edward Sharpe and The Magnetic Zeros |
-| Tue 22 Dec | `trends/conduzir-na-madeira.mp4` (quiet serif format, 5 Dec: four driving tips over one photo; cover: the full list) | Pink + White, Frank Ocean |
+| Tue 22 Dec | `trends/conduzir-na-madeira.mp4` (redone 5 Dec evening in the boxed format: the lead found the serif cut too serious; cover: the title) | Riptide, Vance Joy |
 | Wed 23 Dec | `trends/inverno-na-madeira.mp4` (quiet serif format, 5 Dec: January photos, each with its own date; cover: the title over the Monte cable car) | It's Beginning to Look a Lot Like Christmas, Michael Bublé |
 | Thu 24 Dec | `trends/mapa-2-dias.mp4` (the map Reel, 5 Dec; cover: Ponta de São Lourenço) | On Top of the World, Imagine Dragons |
 

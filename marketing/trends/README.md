@@ -559,9 +559,12 @@ Reels shuffled with other formats). Serif type (Sitka, Georgia italic for the En
 lead's own photos, no boxes, no map. Made by `tools/render-quiet-reels.py`; both end on the shared
 end shot.
 
-- `conduzir-na-madeira.mp4`, 13.5 s: one photo of a coastal road (IMG_3119) pushed in the whole
-  time; the four tips arrive one by one and stay, so the last frame is the whole list, the frame
-  people screenshot. Tue 22 Dec 13:00, sound Pink + White (Frank Ocean), cover the full list.
+- `conduzir-na-madeira.mp4`, first cut: one photo of a coastal road pushed in, four tips held as
+  a list. **Replaced the same evening**: the lead found it too serious. The new one, same name, is
+  a boxed trend video (`tools/preview-trends.mjs`): the same advice said lightly ("O GPS diz 20
+  minutos. As vistas dizem uma hora"), one bright shot per tip, 18.6 s. Tue 22 Dec 13:00, sound
+  Riptide (Vance Joy), cover the title. The first cut is still scheduled beside it until the lead
+  deletes it (caption opens "Conduzir na Madeira: o que convém saber").
 - `inverno-na-madeira.mp4`, 13.3 s: four January photos (Monte cable car, a banana plant at Monte,
   Caniço, Calheta), each with the day its EXIF records, so "this is winter here" is the photos'
   claim. Garajau was dropped (people in shot), Ribeira da Janela too (its date broke the order).
@@ -571,16 +574,18 @@ end shot.
 Upload copies (crf 22) in tools/out/tiktok-upload; Business Suite refuses files over about 10 MB.
 
 ```
-Conduzir na Madeira: o que convém saber antes de pegar no carro.
+Conduzir na Madeira, o guia descontraído 🚗
 
-🚇 Túneis por todo o lado. Luzes ligadas, sempre.
-⛰️ As descidas são longas e inclinadas. Mudança baixa, para não aquecer os travões.
-🛣️ A via rápida liga a ilha depressa. As estradas antigas são mais lentas, mas é lá que estão as vistas.
-🌫️ Na serra o tempo muda depressa. Se vais ao Areeiro ou ao Fanal, conta com nevoeiro.
+1. O GPS diz 20 minutos. As vistas dizem uma hora.
+2. Vês um miradouro? Para. Ninguém tem pressa.
+3. A descer, mudança baixa. Os travões agradecem.
+4. Nevoeiro na serra? Faz parte do passeio.
+
+E nos túneis, luzes ligadas 😉
 
 Guarda para a viagem. O Bruma desenha no teu mapa cada estrada que fazes, sozinho. Grátis no Google Play.
 
-Driving in Madeira: what to know before you pick up the car. Tunnels everywhere, keep your lights on. Long steep descents, use a low gear so the brakes stay cool. The expressway is quick, the old roads have the views. In the mountains the weather turns fast: expect fog at Areeiro or Fanal. Save it for your trip.
+Driving in Madeira, the relaxed guide: the GPS says 20 minutes, the views say an hour. See a viewpoint? Stop. Downhill, low gear. Fog in the mountains is part of the ride. Save it for your trip.
 
 #Madeira #MadeiraIsland #VisitMadeira #MadeiraRoadTrip #DrivingInMadeira
 ```
@@ -594,6 +599,103 @@ O Bruma guarda no teu mapa cada sítio onde estiveste. Grátis no Google Play.
 Winter in Madeira. Photos taken between 3 and 10 January: Monte, Caniço and Calheta. Where would you spend the winter?
 
 #Madeira #MadeiraIsland #VisitMadeira #InvernoNaMadeira #WinterInMadeira
+```
+
+## The 21:00 week from Mon 21 Dec, made 5 December evening
+
+From photos never used before, checked full size (left out: a knee in a rowing boat, restaurant
+terraces, bathers, a resort's sign; the waterfall cropped above a shoe). Three looks, never two of
+one kind in a row across both slots: serif (`render-quiet-reels.py`), split "ou" (two photos
+stacked), boxed text (both in `preview-trends.mjs`).
+
+| 21:00 | Video | Look | Sound |
+| --- | --- | --- | --- |
+| Mon 21 | `levada-do-alecrim.mp4`, Rabaçal to the waterfall | serif | Clair de Lune, Debussy |
+| Tue 22 | `machico-de-cima-ou-de-baixo.mp4`, Pico do Facho or the beach | split | Upside Down, Jack Johnson |
+| Wed 23 | `parque-tematico-santana.mp4`, boats, koi, a peacock | boxed | Better Together, Jack Johnson |
+| Thu 24 | `bola-do-areeiro.mp4`, the radar dome and the view beside it | boxed | Fly Me To The Moon, Frank Sinatra and Count Basie |
+| Fri 25 | `ponta-do-rosto-dois-dias.mp4`, 18 Oct or 21 Nov, the dates the photos record | split | Last Christmas, Wham! |
+| Sat 26 | `um-dia-no-norte.mp4`, Faial, Santana, Levada do Rei | serif | Re: Stacks, Bon Iver |
+| Sun 27 | `praias-de-calhau.mp4`, pebbles, and yes, sand at Machico | boxed | Kokomo, The Beach Boys |
+
+Covers are each video's opening frame. Captions:
+
+```
+Segue a levada até ao fim. Levada do Alecrim, no Rabaçal.
+Já foste até ao fim? 👇
+
+O Bruma desenha no teu mapa cada levada que percorres. Grátis no Google Play.
+
+Follow the levada to the end. Levada do Alecrim, Rabaçal. Have you walked to the end?
+
+#Madeira #MadeiraIsland #VisitMadeira #Levadas #Rabacal
+```
+
+```
+Machico, de cima ou cá em baixo? Do Pico do Facho vê-se a baía inteira. Lá em baixo, a praia de areia.
+Qual preferes? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Machico from above or down below? From Pico do Facho you see the whole bay. Down below, the sandy beach. Which do you prefer?
+
+#Madeira #MadeiraIsland #VisitMadeira #Machico
+```
+
+```
+Um lago com barcos a remos, peixes que vêm dizer olá e um pavão a passear. Parque Temático da Madeira, em Santana.
+Já conhecias? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+A lake with rowing boats, fish that come to say hello and a peacock out for a walk. Madeira Theme Park, Santana. Did you know it?
+
+#Madeira #MadeiraIsland #VisitMadeira #Santana
+```
+
+```
+No topo do Pico do Areeiro há uma bola gigante. É um radar da Força Aérea, e a placa diz que estás a 1810 metros.
+E mesmo ao lado, esta vista.
+Sabias o que era? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+On top of Pico do Areeiro there is a giant ball. It is an Air Force radar, and the sign says you are at 1,810 metres. Right next to it, this view. Did you know what it was?
+
+#Madeira #MadeiraIsland #VisitMadeira #PicoDoAreeiro
+```
+
+```
+Ponta do Rosto, o mesmo sítio em dois dias: 18 de outubro e 21 de novembro.
+Outubro ou novembro? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Ponta do Rosto, the same spot on two days: 18 October and 21 November. October or November?
+
+#Madeira #MadeiraIsland #VisitMadeira #Canical
+```
+
+```
+Um dia no norte: o Faial, as casas de Santana e a vista da Levada do Rei.
+Norte ou sul? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+A day up north: Faial, the Santana houses and the view from Levada do Rei. North or south?
+
+#Madeira #MadeiraIsland #VisitMadeira #Santana #LevadaDoRei
+```
+
+```
+Na Madeira, muitas praias são de calhau: Praia Formosa, Garajau, Reis Magos. E sim, também há areia, em Machico.
+Calhau ou areia? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+In Madeira, many beaches are pebbles: Praia Formosa, Garajau, Reis Magos. And yes, there is sand too, in Machico. Pebbles or sand?
+
+#Madeira #MadeiraIsland #VisitMadeira #MadeiraBeaches
 ```
 
 ## Voice over videos

@@ -1,5 +1,5 @@
 {
-  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground). Added 5 Dec from the lead's new batch (matched by GPS, checked by eye): food, Fanal, Levada do Rei, Cabo Girão, Porto da Cruz, Fajã dos Padres. Left out of that batch: IMG_0746 and IMG_0756 (the flower parade, people), IMG_1061 and IMG_2440 (a pub's and a bar's branding), IMG_1221 and IMG_6331 (street crowds, shop signs). Second set from that batch (5 Dec): Curral das Freiras, the north coast road, São Jorge, Caniço, the Areeiro, the west coast. Left out: IMG_1672 (bathers close at Porto Moniz), IMG_3163 to IMG_3165 (a concrete building in every frame), IMG_6930 (a railing across the view).",
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground). Added 5 Dec from the lead's new batch (matched by GPS, checked by eye): food, Fanal, Levada do Rei, Cabo Girão, Porto da Cruz, Fajã dos Padres. Left out of that batch: IMG_0746 and IMG_0756 (the flower parade, people), IMG_1061 and IMG_2440 (a pub's and a bar's branding), IMG_1221 and IMG_6331 (street crowds, shop signs). Second set from that batch (5 Dec): Curral das Freiras, the north coast road, São Jorge, Caniço, the Areeiro, the west coast. Left out: IMG_1672 (bathers close at Porto Moniz), IMG_3163 to IMG_3165 (a concrete building in every frame), IMG_6930 (a railing across the view). Added 5 Dec evening for the 21:00 week of 21 Dec (matched by GPS, checked by eye): Areeiro, Rabaçal and Levada do Alecrim, Parque Temático, beaches, Ponta do Rosto, Machico, Faial, Santana, Levada do Rei. Left out: IMG_2750 (a knee in the boat), IMG_2849 (a house with a sign), IMG_3812, IMG_3862, IMG_3933 and IMG_6934 (restaurant terraces), IMG_6593 (bathers), IMG_1404 (a resort's sign). IMG_1639 is cropped above a shoe at its foot.",
   "stampOfTheWeek": [
     {
       "photo": "IMG_2665",
@@ -813,6 +813,146 @@
       "label": [
         "Vereda do Areeiro",
         "Pico do Areeiro trail"
+      ]
+    },
+    {
+      "photo": "IMG_0764",
+      "label": [
+        "Pico do Areeiro",
+        "Pico do Areeiro"
+      ]
+    },
+    {
+      "photo": "IMG_0771",
+      "label": [
+        "Pico do Areeiro",
+        "Pico do Areeiro"
+      ]
+    },
+    {
+      "photo": "IMG_1208",
+      "label": [
+        "Vista do Cabo Girão",
+        "View from Cabo Girão"
+      ]
+    },
+    {
+      "photo": "IMG_1612",
+      "label": [
+        "Rabaçal",
+        "Rabaçal"
+      ]
+    },
+    {
+      "photo": "IMG_1635",
+      "label": [
+        "Levada do Alecrim",
+        "Levada do Alecrim"
+      ]
+    },
+    {
+      "photo": "IMG_1639",
+      "label": [
+        "Levada do Alecrim",
+        "Levada do Alecrim"
+      ]
+    },
+    {
+      "photo": "IMG_2532",
+      "label": [
+        "Praia Formosa",
+        "Praia Formosa"
+      ]
+    },
+    {
+      "photo": "IMG_2719",
+      "label": [
+        "Parque Temático, Santana",
+        "Santana theme park"
+      ]
+    },
+    {
+      "photo": "IMG_2762",
+      "label": [
+        "Parque Temático, Santana",
+        "Santana theme park"
+      ]
+    },
+    {
+      "photo": "IMG_2775",
+      "label": [
+        "Parque Temático, Santana",
+        "Santana theme park"
+      ]
+    },
+    {
+      "photo": "IMG_2830",
+      "label": [
+        "Praia dos Reis Magos",
+        "Reis Magos beach"
+      ]
+    },
+    {
+      "photo": "IMG_3306",
+      "label": [
+        "Ponta do Rosto, Caniçal",
+        "Ponta do Rosto, Caniçal"
+      ]
+    },
+    {
+      "photo": "IMG_5883",
+      "label": [
+        "Praia de Machico",
+        "Machico beach"
+      ]
+    },
+    {
+      "photo": "IMG_5906",
+      "label": [
+        "Ponta do Rosto, Caniçal",
+        "Ponta do Rosto, Caniçal"
+      ]
+    },
+    {
+      "photo": "IMG_6044",
+      "label": [
+        "Praia do Garajau",
+        "Garajau beach"
+      ]
+    },
+    {
+      "photo": "IMG_6207",
+      "label": [
+        "Faial",
+        "Faial"
+      ]
+    },
+    {
+      "photo": "IMG_6229",
+      "label": [
+        "Santana",
+        "Santana"
+      ]
+    },
+    {
+      "photo": "IMG_7637",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_9804",
+      "label": [
+        "Pico do Facho, Machico",
+        "Pico do Facho, Machico"
+      ]
+    },
+    {
+      "photo": "IMG_9858",
+      "label": [
+        "Pico do Facho, Machico",
+        "Pico do Facho, Machico"
       ]
     }
   ],

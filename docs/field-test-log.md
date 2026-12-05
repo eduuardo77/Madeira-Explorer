@@ -74,6 +74,7 @@ never where the lead lives.
   6 to 7 s: 59 fixes, then quiet again. No crash recorded. **Not R8:** the same bursts are in the
   database on 7, 8, 18, 19 and 23 Oct (up to 20 starts). **Explained the same day (T-335):**
   expo-location turns Play services' availability messages into fixes while another app runs the GPS.
+  Fixed the same day; the P30's build carries it from 12:36.
 - Evening of 4 Dec, 17:00 to 18:00, about 300 fixes at home: the app was left open on the map
   after the desk tests. Not the recorder's doing.
 - **Battery: not measured.**

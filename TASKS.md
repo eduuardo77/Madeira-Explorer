@@ -534,7 +534,13 @@ permission, L3 privacy contact.
       speeds fed to `decideProfile` (none raised a profile so far). **Fix, not started:** drop the
       `lastLocation` fallback in the expo-location patch (`app/patches/`), so an availability
       message is not a fix. Native, so a field build and a trip; the lead decides when, given T-333's
-      trips are under way.
+      trips are under way. **Fixed 5 Dec** (the lead: "fix it now"): the fallback is gone from
+      `app/patches/expo-location+57.0.9.patch` (regenerated with `android/build` moved out and
+      `core.autocrlf=false`, as for expo-maps; `git apply --check` passes on a clean
+      expo-location 57.0.9); the compiled class has no `getLastLocation`. **Seen on the P30**
+      (R8 field build, 12:36, backup `p30-2026-12-05-before-t335`): the same Google Maps test,
+      18 wakes from Play services, **0 fixes stored** (21 before); smoke passes. Still to see on a
+      trip: real fixes, which take the untouched `LocationResult` branch.
 - [ ] **T-333** **Turn on R8 for release builds. ⚠ Play's deadline: February 2027 (seen 3 Dec).**
       Play Console on vc15: *"A otimização de código DEX está abaixo do nosso limite"*, obfuscation
       1%; any category under 25% may cost visibility and publishing features after the deadline.
@@ -633,7 +639,8 @@ permission, L3 privacy contact.
       the follow-up alarms, two stops slept and a stamp notification all seen under R8; no crash.
       Found, both older than R8: the departure lag (about 400 m dark at 11:01), and a burst of 30
       JavaScript starts at home at 05:50 with GPS every 6 s for 7 min (also on 7 to 23 Oct). One or
-      two trips left.
+      two trips left. **From 5 Dec 12:36 the P30's build also carries T-335**, so the trips left
+      test R8 and T-335 together, which is what version 17 would ship.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

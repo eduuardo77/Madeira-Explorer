@@ -10,7 +10,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 - **4 Dec: R8 under test for Play's February deadline** (T-333, *Requer atenção* in the Console:
   obfuscation 1%). The P30 runs an **R8 field build** of version 16 plus the video name fix, for
-  the lead's trips from 5 Dec (field log, *Next test*). R8 is switched on by `-P` flags on the
+  the lead's trips from 5 Dec (field log, *Next test*). Since 5 Dec 12:36 also T-335 (expo-location
+  no longer turns availability messages into fixes). R8 is switched on by `-P` flags on the
   command line, **not in `app.json`**, so a rebuild of 16 stays as it was; its two keep rules sit
   in the generated `app/android/app/proguard-rules.pro`, and **a prebuild drops them**: move both
   into `expo-build-properties` before any R8 build after a prebuild. ⚠ The P30's last real trip

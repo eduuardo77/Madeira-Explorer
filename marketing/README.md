@@ -173,7 +173,7 @@ never by editing the output.
 | Buy brumamadeira.com, a business email on it | lead |
 | ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
-| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: can be scheduled in TikTok Studio. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
+| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: held since 5 Dec. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
 | Schedule the January grid posts (from Fri 1 Jan, `feed-plan.md`) in Business Suite | Claude, late December |
 | Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |
@@ -182,6 +182,8 @@ never by editing the output.
 | Post the four of 4 Dec on TikTok by hand (they are already scheduled on Instagram) | lead |
 | New photos and short clips in `marketing/photos/`: the fresh ones are nearly used up, and recycled shots are what makes volume look like spam | lead |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |
+| Delete the two voice videos still scheduled: TikTok Studio, *Dia 1* (Sat 5 Dec 13:00) and *A app que a Madeira* (Sun 6 Dec 19:00), Publicações, the three dots, Eliminar; Business Suite, *A app que a Madeira* (Tue 8 Dec) and *5 erros* (Fri 11 Dec), both showing *Failed to publish* | lead, before 13:00 on 5 Dec |
+| Improve the voice over videos (`vo-*.mp4`, `tools/render-voice-reels.py`): held 5 Dec as not good enough; say what is wrong with them first | lead, then Claude |
 | First ten partners: who, and a tag each in `marketing/partners/partners.json` | draft, then lead |
 | Print the partner cards | lead |
 | The souvenir video in a Play release; then a reel from a demo trip, and reel 5 recorded again without its painted out *Fazer o vídeo* | build, then lead |

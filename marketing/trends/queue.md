@@ -15,10 +15,10 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `reels/reel-4-how-many-have-you-been-to.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound |
 | `trends/red-flags.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
 | `trends/a-aterragem.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
-| `trends/vo-dia-1.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
+| `trends/vo-dia-1.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
 | `trends/banana.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
 | `trends/qual-escolhes.mp4` | ready week of 3 Dec, the lead posts from the phone with a sound (weeks/2026-12-03.md) |
-| `trends/vo-app-pt.mp4` | scheduled on TikTok 3 Dec (two a day, see weeks/2026-12-03.md) |
+| `trends/vo-app-pt.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
 | `trends/nao-e-a-irlanda.mp4` | ready 3 Dec, NEW, the lead posts it at once on TikTok and as an Instagram Reel (off the grid) |
 | `trends/levada-ou-vereda.mp4` | ready 3 Dec, NEW, the lead posts it at once on TikTok and as an Instagram Reel (off the grid) |
 | `trends/onde-vais-a-banhos.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Sat 5 Dec 13:00 |
@@ -27,14 +27,14 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/flamingos.mp4` | ready 4 Dec, NEW, the lead posts it on TikTok with a sound; Instagram scheduled Tue 8 Dec 13:00 |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
-| `trends/vo-5-erros.mp4` | queued |
+| `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
 | `trends/nao-devia-partilhar.mp4` | queued |
 | `trends/joias-escondidas.mp4` | queued |
-| `trends/vo-app-en.mp4` | queued |
+| `trends/vo-app-en.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
 | `trends/red-flags-2.mp4` | queued |
 | `trends/notas-honestas-2.mp4` | queued |
 | `trends/porto-santo-vs-algarve.mp4` | queued |
-| `trends/vo-5-mistakes-en.mp4` | queued |
+| `trends/vo-5-mistakes-en.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
 | `trends/isto-e-bruma.mp4` | queued |
 | `reels/reel-1-how-much-have-you-seen.mp4` | queued |
 | `trends/5-coisas-para-fazer.mp4` | queued |

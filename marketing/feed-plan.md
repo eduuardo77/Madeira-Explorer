@@ -96,6 +96,11 @@ once it is live** (in the app: the Reel, the three dots, *Remove from profile gr
 the Reels tab and keeps its reach. Each carries a sound from Business Suite's library. There is no
 AI label there, so the voice videos say *Voz gerada por IA* in the caption.
 
+**5 Dec: the voice videos are held.** The lead judged them not good enough; they stay off every
+schedule until they are improved (`README.md`, open items). The two scheduled here were taken
+off with *Move to Drafts*, which answered "Update failed" and left both listed as *Failed to
+publish*; the lead deletes them to be sure.
+
 | Date, 21:00 | Video | Sound |
 | --- | --- | --- |
 | Thu 3 Dec | `trends/a-aterragem.mp4` | Time, Hans Zimmer |
@@ -103,10 +108,10 @@ AI label there, so the voice videos say *Voz gerada por IA* in the caption.
 | Sat 5 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
 | Sun 6 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
 | Mon 7 Dec | `trends/qual-escolhes.mp4` | golden hour, JVKE |
-| Tue 8 Dec | `trends/vo-app-pt.mp4` | its own voice, no music |
+| Tue 8 Dec | ~~`trends/vo-app-pt.mp4`~~ held 5 Dec, free slot | |
 | Wed 9 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
 | Thu 10 Dec | `trends/nao-e-o-japao.mp4` | Merry Christmas Mr. Lawrence, Ryuichi Sakamoto |
-| Fri 11 Dec | `trends/vo-5-erros.mp4` | its own voice, no music |
+| Fri 11 Dec | ~~`trends/vo-5-erros.mp4`~~ held 5 Dec, free slot | |
 | Sat 12 Dec | `trends/nao-devia-partilhar.mp4` | BIRDS OF A FEATHER, Billie Eilish |
 | Sun 13 Dec | `trends/joias-escondidas.mp4` | Sunflower, Post Malone and Swae Lee |
 | Mon 14 Dec | `trends/madeira-em-15-segundos.mp4` | Houdini, Dua Lipa |
@@ -134,7 +139,7 @@ Left out on purpose: `notas-honestas-2.mp4` (its scores wait for the lead's chec
 TikTok's queue gets to them, which is fine. Uploaded from the under 10 MB copies in
 `tools/out/tiktok-upload/` (not in git; made with ffmpeg, libx264 crf 22, maxrate 4M, the voice
 video at crf 25, maxrate 1.8M). Next batch from Mon 21 Dec: `notas-honestas-2` once the lead has
-checked it, `vo-dia-1`, new trend videos.
+checked it, new trend videos (the voice ones only once improved).
 
 ### How Business Suite was driven (3 Dec)
 

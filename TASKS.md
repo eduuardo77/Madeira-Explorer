@@ -517,7 +517,7 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
-- [ ] **T-335** **A still phone stores a fix every 6.6 s whenever another app runs the GPS (found 5 Dec).**
+- [x] **T-335** **A still phone stores a fix every 6.6 s whenever another app runs the GPS (found 5 Dec).**
       The burst of 05:50 (field log, 5 Dec) and ten in October (7, 8, 18, 19, 23 Oct): at home,
       still, fixes every 6.6 s for 3 to 11 minutes against a stationary request of 5 min and 100 m;
       in the background each one also costs a fresh JavaScript start (Expo drops the headless app

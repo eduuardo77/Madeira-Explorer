@@ -17,3 +17,29 @@ index 04171f2..4e4a391 100644
          throw ForegroundServiceStartNotAllowedException()
        }
  
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
+index b4f6c06..967fda9 100644
+--- a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
+@@ -83,15 +83,13 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+     val result = LocationResult.extractResult(intent)
+     if (result != null) {
+       handleLocationUpdate(result.locations)
+-    } else {
+-      try {
+-        mLocationClient.lastLocation.addOnCompleteListener { task ->
+-          task.result?.let { handleLocationUpdate(listOf(it)) }
+-        }
+-      } catch (e: SecurityException) {
+-        Log.e(TAG, "Cannot get last location: " + e.message)
+-      }
+     }
++    // Bruma (T-335): an intent without a LocationResult is Play services'
++    // availability message. Expo answered it with `lastLocation` as a new fix,
++    // which ignores the request's interval: while another app ran the GPS, a
++    // still phone on a 5 min request stored a fix every 6.6 s and, with the
++    // app closed, started its JavaScript for each. It carries no position, so
++    // it is not a fix.
+   }
+ 
+   /**

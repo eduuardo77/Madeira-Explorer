@@ -517,6 +517,14 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-341** ✅ **Seen on the P30 5 Dec, 20:05** (field build, R8). **Two small video fixes**
+      (content review items 8 and 9; the lead: "Yes, fix them"). (1) With *Discreta* the closing
+      line counted from 0 (*32 carimbos*, then *0 de 84 lugares*, climbing back): it now rises
+      from the stamps it was showing, so on the lead's trip it goes from *33 carimbos* straight
+      to *33 de 84 lugares*. *Completa*'s big card still counts up from 0. (2) The end card said
+      Bruma twice (the name, then *Feito com Bruma, no Google Play*): now the name once and
+      *Disponível no Google Play* (*Get it on Google Play*, *Jetzt bei Google Play*).
+      `tools/out/t341-end-card-p30.png`. No web address added: the app has none to point at.
 - [x] **T-340** ✅ **Seen on the P30 5 Dec, 19:55** (field build, R8). **The whole trip video's
       frame, option C** (content review items 5 and 6; four framings tried live in the phone's
       renderer, `tools/out/whole-trip-frame-options.png`; the lead: "Go with C"). At 50° Madeira

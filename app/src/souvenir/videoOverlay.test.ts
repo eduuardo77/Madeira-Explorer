@@ -69,6 +69,14 @@ test('none: no numbers, no day, no names, and the title leaves after its hold', 
   assert.ok(overlayAt(p, TITLE_HOLD_MS + 800).title.opacity < 0.01);
 });
 
+test('the line rises from the stamps it showed, not from 0; the big card still counts from 0 (T-341)', () => {
+  const p = plan('discreet');
+  const shown = p.paced.awards.length;
+  assert.equal(overlayAt(p, FINALE + 50).line!.text, `${shown} of 10 places · 9 km of roads lit`);
+  assert.equal(overlayAt(p, FINALE + 2500).line!.text, '4 of 10 places · 9 km of roads lit');
+  assert.equal(overlayAt(plan('full'), FINALE + 200).finale!.count, '0');
+});
+
 test('a day counts its own stamps, not against every place (T-338)', () => {
   assert.equal(overlayAt(plan('discreet', 'free', 'en', null), FINALE + 2500).line!.text, '4 stamps · 9 km of roads lit');
   assert.equal(overlayAt(plan('discreet', 'free', 'pt', null), FINALE + 2500).line!.text, '4 carimbos · 9 km de estradas acesas');
@@ -93,7 +101,8 @@ test('free ends on the end card, without the watermark; paid has neither', () =>
   const free = plan('discreet', 'free');
   assert.equal(videoDurationMs(free), DURATION + END_CARD_MS);
   const end = overlayAt(free, DURATION + 1500);
-  assert.equal(end.endCard!.text, `Made with ${APP_NAME}, on Google Play`);
+  assert.equal(end.endCard!.text, 'Get it on Google Play');
+  assert.doesNotMatch(end.endCard!.text, new RegExp(APP_NAME));
   assert.equal(end.watermark.opacity, 0);
   assert.equal(end.title.opacity, 0);
   const paid = plan('discreet', 'paid');

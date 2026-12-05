@@ -768,7 +768,8 @@ export const STRINGS = {
   'video.hero.km': s('{km} km of roads lit', '{km} km de estradas acesas', '{km} km Straßen beleuchtet'),
   'video.day': s('Day {day} of {days}', 'Dia {day} de {days}', 'Tag {day} von {days}'),
   'video.more': s('and {count} more', 'e mais {count}', 'und {count} weitere'),
-  'video.endCard': s('Made with {app}, on Google Play', 'Feito com {app}, no Google Play', 'Erstellt mit {app}, bei Google Play'),
+  // T-341: under the icon and the name, so the name once: it said Bruma twice.
+  'video.endCard': s('Get it on Google Play', 'Disponível no Google Play', 'Jetzt bei Google Play'),
   'video.credit': s('© OpenStreetMap · relief NASA SRTM', '© OpenStreetMap · relevo NASA SRTM', '© OpenStreetMap · Relief NASA SRTM'),
   // T-329: the screen where the video is seen, chosen and saved (D-112).
   'video.make': s('Make the video', 'Fazer o vídeo', 'Video erstellen'),

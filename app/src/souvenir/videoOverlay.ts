@@ -151,7 +151,13 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
   const finalKm = plan.paced.drawnKm.length > 0 ? plan.paced.drawnKm[plan.paced.drawnKm.length - 1][1] : 0;
   const km = Math.round(finale ? finalKm : smoothKmAt(plan.paced, drawTo));
   const stampsNow = plan.paced.awards.filter((award) => award.atMs <= drawTo).length;
-  const countUp = Math.round(plan.collected * easeOut((t - finaleAtMs - 300) / COUNT_UP_MS));
+  const rise = easeOut((t - finaleAtMs - 300) / COUNT_UP_MS);
+  // The big card (*Completa*) counts up from 0: a flourish on a number that size.
+  const countUp = Math.round(plan.collected * rise);
+  // The line (*Discreta*) rises from the stamps it was just showing: from 0 on a
+  // small line it read as a reset (373 km · 32 carimbos, then 0 de 84; T-341).
+  const lineFrom = Math.min(plan.paced.awards.length, plan.collected);
+  const lineCount = Math.round(lineFrom + (plan.collected - lineFrom) * rise);
 
   // Title: rises in; with *Nenhuma*, leaves after a beat; gone under the end card.
   const titleIn = fadeIn(t, 150, 600);
@@ -168,8 +174,8 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
               : translate(STRINGS['video.line.close'], language, {
                   places:
                     plan.total === null
-                      ? plural(PLURALS['video.stamps'], countUp, language)
-                      : plural(PLURALS['video.places'], plan.total, language, { collected: countUp }),
+                      ? plural(PLURALS['video.stamps'], lineCount, language)
+                      : plural(PLURALS['video.places'], plan.total, language, { collected: lineCount }),
                   km,
                 })
             : translate(STRINGS['video.line.drawing'], language, {

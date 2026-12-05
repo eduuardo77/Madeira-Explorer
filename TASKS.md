@@ -666,6 +666,19 @@ permission, L3 privacy contact.
       The walked track was only 57% within 10 m, from rough fixes in the old streets, a slow stroll
       slept as a stop (16:36, *within 153 m for 12 min*) and the known departure lag; none of it R8
       or T-335. **R8's pass criteria are met on two trips;** a third is optional.
+      **Step 6, 5 Dec evening (vc16 live, the lead):** R8 moved into `app.json`'s
+      `expo-build-properties` (minify, resource shrinking, `extraProguardRules` with both keep
+      rules), versionCode 17 (fb7f22a); `npx expo prebuild` (not `--clean`) wrote both flags into
+      `gradle.properties` and the rules as a marked block. ⚠ **Found in the prebuild:** the launcher
+      icon and splash logo in `android/` were not A2 (`app/assets`, the Play listing's icon) but an
+      island with inner white lines that no commit records; vc16 shipped it. The prebuild restored A2.
+      **`bruma-0.1.0-vc17.aab`** (`Madeira-fieldwork/apks/`), SHA-256 `adb4ff7d…320344`, 64.7 MB,
+      upload key `87:5F:7F…47:61`, four ABIs, DEX 11.3 MiB in 2 files, both names kept, Play's map
+      inside; mapping beside it. Carries T-335, the video name fix and T-336. Notes
+      `store/release-notes/vc17.txt`. Field build of the same commit on the P30 (backup
+      `p30-2026-12-05-before-vc17`): smoke passes, the three task consumers saved by name. **Left:**
+      the lead uploads it to **internal testing** and reads the DEX score; if it clears 25%, promote
+      the same 17 to production. versionName still 0.1.0 (T-336 item 4 awaits the lead).
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

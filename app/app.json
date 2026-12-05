@@ -60,7 +60,7 @@
     },
     "android": {
       "package": "com.proa.madeira",
-      "versionCode": 16,
+      "versionCode": 17,
       "allowBackup": true,
       "adaptiveIcon": {
         "backgroundColor": "#1B2A33",
@@ -96,7 +96,10 @@
         "expo-build-properties",
         {
           "android": {
-            "usesCleartextTraffic": false
+            "usesCleartextTraffic": false,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "# T-333: classes found by name at runtime, so R8 must not rename them.\n# expo-task-manager saves a consumer's class name and restores it with Class.forName.\n-keep class expo.modules.activitytransitions.MotionWakeTaskConsumer { *; }\n# AppLoaderProvider reads this name from a manifest meta-data value.\n-keep class expo.modules.adapters.react.apploader.RNHeadlessAppLoader { *; }"
           }
         }
       ],

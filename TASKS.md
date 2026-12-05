@@ -517,9 +517,9 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
-- [ ] **T-337** **The video draws no road behind the pen on the 3D map (found 5 Dec). Fixed 5 Dec,
+- [x] **T-337** ✅ **The video draws no road behind the pen on the 3D map (found 5 Dec). Fixed 5 Dec,
       on the P30 since 19:08 (field build of version 17 with R8, backup
-      `p30-2026-12-05-before-t337`); a saved video not yet seen.** A day video's road appeared only
+      `p30-2026-12-05-before-t337`); a saved video seen the same evening.** A day video's road appeared only
       at the close, the whole trip's in jumps. MapLibre GL JS 4.7.1 caches line layers per terrain
       tile and a feature state change does not clear it; `renderer.js` lights roads by feature
       state. Measured in a browser with the shipped build: switched on 0 road pixels, after
@@ -530,8 +530,12 @@ permission, L3 privacy contact.
       `gfxinfo` readings each, no screenshots running, which were found to cause jank
       themselves): without the fix 7 / 12 / 30% janky frames; clearing every tile every frame
       28 / 30 / 30% (rejected); the shipped version 13 / 8 / 12%. Day preview 3.1 to 3.7%.
-      **Left:** save a video and look at it (the export path redraws every frame; unseen), and
-      the save time against the 28 s of 25 Nov.
+      **Saved on the P30, 19:10** (the lead: "save it"): 5 Dec's day, *Discreta*, *Normal*, 400
+      frames in 18.9 s, 10.0 MB, 13.3 s long, `Movies/Bruma/Bruma Madeira 5 de dezembro de
+      2026.mp4`. One frame a second shows the road behind the pen at 1, 5, 9, 14, 18, 22 and 26
+      km, then the close and the end card. No earlier save time for a day this length to compare
+      with (25 Nov's 28 s was the whole trip). **Not in version 17's bundle:** it ships in the next
+      store build.
 - [x] **T-336** ✅ **Seen on the P30 5 Dec** (field build of version 17, a934024, with R8). **Three small fixes from the 5 Dec polish review** (`docs/polish-review-2026-12-05.md`,
       items 1 to 3; the lead: "can you still do the fix?"). Desk only: **not built, not on the P30**,
       which carries the R8 build for its trips. (1) A free stamp's trophy card drew the locked

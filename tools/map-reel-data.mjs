@@ -1,8 +1,12 @@
 /**
  * What the map Reel draws, from a copy of the app's database (5 Dec 2026).
  *
- *     node tools/map-reel-data.mjs --db <copy of madeira.db> [--trip 31] [--until 2026-12-04]
- *     → tools/out/map-reel/data.json   (read by tools/render-map-reel.py)
+ *     node tools/map-reel-data.mjs --db <copy of madeira.db> [--trip 31] [--from 2026-10-16] [--until 2026-10-18] [--out name]
+ *     → tools/out/map-reel/<name>.json   (read by tools/render-map-reel.py; default name `data`)
+ *
+ * `--from` and `--until` are whole local days. The accommodation is found from the whole trip
+ * (more nights, a surer answer), then only the chosen days are kept: a short window cut first
+ * could miss the home and leave it unmasked.
  *
  * The trace goes through the app's own export path, as `preview-video-options.mjs` does: the
  * accommodation is detected and masked (D-040, 300 m), the fixes are matched to the roads
@@ -34,17 +38,19 @@ function arg(name, fallback) {
 const { DatabaseSync } = await import('node:sqlite');
 const db = new DatabaseSync(arg('db', null), { readOnly: true });
 const tripId = Number(arg('trip', db.prepare('SELECT max(id) AS id FROM trip').get().id));
+const from = new Date(`${arg('from', '2000-01-01')}T00:00:00`).getTime();
 const until = new Date(`${arg('until', '2100-01-01')}T00:00:00`).getTime() + 24 * 3600_000;
 
 const fixes = db
-  .prepare('SELECT ts, lat, lon, accuracy_m, speed_mps FROM raw_fix WHERE trip_id = ? AND ts < ? ORDER BY ts')
-  .all(tripId, until);
+  .prepare('SELECT ts, lat, lon, accuracy_m, speed_mps FROM raw_fix WHERE trip_id = ? ORDER BY ts')
+  .all(tripId);
 const accommodation = detectAccommodation(fixes);
 const overnight = fixes.some((f) => {
   const h = new Date(f.ts).getHours();
   return h >= 1 && h < 5;
 });
-const masked = maskTrace(fixes, accommodation, overnight);
+const whole = maskTrace(fixes, accommodation, overnight);
+const masked = { ...whole, fixes: whole.fixes.filter((f) => f.ts >= from && f.ts < until) };
 if (masked.fixes.length === 0) throw new Error(`nothing safe to show: ${masked.reason}`);
 
 const events = db.prepare('SELECT ts, activity, transition FROM activity_event ORDER BY ts').all();
@@ -80,5 +86,6 @@ for (let e = 0; e < graph.edgeCount; e++) {
 
 const out = path.join(root, 'tools/out/map-reel');
 mkdirSync(out, { recursive: true });
-writeFileSync(path.join(out, 'data.json'), JSON.stringify({ trip: tripId, mask: masked.reason, first: fixes[0].ts, lit, land, roads }));
+writeFileSync(path.join(out, `${arg('out', 'data')}.json`),
+  JSON.stringify({ trip: tripId, mask: masked.reason, first: masked.fixes[0].ts, last: masked.fixes.at(-1).ts, lit, land, roads }));
 console.log(`trip ${tripId}: ${lit.length} lit runs, ${roads.length} roads, mask: ${masked.reason}`);

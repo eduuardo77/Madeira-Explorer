@@ -503,6 +503,31 @@ area masked as every export is (D-040). `node tools/map-reel-data.mjs --db <copy
 #Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
 ```
 
+## The map Reels for real trips, 5 December: `mapa-3-dias.mp4`, `mapa-2-dias.mp4`
+
+The lead: a tourist is not in Madeira for 72 days; make them for realistic trips, the family's own
+of four days or less. Two outings in trip 31 read as seeing the island: 16 to 18 Oct and 21 to 22 Nov
+(each 116 to 161 km a day, out to both ends of the island). Under the island: Dia 1, Dia 2, then the
+dates. `node tools/map-reel-data.mjs --db <copy> --trip 31 --from 2026-10-16 --until 2026-10-18 --out oct16`
+(and `--from 2026-11-21 --until 2026-11-22 --out nov21`), then `python tools/render-map-reel.py`.
+Not scheduled yet. `mapa-72-dias` stays as made, not for posting.
+
+```
+3 dias na Madeira, de carro. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
+
+3 days in Madeira by car. Every road drawn on the map by itself, phone in your pocket. Free on Google Play.
+
+#Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
+```
+
+```
+2 dias na Madeira. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
+
+2 days in Madeira. Every road drawn on the map by itself, phone in your pocket. Free on Google Play.
+
+#Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

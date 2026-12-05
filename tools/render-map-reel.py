@@ -1,7 +1,11 @@
 """The map Reel: a real stretch of days lighting up the island, drawn for the Reel (5 Dec 2026).
 
     node tools/map-reel-data.mjs --db <copy of madeira.db> --trip 31 --until 2026-12-04
-    python tools/render-map-reel.py      → marketing/trends/mapa-72-dias.mp4
+    python tools/render-map-reel.py [name ...]   → marketing/trends/<name>.mp4, every reel in REELS by default
+
+The lead, after the 72 days: a tourist is not here for 72 days; make them for realistic trips, the
+family's own of four days or less. So each reel is one window of days (cut by map-reel-data.mjs
+--from/--until), counted as a visitor counts them: Dia 1, Dia 2.
 
 First cut used the video the app makes. The lead: the idea is nice, "the video of the timelapse
 is a bit weird", the whole thing needs polish. That video is made for one person's phone: its
@@ -24,6 +28,7 @@ import json
 import math
 import pathlib
 import subprocess
+import sys
 from datetime import datetime
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -33,13 +38,19 @@ spec = importlib.util.spec_from_file_location('reels', ROOT / 'tools' / 'render-
 reels = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reels)
 
-DATA = ROOT / 'tools' / 'out' / 'map-reel' / 'data.json'
 FRAMES = ROOT / 'tools' / 'out' / 'map-reel'
-OUT = ROOT / 'marketing' / 'trends' / 'mapa-72-dias.mp4'
+OUT = ROOT / 'marketing' / 'trends'
+
+# name: (data file in tools/out/map-reel, headline, English line, whole-window label, seconds drawing)
+REELS = {
+    'mapa-72-dias': ('data', '72 dias na Madeira.', '72 days in Madeira.', '24 de setembro a 4 de dezembro', 11.0),
+    'mapa-3-dias': ('oct16', '3 dias na Madeira.', '3 days in Madeira.', '16 a 18 de outubro', 9.0),
+    'mapa-2-dias': ('nov21', '2 dias na Madeira.', '2 days in Madeira.', '21 e 22 de novembro', 8.0),
+}
 FONT = 'C:/Windows/Fonts/SitkaVF.ttf'
 
 W, H, SS, FPS = 1080, 1920, 2, 30
-INTRO, DRAW, HOLD = 0.8, 11.0, 2.0          # seconds
+INTRO, HOLD = 0.8, 2.0          # seconds
 ISLAND_W, ISLAND_CY = 1010, 960            # the island's width on screen, and its centre's height
 
 INK = (16, 44, 58)
@@ -50,7 +61,6 @@ LIT, GLOW = (205, 66, 30), (240, 120, 60)
 FADED = 0.4
 HALF = round(2.4 * SS)   # half the lit line's width, in drawing pixels
 
-PERIOD = '24 de setembro a 4 de dezembro'
 MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro',
           'outubro', 'novembro', 'dezembro']
 
@@ -76,7 +86,7 @@ def text_centered(draw, y, s, f, fill):
     draw.text(((W * SS - w) / 2, y * SS), s, font=f, fill=fill)
 
 
-def base_map(data, P):
+def base_map(data, P, title, title_en):
     img = Image.new('RGB', (W * SS, H * SS))
     top, bottom = SEA_TOP, SEA_BOTTOM
     grad = Image.new('RGB', (1, H * SS))
@@ -100,12 +110,12 @@ def base_map(data, P):
         d.line([P(*p) for p in line], fill=ROAD, width=2 * SS, joint='curve')
 
     # The words that do not move.
-    text_centered(d, 250, '72 dias na Madeira.', font('Display', 92), INK)
+    text_centered(d, 250, title, font('Display', 92), INK)
     text_centered(d, 375, 'Cada estrada percorrida,', font('Subheading', 54), INK)
     text_centered(d, 442, 'desenhada sozinha no mapa.', font('Subheading', 54), INK)
     en = font('Text', 32)
     en.set_variation_by_name('Text')
-    text_centered(d, 548, '72 days in Madeira. Every road travelled, drawn on the map by itself.',
+    text_centered(d, 548, f'{title_en} Every road travelled, drawn on the map by itself.',
                   ImageFont.truetype('C:/Windows/Fonts/georgiai.ttf', 30 * SS), (88, 110, 118))
     small = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 22 * SS)
     d.text((36 * SS, (H - 52) * SS), '© OpenStreetMap', font=small, fill=(120, 145, 150))
@@ -142,13 +152,13 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
-def main():
-    data = json.loads(DATA.read_text(encoding='utf-8'))
+def render(name, source, title, title_en, period, draw_s):
+    data = json.loads((FRAMES / f'{source}.json').read_text(encoding='utf-8'))
     # Each municipality's largest polygon only: Santa Cruz also owns the Desertas, which pulled the
     # island off centre (seen in the first render, 5 Dec). The app's video does the same.
     data['land'] = [max(group, key=lambda poly: area(poly[0])) for group in data['land']]  # by area, not points
     P = projector(data['land'])
-    base = base_map(data, P)
+    base = base_map(data, P, title, title_en)
     segs, at = schedule(data, P)
     first = datetime.fromtimestamp(data['first'] / 1000)
 
@@ -159,8 +169,8 @@ def main():
     guess = Image.new('RGBA', base.size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(guess)
     date_font = font('Subheading', 40)
-    n_intro, n_draw, n_hold = round(INTRO * FPS), round(DRAW * FPS), round(HOLD * FPS)
-    film = FRAMES / 'film.mp4'
+    n_intro, n_draw, n_hold = round(INTRO * FPS), round(draw_s * FPS), round(HOLD * FPS)
+    film = FRAMES / f'{name}-film.mp4'
     enc = subprocess.Popen([reels.FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                             '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
                             '-crf', '16', '-pix_fmt', 'yuv420p', str(film)], stdin=subprocess.PIPE)
@@ -199,21 +209,25 @@ def main():
             r = 11 * SS
             d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255), outline=LIT, width=4 * SS)
         label = f'{day.day} de {MONTHS[day.month - 1]}'
+        if len(period) < 25:   # a short trip: counted as a visitor counts it
+            label = f'Dia {(day.date() - first.date()).days + 1}  ·  {label}'
         if f >= n_intro + n_draw:   # held: the whole stretch, which the headline counts
-            label = PERIOD
+            label = period
         text_centered(d, 1270, label, date_font, (70, 96, 106))
         enc.stdin.write(frame.resize((W, H), Image.LANCZOS).tobytes())
     enc.stdin.close()
     if enc.wait() != 0:
         raise SystemExit('encoding the film failed')
 
-    listing = FRAMES / 'list.txt'
+    listing = FRAMES / f'{name}.txt'
+    out = OUT / f'{name}.mp4'
     listing.write_text(f"file '{film.as_posix()}'\nfile '{reels.END_SHOT.as_posix()}'\n", encoding='utf-8')
     reels.run([reels.FFMPEG, '-y', '-f', 'concat', '-safe', '0', '-i', str(listing), '-an', '-c:v', 'libx264',
                '-preset', 'slow', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', '30',
-               '-movflags', '+faststart', str(OUT)])
-    print(f'{OUT.name}: {INTRO + DRAW + HOLD + 3.6:.1f} s, {len(segs)} segments, last day {day:%d %b}')
+               '-movflags', '+faststart', str(out)])
+    print(f'{out.name}: {INTRO + draw_s + HOLD + 3.6:.1f} s, {len(segs)} segments, last day {day:%d %b}')
 
 
 if __name__ == '__main__':
-    main()
+    for name in sys.argv[1:] or REELS:
+        render(name, *REELS[name])

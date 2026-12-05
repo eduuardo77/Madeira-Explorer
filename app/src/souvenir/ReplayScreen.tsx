@@ -44,7 +44,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { deviceLanguage, t } from '../i18n';
+import { deviceLanguage, n, t } from '../i18n';
 import { darkMapPropsFor } from '../map/darkMode';
 import type { MapStyleName } from '../map/mapStyle';
 import { supportsNativeDarkMap } from '../map/mapsRenderer';
@@ -450,7 +450,11 @@ export default function ReplayScreen({
           {frame.hero.collected === 0 ? null : (
             <Text style={styles.heroNumber}>
               {frame.hero.collected}
-              <Text style={styles.heroTotal}> / {frame.hero.total}</Text>
+              <Text style={styles.heroTotal}>
+                {frame.hero.total === null
+                  ? ` ${n('video.card.stamps', frame.hero.collected)}`
+                  : ` / ${frame.hero.total}`}
+              </Text>
             </Text>
           )}
           {caption === '' ? null : <Text style={styles.heroCaption}>{caption}</Text>}

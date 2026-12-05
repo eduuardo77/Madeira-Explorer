@@ -86,6 +86,8 @@ The 3D relief is handsome, the colours now match the map (1 Dec), the stamp pill
 5*) are clear, the file name carries the place and dates, a second save replaces the first so the
 gallery does not fill, and the preview lets choices be tried before anything is written.
 
+**Items 2 to 4 fixed the same evening (T-338), seen on the P30.**
+
 ## Order, if any of it is done
 
 1, 2, 3 (defects that show in every day video), then 5 and 6 (the frame), then 12 (the day

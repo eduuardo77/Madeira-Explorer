@@ -21,7 +21,7 @@ import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
 import { dayDrawnBoundsAt, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, openCamera, settleCamera, videoCameraAt, videoCameraPath } from './videoCamera.ts';
-import { overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
+import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
 export const VIDEO_WIDTH = 360;
@@ -97,6 +97,17 @@ const KEEP_PADDING: Record<InfoMode, { top: number; bottom: number; left: number
   discreet: { top: 112, bottom: 28, left: 12, right: 12 },
   none: { top: 40, bottom: 28, left: 12, right: 12 },
 };
+
+/** The gap kept between the day's road and the free mark's band, points (T-338). */
+const MARK_CLEARANCE = 16;
+
+/** Where the day's road must stay: free, also above the mark's band (T-338). */
+export function keepPadding(info: InfoMode, tier: Tier): { top: number; bottom: number; left: number; right: number } {
+  const base = KEEP_PADDING[info];
+  if (tier !== 'free') return base;
+  const markTop = FREE_MARK_Y[info] - FREE_MARK_HALF;
+  return { ...base, bottom: Math.max(base.bottom, VIDEO_HEIGHT - markTop + MARK_CLEARANCE) };
+}
 
 /**
  * The part of a job that the choices do not change: the pen's pacing (most of
@@ -177,7 +188,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
       options: choices.camera === 'close' ? CLOSE_CAMERA : DAY_CAMERA,
       follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
       // The day's road stays on screen: below the title, above the card, clear of the sides.
-      keep: choices.camera === 'close' ? undefined : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: KEEP_PADDING[choices.info] },
+      keep: choices.camera === 'close' ? undefined : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier) },
     });
     const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: { top: 120, bottom: bottom + 20, left: 24, right: 24 } });
     if (rest === null) return path;

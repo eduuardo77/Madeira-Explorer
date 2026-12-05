@@ -113,9 +113,13 @@ export type FinaleScene = {
   startMs: number;
   durationMs: number;
   bounds: Bounds;
-  /** The hero number, and its unlocked-region denominator (D-024). */
+  /**
+   * The hero number, and its unlocked-region denominator (D-024); `null` for
+   * a part of a trip (a day): its stamps against every place read as progress
+   * lost beside the passport's count (T-338).
+   */
   collected: number;
-  total: number;
+  total: number | null;
   /** Raw milliseconds. Formatting a date needs a locale, which is not pure. */
   firstFixTs: number;
   lastFixTs: number;
@@ -165,8 +169,8 @@ export type SouvenirInput = {
     reason: string;
   };
   stamps: SouvenirStamp[];
-  /** The hero number's denominator, unlocked regions only (D-024). */
-  totalPlaces: number;
+  /** The hero number's denominator, unlocked regions only (D-024); `null` for a day (T-338). */
+  totalPlaces: number | null;
   /** Where the recorder considers a silence a genuine break. */
   gapThresholdMs: number;
   /**

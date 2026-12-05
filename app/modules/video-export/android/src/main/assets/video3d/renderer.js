@@ -608,7 +608,11 @@ function panel(ctx, r, o) {
   ctx.restore();
 }
 
-/** The white signature: the island, a hairline, the name. Free: large, low in the frame; paid: small, in a corner. */
+/**
+ * The white signature: the island, a hairline, the name. Free: large, in its
+ * own band low in the frame (`w.centreY`, T-338: at two thirds it sat on the
+ * day's road); paid: small, in a corner.
+ */
 function watermark(ctx, w) {
   const o = w.opacity;
   if (o <= 0.01) return;
@@ -626,7 +630,7 @@ function watermark(ctx, w) {
   const glyphH = glyphW * (job.glyph.height / job.glyph.width);
   const total = glyphW + gap * 2 + 2 + nameW;
   const left = free ? (W - total) / 2 : W - 12 - total;
-  const cy = free ? H * 0.66 : H - 11;
+  const cy = free ? w.centreY : H - 11;
   ctx.shadowColor = 'rgba(0,0,0,0.47)'; ctx.shadowBlur = free ? 3 : 1.5; ctx.shadowOffsetY = 1;
   ctx.fillStyle = `rgba(255,255,255,${strength})`;
   const k = glyphW / job.glyph.width;

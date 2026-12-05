@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 
 import { APP_NAME } from '../brand.ts';
 import { planPacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { END_CARD_MS, GLOW_REST, PILL_MS, TITLE_HOLD_MS, overlayAt, roadGlowAt, planOverlay, videoDurationMs, type InfoMode, type Tier } from './videoOverlay.ts';
+import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y, GLOW_REST, PILL_MS, TITLE_HOLD_MS, overlayAt, roadGlowAt, planOverlay, videoDurationMs, type InfoMode, type Tier } from './videoOverlay.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -30,10 +30,10 @@ const awards = [road.points[20], road.points[21], road.points[22], road.points[9
 const paced = planPacedFilm({ roads: [road, eastward(40.05, 10, 3000, T0 + 86_400_000)], awards, drawFromMs: DRAW_START, drawMs: FINALE - DRAW_START, dayKey, tripStartKey: dayKey(T0), totalKm: 9 });
 const names = new Map([['p0', 'First'], ['p1', 'Second'], ['p2', 'Third'], ['p3', 'Fourth']]);
 
-const plan = (info: InfoMode, tier: Tier = 'free', language: 'en' | 'pt' | 'de' = 'en') =>
+const plan = (info: InfoMode, tier: Tier = 'free', language: 'en' | 'pt' | 'de' = 'en', total: number | null = 10) =>
   planOverlay({
     language, title: 'Somewhere', firstTs: T0, lastTs: T0 + 86_400_000, tripDays: 2, paced, placeNames: names,
-    collected: 4, total: 10, drawStartMs: DRAW_START, finaleAtMs: FINALE, durationMs: DURATION, info, tier,
+    collected: 4, total, drawStartMs: DRAW_START, finaleAtMs: FINALE, durationMs: DURATION, info, tier,
   });
 
 test('discreet: one line, counting while drawing and the places at the close', () => {
@@ -67,6 +67,26 @@ test('none: no numbers, no day, no names, and the title leaves after its hold', 
   }
   assert.ok(overlayAt(p, 1000).title.opacity > 0.9);
   assert.ok(overlayAt(p, TITLE_HOLD_MS + 800).title.opacity < 0.01);
+});
+
+test('a day counts its own stamps, not against every place (T-338)', () => {
+  assert.equal(overlayAt(plan('discreet', 'free', 'en', null), FINALE + 2500).line!.text, '4 stamps · 9 km of roads lit');
+  assert.equal(overlayAt(plan('discreet', 'free', 'pt', null), FINALE + 2500).line!.text, '4 carimbos · 9 km de estradas acesas');
+  const hero = overlayAt(plan('full', 'free', 'en', null), FINALE + 2500).finale!;
+  assert.equal(hero.total, '');
+  assert.equal(hero.placesLabel, 'stamps');
+  assert.doesNotMatch(JSON.stringify(hero), /10/);
+});
+
+test('the free mark sits low, in a band of its own, clear of the closing card (T-338)', () => {
+  for (const info of ['full', 'discreet', 'none'] as const) {
+    const y = overlayAt(plan(info), 9000).watermark.centreY;
+    assert.equal(y, FREE_MARK_Y[info]);
+    assert.ok(y > 640 * 0.66, `${info}: below where it sat on the road`);
+    assert.ok(y + FREE_MARK_HALF < 640 - 7 - 9, `${info}: above the credit line`);
+  }
+  // The closing card (Completa) starts at 484.
+  assert.ok(FREE_MARK_Y.full + FREE_MARK_HALF < 484);
 });
 
 test('free ends on the end card, without the watermark; paid has neither', () => {

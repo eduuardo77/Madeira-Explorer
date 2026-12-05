@@ -11,8 +11,8 @@ import { composeSouvenir } from './composition.ts';
 import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM } from './videoCamera.ts';
-import { END_CARD_MS } from './videoOverlay.ts';
-import { VIDEO_FPS, buildVideoJob, islandGlyph, prepareVideo, type VideoJobInput } from './videoJob.ts';
+import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
+import { VIDEO_FPS, VIDEO_HEIGHT, buildVideoJob, islandGlyph, keepPadding, prepareVideo, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -114,4 +114,13 @@ test('a job built from a prepared video is the job built from scratch', () => {
   for (const choices of [{ info: 'full', camera: 'close' }, { info: 'none', camera: 'normal' }] as const) {
     assert.deepEqual(buildVideoJob({ ...base, choices }, prepared), buildVideoJob({ ...base, choices }));
   }
+});
+
+test('free: the day camera keeps the road above the mark; paid keeps the old frame (T-338)', () => {
+  for (const info of ['full', 'discreet', 'none'] as const) {
+    const roadFoot = VIDEO_HEIGHT - keepPadding(info, 'free').bottom;
+    assert.ok(roadFoot < FREE_MARK_Y[info] - FREE_MARK_HALF, `${info}: road above the mark`);
+    assert.ok(keepPadding(info, 'paid').bottom <= keepPadding(info, 'free').bottom);
+  }
+  assert.equal(keepPadding('discreet', 'paid').bottom, 28);
 });

@@ -22,7 +22,8 @@ export type Film = Extract<Composition, { renderable: true }>;
 /** The closing card's numbers. Present only during the finale. */
 export type Hero = {
   collected: number;
-  total: number;
+  /** `null` for a day: its stamps, with no "of all places" (T-338). */
+  total: number | null;
   firstFixTs: number;
   lastFixTs: number;
 };

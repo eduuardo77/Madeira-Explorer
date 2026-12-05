@@ -517,6 +517,22 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-338** ✅ **Seen on the P30 5 Dec, 19:30** (field build, R8, over T-337's). **Three day video defects from the content review** (`docs/content-polish-review-2026-12-05.md`,
+      items 2 to 4; the lead: "Yes, fix them"). (1) The free BRUMA mark sat at two thirds of the
+      height, on the day's road around Caniço; it now has a band of its own low in the frame
+      (`FREE_MARK_Y`: 576 with *Discreta* and *Nenhuma*, 462 with *Completa*, between the road and
+      the closing card), and the day camera keeps the road above that band (`keepPadding`, free
+      only; paid keeps the old frame). *Mais perto* follows the pen and keeps nothing, so there
+      the mark is only less likely on the road. (2) A day counted its stamps against every place
+      (*1 de 84 lugares*, the film's *1 / 84*) beside the passport's 33: a part of a trip now has
+      no total (`totalPlaces: null`), and says *1 carimbo* (video line, *Completa*'s card, the
+      film's last frame). The whole trip keeps *32 de 84*. (3) *Guardar na Galeria* was cut at the
+      screen's foot: the column ran 45 dp past the P30's window (button 84 of 144 px shown). The
+      preview now takes the room the rest leaves, held while saving so the view does not resize
+      under an export. **Seen:** the button whole with its margin; the mark in the sea at the
+      foot (*Discreta*) and between the road and the card (*Completa*), the road above it
+      throughout (`tools/out/t338-*-p30.png`); the film's last frame and both closes say *1
+      carimbo*. Not in a store build yet.
 - [x] **T-337** ✅ **The video draws no road behind the pen on the 3D map (found 5 Dec). Fixed 5 Dec,
       on the P30 since 19:08 (field build of version 17 with R8, backup
       `p30-2026-12-05-before-t337`); a saved video seen the same evening.** A day video's road appeared only

@@ -46,6 +46,17 @@ export const TITLE_HOLD_MS = 2200;
 export const END_CARD_MS = 2200;
 /** The head's tail: the last this-many ms of the pen's stroke. */
 export const TAIL_MS = 300;
+
+/**
+ * The free mark's centre, points from the top, by *Informação* (T-338). It sat
+ * at two thirds of the height, on the day's road around Caniço (5 Dec 2026): it
+ * now has a band of its own low in the frame, which the day camera keeps the
+ * road out of (`videoJob.ts`). With *Completa* the band is between the road and
+ * the card, clear of the closing card's top (484).
+ */
+export const FREE_MARK_Y: Record<InfoMode, number> = { full: 462, discreet: 576, none: 576 };
+/** Half the free mark's height, points: the island, the hairline and the name. */
+export const FREE_MARK_HALF = 18;
 /** A move of the head longer than this fades it in rather than leaping, metres. */
 const LONG_MOVE_M = 1500;
 
@@ -61,7 +72,8 @@ export type OverlayInput = {
   /** Award place ids to their names. */
   placeNames: ReadonlyMap<string, string>;
   collected: number;
-  total: number;
+  /** `null` for a day: its stamps alone, "1 carimbo", not "1 de 84 lugares" (T-338). */
+  total: number | null;
   drawStartMs: number;
   finaleAtMs: number;
   /** The film's own length; the free end card comes after it. */
@@ -91,7 +103,8 @@ export type OverlayFrame = {
    * road lights up at once, peaks, and stays lit to the end.
    */
   roadGlow: number;
-  watermark: { tier: Tier; opacity: number };
+  /** `centreY`: points from the top; the paid mark sits in a corner and ignores it. */
+  watermark: { tier: Tier; opacity: number; centreY: number };
   endCard: { text: string; opacity: number; scale: number } | null;
   credit: string;
 };
@@ -153,7 +166,10 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
             ? plan.collected === 0
               ? translate(STRINGS['video.line.closeKm'], language, { km })
               : translate(STRINGS['video.line.close'], language, {
-                  places: plural(PLURALS['video.places'], plan.total, language, { collected: countUp }),
+                  places:
+                    plan.total === null
+                      ? plural(PLURALS['video.stamps'], countUp, language)
+                      : plural(PLURALS['video.places'], plan.total, language, { collected: countUp }),
                   km,
                 })
             : translate(STRINGS['video.line.drawing'], language, {
@@ -184,8 +200,11 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
           opacity: heroIn,
           offsetY: (1 - heroIn) * 22,
           count: String(countUp),
-          total: ` / ${plan.total}`,
-          placesLabel: plural(PLURALS['video.hero.places'], plan.total, language),
+          total: plan.total === null ? '' : ` / ${plan.total}`,
+          placesLabel:
+            plan.total === null
+              ? plural(PLURALS['video.card.stamps'], plan.collected, language)
+              : plural(PLURALS['video.hero.places'], plan.total, language),
           km: translate(STRINGS['video.hero.km'], language, { km }),
         }
       : null;
@@ -224,7 +243,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     finale: finaleCard,
     head: finale ? null : headFrame(plan, t),
     roadGlow: roadGlowAt(t - finaleAtMs),
-    watermark: { tier, opacity: ending ? 0 : 1 },
+    watermark: { tier, opacity: ending ? 0 : 1, centreY: FREE_MARK_Y[info] },
     endCard: ending
       ? { text: translate(STRINGS['video.endCard'], language, { app: APP_NAME }), opacity: fadeIn(t, durationMs, 450), scale: 0.96 + 0.04 * fadeIn(t, durationMs, 450) }
       : null,

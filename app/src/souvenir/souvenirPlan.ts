@@ -93,7 +93,9 @@ export async function getSouvenirComposition({
         reason: trace.reason,
       },
       stamps: toSouvenirStamps(awards),
-      totalPlaces: progress.total,
+      // A day counts its own stamps, not against every place: "1 / 84" beside
+      // the passport's 33 read as progress lost (T-338).
+      totalPlaces: range === undefined ? progress.total : null,
       // The same threshold the map and the health check use, so a gap the app
       // has already told the user about is the same gap the video shows.
       gapThresholdMs: GAP_THRESHOLD_MS,

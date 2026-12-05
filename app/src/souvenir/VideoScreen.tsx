@@ -68,6 +68,10 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
   const [unlockOpen, setUnlockOpen] = useState(false);
   const view = useRef<BrumaVideoHandle>(null);
   const { width, height } = useWindowDimensions();
+  // The height left for the preview once the header, choices and foot are laid
+  // out. Half the window was too much on the P30: the column ran 45 dp past the
+  // screen and cut *Guardar na Galeria* at its foot (T-338).
+  const [room, setRoom] = useState<number | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -157,7 +161,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
   }
 
   // --- the preview, the choices, and saving ---
-  const previewHeight = Math.min(height * 0.5, ((width * 0.72) * 16) / 9);
+  const previewHeight = Math.max(0, Math.min(height * 0.5, ((width * 0.72) * 16) / 9, (room ?? 0) - spacing.sm));
   const previewWidth = (previewHeight * 9) / 16;
   const saving = phase.kind === 'saving';
   const percent = saving ? Math.round((100 * phase.done) / Math.max(1, phase.total)) : 0;
@@ -170,29 +174,36 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         <View style={styles.headerSpacer} />
       </View>
 
-      {/* The preview loops on its own; it is not a control. */}
-      <View accessible accessibilityLabel={t('video.a11y.preview')} style={[styles.preview, { width: previewWidth, height: previewHeight }]}>
-        <BrumaVideoView
-          ref={view}
-          style={StyleSheet.absoluteFill}
-          job={job}
-          mapStyle={source?.ok ? source.mapStyle : null}
-          playing={!saving}
-          onReady={() => setReady(true)}
-          onProgress={(event) => setPhase({ kind: 'saving', done: event.nativeEvent.done, total: event.nativeEvent.total })}
-        />
-        {!ready || job === null ? (
-          <View style={[StyleSheet.absoluteFill, styles.centre, styles.previewLoading]}>
-            <ActivityIndicator color={colors.tint} />
-            <Text style={styles.sub}>{t('video.loading')}</Text>
+      {/* The preview loops on its own; it is not a control. It takes the room
+          the rest leaves, and waits for that to be measured (T-338). */}
+      {/* Held while saving: the foot goes and the room grows, and the view
+          should not change size under an export. */}
+      <View style={styles.room} onLayout={(event) => (saving ? undefined : setRoom(event.nativeEvent.layout.height))}>
+        {room === null ? null : (
+          <View accessible accessibilityLabel={t('video.a11y.preview')} style={[styles.preview, { width: previewWidth, height: previewHeight }]}>
+            <BrumaVideoView
+              ref={view}
+              style={StyleSheet.absoluteFill}
+              job={job}
+              mapStyle={source?.ok ? source.mapStyle : null}
+              playing={!saving}
+              onReady={() => setReady(true)}
+              onProgress={(event) => setPhase({ kind: 'saving', done: event.nativeEvent.done, total: event.nativeEvent.total })}
+            />
+            {!ready || job === null ? (
+              <View style={[StyleSheet.absoluteFill, styles.centre, styles.previewLoading]}>
+                <ActivityIndicator color={colors.tint} />
+                <Text style={styles.sub}>{t('video.loading')}</Text>
+              </View>
+            ) : null}
+            {saving ? (
+              <View style={[StyleSheet.absoluteFill, styles.centre, styles.savingVeil]}>
+                <Text style={styles.percent}>{`${percent}%`}</Text>
+                <Text style={styles.savingTitle}>{t('video.saving.title')}</Text>
+              </View>
+            ) : null}
           </View>
-        ) : null}
-        {saving ? (
-          <View style={[StyleSheet.absoluteFill, styles.centre, styles.savingVeil]}>
-            <Text style={styles.percent}>{`${percent}%`}</Text>
-            <Text style={styles.savingTitle}>{t('video.saving.title')}</Text>
-          </View>
-        ) : null}
+        )}
       </View>
 
       {saving ? (
@@ -331,7 +342,8 @@ const styles = StyleSheet.create({
   segmentText: { color: colors.text, fontSize: fontSize.small },
   segmentTextOn: { fontWeight: '700' },
   failed: { color: colors.text, fontSize: fontSize.small, textAlign: 'center' },
-  foot: { marginTop: 'auto', padding: spacing.lg, gap: spacing.sm },
+  room: { flex: 1, minHeight: 0 },
+  foot: { padding: spacing.lg, gap: spacing.sm },
   freeNote: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#FFF6DC', borderRadius: radius.card, padding: spacing.sm },
   freeText: { color: '#4A3B00', fontSize: fontSize.small, flexShrink: 1 },
   freeLink: { color: colors.tint, fontSize: fontSize.small, fontWeight: '700' },

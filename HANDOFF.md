@@ -8,7 +8,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
-- **5 Dec: version 17 built with R8 for good** (T-333): R8 now lives in `app.json`, so a prebuild
+- **5 Dec: version 17 (1.0.0) LIVE on Play, built with R8 for good** (T-333): R8 now lives in `app.json`, so a prebuild
   keeps it. `bruma-1.0.0-vc17.aab` (version name 1.0.0 from now), SHA-256 `81bfadfa…a7af9a`, from ae10050,
   smoke passes on the P30.
   On internal testing Play reads it *Alta*, obfuscation 90%: the February warning is answered. Left:

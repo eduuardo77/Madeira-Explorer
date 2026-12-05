@@ -361,6 +361,68 @@ const REELS = {
       ['IMG_3502', 2.0, cta('Qual é o teu céu preferido? 👇', 'Which sky is your favourite?')],
     ],
   },
+
+  // 5 Dec, from the lead's new batch of photos. Each dish named only as what the plate plainly is.
+  'comida-da-madeira': {
+    title: ['Comida da Madeira', 'Madeira food'],
+    shots: [
+      ['IMG_3026', 2.4, hook('Comida da Madeira que tens de provar', 'Madeira food you have to try')],
+      ['IMG_2496', 1.9, item('1', 'Espada com banana', 'Black scabbard fish with banana')],
+      ['IMG_2486', 1.9, item('2', 'Lapas', 'Limpets')],
+      ['IMG_5914', 1.9, item('3', 'Bolo do caco', "Madeira's bolo do caco bread")],
+      ['IMG_3026', 1.9, item('4', 'Fruta do mercado', 'Fruit from the market')],
+      ['IMG_2486', 2.0, cta('Qual provavas primeiro? 👇', 'Which would you try first?')],
+    ],
+  },
+
+  // The same field in fog and in sun.
+  'fanal-nevoeiro-ou-sol': {
+    title: ['Fanal: nevoeiro ou sol?', 'Fanal: fog or sun?'],
+    shots: [
+      ['IMG_3270|IMG_2597', 2.8, { kind: 'split', pt: 'Fanal: nevoeiro ou sol?', en: 'Fanal: fog or sun?' }],
+      ['IMG_3270', 2.2, pin],
+      ['IMG_2597', 2.2, pin],
+      ['IMG_2639', 2.0, cta('Nevoeiro ou sol? 👇', 'Fog or sun?')],
+    ],
+  },
+
+  'levada-do-rei': {
+    title: ['Levada do Rei', 'Levada do Rei'],
+    shots: [
+      ['IMG_7577', 2.4, hook('Segue a placa 🌿', 'Follow the sign')],
+      ...['IMG_7581', 'IMG_7585', 'IMG_7605', 'IMG_7626', 'IMG_7668'].map((p) => [p, 1.6, pin]),
+      ['IMG_7626', 2.0, cta('Já fizeste a Levada do Rei? 👇', 'Have you walked Levada do Rei?')],
+    ],
+  },
+
+  'cabo-girao': {
+    title: ['Cabo Girão', 'Cabo Girão'],
+    shots: [
+      ['IMG_6387', 2.6, hook('POV: olhas para baixo no Cabo Girão', 'POV: you look down at Cabo Girão')],
+      ...['IMG_2387', 'IMG_2393'].map((p) => [p, 2.0, pin]),
+      ['IMG_6387', 2.0, cta('Tinhas coragem? 👇', 'Would you dare?')],
+    ],
+  },
+
+  'porto-da-cruz': {
+    title: ['Porto da Cruz', 'Porto da Cruz'],
+    shots: [
+      ['IMG_6119', 2.4, hook('Já foste ao Porto da Cruz? 🌊', 'Have you been to Porto da Cruz?')],
+      ...['IMG_5944', 'IMG_6030', 'IMG_6086', 'IMG_6128'].map((p) => [p, 1.7, pin]),
+      ['IMG_6119', 2.0, cta('Guarda para a próxima volta 📌', 'Save it for your next drive')],
+    ],
+  },
+
+  // A reveal: the cliff from the top, then what sits at its foot. Left out: IMG_1338 (a hand
+  // holding a phone, a restaurant's sign) and IMG_1392 (a power pole across the view).
+  'faja-dos-padres': {
+    title: ['Fajã dos Padres', 'Fajã dos Padres'],
+    shots: [
+      ['IMG_1315', 2.6, hook('Lá em baixo, ao pé desta falésia… 👇', 'Down there, at the foot of this cliff')],
+      ['IMG_1503', 2.2, pin],
+      ['IMG_1405', 2.6, cta('Já desceste à Fajã dos Padres? 👇', 'Have you been down to Fajã dos Padres?')],
+    ],
+  },
 };
 
 // Carousels, 1080 x 1350: the lists again, as save-for-later slides.

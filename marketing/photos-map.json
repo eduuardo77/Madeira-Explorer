@@ -1,5 +1,5 @@
 {
-  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground).",
+  "_note": "Which of the lead's photos (marketing/photos/, not in git) shows which place. Matched by each photo's GPS position to the nearest place in content/pois.json, then checked by eye. IMG_3063, IMG_1428 and IMG_2783 are left out: they show people who have not agreed to appear. 'photography' is the plain photo posts between the stamp posts: a place label, no stamp; check each label against the photo before posting. Trend formats (2 Dec): IMG_7509 and IMG_7513 (toboggan riders' faces), IMG_2715, IMG_2783, IMG_1297 (sunbathers close), IMG_0190 and IMG_0057 (a ship's and a hotel's branding), IMG_6356 (beer) left out; IMG_7514 is used only for its first seconds, before car plates show. Added 3 Dec (matched by GPS, checked by eye): IMG_1722, IMG_7492, IMG_7704, IMG_7764, IMG_7768. Left out: IMG_7495 (a shop's sign on the house), IMG_8273 (sunbathers in the foreground). Added 5 Dec from the lead's new batch (matched by GPS, checked by eye): food, Fanal, Levada do Rei, Cabo Girão, Porto da Cruz, Fajã dos Padres. Left out of that batch: IMG_0746 and IMG_0756 (the flower parade, people), IMG_1061 and IMG_2440 (a pub's and a bar's branding), IMG_1221 and IMG_6331 (street crowds, shop signs).",
   "stampOfTheWeek": [
     {
       "photo": "IMG_2665",
@@ -470,6 +470,202 @@
       "label": [
         "Banana da Madeira, Ribeira Brava",
         "Madeira bananas, Ribeira Brava"
+      ]
+    },
+    {
+      "photo": "IMG_1315",
+      "label": [
+        "Fajã dos Padres",
+        "Fajã dos Padres"
+      ]
+    },
+    {
+      "photo": "IMG_1338",
+      "label": [
+        "Fajã dos Padres",
+        "Fajã dos Padres"
+      ]
+    },
+    {
+      "photo": "IMG_1392",
+      "label": [
+        "Fajã dos Padres",
+        "Fajã dos Padres"
+      ]
+    },
+    {
+      "photo": "IMG_1405",
+      "label": [
+        "Fajã dos Padres",
+        "Fajã dos Padres"
+      ]
+    },
+    {
+      "photo": "IMG_1503",
+      "label": [
+        "Fajã dos Padres",
+        "Fajã dos Padres"
+      ]
+    },
+    {
+      "photo": "IMG_2387",
+      "label": [
+        "Cabo Girão",
+        "Cabo Girão"
+      ]
+    },
+    {
+      "photo": "IMG_2393",
+      "label": [
+        "Câmara de Lobos",
+        "Câmara de Lobos"
+      ]
+    },
+    {
+      "photo": "IMG_2486",
+      "label": [
+        "Porto Moniz",
+        "Porto Moniz"
+      ]
+    },
+    {
+      "photo": "IMG_2496",
+      "label": [
+        "Porto Moniz",
+        "Porto Moniz"
+      ]
+    },
+    {
+      "photo": "IMG_2546",
+      "label": [
+        "Fanal",
+        "Fanal"
+      ]
+    },
+    {
+      "photo": "IMG_2597",
+      "label": [
+        "Fanal",
+        "Fanal"
+      ]
+    },
+    {
+      "photo": "IMG_2639",
+      "label": [
+        "Fanal",
+        "Fanal"
+      ]
+    },
+    {
+      "photo": "IMG_3026",
+      "label": [
+        "Mercado dos Lavradores, Funchal",
+        "Farmers market, Funchal"
+      ]
+    },
+    {
+      "photo": "IMG_3270",
+      "label": [
+        "Fanal",
+        "Fanal"
+      ]
+    },
+    {
+      "photo": "IMG_5914",
+      "label": [
+        "Machico",
+        "Machico"
+      ]
+    },
+    {
+      "photo": "IMG_5944",
+      "label": [
+        "Porto da Cruz",
+        "Porto da Cruz"
+      ]
+    },
+    {
+      "photo": "IMG_6030",
+      "label": [
+        "Porto da Cruz",
+        "Porto da Cruz"
+      ]
+    },
+    {
+      "photo": "IMG_6086",
+      "label": [
+        "Porto da Cruz",
+        "Porto da Cruz"
+      ]
+    },
+    {
+      "photo": "IMG_6119",
+      "label": [
+        "Porto da Cruz",
+        "Porto da Cruz"
+      ]
+    },
+    {
+      "photo": "IMG_6128",
+      "label": [
+        "Porto da Cruz",
+        "Porto da Cruz"
+      ]
+    },
+    {
+      "photo": "IMG_6383",
+      "label": [
+        "Cabo Girão",
+        "Cabo Girão"
+      ]
+    },
+    {
+      "photo": "IMG_6387",
+      "label": [
+        "Cabo Girão",
+        "Cabo Girão"
+      ]
+    },
+    {
+      "photo": "IMG_7577",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_7581",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_7585",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_7605",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_7626",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ]
+    },
+    {
+      "photo": "IMG_7668",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
       ]
     }
   ],

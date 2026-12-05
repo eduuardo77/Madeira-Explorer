@@ -29,6 +29,9 @@ OUT = ROOT / 'marketing' / 'trends'
 FPS = 30
 # Stills the carousels need from a video: (clean copy, second).
 STILLS = {'IMG_7514-still': ('IMG_7514', 0.8), 'IMG_3477-still': ('IMG_3477', 11.0)}
+# Part of a photo kept before it is pushed in, as fractions (left, top, right, bottom): what is cut
+# away is something that must not show, such as a diner's hand at the edge of a plate (5 Dec).
+CROP = {'IMG_2496': (0, 0.3, 1, 1)}
 ENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
 
 
@@ -45,6 +48,9 @@ def push(photo, secs, target):
     so the push glides. Always in, at a constant rate: changing direction shot to shot read as odd.
     """
     im = Image.open(PHOTOS / f'{photo}.jpg').convert('RGB')
+    if photo in CROP:
+        l, t, r, b = CROP[photo]
+        im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
     w, h = im.size
     base = max(1080 / w, 1920 / h)
     frames = round(secs * FPS)
@@ -79,7 +85,7 @@ def segment(shot, k, target, page):
             else:
                 # The halves of a split stay still: two pushes side by side fight each other.
                 inputs += ['-loop', '1', '-framerate', str(FPS), '-t', f'{secs:.2f}', '-i', str(PHOTOS / f'{src}.jpg')]
-                chains.append(f'[{i}:v]scale=1080:-2,crop=1080:960,setsar=1[p{i}]')
+                chains.append(f'[{i}:v]scale=1080:960:force_original_aspect_ratio=increase,crop=1080:960,setsar=1[p{i}]')  # landscape too (5 Dec)
     base = 'p0' if len(shot['src']) == 1 else 'st'
     if len(shot['src']) == 2:
         chains.append('[p0][p1]vstack=inputs=2[st]')

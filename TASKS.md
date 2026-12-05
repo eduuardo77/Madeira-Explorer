@@ -517,6 +517,24 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [ ] **T-335** **A still phone stores a fix every 6.6 s whenever another app runs the GPS (found 5 Dec).**
+      The burst of 05:50 (field log, 5 Dec) and ten in October (7, 8, 18, 19, 23 Oct): at home,
+      still, fixes every 6.6 s for 3 to 11 minutes against a stationary request of 5 min and 100 m;
+      in the background each one also costs a fresh JavaScript start (Expo drops the headless app
+      2 s after a task, `TaskService.java:226`), which is what `transitions registered` counted.
+      **Cause, from expo-location's code:** `LocationTaskConsumer.didReceiveBroadcast` (line 81)
+      takes an intent with no `LocationResult` (Play services' *availability changed* message) and
+      answers it with `lastLocation`, reported as a new fix. That path ignores the request's
+      interval, and while another app keeps the GPS busy `lastLocation` is new every few seconds.
+      **Reproduced 5 Dec 12:22 on the P30:** Bruma in the background, Google Maps open for 100 s,
+      phone on the desk: 21 fixes stored, 6 to 7 s apart, speeds 1.2 to 2.7 m/s from indoor drift.
+      Ten of the eleven bursts began as the app was opened (Google's map in Bruma runs the GPS);
+      05:50 had no app event, so another app. Not R8: the October bursts predate it.
+      **Cost:** wakes, database writes and JavaScript starts while still, and drift with walking
+      speeds fed to `decideProfile` (none raised a profile so far). **Fix, not started:** drop the
+      `lastLocation` fallback in the expo-location patch (`app/patches/`), so an availability
+      message is not a fix. Native, so a field build and a trip; the lead decides when, given T-333's
+      trips are under way.
 - [ ] **T-333** **Turn on R8 for release builds. ⚠ Play's deadline: February 2027 (seen 3 Dec).**
       Play Console on vc15: *"A otimização de código DEX está abaixo do nosso limite"*, obfuscation
       1%; any category under 25% may cost visibility and publishing features after the deadline.

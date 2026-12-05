@@ -523,8 +523,10 @@ permission, L3 privacy contact.
       and *e mais 4* for the rest (`dayStampsLine`, `trip.stamps.more`). Not on the map: the lead
       took the stamps' marks off it on 19 Oct 2026. A day without a stamp keeps the line empty so
       the card keeps its height from day to day. Seen: 5 Dec *Levada dos Tornos*, 22 Nov *Praia
-      do Garajau e mais 4* (`tools/out/t342-day-card-p30.png`). Noticed, not touched: 22 Nov's
-      road reaches the map's left edge at Paul do Mar (the viewer's own camera fit).
+      do Garajau e mais 4* (`tools/out/t342-day-card-p30.png`). Thought at first that 22 Nov's
+      road reached the map's left edge at Paul do Mar; measured, it ends 31 dp in (the 24 dp
+      margin and the line's width). Only Google's own label *Paúl do Mar* and the coast beyond
+      meet the edge. Nothing to fix.
 - [x] **T-341** ✅ **Seen on the P30 5 Dec, 20:05** (field build, R8). **Two small video fixes**
       (content review items 8 and 9; the lead: "Yes, fix them"). (1) With *Discreta* the closing
       line counted from 0 (*32 carimbos*, then *0 de 84 lugares*, climbing back): it now rises

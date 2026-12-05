@@ -522,6 +522,12 @@ taken within metres of that trip's road and checked full size (people at Porto M
 Mar are specks, nobody recognisable; no business names). 3 dias: Cabo Girão, Porto Moniz, Fanal,
 Ponta de São Lourenço, Santana. 2 dias: Ponta de São Lourenço, Santana, Cabo Girão, Paul do Mar.
 
+**Then, the lead: show more of the photos.** Each photo now opens out of its pin on the map to the
+whole screen, is held about a second and a half with a slow push in, its name and day above the part
+of the screen Instagram's caption covers, then fades back to the map as the line goes on. The
+drawing itself is shorter (6 to 6.5 s), so the photos carry more of the Reel: 3 dias about 25 s,
+2 dias about 22 s with the end shot.
+
 ```
 3 dias na Madeira, de carro. Cabo Girão, Porto Moniz, Fanal, Ponta de São Lourenço e Santana. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
 

@@ -18,6 +18,8 @@ What is drawn and why:
 - The roads come from tools/map-reel-data.mjs: the app's own export path, so the place where the
   trips start is masked (D-040) and only road matched to the map is drawn, never a raw fix.
 - Paced by new ground: a road already lit costs almost no time when it is driven again.
+- Then "show more the photos": each photo now opens out of its pin to the whole screen and is
+  held there, rather than sitting in a card under the island.
 - The photos are the lead's (marketing/photos), each within metres of that trip's road, chosen
   from the famous places it passed and checked full size: no people, no business names. The line
   pauses while a photo comes in, so the photo belongs to the place the pen is at.
@@ -60,10 +62,10 @@ PHOTOS = ROOT / 'marketing' / 'photos'
 #        [(photo, place name as shown[, where to crop])])
 REELS = {
     'mapa-72-dias': ('data', '72 dias na Madeira.', '72 days in Madeira.', '24 de setembro a 4 de dezembro', 11.0, []),
-    'mapa-3-dias': ('oct16', '3 dias na Madeira.', '3 days in Madeira.', '16 a 18 de outubro', 8.0, [
+    'mapa-3-dias': ('oct16', '3 dias na Madeira.', '3 days in Madeira.', '16 a 18 de outubro', 6.5, [
         ('IMG_2387', 'Cabo Girão'), ('IMG_2785', 'Porto Moniz'), ('IMG_2546', 'Fanal', (0.3, 0.5)),
         ('IMG_4032', 'Ponta de São Lourenço'), ('IMG_1207', 'Santana')]),
-    'mapa-2-dias': ('nov21', '2 dias na Madeira.', '2 days in Madeira.', '21 e 22 de novembro', 7.0, [
+    'mapa-2-dias': ('nov21', '2 dias na Madeira.', '2 days in Madeira.', '21 e 22 de novembro', 6.0, [
         ('IMG_4032', 'Ponta de São Lourenço'), ('IMG_3195', 'Santana'), ('IMG_6383', 'Cabo Girão'),
         ('IMG_9983', 'Paul do Mar')]),
 }
@@ -71,9 +73,11 @@ FONT = 'C:/Windows/Fonts/SitkaVF.ttf'
 
 W, H, SS, FPS = 1080, 1920, 2, 30
 INTRO, HOLD = 0.8, 2.0          # seconds
-PAUSE, CARD, FADE = 0.5, 1.5, 0.25   # the line's stop at a photo, how long the photo stays, its fade
-ISLAND_CY = 860                 # the island's centre's height on screen
-CARD_W, CARD_H, CARD_TOP = 500, 625, 1190
+# At a photo the line stops: the place's pin comes up, the photo opens out of it to the whole
+# screen, is held with a slow push in, then fades back to the map as the line goes on.
+PIN, GROW, SHOW, BACK = 0.3, 0.4, 1.4, 0.35   # seconds
+ZOOM = 0.07                     # how far the photo pushes in while it is on screen
+ISLAND_CY = 960                 # the island's centre's height on screen
 
 # The island's colours (tools/lib/map-reel-basemap.html): green relief, a deep sea behind it.
 BASE_STYLE = dict(sea='none', land='#b9cf94', forest='#6f9e5a', grass='#9fc07a', town='#e3dcc0', relief='0.7',
@@ -185,25 +189,65 @@ def photo_gps(path):
     return dms(ex[4]) * (1 if ex[3] == 'E' else -1), dms(ex[2]) * (1 if ex[1] == 'N' else -1)
 
 
-def card(photo, name, centering=(0.5, 0.5)):
-    """The photo, cropped to 4:5 with rounded corners, its place written on it."""
+def full_photo(photo, centering=(0.5, 0.5)):
+    """The photo cropped to the screen with room to push in, at film size: (image, its GPS)."""
     path = next(PHOTOS.glob(f'{photo}.*'))
-    w, h = CARD_W * SS, CARD_H * SS
-    img = ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert('RGB'), (w, h), Image.LANCZOS, centering=centering)
-    shade = Image.new('L', (1, h))
-    for y in range(h):   # a dark band at the foot, so the name reads on any photo
-        shade.putpixel((0, y), round(150 * max(0.0, (y / h - 0.62) / 0.38) ** 1.4))
-    img.paste(Image.new('RGB', (w, h), (0, 0, 0)), mask=shade.resize((w, h)))
-    d = ImageDraw.Draw(img)
-    size = 50
-    while d.textlength(name, font=font('Subheading', size)) > w - 68 * SS:
+    size = (round(W * (1 + ZOOM)), round(H * (1 + ZOOM)))
+    img = ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert('RGB'), size, Image.LANCZOS,
+                       centering=centering)
+    return img, photo_gps(path)
+
+
+def photo_words(name, day_label):
+    """What sits on a photo, at film size: a dark foot so it reads on any photo, the place, the day."""
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    shade = Image.new('L', (1, H))
+    for y in range(H):
+        shade.putpixel((0, y), round(175 * max(0.0, (y / H - 0.5) / 0.32) ** 1.3 if y < H * 0.82 else 175))
+    layer.paste(Image.new('RGBA', (W, H), (0, 0, 0, 255)), mask=shade.resize((W, H)))
+    d = ImageDraw.Draw(layer)
+    size = 84
+    while True:
+        f = ImageFont.truetype(FONT, size)
+        f.set_variation_by_name('Display')
+        if d.textlength(name, font=f) <= W - 120:
+            break
         size -= 2
-    d.text((34 * SS, h - 34 * SS), name, font=font('Subheading', size), fill=TEXT, anchor='ls')
-    mask = Image.new('L', (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=26 * SS, fill=255)
-    out = img.convert('RGBA')
-    out.putalpha(mask)
-    return out, photo_gps(path)
+    # Above the last fifth of the screen, which Instagram's caption and buttons cover.
+    d.text((W / 2, H - 400), name, font=f, fill=TEXT, anchor='ms')
+    small = ImageFont.truetype(FONT, 38)
+    small.set_variation_by_name('Subheading')
+    d.text((W / 2, H - 338), day_label, font=small, fill=TEXT_SOFT, anchor='ms')
+    return layer
+
+
+def photo_frame(map_frame, stop, age, n_grow, n_show, n_out):
+    """The map with the photo over it: opening out of its pin, held, or fading back to the map."""
+    img = stop['img']
+    z = 1 + ZOOM * min(1.0, age / (n_grow + n_show + n_out))   # the push in, all the while it shows
+    cw, ch = img.width / z, img.height / z
+    l, t = (img.width - cw) / 2, (img.height - ch) / 2
+    full = img.resize((W, H), Image.BILINEAR, box=(l, t, l + cw, t + ch)).convert('RGBA')
+    full.alpha_composite(stop['words'])
+    full = full.convert('RGB')
+    if age < n_grow:     # opening out of the pin
+        g = ease((age + 1) / n_grow)
+        px, py = stop['xy'][0] / SS, stop['xy'][1] / SS
+        x0, y0 = px - 45 + (0 - (px - 45)) * g, py - 80 + (0 - (py - 80)) * g
+        x1, y1 = px + 45 + (W - (px + 45)) * g, py + 80 + (H - (py + 80)) * g
+        box = tuple(round(v) for v in (x0, y0, x1, y1))
+        piece = full.resize((box[2] - box[0], box[3] - box[1]), Image.BILINEAR)
+        mask = Image.new('L', piece.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, piece.width - 1, piece.height - 1),
+                                               radius=round(44 * (1 - g)), fill=round(255 * min(1.0, g * 2.5)))
+        out = map_frame.copy()
+        out.paste(piece, box[:2], mask)
+        return out
+    held = age - n_grow
+    if held < n_show:
+        return full
+    a = 1 - ease(min(1.0, (held - n_show + 1) / n_out))   # back to the map
+    return Image.blend(map_frame, full, a)
 
 
 def schedule(data, P):
@@ -252,10 +296,15 @@ def render(name, source, title, title_en, period, draw_s, photos):
     # Each photo comes up where the trip came nearest its spot.
     stops = []
     for photo, label, *crop in photos:
-        img, (lon, lat) = card(photo, label, *crop)
+        img, (lon, lat) = full_photo(photo, *crop)
         x, y = P(lon, lat)
         k = min(range(len(segs)), key=lambda j: math.dist(segs[j][2], (x, y)))
-        stops.append({'img': img, 'xy': (x, y), 'u': unease(at[k]), 'name': label})
+        ts = datetime.fromtimestamp(segs[k][0] / 1000)
+        day_label = f'{ts.day} de {MONTHS[ts.month - 1]}'
+        if len(period) < 25:
+            day_label = f'Dia {(ts.date() - first.date()).days + 1}  ·  {day_label}'
+        stops.append({'img': img, 'words': photo_words(label, day_label), 'xy': (x, y), 'u': unease(at[k]),
+                      'name': label})
     stops.sort(key=lambda s: s['u'])
 
     lit = Image.new('RGBA', base.size, (0, 0, 0, 0))
@@ -264,7 +313,8 @@ def render(name, source, title, title_en, period, draw_s, photos):
     gd = ImageDraw.Draw(guess)
     date_font = font('Subheading', 40)
     n_intro, n_draw, n_hold = round(INTRO * FPS), round(draw_s * FPS), round(HOLD * FPS)
-    n_pause, n_card, n_fade = round(PAUSE * FPS), round(CARD * FPS), round(FADE * FPS)
+    n_pin, n_grow, n_show, n_out = (round(v * FPS) for v in (PIN, GROW, SHOW, BACK))
+    n_still = n_pin + n_grow + n_show     # frames the line waits at a photo
     film = FRAMES / f'{name}-film.mp4'
     enc = subprocess.Popen([reels.FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                             '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
@@ -273,18 +323,18 @@ def render(name, source, title, title_en, period, draw_s, photos):
     drawn = 0          # frames of drawing done; pauses do not count
     pause_left = 0
     next_stop = 0
-    shown = []         # [stop, frame it came in, frame it is gone by]
-    total = n_intro + n_draw + n_pause * len(stops) + n_hold
+    active = None      # (stop, frame its pin came up)
+    total = n_intro + n_draw + n_still * len(stops) + n_hold
     for f in range(total):
+        if active is not None and f - active[1] >= n_still + n_out:
+            active = None
         if f >= n_intro and drawn < n_draw:
             if pause_left:
                 pause_left -= 1
-            elif next_stop < len(stops) and (drawn + 1) / n_draw >= stops[next_stop]['u']:
-                for card_ in shown:
-                    card_[2] = min(card_[2], f + n_fade + 4)
-                shown.append([stops[next_stop], f, f + n_card])
+            elif active is None and next_stop < len(stops) and (drawn + 1) / n_draw >= stops[next_stop]['u']:
+                active = (stops[next_stop], f)
                 next_stop += 1
-                pause_left = n_pause - 1
+                pause_left = n_still - 1
             else:
                 drawn += 1
         progress = min(1.0, ease(drawn / n_draw))
@@ -312,31 +362,21 @@ def render(name, source, title, title_en, period, draw_s, photos):
         frame.paste(lit, mask=lit)
         d = ImageDraw.Draw(frame)
 
-        # The photo of the place the pen is at: in, held, out. A newer one comes in over the
-        # last, which fades out under it rather than vanishing (it did, in the first render).
-        for card_ in shown:
-            stop, since, until = card_
-            a = min(1.0, (f - since + 1) / n_fade, max(0.0, (until - f) / n_fade))
-            if a <= 0:
-                continue
-            a = ease(a)
+        photo, ring_a = None, 0.0
+        if active is not None:
+            stop, since = active
+            age = f - since
+            ring_a = ease(min(1.0, (age + 1) / (n_pin * 0.7)))
+            if age >= n_still:
+                ring_a = 1 - (age - n_still + 1) / n_out
             x, y = stop['xy']
-            r = 13 * SS
+            r = 14 * SS
             ring = Image.new('RGBA', frame.size, (0, 0, 0, 0))
             ImageDraw.Draw(ring).ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 255),
                                          outline=LIT + (255,), width=5 * SS)
-            frame.paste(ring, mask=ring.getchannel('A').point(lambda v: v * a))
-            img = stop['img']
-            grow = min(1.0, (f - since + 1) / n_fade)
-            s = 0.94 + 0.06 * ease(grow)
-            cw, ch = round(img.width * s), round(img.height * s)
-            im = img.resize((cw, ch), Image.BILINEAR)
-            cx = (W * SS - cw) // 2
-            cy = CARD_TOP * SS + (img.height - ch) // 2 + round((1 - ease(grow)) * 24 * SS)
-            sh = Image.new('L', frame.size, 0)
-            sh.paste(im.getchannel('A').point(lambda v: v * 0.5 * a), (cx, cy + 14 * SS))
-            frame.paste(Image.new('RGB', frame.size, (0, 14, 24)), mask=sh.filter(ImageFilter.GaussianBlur(18 * SS)))
-            frame.paste(im.convert('RGB'), (cx, cy), mask=im.getchannel('A').point(lambda v: v * a))
+            frame.paste(ring, mask=ring.getchannel('A').point(lambda v: v * ring_a))
+            if age >= n_pin:
+                photo = (stop, age - n_pin)
         if head is not None and drawn < n_draw:
             x, y = head
             r = 11 * SS
@@ -346,8 +386,11 @@ def render(name, source, title, title_en, period, draw_s, photos):
             label = f'Dia {(day.date() - first.date()).days + 1}  ·  {label}'
         if drawn >= n_draw:    # held: the whole stretch, which the headline counts
             label = period
-        text_centered(d, 1112, label, date_font, TEXT_SOFT)
-        enc.stdin.write(frame.resize((W, H), Image.LANCZOS).tobytes())
+        text_centered(d, 1262, label, date_font, TEXT_SOFT)
+        out_frame = frame.resize((W, H), Image.LANCZOS)
+        if photo is not None:
+            out_frame = photo_frame(out_frame, *photo, n_grow, n_show, n_out)
+        enc.stdin.write(out_frame.tobytes())
     enc.stdin.close()
     if enc.wait() != 0:
         raise SystemExit('encoding the film failed')

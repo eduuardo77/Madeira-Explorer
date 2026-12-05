@@ -552,6 +552,50 @@ plus the end shot. `mapa-72-dias` stays as the earlier script made it.
 #Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
 ```
 
+## Quiet Reels, 5 December: `conduzir-na-madeira.mp4`, `inverno-na-madeira.mp4`
+
+A third look, so the 13:00 slot does not run two of a kind back to back (the lead, 5 Dec: the map
+Reels shuffled with other formats). Serif type (Sitka, Georgia italic for the English) over the
+lead's own photos, no boxes, no map. Made by `tools/render-quiet-reels.py`; both end on the shared
+end shot.
+
+- `conduzir-na-madeira.mp4`, 13.5 s: one photo of a coastal road (IMG_3119) pushed in the whole
+  time; the four tips arrive one by one and stay, so the last frame is the whole list, the frame
+  people screenshot. Tue 22 Dec 13:00, sound Pink + White (Frank Ocean), cover the full list.
+- `inverno-na-madeira.mp4`, 13.3 s: four January photos (Monte cable car, a banana plant at Monte,
+  Caniço, Calheta), each with the day its EXIF records, so "this is winter here" is the photos'
+  claim. Garajau was dropped (people in shot), Ribeira da Janela too (its date broke the order).
+  Wed 23 Dec 13:00, sound It's Beginning to Look a Lot Like Christmas (Michael Bublé), cover the
+  title over the cable car.
+
+Upload copies (crf 22) in tools/out/tiktok-upload; Business Suite refuses files over about 10 MB.
+
+```
+Conduzir na Madeira: o que convém saber antes de pegar no carro.
+
+🚇 Túneis por todo o lado. Luzes ligadas, sempre.
+⛰️ As descidas são longas e inclinadas. Mudança baixa, para não aquecer os travões.
+🛣️ A via rápida liga a ilha depressa. As estradas antigas são mais lentas, mas é lá que estão as vistas.
+🌫️ Na serra o tempo muda depressa. Se vais ao Areeiro ou ao Fanal, conta com nevoeiro.
+
+Guarda para a viagem. O Bruma desenha no teu mapa cada estrada que fazes, sozinho. Grátis no Google Play.
+
+Driving in Madeira: what to know before you pick up the car. Tunnels everywhere, keep your lights on. Long steep descents, use a low gear so the brakes stay cool. The expressway is quick, the old roads have the views. In the mountains the weather turns fast: expect fog at Areeiro or Fanal. Save it for your trip.
+
+#Madeira #MadeiraIsland #VisitMadeira #MadeiraRoadTrip #DrivingInMadeira
+```
+
+```
+Inverno na Madeira. Fotos tiradas entre 3 e 10 de janeiro: Monte, Caniço e Calheta.
+Onde passavas o inverno? 👇
+
+O Bruma guarda no teu mapa cada sítio onde estiveste. Grátis no Google Play.
+
+Winter in Madeira. Photos taken between 3 and 10 January: Monte, Caniço and Calheta. Where would you spend the winter?
+
+#Madeira #MadeiraIsland #VisitMadeira #InvernoNaMadeira #WinterInMadeira
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

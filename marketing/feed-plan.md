@@ -143,11 +143,13 @@ publish*; the lead deletes them to be sure.
 | Sat 19 Dec | `trends/costa-oeste.mp4` (batch 7, 5 Dec) | Sunset Lover, Petit Biscuit |
 | Sun 20 Dec | `trends/sao-jorge.mp4` (batch 7, 5 Dec) | Banana Pancakes, Jack Johnson |
 | Mon 21 Dec | `trends/mapa-3-dias.mp4` (the map Reel, 5 Dec; cover: the headline over Penha d'Águia) | Home, Edward Sharpe and The Magnetic Zeros |
+| Tue 22 Dec | `trends/conduzir-na-madeira.mp4` (quiet serif format, 5 Dec: four driving tips over one photo; cover: the full list) | Pink + White, Frank Ocean |
+| Wed 23 Dec | `trends/inverno-na-madeira.mp4` (quiet serif format, 5 Dec: January photos, each with its own date; cover: the title over the Monte cable car) | It's Beginning to Look a Lot Like Christmas, Michael Bublé |
 | Thu 24 Dec | `trends/mapa-2-dias.mp4` (the map Reel, 5 Dec; cover: Ponta de São Lourenço) | On Top of the World, Imagine Dragons |
 
 The two map Reels are kept apart on purpose (the lead, 5 Dec: shuffled with other formats): between
-them run the photo post (Mon 21), the colour Reel "Numa levada, sem rede?" (Wed 23) and whatever
-fills 21:00 and Tue 22 / Wed 23 at 13:00. Keep any new map Reel away from these two.
+them run the photo post (Mon 21), the colour Reel "Numa levada, sem rede?" (Wed 23), the two quiet Reels (Tue 22 and Wed 23 at
+13:00) and whatever fills 21:00. Keep any new map Reel away from these two.
 
 Also on 3 Dec, posted by the lead from the phone (off the grid, which the app allows):
 `trends/nao-e-a-irlanda.mp4` and `trends/levada-ou-vereda.mp4`, made that day for it.

@@ -1,37 +1,51 @@
-"""The map Reel: a real stretch of days lighting up the island, drawn for the Reel (5 Dec 2026).
+"""The map Reel: a real trip lighting up the island, drawn for the Reel (5 Dec 2026).
 
-    node tools/map-reel-data.mjs --db <copy of madeira.db> --trip 31 --until 2026-12-04
+    node tools/map-reel-data.mjs --db <copy of madeira.db> --trip 31 --from 2026-10-16 --until 2026-10-18 --out oct16
     python tools/render-map-reel.py [name ...]   → marketing/trends/<name>.mp4, every reel in REELS by default
 
-The lead, after the 72 days: a tourist is not here for 72 days; make them for realistic trips, the
-family's own of four days or less. So each reel is one window of days (cut by map-reel-data.mjs
---from/--until), counted as a visitor counts them: Dia 1, Dia 2.
-
-First cut used the video the app makes. The lead: the idea is nice, "the video of the timelapse
-is a bit weird", the whole thing needs polish. That video is made for one person's phone: its
-camera hops from day to day, the island sits small in a band, a big watermark and a header of
-counters and stamp chips. For a Reel the island stays whole and still, and only the roads move.
+How it got here, each step the lead's word:
+- First cut used the video the app makes. "The video of the timelapse is a bit weird", the whole
+  thing needs polish. That video is made for one person's phone (a camera that hops between days,
+  counters, stamp chips), so the Reel draws its own: the island whole and still, only roads move.
+- "A tourist in Madeira is not going to be here for 72 days": each reel is one real family trip of
+  a few days, counted as a visitor counts them, Dia 1, Dia 2.
+- "It needs more appealing colours for the map. Try to include some real photos of the most famous
+  places." The island is now the app's own tiles with their relief, recoloured green on a deep sea
+  (tools/lib/map-reel-basemap.html, drawn once by headless Chrome), and when the line reaches a
+  famous place the trip passed, the lead's own photo of it comes up for a moment.
 
 What is drawn and why:
 - The roads come from tools/map-reel-data.mjs: the app's own export path, so the place where the
   trips start is masked (D-040) and only road matched to the map is drawn, never a raw fix.
-- Paced by new ground: a road already lit costs almost no time when it is driven again, so the
-  film spends its seconds on the island filling in, not on the daily commute.
-- No counters. A km figure here would be an approximation of the app's, and a place count is
-  kept out of public posts (D-114); the date moving is enough.
+- Paced by new ground: a road already lit costs almost no time when it is driven again.
+- The photos are the lead's (marketing/photos), each within metres of that trip's road, chosen
+  from the famous places it passed and checked full size: no people, no business names. The line
+  pauses while a photo comes in, so the photo belongs to the place the pen is at.
+- No counters. A km figure would be an approximation of the app's, and a place count is kept out
+  of public posts (D-114).
 - The look follows the lead's reference, @madeirafunapp: quiet serif type, no boxes, no stickers.
 - © OpenStreetMap in every frame (ODbL), as in the app's video.
 """
 
+import base64
+import functools
+import http.server
 import importlib.util
+import io
 import json
 import math
 import pathlib
+import queue
 import subprocess
 import sys
+import tempfile
+import threading
 from datetime import datetime
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import pillow_heif
+from PIL import Image, ImageDraw, ImageChops, ImageFilter, ImageFont, ImageOps
+
+pillow_heif.register_heif_opener()
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('reels', ROOT / 'tools' / 'render-reels.py')
@@ -40,26 +54,35 @@ spec.loader.exec_module(reels)
 
 FRAMES = ROOT / 'tools' / 'out' / 'map-reel'
 OUT = ROOT / 'marketing' / 'trends'
+PHOTOS = ROOT / 'marketing' / 'photos'
 
-# name: (data file in tools/out/map-reel, headline, English line, whole-window label, seconds drawing)
+# name: (data file in tools/out/map-reel, headline, English line, whole-window label, seconds drawing,
+#        [(photo, place name as shown[, where to crop])])
 REELS = {
-    'mapa-72-dias': ('data', '72 dias na Madeira.', '72 days in Madeira.', '24 de setembro a 4 de dezembro', 11.0),
-    'mapa-3-dias': ('oct16', '3 dias na Madeira.', '3 days in Madeira.', '16 a 18 de outubro', 9.0),
-    'mapa-2-dias': ('nov21', '2 dias na Madeira.', '2 days in Madeira.', '21 e 22 de novembro', 8.0),
+    'mapa-72-dias': ('data', '72 dias na Madeira.', '72 days in Madeira.', '24 de setembro a 4 de dezembro', 11.0, []),
+    'mapa-3-dias': ('oct16', '3 dias na Madeira.', '3 days in Madeira.', '16 a 18 de outubro', 8.0, [
+        ('IMG_2387', 'Cabo Girão'), ('IMG_2785', 'Porto Moniz'), ('IMG_2546', 'Fanal', (0.3, 0.5)),
+        ('IMG_4032', 'Ponta de São Lourenço'), ('IMG_1207', 'Santana')]),
+    'mapa-2-dias': ('nov21', '2 dias na Madeira.', '2 days in Madeira.', '21 e 22 de novembro', 7.0, [
+        ('IMG_4032', 'Ponta de São Lourenço'), ('IMG_3195', 'Santana'), ('IMG_6383', 'Cabo Girão'),
+        ('IMG_9983', 'Paul do Mar')]),
 }
 FONT = 'C:/Windows/Fonts/SitkaVF.ttf'
 
 W, H, SS, FPS = 1080, 1920, 2, 30
 INTRO, HOLD = 0.8, 2.0          # seconds
-ISLAND_W, ISLAND_CY = 1010, 960            # the island's width on screen, and its centre's height
+PAUSE, CARD, FADE = 0.5, 1.5, 0.25   # the line's stop at a photo, how long the photo stays, its fade
+ISLAND_CY = 860                 # the island's centre's height on screen
+CARD_W, CARD_H, CARD_TOP = 500, 625, 1190
 
-INK = (16, 44, 58)
-SEA_TOP, SEA_BOTTOM = (232, 243, 244), (196, 226, 231)
-LAND, LAND_EDGE, SHADOW = (246, 244, 236), (214, 217, 204), (120, 160, 168)
-ROAD = (215, 214, 202)
-LIT, GLOW = (205, 66, 30), (240, 120, 60)
-FADED = 0.4
-HALF = round(2.4 * SS)   # half the lit line's width, in drawing pixels
+# The island's colours (tools/lib/map-reel-basemap.html): green relief, a deep sea behind it.
+BASE_STYLE = dict(sea='none', land='#b9cf94', forest='#6f9e5a', grass='#9fc07a', town='#e3dcc0', relief='0.7',
+                  shadow='#24361f', light='#fbf6dc', roads='0', bbox='-17.27,32.62,-16.64,32.88', pad='30')
+SEA_TOP, SEA_BOTTOM = (22, 96, 124), (8, 46, 66)
+TEXT, TEXT_SOFT, TEXT_FAINT = (252, 250, 242), (196, 222, 228), (140, 178, 190)
+LIT, GLOW = (240, 84, 36), (255, 160, 70)
+FADED = 0.45
+HALF = round(2.6 * SS)   # half the lit line's width, in drawing pixels
 
 MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro',
           'outubro', 'novembro', 'dezembro']
@@ -71,14 +94,59 @@ def font(style, size):
     return f
 
 
-def projector(land):
-    pts = [p for poly in land for ring in poly for p in ring]
-    lon0, lon1 = min(p[0] for p in pts), max(p[0] for p in pts)
-    lat0, lat1 = min(p[1] for p in pts), max(p[1] for p in pts)
-    k = math.cos(math.radians((lat0 + lat1) / 2))
-    scale = ISLAND_W * SS / ((lon1 - lon0) * k)
-    cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
-    return lambda lon, lat: (W * SS / 2 + (lon - cx) * k * scale, ISLAND_CY * SS - (lat - cy) * scale)
+def basemap():
+    """The island drawn by MapLibre, cut to its coast, transparent around it, cached: (image, bounds)."""
+    png, meta = FRAMES / 'basemap.png', FRAMES / 'basemap.json'
+    if meta.exists() and json.loads(meta.read_text())['style'] == BASE_STYLE:
+        return Image.open(png).convert('RGBA'), json.loads(meta.read_text())
+    img, d = maplibre(BASE_STYLE)
+    land, _ = maplibre({**BASE_STYLE, 'mask': '1'})
+    alpha = ImageChops.multiply(img.getchannel('A'), land.getchannel('A'))
+    img.putalpha(alpha)
+    img.save(png)
+    d['style'] = BASE_STYLE
+    meta.write_text(json.dumps(d))
+    return img, d
+
+
+def maplibre(style):
+    """One drawing of tools/lib/map-reel-basemap.html by headless Chrome: (image, bounds)."""
+    got = queue.Queue()
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            got.put(self.rfile.read(int(self.headers['Content-Length'])))
+            self.send_response(200)
+            self.end_headers()
+
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    q = '&'.join(f'{k}={v.replace("#", "%23")}' for k, v in style.items())
+    chrome = subprocess.Popen([reels.CHROME, '--headless=new', '--enable-unsafe-swiftshader', '--use-angle=swiftshader',
+                               '--hide-scrollbars', '--window-size=2160,1200', f'--user-data-dir={tempfile.mkdtemp()}',
+                               '--remote-debugging-port=0',
+                               f'http://127.0.0.1:{srv.server_port}/tools/lib/map-reel-basemap.html?{q}'],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        d = json.loads(got.get(timeout=240))
+    finally:
+        chrome.kill()
+        srv.shutdown()
+    if 'error' in d:
+        raise SystemExit(f'basemap: {d["error"]}')
+    img = Image.open(io.BytesIO(base64.b64decode(d.pop('png').split(',')[1]))).convert('RGBA')
+    return img, d
+
+
+def projector(b, top):
+    """Web Mercator, as MapLibre drew the basemap; top is where the basemap sits in the frame."""
+    mx = lambda lon: math.radians(lon)
+    my = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+    x0, x1, y0, y1 = mx(b['west']), mx(b['east']), my(b['north']), my(b['south'])
+    return lambda lon, lat: ((mx(lon) - x0) / (x1 - x0) * b['width'], top + (my(lat) - y0) / (y1 - y0) * b['height'])
 
 
 def text_centered(draw, y, s, f, fill):
@@ -86,44 +154,60 @@ def text_centered(draw, y, s, f, fill):
     draw.text(((W * SS - w) / 2, y * SS), s, font=f, fill=fill)
 
 
-def base_map(data, P, title, title_en):
+def base_frame(island, top, title, title_en):
     img = Image.new('RGB', (W * SS, H * SS))
-    top, bottom = SEA_TOP, SEA_BOTTOM
     grad = Image.new('RGB', (1, H * SS))
     for y in range(H * SS):
         t = y / (H * SS - 1)
-        grad.putpixel((0, y), tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
+        grad.putpixel((0, y), tuple(round(SEA_TOP[i] + (SEA_BOTTOM[i] - SEA_TOP[i]) * t) for i in range(3)))
     img.paste(grad.resize((W * SS, H * SS)))
-    polys = [[P(*p) for p in poly[0]] for poly in data['land']]
+    # A soft shadow under the island lifts it off the sea.
     shadow = Image.new('L', img.size, 0)
-    sd = ImageDraw.Draw(shadow)
-    for poly in polys:
-        sd.polygon([(x, y + 14 * SS) for x, y in poly], fill=110)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(22 * SS))
-    img.paste(Image.new('RGB', img.size, SHADOW), mask=shadow)
-    d = ImageDraw.Draw(img)
-    for poly in polys:
-        d.polygon(poly, fill=LAND)
-    for poly in polys:
-        d.line(poly + [poly[0]], fill=LAND_EDGE, width=2 * SS)
-    for line in data['roads']:
-        d.line([P(*p) for p in line], fill=ROAD, width=2 * SS, joint='curve')
+    shadow.paste(island.getchannel('A').point(lambda v: v * 0.55), (0, top + 12 * SS))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16 * SS))
+    img.paste(Image.new('RGB', img.size, (2, 22, 34)), mask=shadow)
+    img.paste(island.convert('RGB'), (0, top), mask=island.getchannel('A'))
 
-    # The words that do not move.
-    text_centered(d, 250, title, font('Display', 92), INK)
-    text_centered(d, 375, 'Cada estrada percorrida,', font('Subheading', 54), INK)
-    text_centered(d, 442, 'desenhada sozinha no mapa.', font('Subheading', 54), INK)
-    en = font('Text', 32)
-    en.set_variation_by_name('Text')
-    text_centered(d, 548, f'{title_en} Every road travelled, drawn on the map by itself.',
-                  ImageFont.truetype('C:/Windows/Fonts/georgiai.ttf', 30 * SS), (88, 110, 118))
+    d = ImageDraw.Draw(img)
+    text_centered(d, 230, title, font('Display', 92), TEXT)
+    text_centered(d, 355, 'Cada estrada percorrida,', font('Subheading', 54), TEXT)
+    text_centered(d, 422, 'desenhada sozinha no mapa.', font('Subheading', 54), TEXT)
+    text_centered(d, 524, f'{title_en} Every road travelled, drawn on the map by itself.',
+                  ImageFont.truetype('C:/Windows/Fonts/georgiai.ttf', 30 * SS), TEXT_SOFT)
     small = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 22 * SS)
-    d.text((36 * SS, (H - 52) * SS), '© OpenStreetMap', font=small, fill=(120, 145, 150))
+    d.text((36 * SS, (H - 52) * SS), '© OpenStreetMap', font=small, fill=TEXT_FAINT)
     return img
 
 
+def photo_gps(path):
+    ex = Image.open(path).getexif().get_ifd(0x8825)
+    dms = lambda v: float(v[0]) + float(v[1]) / 60 + float(v[2]) / 3600
+    return dms(ex[4]) * (1 if ex[3] == 'E' else -1), dms(ex[2]) * (1 if ex[1] == 'N' else -1)
+
+
+def card(photo, name, centering=(0.5, 0.5)):
+    """The photo, cropped to 4:5 with rounded corners, its place written on it."""
+    path = next(PHOTOS.glob(f'{photo}.*'))
+    w, h = CARD_W * SS, CARD_H * SS
+    img = ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert('RGB'), (w, h), Image.LANCZOS, centering=centering)
+    shade = Image.new('L', (1, h))
+    for y in range(h):   # a dark band at the foot, so the name reads on any photo
+        shade.putpixel((0, y), round(150 * max(0.0, (y / h - 0.62) / 0.38) ** 1.4))
+    img.paste(Image.new('RGB', (w, h), (0, 0, 0)), mask=shade.resize((w, h)))
+    d = ImageDraw.Draw(img)
+    size = 50
+    while d.textlength(name, font=font('Subheading', size)) > w - 68 * SS:
+        size -= 2
+    d.text((34 * SS, h - 34 * SS), name, font=font('Subheading', size), fill=TEXT, anchor='ls')
+    mask = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=26 * SS, fill=255)
+    out = img.convert('RGBA')
+    out.putalpha(mask)
+    return out, photo_gps(path)
+
+
 def schedule(data, P):
-    """Every lit segment in time order, with the moment of the drawing it appears at."""
+    """Every lit segment in time order, with the point of the drawing it appears at."""
     segs = []
     for r, run in enumerate(data['lit']):
         pts = run['p']
@@ -144,43 +228,67 @@ def schedule(data, P):
     return segs, at
 
 
-def area(ring):
-    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))) / 2
-
-
 def ease(t):
     return t * t * (3 - 2 * t)
 
 
-def render(name, source, title, title_en, period, draw_s):
+def unease(p):
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if ease(mid) < p else (lo, mid)
+    return lo
+
+
+def render(name, source, title, title_en, period, draw_s, photos):
     data = json.loads((FRAMES / f'{source}.json').read_text(encoding='utf-8'))
-    # Each municipality's largest polygon only: Santa Cruz also owns the Desertas, which pulled the
-    # island off centre (seen in the first render, 5 Dec). The app's video does the same.
-    data['land'] = [max(group, key=lambda poly: area(poly[0])) for group in data['land']]  # by area, not points
-    P = projector(data['land'])
-    base = base_map(data, P, title, title_en)
+    island, bounds = basemap()
+    top = ISLAND_CY * SS - island.height // 2
+    P = projector(bounds, top)
+    base = base_frame(island, top, title, title_en)
     segs, at = schedule(data, P)
     first = datetime.fromtimestamp(data['first'] / 1000)
 
-    # Two opaque layers, so overlapping strokes never darken into beads: the sure road, and the
-    # matcher's guesses, laid under it at FADED opacity.
+    # Each photo comes up where the trip came nearest its spot.
+    stops = []
+    for photo, label, *crop in photos:
+        img, (lon, lat) = card(photo, label, *crop)
+        x, y = P(lon, lat)
+        k = min(range(len(segs)), key=lambda j: math.dist(segs[j][2], (x, y)))
+        stops.append({'img': img, 'xy': (x, y), 'u': unease(at[k]), 'name': label})
+    stops.sort(key=lambda s: s['u'])
+
     lit = Image.new('RGBA', base.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(lit)
     guess = Image.new('RGBA', base.size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(guess)
     date_font = font('Subheading', 40)
     n_intro, n_draw, n_hold = round(INTRO * FPS), round(draw_s * FPS), round(HOLD * FPS)
+    n_pause, n_card, n_fade = round(PAUSE * FPS), round(CARD * FPS), round(FADE * FPS)
     film = FRAMES / f'{name}-film.mp4'
     enc = subprocess.Popen([reels.FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                             '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
                             '-crf', '16', '-pix_fmt', 'yuv420p', str(film)], stdin=subprocess.PIPE)
-    k = 0
-    head = None
-    day = first
-    for f in range(n_intro + n_draw + n_hold):
-        progress = 0.0 if f < n_intro else min(1.0, ease((f - n_intro + 1) / n_draw))
-        # What this frame reveals, joined into one polyline per unbroken stretch of a run: drawn
-        # point by point with round caps, the line came out knobbly (5 Dec).
+    k, head, day = 0, None, first
+    drawn = 0          # frames of drawing done; pauses do not count
+    pause_left = 0
+    next_stop = 0
+    shown = []         # [stop, frame it came in, frame it is gone by]
+    total = n_intro + n_draw + n_pause * len(stops) + n_hold
+    for f in range(total):
+        if f >= n_intro and drawn < n_draw:
+            if pause_left:
+                pause_left -= 1
+            elif next_stop < len(stops) and (drawn + 1) / n_draw >= stops[next_stop]['u']:
+                for card_ in shown:
+                    card_[2] = min(card_[2], f + n_fade + 4)
+                shown.append([stops[next_stop], f, f + n_card])
+                next_stop += 1
+                pause_left = n_pause - 1
+            else:
+                drawn += 1
+        progress = min(1.0, ease(drawn / n_draw))
+
         stretches = []
         while k < len(segs) and at[k] <= progress + 1e-9:
             ts, pa, pb, _, _, faded, r, i = segs[k]
@@ -197,23 +305,48 @@ def render(name, source, title, title_en, period, draw_s):
             layer.line(pts, fill=LIT + (255,), width=2 * HALF, joint='curve')
             for x, y in (pts[0], pts[-1]):
                 layer.ellipse((x - HALF, y - HALF, x + HALF, y + HALF), fill=LIT + (255,))
-        glow = lit.filter(ImageFilter.GaussianBlur(9 * SS))
+        glow = lit.filter(ImageFilter.GaussianBlur(8 * SS))
         frame = base.copy()
-        tint = Image.new('RGB', base.size, GLOW)
-        frame.paste(tint, mask=glow.getchannel('A').point(lambda v: v * 0.55))
+        frame.paste(Image.new('RGB', base.size, GLOW), mask=glow.getchannel('A').point(lambda v: v * 0.6))
         frame.paste(Image.new('RGB', base.size, LIT), mask=guess.getchannel('A').point(lambda v: v * FADED))
         frame.paste(lit, mask=lit)
         d = ImageDraw.Draw(frame)
-        if head is not None and f < n_intro + n_draw:
+
+        # The photo of the place the pen is at: in, held, out. A newer one comes in over the
+        # last, which fades out under it rather than vanishing (it did, in the first render).
+        for card_ in shown:
+            stop, since, until = card_
+            a = min(1.0, (f - since + 1) / n_fade, max(0.0, (until - f) / n_fade))
+            if a <= 0:
+                continue
+            a = ease(a)
+            x, y = stop['xy']
+            r = 13 * SS
+            ring = Image.new('RGBA', frame.size, (0, 0, 0, 0))
+            ImageDraw.Draw(ring).ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 255),
+                                         outline=LIT + (255,), width=5 * SS)
+            frame.paste(ring, mask=ring.getchannel('A').point(lambda v: v * a))
+            img = stop['img']
+            grow = min(1.0, (f - since + 1) / n_fade)
+            s = 0.94 + 0.06 * ease(grow)
+            cw, ch = round(img.width * s), round(img.height * s)
+            im = img.resize((cw, ch), Image.BILINEAR)
+            cx = (W * SS - cw) // 2
+            cy = CARD_TOP * SS + (img.height - ch) // 2 + round((1 - ease(grow)) * 24 * SS)
+            sh = Image.new('L', frame.size, 0)
+            sh.paste(im.getchannel('A').point(lambda v: v * 0.5 * a), (cx, cy + 14 * SS))
+            frame.paste(Image.new('RGB', frame.size, (0, 14, 24)), mask=sh.filter(ImageFilter.GaussianBlur(18 * SS)))
+            frame.paste(im.convert('RGB'), (cx, cy), mask=im.getchannel('A').point(lambda v: v * a))
+        if head is not None and drawn < n_draw:
             x, y = head
             r = 11 * SS
             d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255), outline=LIT, width=4 * SS)
         label = f'{day.day} de {MONTHS[day.month - 1]}'
         if len(period) < 25:   # a short trip: counted as a visitor counts it
             label = f'Dia {(day.date() - first.date()).days + 1}  ·  {label}'
-        if f >= n_intro + n_draw:   # held: the whole stretch, which the headline counts
+        if drawn >= n_draw:    # held: the whole stretch, which the headline counts
             label = period
-        text_centered(d, 1270, label, date_font, (70, 96, 106))
+        text_centered(d, 1112, label, date_font, TEXT_SOFT)
         enc.stdin.write(frame.resize((W, H), Image.LANCZOS).tobytes())
     enc.stdin.close()
     if enc.wait() != 0:
@@ -225,7 +358,8 @@ def render(name, source, title, title_en, period, draw_s):
     reels.run([reels.FFMPEG, '-y', '-f', 'concat', '-safe', '0', '-i', str(listing), '-an', '-c:v', 'libx264',
                '-preset', 'slow', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', '30',
                '-movflags', '+faststart', str(out)])
-    print(f'{out.name}: {INTRO + draw_s + HOLD + 3.6:.1f} s, {len(segs)} segments, last day {day:%d %b}')
+    print(f'{out.name}: {total / FPS + 3.6:.1f} s, {len(segs)} segments, photos at '
+          + ', '.join(f"{s['name']} {s['u']:.2f}" for s in stops))
 
 
 if __name__ == '__main__':

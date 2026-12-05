@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- The still island under the map Reels (5 Dec 2026), drawn by MapLibre from the island's own
+     tiles (tools/out/map/, a copy of app/assets/map/) with the library the app's video module
+     ships. Recoloured for a Reel: the lead asked for more appealing colours than the app's pale
+     map. Opened by tools/render-map-reel.py through a local server; it posts the map's bounds
+     and the image back to that server (Chrome's virtual time does not wait for the tiles). -->
+<meta charset="utf-8">
+<style>html, body { margin: 0; } #map { width: 2160px; height: 1100px; }</style>
+<script src="/app/modules/video-export/android/src/main/assets/video3d/lib/maplibre-gl.js"></script>
+<script src="/app/modules/video-export/android/src/main/assets/video3d/lib/pmtiles.js"></script>
+<div id="map"></div>
+<script>
+const BASE = `${location.origin}/tools/out/map`;
+window.onerror = (m) => fetch('/save', { method: 'POST', body: JSON.stringify({ error: String(m) }) });
+const P = Object.fromEntries(new URLSearchParams(location.search));
+class MemorySource {
+  constructor(url) { this.url = url; this.bytes = fetch(url).then((r) => r.arrayBuffer()); }
+  getKey() { return this.url; }
+  async getBytes(offset, length) { const b = await this.bytes; return { data: b.slice(offset, offset + length) }; }
+}
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol('pmtiles', protocol.tile);
+for (const name of ['madeira.pmtiles', 'madeira-terrain.pmtiles']) protocol.add(new pmtiles.PMTiles(new MemorySource(`${BASE}/${name}`)));
+
+const SEA = P.sea, LAND = P.land, FOREST = P.forest, GRASS = P.grass, TOWN = P.town;
+const KEEP_ROADS = new Set(['roads_major', 'roads_highway', 'roads_tunnels_major', 'roads_tunnels_highway',
+  'roads_bridges_major', 'roads_bridges_highway']);
+
+(async () => {
+  const style = JSON.parse((await (await fetch(`${BASE}/light.json`)).text())
+    .replace('{{TILES_PMTILES}}', `pmtiles://${BASE}/madeira.pmtiles`)
+    .replace('{{TERRAIN_PMTILES}}', `pmtiles://${BASE}/madeira-terrain.pmtiles`)
+    .replace('{{GLYPHS}}', `${BASE}/fonts`));
+  style.layers = style.layers.filter((l) => l.type !== 'symbol' && (l.type !== 'line' || KEEP_ROADS.has(l.id) || l.id.startsWith('water')));
+  for (const l of style.layers) {
+    if (l.id === 'background' || l.id.startsWith('water')) { l.paint[l.type === 'line' ? 'line-color' : `${l.type}-color`] = SEA === 'none' ? '#000000' : SEA; l.paint[`${l.type}-opacity`] = SEA === 'none' ? 0 : 1; }
+    if (l.id === 'earth') l.paint['fill-color'] = LAND;
+    if (l.id === 'landuse_park') { l.paint['fill-color'] = ['case', ['in', ['get', 'kind'], ['literal', ['forest', 'wood', 'nature_reserve', 'national_park', 'protected_area', 'park']]], FOREST, GRASS]; l.paint['fill-opacity'] = 1; }
+    if (l.id === 'landuse_urban_green') l.paint['fill-color'] = GRASS;
+    if (l.id === 'landcover') l.paint['fill-opacity'] = 0;
+    if (l.id === 'landuse_beach') l.paint['fill-color'] = TOWN;
+    if (l.id === 'terrain_hillshade') Object.assign(l.paint, { 'hillshade-exaggeration': Number(P.relief),
+      'hillshade-shadow-color': P.shadow, 'hillshade-highlight-color': P.light, 'hillshade-accent-color': P.shadow });
+    if (KEEP_ROADS.has(l.id)) { l.paint['line-color'] = '#ffffff'; l.paint['line-opacity'] = Number(P.roads); }
+  }
+  // mask=1: the land alone, white, to cut away what other layers draw at sea (the marine
+  // reserves are parks too, and came out as green blobs off the coast, 5 Dec).
+  if (P.mask) style.layers = style.layers.filter((l) => l.id === 'earth').map((l) => ({ ...l, paint: { 'fill-color': '#ffffff' } }));
+  const [w, s, e, n] = P.bbox.split(',').map(Number);
+  const map = new maplibregl.Map({ container: 'map', style, bounds: [[w, s], [e, n]], fitBoundsOptions: { padding: Number(P.pad || 40) },
+    interactive: false, attributionControl: false, pixelRatio: 1, fadeDuration: 0, preserveDrawingBuffer: true });
+  map.once('idle', () => {
+    const b = map.getBounds();
+    fetch('/save', { method: 'POST', body: JSON.stringify({
+      west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth(),
+      width: map.getCanvas().width, height: map.getCanvas().height, png: map.getCanvas().toDataURL('image/png') }) });
+  });
+})();
+</script>

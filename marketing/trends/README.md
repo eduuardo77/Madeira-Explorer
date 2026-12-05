@@ -512,18 +512,28 @@ dates. `node tools/map-reel-data.mjs --db <copy> --trip 31 --from 2026-10-16 --u
 (and `--from 2026-11-21 --until 2026-11-22 --out nov21`), then `python tools/render-map-reel.py`.
 Not scheduled yet. `mapa-72-dias` stays as made, not for posting.
 
-```
-3 dias na Madeira, de carro. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
+**Redrawn the same day.** The lead: more appealing colours, real photos of the most famous places,
+a professional and clean look. The island is now the app's own map tiles with their relief,
+recoloured green on a deep blue sea (`tools/lib/map-reel-basemap.html`, drawn once by headless
+Chrome and cut to the coast, since the marine reserves came out as green blobs at sea), white
+serif type, an orange line. When the line reaches a famous place the trip passed, it stops for a
+moment and the lead's own photo of it comes up under the island, its name on it. Each photo was
+taken within metres of that trip's road and checked full size (people at Porto Moniz and Paul do
+Mar are specks, nobody recognisable; no business names). 3 dias: Cabo Girão, Porto Moniz, Fanal,
+Ponta de São Lourenço, Santana. 2 dias: Ponta de São Lourenço, Santana, Cabo Girão, Paul do Mar.
 
-3 days in Madeira by car. Every road drawn on the map by itself, phone in your pocket. Free on Google Play.
+```
+3 dias na Madeira, de carro. Cabo Girão, Porto Moniz, Fanal, Ponta de São Lourenço e Santana. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
+
+3 days in Madeira by car. Cabo Girão, Porto Moniz, Fanal, Ponta de São Lourenço and Santana. Every road drawn on the map by itself, phone in your pocket. Free on Google Play.
 
 #Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
 ```
 
 ```
-2 dias na Madeira. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
+2 dias na Madeira. Ponta de São Lourenço, Santana, Cabo Girão e Paul do Mar. Cada estrada desenhada sozinha no mapa, sem tocar no telemóvel. Grátis no Google Play.
 
-2 days in Madeira. Every road drawn on the map by itself, phone in your pocket. Free on Google Play.
+2 days in Madeira. Ponta de São Lourenço, Santana, Cabo Girão and Paul do Mar. Every road drawn on the map by itself, phone in your pocket. Free on Google Play.
 
 #Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
 ```

@@ -34,7 +34,11 @@ CLIPS = ROOT / 'tools' / 'out' / 'demo-reel' / 'clips'
 WORK = ROOT / 'tools' / 'out' / 'voice-frames'
 OUT = ROOT / 'marketing' / 'trends'
 FONT = r'C:\Windows\Fonts\segoeuib.ttf'
-GAP = 0.18  # silence after each line, seconds
+# Pacing (5 Dec 2026): the first cut ran every line 6 to 8% fast with the same 0.18 s after each,
+# which the lead heard as AI. Now the voice runs at its own speed and each line can take its own
+# pause, (text, shot, pause): a short breath between related lines, a longer beat before a reveal.
+GAP = 0.35  # default silence after a line, seconds
+BEAT = 0.8  # before a punchline or a new item
 
 # Painted out of a recording, in its own pixels: the film's "Fazer o vídeo" button (T-329) is
 # not in the Play version, as in render-demo-reel.py.
@@ -42,7 +46,9 @@ HIDE = {'film': 'delogo=x=680:y=140:w=350:h=95,'}
 # A recording is 1080 x 2340; this keeps the app below the status bar and above the gesture bar.
 CROP_Y = 150
 
-PT_F, PT_M, EN_F = 'pt-PT-RaquelNeural', 'pt-PT-DuarteNeural', 'en-GB-SoniaNeural'
+# English moved to a conversational voice on 5 Dec (Sonia read like an announcer). Portuguese of
+# Portugal has only Raquel and Duarte in this engine; samples in tools/out/voice-samples/.
+PT_F, PT_M, EN_F = 'pt-PT-RaquelNeural', 'pt-PT-DuarteNeural', 'en-US-AndrewMultilingualNeural'
 
 
 def photo(name):
@@ -62,71 +68,71 @@ END = ('end',)
 VIDEOS = {
     # The app, sold straight: what it does, shown on its own screens.
     'vo-app-pt': {
-        'voice': PT_F, 'rate': '+6%',
+        'voice': PT_F, 'rate': '+0%',
         'hook': 'A app que a Madeira não sabia que precisava',
         'lines': [
-            ('Moras na Madeira ou vens de férias? Então ouve isto.', photo('IMG_2640')),
+            ('Moras na Madeira ou vens de férias? Então ouve isto.', photo('IMG_2640'), BEAT),
             ('Esta app desenha no mapa cada estrada e cada levada por onde passas.', clip('map', 1.8, 8.0)),
-            ('Ligas uma vez, e ela grava sozinha.', clip('map', 8.0, 11.4)),
+            ('Ligas uma vez, e ela grava sozinha.', clip('map', 8.0, 11.4), BEAT),
             ('Chegas a um sítio que vale a visita, e o carimbo é teu.', clip('stamp', 3.8, 5.7)),
             ('Do Areeiro ao Porto Moniz, vais enchendo o passaporte.', clip('passport', 5.4, 17.9)),
-            ('E no fim, vês a viagem inteira a acender no mapa.', clip('film', 5.0, 20.1)),
+            ('E no fim, vês a viagem inteira a acender no mapa.', clip('film', 5.0, 20.1), BEAT),
             ('Sem conta. A tua viagem nunca nos é enviada.', photo('IMG_4037')),
             ('Chama-se Bruma. Para Android, no Google Play.', END),
         ],
     },
     'vo-app-en': {
-        'voice': EN_F, 'rate': '+4%',
+        'voice': EN_F, 'rate': '+0%',
         'hook': 'The Madeira app you did not know you needed',
         'lines': [
-            ('Going to Madeira? Save this.', photo('IMG_2640')),
+            ('Going to Madeira? Save this.', photo('IMG_2640'), BEAT),
             ('This app draws every road and every levada you travel on your own map.', clip('map', 1.8, 8.0)),
-            ('Turn it on once, and it records by itself.', clip('map', 8.0, 11.4)),
+            ('Turn it on once, and it records by itself.', clip('map', 8.0, 11.4), BEAT),
             ('Reach a place worth going to, and the stamp is yours.', clip('stamp', 3.8, 5.7)),
             ('From the peaks to the natural pools, your passport fills up.', clip('passport', 5.4, 17.9)),
-            ('And at the end, you watch your whole trip light up the island.', clip('film', 5.0, 20.1)),
+            ('And at the end, you watch your whole trip light up the island.', clip('film', 5.0, 20.1), BEAT),
             ('No account. Your trip is never sent to us.', photo('IMG_4037')),
             ('It is called Bruma. On Google Play, for Android.', END),
         ],
     },
     # Build in public: the honest number from Play Console, 2 to 29 Nov 2026.
     'vo-dia-1': {
-        'voice': PT_M, 'rate': '+6%',
+        'voice': PT_M, 'rate': '+0%',
         'hook': 'Dia 1: 0 instalações',
         'lines': [
             ('Fiz uma app para a Madeira.', photo('IMG_7764')),
-            ('Em novembro, a Google Play mostrou-a a trezentas e setenta e seis pessoas.', clip('passport', 5.4, 12.0)),
-            ('Instalaram: zero.', photo('IMG_4037')),
+            ('Em novembro, a Google Play mostrou-a a trezentas e setenta e seis pessoas.', clip('passport', 5.4, 12.0), BEAT),
+            ('Instalaram: zero.', photo('IMG_4037'), BEAT),
             ('Por isso, este é o dia um de tentar chegar às primeiras cem pessoas.', photo('IMG_3167')),
             ('A app desenha no mapa cada estrada e levada por onde passas.', clip('map', 1.8, 9.0)),
-            ('E dá-te um carimbo em cada sítio que vale a visita.', clip('stamp', 3.8, 5.7)),
+            ('E dá-te um carimbo em cada sítio que vale a visita.', clip('stamp', 3.8, 5.7), BEAT),
             ('Se és da Madeira, experimenta, e diz-me nos comentários o que falta.', clip('film', 5.0, 16.0)),
             ('Segue, para veres se lá chego.', END),
         ],
     },
     # A list with a voice: mistakes everyone makes, the last one is the app's.
     'vo-5-erros': {
-        'voice': PT_F, 'rate': '+8%',
+        'voice': PT_F, 'rate': '+0%',
         'hook': '5 erros que toda a gente comete na Madeira',
         'lines': [
-            ('Cinco erros que toda a gente comete na Madeira.', photo('IMG_2651')),
-            ('Um. Ficar só no Funchal. A ilha começa quando sais dele.', photo('IMG_8612')),
-            ('Dois. Subir ao Areeiro sem ver o tempo. Às vezes só há nuvens.', photo('IMG_4037')),
-            ('Três. Ir embora sem caminhar uma levada.', photo('IMG_2778')),
-            ('Quatro. Esquecer o Porto Santo.', photo('IMG_0145')),
+            ('Cinco erros que toda a gente comete na Madeira.', photo('IMG_2651'), BEAT),
+            ('Um. Ficar só no Funchal. A ilha começa quando sais dele.', photo('IMG_8612'), BEAT),
+            ('Dois. Subir ao Areeiro sem ver o tempo. Às vezes só há nuvens.', photo('IMG_4037'), BEAT),
+            ('Três. Ir embora sem caminhar uma levada.', photo('IMG_2778'), BEAT),
+            ('Quatro. Esquecer o Porto Santo.', photo('IMG_0145'), BEAT),
             ('Cinco. Não guardar por onde andaste.', clip('film', 5.0, 14.0)),
             ('O Bruma desenha cada estrada e levada no teu mapa. Qual destes já fizeste?', END),
         ],
     },
     'vo-5-mistakes-en': {
-        'voice': EN_F, 'rate': '+6%',
+        'voice': EN_F, 'rate': '+0%',
         'hook': '5 mistakes everyone makes in Madeira',
         'lines': [
-            ('Five mistakes everyone makes in Madeira.', photo('IMG_3167')),
-            ('One. Staying in Funchal. The island starts when you leave it.', photo('IMG_8612')),
-            ('Two. Driving up to Pico do Areeiro without checking the weather.', photo('IMG_4037')),
-            ('Three. Flying home without walking a single levada.', photo('IMG_2778')),
-            ('Four. Forgetting Porto Santo exists.', photo('IMG_0145')),
+            ('Five mistakes everyone makes in Madeira.', photo('IMG_3167'), BEAT),
+            ('One. Staying in Funchal. The island starts when you leave it.', photo('IMG_8612'), BEAT),
+            ('Two. Driving up to Pico do Areeiro without checking the weather.', photo('IMG_4037'), BEAT),
+            ('Three. Flying home without walking a single levada.', photo('IMG_2778'), BEAT),
+            ('Four. Forgetting Porto Santo exists.', photo('IMG_0145'), BEAT),
             ('Five. Not keeping a record of where you went.', clip('film', 5.0, 14.0)),
             ('Bruma draws every road and levada you travel on your own map. Which one did you make?', END),
         ],
@@ -233,11 +239,11 @@ def render(vid, spec):
     work = WORK / vid
     work.mkdir(parents=True, exist_ok=True)
     timeline, caps, t = [], [], 0.0
-    for k, (text, vis) in enumerate(spec['lines']):
+    for k, (text, vis, *pause) in enumerate(spec['lines']):
         mp3 = work / f'line-{k:02d}.mp3'
         words = asyncio.run(speak(text, spec['voice'], spec['rate'], mp3))
         said = duration(mp3)
-        secs = said + GAP
+        secs = said + (pause[0] if pause else GAP)
         if vis == END:
             secs = max(secs + 0.6, 3.6)  # let the end shot land after the last word
         timeline.append((t, mp3, vis, secs))

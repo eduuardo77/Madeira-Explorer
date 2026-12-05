@@ -50,7 +50,7 @@ export type PrimaryControl = 'grant-location' | 'start-walk' | 'stop-walk';
  * the pause (D-087 §6 amended): the Settings switch already stops recording,
  * and the pause only differed by switching itself back on.
  */
-export type RecorderNotice = 'recorder-stopped' | 'needs-location' | 'needs-always' | null;
+export type RecorderNotice = 'recorder-stopped' | 'needs-location' | 'needs-precise' | 'needs-always' | null;
 
 export type ControlInput = {
   permission: PermissionLevel;
@@ -60,7 +60,14 @@ export type ControlInput = {
   walkInProgress: boolean;
   /** From `recorderSilence`: evidence, not the registration flag (T-174). */
   silence: SilenceState;
+  /** False when location is granted but only *Approximate* (T-343); absent reads as precise. */
+  precise?: boolean;
 };
+
+/** Location is granted, but only *Approximate*: nothing useful records (T-343). */
+function approximateOnly(input: ControlInput): boolean {
+  return (input.permission === 'while_using' || input.permission === 'always') && input.precise === false;
+}
 
 /**
  * The main button.
@@ -91,6 +98,12 @@ export function recorderNotice(
   input: ControlInput,
   dismissed: ReadonlySet<Exclude<RecorderNotice, null>> = new Set()
 ): RecorderNotice {
+  // T-343: first, and with automatic recording off too: an outing started by
+  // hand records nothing useful either.
+  // Closed, it gives way to whatever comes next.
+  if (approximateOnly(input) && !dismissed.has('needs-precise')) {
+    return 'needs-precise';
+  }
   if (!input.automaticAllowed) {
     // Switched off on purpose. Nothing is wrong, so nothing is said.
     return null;
@@ -157,7 +170,8 @@ export function permissionNoticeLines(
 export type RecordingStatus = 'automatic' | null;
 
 export function recordingStatus(input: ControlInput): RecordingStatus {
-  if (!input.automaticAllowed || input.permission !== 'always') {
+  // T-343: approximate fixes arrive, but "Recording automatically" over them is a promise the map cannot keep.
+  if (!input.automaticAllowed || input.permission !== 'always' || approximateOnly(input)) {
     return null;
   }
   return input.silence === 'receiving' || input.silence === 'warming_up' || input.silence === 'resting'

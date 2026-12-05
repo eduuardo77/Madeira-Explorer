@@ -133,6 +133,19 @@ export interface LocationProvider {
    * required beforehand (T-121). Never call this during onboarding.
    */
   requestAlwaysPermission(): Promise<PermissionLevel>;
+  /**
+   * Whether location, when granted, is precise (T-343). Android 12+ lets the
+   * user grant *Approximate* only, good to a few kilometres: too rough to
+   * light a road or reach a place, and the app went on as if all was well.
+   * True when not granted, or where the platform has no such choice.
+   */
+  isLocationPrecise(): Promise<boolean>;
+  /**
+   * Ask for precise location: Android's own "change to precise" dialog, or
+   * the app's settings page where Android will no longer ask. Returns
+   * whether location is precise afterwards.
+   */
+  requestPreciseLocation(): Promise<boolean>;
 
   startRecording(profile: SamplingProfile): Promise<void>;
   stopRecording(): Promise<void>;

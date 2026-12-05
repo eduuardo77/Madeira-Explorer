@@ -79,6 +79,8 @@ export const AppStateKey = {
    * pressure (D-008, T-043).
    */
   AlwaysOfferedTs: 'always_offered_ts',
+  /** When the card asking for precise location was shown (T-343): once, whatever the answer. */
+  PreciseOfferedTs: 'precise_offered_ts',
   /**
    * JSON: which places the geofence manager is currently monitoring, and the
    * anchor it will rebuild on (T-039). Persisted rather than held in memory

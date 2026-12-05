@@ -517,6 +517,23 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-343** ✅ **Seen 5 Dec, 20:40, on the emulator (Android 14) and the P30 (Android 10, no
+      change).** **Approximate location went unnoticed** (`docs/first-run-review-2026-12-05.md`,
+      item 1; the lead: "fix it"). Android 12+ lets the user grant *Approximate* only, good to a
+      few kilometres; the first run ended on *Ready to go* and the map said *Recording
+      automatically*. Now: (1) the location card's copy of the dialog shows *Precise* picked
+      (`systemAsk.ts`, API 31+); (2) granted approximate, a card says so once and asks for
+      precise (`precise` step): Android 12+ offers its own *Change to precise location* dialog,
+      or where it will not ask the app's page opens (`requestPreciseLocation`); (3) the ready
+      card says the map cannot fill in yet; (4) the map's notice *Your location is only
+      approximate*, first of the notices, with automatic recording off too, closable for the
+      session, and *Recording automatically* withheld (`recorderNotice`, `recordingStatus`).
+      **Walked on the emulator:** Approximate, the card, *Keep approximate*, the ready card, the
+      notice, its tap, Android's dialog, *Change to precise*: granted fine, the notice gone
+      (`tools/out/t343-approximate-emu.png`). **P30:** no notice, *A registar automaticamente*
+      as before. Not yet: Portuguese and German words for Android's *Precise* / *Approximate*
+      off a phone (*Precisa*, *Aproximada*, *Genau*, *Ungefähr*, unchecked); the ready card keeps
+      its green tick while saying the map cannot fill in.
 - [x] **T-342** ✅ **Seen on the P30 5 Dec, 20:10** (field build, R8). **The trip viewer's day names
       its stamps** (content review item 12; the lead: "take it on"). A screenshot of a day said
       *1 CARIMBO* and never which. Under the numbers, one line: the first stamp earned that day,

@@ -311,3 +311,15 @@ test('nothing asks when no outing runs, or its start cannot be read', () => {
   assert.equal(endNeedsConfirm({ inProgress: false, startedTs: null, nowMs: NOW }), null);
   assert.equal(endNeedsConfirm({ inProgress: true, startedTs: null, nowMs: NOW }), null);
 });
+
+test('T-343: approximate location is said first, with automatic recording off too, and never as "recording"', () => {
+  assert.equal(recorderNotice(input({ precise: false })), 'needs-precise');
+  assert.equal(recorderNotice(input({ precise: false, automaticAllowed: false })), 'needs-precise');
+  assert.equal(recorderNotice(input({ precise: false, permission: 'while_using' })), 'needs-precise');
+  // Closed for the session: the next thing to say, if any.
+  assert.equal(recorderNotice(input({ precise: false, permission: 'while_using' }), new Set(['needs-precise'])), 'needs-always');
+  assert.equal(recordingStatus(input()), 'automatic');
+  assert.equal(recordingStatus(input({ precise: false })), null);
+  // Without location, the location notice, as before.
+  assert.equal(recorderNotice(input({ precise: false, permission: 'denied' })), 'needs-location');
+});

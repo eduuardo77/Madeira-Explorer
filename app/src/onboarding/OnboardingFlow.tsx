@@ -91,6 +91,7 @@ export default function OnboardingFlow({
   const locationSkipped = useRef(false);
   /** The ready card says what location ended up as. */
   const [finalLocation, setFinalLocation] = useState<PermissionLevel>('undetermined');
+  const [finalPrecise, setFinalPrecise] = useState(true);
 
   const finish = useCallback(async () => {
     await appStateDao.setFlag(appStateDao.AppStateKey.OnboardingCompleted, true);
@@ -99,7 +100,7 @@ export default function OnboardingFlow({
 
   /** Work out where the user is in the sequence and show that screen. */
   const advance = useCallback(async () => {
-    const [actualLocation, notifications, notificationsAsked, completed, keepRunningSeen, askActivity, alwaysOfferedTs] =
+    const [actualLocation, notifications, notificationsAsked, completed, keepRunningSeen, askActivity, alwaysOfferedTs, precise, preciseOfferedTs] =
       await Promise.all([
         locationProvider.getPermissionLevel(),
         Notifications.getPermissionsAsync(),
@@ -108,6 +109,8 @@ export default function OnboardingFlow({
         appStateDao.getFlag(appStateDao.AppStateKey.KeepRunningSeen),
         activityAskable(),
         appStateDao.get(appStateDao.AppStateKey.AlwaysOfferedTs),
+        locationProvider.isLocationPrecise(),
+        appStateDao.get(appStateDao.AppStateKey.PreciseOfferedTs),
       ]);
     const location: PermissionLevel =
       actualLocation === 'undetermined' && locationSkipped.current ? 'denied' : actualLocation;
@@ -127,6 +130,8 @@ export default function OnboardingFlow({
       activityAskable: askActivity,
       alwaysOffered: alwaysOfferedTs !== null,
       batteryExempt: batteryExempt() === true,
+      precise,
+      preciseOffered: preciseOfferedTs !== null,
     };
     if (plan.current === null) {
       // Kept across a restart halfway (found on the P30): a plan worked out
@@ -145,6 +150,7 @@ export default function OnboardingFlow({
       if (showedFirstRun.current) {
         // T-250: end on a card that says what is on, not on a sudden map.
         setFinalLocation(actualLocation);
+        setFinalPrecise(precise);
         setScreen('ready');
         return;
       }
@@ -197,6 +203,12 @@ export default function OnboardingFlow({
               onFinished();
               return;
             }
+            break;
+          case 'precise':
+            // Marked first, as for the others: a settings page is a moment this
+            // component may not survive, and asking twice is nagging (T-343).
+            await appStateDao.set(appStateDao.AppStateKey.PreciseOfferedTs, String(Date.now()));
+            await locationProvider.requestPreciseLocation();
             break;
           case 'always':
             // Marked first: on Android 11+ the answer is on a settings page,
@@ -318,6 +330,12 @@ export default function OnboardingFlow({
         await advance();
         return;
       }
+      if (screen === 'precise') {
+        // "Not now" is an answer; the map keeps saying so (T-343).
+        await appStateDao.set(appStateDao.AppStateKey.PreciseOfferedTs, String(Date.now()));
+        await advance();
+        return;
+      }
       if (screen === 'always') {
         // "I'll start it myself" is an answer: never asked again (D-008).
         await appStateDao.set(appStateDao.AppStateKey.AlwaysOfferedTs, String(Date.now()));
@@ -364,6 +382,7 @@ export default function OnboardingFlow({
       systemAsk={ask}
       opensSettings={alwaysOpensSettings({ android, apiLevel: API_LEVEL })}
       location={finalLocation}
+      precise={finalPrecise}
       afterTour={afterTour}
     />
   );

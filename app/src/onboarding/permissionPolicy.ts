@@ -78,6 +78,7 @@ export function notificationAnswer(input: {
 export type OnboardingStep =
   | 'welcome'
   | 'location'
+  | 'precise'
   | 'always'
   | 'activity'
   | 'notifications'
@@ -158,6 +159,13 @@ export type OnboardingState = {
    * keep-running screen has nothing to ask (T-250). False when unknown.
    */
   batteryExempt: boolean;
+  /**
+   * Location, when granted, is precise (T-343). False only when the user
+   * granted *Approximate*; absent reads as precise.
+   */
+  precise?: boolean;
+  /** The precise card has been shown once, whatever the answer (`precise_offered_ts`). */
+  preciseOffered?: boolean;
 };
 
 /**
@@ -180,6 +188,11 @@ export function nextOnboardingStep(state: OnboardingState): OnboardingStep {
   // While-Using grant: somebody who refused location does not want a bigger
   // version of the same question. iOS keeps the later upgrade, because its
   // escalation shows a map of everywhere the app has been (T-043).
+  // T-343: *Approximate* is a grant that records nothing useful. Said at once,
+  // before anything else is asked on top of it, and once.
+  if (state.android && locationGranted(state.location) && state.precise === false && state.preciseOffered !== true) {
+    return 'precise';
+  }
   if (state.android && state.location === 'while_using' && !state.alwaysOffered) {
     return 'always';
   }

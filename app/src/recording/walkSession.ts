@@ -51,7 +51,7 @@ import { startTrip, stopTrip, syncRecordingWithPreferences } from './tripRecordi
 export async function readControlInput(
   nowMs: number
 ): Promise<{ input: ControlInput; silentForMs: number | null }> {
-  const [permission, automaticAllowed, walkInProgress, isRecording, profile, lastStart, trip] =
+  const [permission, automaticAllowed, walkInProgress, isRecording, profile, lastStart, trip, precise] =
     await Promise.all([
       locationProvider.getPermissionLevel(),
       isBackgroundTrackingAllowed(),
@@ -60,6 +60,7 @@ export async function readControlInput(
       getCurrentSamplingProfile(),
       recordingEventDao.getLastOfKind('start'),
       tripDao.getActiveTrip(),
+      locationProvider.isLocationPrecise(),
     ]);
   const lastFix = trip === null ? null : await rawFixDao.getLastFix(trip.id);
 
@@ -78,6 +79,7 @@ export async function readControlInput(
       automaticAllowed,
       walkInProgress,
       silence: silence.state,
+      precise,
     },
     silentForMs: silence.silentForMs,
   };

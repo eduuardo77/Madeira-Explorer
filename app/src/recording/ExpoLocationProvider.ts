@@ -151,6 +151,27 @@ export class ExpoLocationProvider implements LocationProvider {
     return background.status === 'granted' ? 'always' : 'while_using';
   }
 
+  async isLocationPrecise(): Promise<boolean> {
+    const foreground = await Location.getForegroundPermissionsAsync();
+    return foreground.status !== 'granted' || foreground.android?.accuracy !== 'coarse';
+  }
+
+  async requestPreciseLocation(): Promise<boolean> {
+    const before = await Location.getForegroundPermissionsAsync();
+    if (before.status !== 'granted' || before.android?.accuracy !== 'coarse') return true;
+    // Android 12+: asked again with only approximate granted, it offers the
+    // change to precise in a dialog. Where it will not ask, only the app's
+    // page can (the switch *Use precise location*).
+    if (before.canAskAgain) {
+      await Location.requestForegroundPermissionsAsync();
+    } else {
+      await Linking.openSettings();
+    }
+    const precise = await this.isLocationPrecise();
+    await recordingEventDao.log('permission_change', `precise -> ${precise}`);
+    return precise;
+  }
+
   async requestWhileUsingPermission(): Promise<PermissionLevel> {
     // E5: refused in the first run, the phone may no longer ask (Android 11+
     // after two refusals, or "don't ask again"), and the map's notice promised

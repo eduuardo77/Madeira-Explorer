@@ -49,6 +49,7 @@ import OnboardingArt, { type ArtName } from './OnboardingArt';
 export type OnboardingScreen =
   | 'welcome'
   | 'location'
+  | 'precise'
   | 'always'
   | 'activity'
   | 'notifications'
@@ -74,6 +75,8 @@ export type OnboardingViewProps = {
   opensSettings?: boolean;
   /** The `ready` card: how location was answered, which decides what it says. */
   location?: PermissionLevel;
+  /** The `ready` card: false when location is only approximate (T-343). */
+  precise?: boolean;
 };
 
 type Copy = {
@@ -116,6 +119,18 @@ function copyFor(screen: OnboardingScreen, props: OnboardingViewProps): Copy {
         body: [t('onboarding.location.body1'), t('onboarding.location.body2')],
         note: batterySentence(deviceLanguage()) ?? t('onboarding.location.note'),
         continueLabel: t('onboarding.action.continue'),
+        skipLabel: t('onboarding.action.notNow'),
+      };
+
+    case 'precise':
+      // T-343: only *Approximate* was granted. Not a gate: "Not now" moves on,
+      // and the map keeps saying so (`recorderNotice`).
+      return {
+        art: 'location',
+        title: t('onboarding.precise.title'),
+        body: [t('onboarding.precise.body1')],
+        note: t('onboarding.precise.note'),
+        continueLabel: t('onboarding.precise.continue'),
         skipLabel: t('onboarding.action.notNow'),
       };
 
@@ -168,7 +183,9 @@ function copyFor(screen: OnboardingScreen, props: OnboardingViewProps): Copy {
 
     case 'ready': {
       const line =
-        props.location === 'always'
+        props.precise === false && props.location !== undefined && locationGranted(props.location)
+          ? t('onboarding.ready.approximate')
+          : props.location === 'always'
           ? t('onboarding.ready.always')
           : props.location === 'while_using'
             ? t('onboarding.ready.whileUsing')
@@ -332,6 +349,24 @@ function SystemReplica({ ask, dense }: { ask: SystemAsk; dense: boolean }) {
     <View style={styles.replicaWrap}>
       <Text style={styles.replicaLead}>{lead}</Text>
       <View style={[styles.replica, ask.kind === 'buttons' && styles.replicaButtons, dense && styles.replicaDense]}>
+        {/* T-343: Android 12+'s *Precise* or *Approximate*, above the buttons. */}
+        {ask.accuracy === undefined ? null : (
+          <View style={styles.accuracyRow}>
+            {ask.accuracy.options.map((option, index) => {
+              const picked = index === ask.accuracy?.pick;
+              return (
+                <View
+                  key={option}
+                  style={[styles.accuracyOption, picked && styles.accuracyPicked]}
+                  accessible
+                  accessibilityLabel={picked ? `${option}. ${pickLabel}` : option}
+                >
+                  <Text style={[styles.optionText, picked ? styles.optionTextPicked : styles.optionTextOther]}>{option}</Text>
+                </View>
+              );
+            })}
+          </View>
+        )}
         {ask.options.map((option, index) => {
           const picked = index === ask.pick;
           return (
@@ -592,6 +627,9 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
   },
   replicaButtons: { flexDirection: 'row', alignItems: 'stretch' },
+  accuracyRow: { flexDirection: 'row', gap: 6 },
+  accuracyOption: { flex: 1, minHeight: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
+  accuracyPicked: { borderWidth: 2, borderColor: colors.action, backgroundColor: PICK_FILL },
   optionSideBySide: { flex: 1, paddingHorizontal: spacing.sm + 4 },
   /**
    * The answer to pick takes more of the row than the other: it carries the

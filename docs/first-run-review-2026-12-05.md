@@ -19,6 +19,8 @@ decline that moves on.
 
 ## 1. A defect
 
+**Fixed the same evening (T-343), walked on the emulator; the P30 unchanged.**
+
 1. **Approximate location goes unnoticed.** Android's location dialog offers *Precise* or
    *Approximate*, and the card's copy of it does not show that choice. Picking *Approximate*
    and *While using the app*: the app had coarse location only (`ACCESS_FINE_LOCATION:

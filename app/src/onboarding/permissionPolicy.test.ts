@@ -399,3 +399,15 @@ test('T-250: a stored plan reads back, and anything else is ignored', () => {
   assert.deepEqual(parsePlan('["location","always","activity","keep-running"]'), ['location', 'always', 'activity', 'keep-running']);
   for (const raw of [null, '', 'nope', '{}', '["location","welcome"]']) assert.equal(parsePlan(raw), null, String(raw));
 });
+
+test('T-343: only approximate location gets its own card, once, before anything is asked on top of it', () => {
+  const approximate = onboarding({ android: true, location: 'while_using', precise: false });
+  assert.equal(nextOnboardingStep(approximate), 'precise');
+  // Shown once, whatever the answer: then the sequence goes on to Always.
+  assert.equal(nextOnboardingStep({ ...approximate, preciseOffered: true }), 'always');
+  // Precise, or unknown, changes nothing.
+  assert.equal(nextOnboardingStep({ ...approximate, precise: true }), 'always');
+  assert.equal(nextOnboardingStep(onboarding({ android: true, location: 'while_using' })), 'always');
+  // No location at all is not "approximate".
+  assert.notEqual(nextOnboardingStep(onboarding({ android: true, location: 'denied', precise: false })), 'precise');
+});

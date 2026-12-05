@@ -70,3 +70,10 @@ test('T-311: the later disclosure shows the same Always answer as first run, sin
     assert.deepEqual(systemAskFor('android-disclosure', input), systemAskFor('always', input));
   }
 });
+
+test('T-343: Android 12 and later show Precise or Approximate above the buttons, Precise picked', () => {
+  const ask = systemAskFor('location', { android: true, apiLevel: 34, language: 'en' })!;
+  assert.deepEqual(ask.accuracy, { options: ['Precise', 'Approximate'], pick: 0 });
+  assert.equal(systemAskFor('location', { android: true, apiLevel: 30, language: 'en' })!.accuracy, undefined);
+  assert.equal(systemAskFor('location', P30)!.accuracy, undefined);
+});

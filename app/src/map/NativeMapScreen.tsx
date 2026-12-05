@@ -1017,7 +1017,17 @@ export default function NativeMapScreen({
   const permissionLines =
     controlInput === null ? null : permissionNoticeLines(controlInput.permission, deviceLanguage());
   const notice: MapNotice | null =
-    noticeKind === 'needs-location' && permissionLines !== null
+    noticeKind === 'needs-precise'
+      ? {
+          text: t('notice.needsPrecise'),
+          actionLabel: t('notice.needsPrecise.action'),
+          // T-343: Android's "change to precise" dialog, or the app's page.
+          onAction: act(async () => {
+            await locationProvider.requestPreciseLocation();
+          }),
+          onDismiss: dismiss('needs-precise'),
+        }
+      : noticeKind === 'needs-location' && permissionLines !== null
       ? {
           text: permissionLines.text,
           actionLabel: permissionLines.action,

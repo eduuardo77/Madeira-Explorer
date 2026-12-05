@@ -28,6 +28,13 @@ export type SystemAsk = {
   options: string[];
   /** Which one to choose. */
   pick: number;
+  /**
+   * Android 12+'s location dialog opens on a choice of *Precise* or
+   * *Approximate*, above its buttons (T-343): the labels, and which to choose.
+   * Absent elsewhere. Picking *Approximate* left a new user with a map that
+   * could not fill in.
+   */
+  accuracy?: { options: string[]; pick: number };
 };
 
 type Key = keyof typeof STRINGS;
@@ -55,9 +62,10 @@ export function systemAskFor(
 
   switch (ask) {
     case 'location':
-      return apiLevel < API_R
-        ? dialog(['os.q.whileUsing', 'os.deny'])
-        : dialog(['os.whileUsing', 'os.onlyThisTime', 'os.dontAllow']);
+      if (apiLevel < API_R) return dialog(['os.q.whileUsing', 'os.deny']);
+      return apiLevel < API_S
+        ? dialog(['os.whileUsing', 'os.onlyThisTime', 'os.dontAllow'])
+        : { ...dialog(['os.whileUsing', 'os.onlyThisTime', 'os.dontAllow']), accuracy: { options: labels(['os.precise', 'os.approximate'], language), pick: 0 } };
     case 'always':
     case 'always-upgrade':
     case 'downgrade':

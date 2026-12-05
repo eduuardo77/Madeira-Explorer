@@ -250,6 +250,25 @@ export const STRINGS = {
   ),
 
   // ── The last card: what is on, and the map ──────────────────────────────
+  // T-343: only *Approximate* location was granted. Shown once, after the
+  // location card; "Not now" moves on and the map keeps saying so.
+  'onboarding.precise.title': s('Turn on precise location', 'Liga a localização precisa', 'Genauen Standort einschalten'),
+  'onboarding.precise.body1': s(
+    'You chose approximate location. It is only right to within a few kilometres: too rough to light up the roads you travel, or to tell when you reach a place for its stamp.',
+    'Escolheste a localização aproximada. Só acerta a uns quilómetros: é pouco para acender as estradas por onde passas, ou para saber quando chegas a um lugar e ganhas o carimbo.',
+    'Sie haben den ungefähren Standort gewählt. Er ist nur auf einige Kilometer genau: zu ungenau, um Ihre Straßen zu beleuchten oder zu erkennen, wann Sie einen Ort für seinen Stempel erreichen.'
+  ),
+  'onboarding.precise.note': s(
+    'Android asks whether to change to precise location. If it opens {app}’s page instead, switch on precise location there.',
+    'O Android pergunta se queres mudar para a localização precisa. Se abrir a página do {app}, liga lá a localização precisa.',
+    'Android fragt, ob Sie zum genauen Standort wechseln möchten. Öffnet sich stattdessen die Seite von {app}, schalten Sie dort den genauen Standort ein.'
+  ),
+  'onboarding.precise.continue': s('Use precise location', 'Usar localização precisa', 'Genauen Standort verwenden'),
+  'onboarding.ready.approximate': s(
+    'Your location is only approximate, so your map cannot fill in yet. The map will remind you how to change it.',
+    'A tua localização é só aproximada, por isso o mapa ainda não se pode preencher. O mapa lembra-te de como a mudar.',
+    'Ihr Standort ist nur ungefähr, daher kann sich Ihre Karte noch nicht füllen. Die Karte erinnert Sie daran, wie Sie das ändern.'
+  ),
   'onboarding.ready.title': s(
     'Ready to go',
     'Pronto para sair',
@@ -312,6 +331,10 @@ export const STRINGS = {
   ),
   'os.whileUsing': s('While using the app', 'Enquanto uso a app', 'Bei Nutzung der App'),
   'os.onlyThisTime': s('Only this time', 'Apenas desta vez', 'Nur dieses Mal'),
+  // T-343: the pair at the top of Android 12+'s location dialog. English read
+  // off the emulator (Android 14); Portuguese and German not yet off a phone.
+  'os.precise': s('Precise', 'Precisa', 'Genau'),
+  'os.approximate': s('Approximate', 'Aproximada', 'Ungefähr'),
   'os.settings.whileUsing': s(
     'Allow only while using the app',
     'Permitir apenas enquanto uso a app',
@@ -532,6 +555,17 @@ export const STRINGS = {
     'Automatic recording is off',
     'O registo automático está desligado',
     'Die automatische Aufzeichnung ist aus'
+  ),
+  // T-343: location granted, but only *Approximate*: nothing useful records.
+  'notice.needsPrecise': s(
+    'Your location is only approximate',
+    'A tua localização é só aproximada',
+    'Ihr Standort ist nur ungefähr'
+  ),
+  'notice.needsPrecise.action': s(
+    'Tap to turn on precise location, so your roads light up',
+    'Toca para ligar a localização precisa e acender as estradas',
+    'Tippen, um den genauen Standort einzuschalten, damit Ihre Straßen leuchten'
   ),
   'notice.needsAlways.action': s(
     'Tap to choose “Allow all the time”',

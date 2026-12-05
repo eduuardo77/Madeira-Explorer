@@ -486,6 +486,22 @@ São Jorge, on the north coast. Have you stopped here? Save it for your next dri
 #Madeira #SaoJorge #Santana #MadeiraIsland #Portugal
 ```
 
+## The map Reel, 5 December: `mapa-72-dias.mp4`
+
+The lead's own 72 days (24 Sep to 4 Dec) as Bruma drew them: the video the app made on the P30,
+not redrawn, with one serif headline in the style of @madeirafunapp, which the lead pointed to as
+the reference (one real clip, one quiet headline held the whole time, the substance in the
+caption). `python tools/render-map-reel.py`. The close's line with the app's place total is
+painted over (D-114). Not scheduled yet.
+
+```
+72 dias na Madeira, cada estrada desenhada sozinha no mapa. Liga o Bruma uma vez e esquece: as tuas viagens aparecem no mapa. Grátis no Google Play.
+
+72 days in Madeira, every road drawn on the map by itself. Turn Bruma on once and forget it: your trips appear on the map. Free on Google Play.
+
+#Madeira #MadeiraIsland #MadeiraRoadTrip #VisitMadeira #Portugal
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

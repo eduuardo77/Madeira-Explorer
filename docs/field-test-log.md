@@ -53,6 +53,29 @@ never where the lead lives.
 
 ## Entries
 
+### 2026-12-05, afternoon: a walk through town and a short drive, R8 and T-335's first trip
+
+- **Setup:** R8 field build with T-335 (installed 12:36), automatic. iPhone SensorLogger 15:43 to
+  17:47 (`Madeira-fieldwork/iphone-2026-12-05-pm`, compare page beside it). Database pulled 18:11,
+  `backups/p30-2026-12-05-after-trip-pm`.
+- **Route, 15:43 to 17:47: the lit line 96.6% within 10 m, but the walked track only 62.2%**
+  (7.2 km; on foot 4.4 km, 54.0%; by car 2.8 km, 75.1%). Taking out 17:00 to 17:25, when the
+  iPhone sat indoors (speed 0, 1.1 km of drift): the walk 15:43 to 17:00 **57.1% within 10 m,
+  80.9% within 30 m**; the drive 17:27 to 17:47 by car 77.6%.
+- **Not T-335:** the P30 took its walking rate throughout, about 8 fixes per 5 min against a
+  ceiling of 10. On foot the fixes were rough (20 to 30 m in the old streets), which is where the
+  walk lost most; the walk of 24 Nov was 63.1% on foot.
+- ⚠ **A slow stroll taken for a stop:** 16:36:34 *within 153 m for 12 min*, while the lead moved
+  about 130 m per 5 min at up to 5 km/h; woken by the motion wake at 16:48:57. 1 to 3 fixes in
+  those 12 min. Older rule, not R8.
+- ⚠ **Departure lag again:** the car moved from about 17:35 (44 km/h) on the walking profile;
+  driving raised at 17:40:01. The drive's 77.6% is that.
+- ✅ **R8:** motion wakes, *look 2* and *look 3* alarms (four times), stops slept at 16:36,
+  17:15 (*no position, indoors*) and 17:53; no crash, ANR or native fault in the dropbox.
+- ✅ **T-335 at home:** 12:45 to 15:24, 2 fixes, while the lead opened the app and made videos;
+  no burst, and no fresh JavaScript start all afternoon.
+- **Battery: not measured.**
+
 ### 2026-12-05: a morning drive with one long stop, the R8 build's first trip (T-333)
 
 - **Setup:** R8 field build of version 16 with the video name fix (installed 4 Dec 15:48),

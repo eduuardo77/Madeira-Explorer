@@ -661,6 +661,11 @@ permission, L3 privacy contact.
       JavaScript starts at home at 05:50 with GPS every 6 s for 7 min (also on 7 to 23 Oct). One or
       two trips left. **From 5 Dec 12:36 the P30's build also carries T-335**, so the trips left
       test R8 and T-335 together, which is what version 17 would ship.
+      **Trip 2, 5 Dec afternoon (field log):** a 4.4 km walk in town and a short drive. R8 again
+      clean (wakes, alarms, three stops slept, no crash) and T-335 quiet at home (2 fixes in 2.5 h).
+      The walked track was only 57% within 10 m, from rough fixes in the old streets, a slow stroll
+      slept as a stop (16:36, *within 153 m for 12 min*) and the known departure lag; none of it R8
+      or T-335. **R8's pass criteria are met on two trips;** a third is optional.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

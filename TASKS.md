@@ -611,6 +611,11 @@ permission, L3 privacy contact.
       `shared_prefs` (the three task consumers) maps to itself. ⚠ The P30's last real trip was
       24 Nov: the next one is version 16's first outing too, so a failure there needs a field
       build without the flags before it is put on R8.
+      **Trip 1 of step 5, 5 Dec (field log):** 94.3% within 10 m over 39.8 km; the motion wake,
+      the follow-up alarms, two stops slept and a stamp notification all seen under R8; no crash.
+      Found, both older than R8: the departure lag (about 400 m dark at 11:01), and a burst of 30
+      JavaScript starts at home at 05:50 with GPS every 6 s for 7 min (also on 7 to 23 Oct). One or
+      two trips left.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

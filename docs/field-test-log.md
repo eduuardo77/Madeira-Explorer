@@ -53,6 +53,30 @@ never where the lead lives.
 
 ## Entries
 
+### 2026-12-05: a morning drive with one long stop, the R8 build's first trip (T-333)
+
+- **Setup:** R8 field build of version 16 with the video name fix (installed 4 Dec 15:48),
+  automatic. iPhone SensorLogger 10:23 to 11:53 (`Madeira-fieldwork/iphone-2026-12-05`, compare
+  page beside it). Database pulled 12:16, `backups/p30-2026-12-05-after-trip`. Also the first
+  real outing since 24 Nov, so version 16's own first.
+- **Route, 10:23 to 11:53 (39.8 km measured): 94.3% of the lit line within 10 m**, the walked
+  track 93.8% (by car 94.2%, 96.4% within 30 m; on foot 295 m, 42.4%). In the range of recent trips.
+- ✅ **R8's open items seen:** the motion wake started the day on its own (significant motion
+  10:20:54, walking 10:24, driving 10:29); the follow-up alarms fired (*look 2*, *look 3*, 90 s
+  apart, three times); a still check slept the stop at 10:45:13 (*no position, indoors*) and
+  another at 12:13; a stamp's notification at 11:32 (Levada dos Tornos). No crash, ANR or native
+  fault for Bruma in the phone's dropbox.
+- ⚠ **Departure lag, as before (not R8):** the car moved from about 11:01 (23 km/h by 11:07); two
+  *activity (walking)* wakes at 10:54 and 11:01 did not raise the profile, and recording resumed at
+  11:07:31 (*198 m from the last fix*). About 400 m dark, the 330 m unlit run near the stop.
+- ⚠ **05:50 to 05:57 at home, still:** the app's JavaScript started 30 times, every 13 s
+  (`transitions registered` is logged once per start), each start writing one or two fixes every
+  6 to 7 s: 59 fixes, then quiet again. No crash recorded. **Not R8:** the same bursts are in the
+  database on 7, 8, 18, 19 and 23 Oct (up to 20 starts). Never explained; to look at.
+- Evening of 4 Dec, 17:00 to 18:00, about 300 fixes at home: the app was left open on the map
+  after the desk tests. Not the recorder's doing.
+- **Battery: not measured.**
+
 ### 2026-11-24: an evening out, three drives and two walks, the first trip of T-315 and T-321
 
 - **Setup:** field build of 10:14 (539c969, T-315 and T-321 in it), versionCode 15, automatic,

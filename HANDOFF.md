@@ -9,7 +9,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
 - **5 Dec: version 17 built with R8 for good** (T-333): R8 now lives in `app.json`, so a prebuild
-  keeps it. `bruma-0.1.0-vc17.aab`, SHA-256 `adb4ff7d…320344`, from fb7f22a, smoke passes on the P30.
+  keeps it. `bruma-1.0.0-vc17.aab` (version name 1.0.0 from now), SHA-256 `81bfadfa…a7af9a`, from ae10050,
+  smoke passes on the P30.
   Left: the lead uploads it to internal testing to read Play's DEX score, then production. The
   prebuild also put the A2 icon back; `android/` had held a stray one, shipped in 16.
 - **4 Dec: R8 under test for Play's February deadline** (T-333, *Requer atenção* in the Console:

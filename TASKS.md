@@ -678,7 +678,12 @@ permission, L3 privacy contact.
       `store/release-notes/vc17.txt`. Field build of the same commit on the P30 (backup
       `p30-2026-12-05-before-vc17`): smoke passes, the three task consumers saved by name. **Left:**
       the lead uploads it to **internal testing** and reads the DEX score; if it clears 25%, promote
-      the same 17 to production. versionName still 0.1.0 (T-336 item 4 awaits the lead).
+      the same 17 to production. **Rebuilt as 1.0.0 (the lead, 5 Dec; T-336 item 4):**
+      **`bruma-1.0.0-vc17.aab`** from ae10050, SHA-256 `81bfadfa…a7af9a`, the same checks
+      (key, four ABIs, DEX 11.3 MiB, both names kept, map inside), mapping
+      `bruma-1.0.0-vc17-mapping.txt`; the 0.1.0 one renamed `…-OLD-version-name-do-not-upload`.
+      Field build of ae10050 on the P30 (backup `p30-2026-12-05-before-vc17-1.0.0`): smoke passes,
+      Settings reads *Bruma · Versão 1.0.0 (17)*.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

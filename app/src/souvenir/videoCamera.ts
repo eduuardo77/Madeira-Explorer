@@ -76,7 +76,7 @@ export function videoCameraPath(input: {
    * inside `padding`. Without it a smoothed camera cropped the day's own road
    * in 8% of frames on the lead's trip, a third of it at worst (T-329, 25 Nov 2026).
    */
-  keep?: { boundsAt: (atMs: number) => Bounds | null; padding: Padding };
+  keep?: { boundsAt: (atMs: number) => Bounds | null; padding: Padding; pitch?: number };
 }): CameraSample[] {
   const { viewport, stepMs, options } = input;
   const wholeFit = fitBounds(input.whole, viewport);
@@ -140,8 +140,8 @@ export function videoCameraPath(input: {
   // What must stay in view: zoom out enough, never past the speed limit, so
   // the limit is met by starting earlier rather than by cropping.
   if (input.keep) {
-    const { boundsAt, padding } = input.keep;
-    const ceiling = out.map((camera, i) => zoomToHold(camera, boundsAt(i * stepMs), input.viewport, padding));
+    const { boundsAt, padding, pitch = 0 } = input.keep;
+    const ceiling = out.map((camera, i) => zoomToHold(camera, boundsAt(i * stepMs), input.viewport, padding, pitch));
     for (let i = 1; i < count; i += 1) ceiling[i] = Math.min(ceiling[i], ceiling[i - 1] + zoomStep);
     for (let i = count - 2; i >= 0; i -= 1) ceiling[i] = Math.min(ceiling[i], ceiling[i + 1] + zoomStep);
     out.forEach((camera, i) => {
@@ -233,9 +233,23 @@ export function videoCameraAt(path: readonly CameraSample[], atMs: number): Vide
   return { lon: a.lon + (b.lon - a.lon) * u, lat: a.lat + (b.lat - a.lat) * u, zoom: a.zoom + (b.zoom - a.zoom) * u };
 }
 
-/** The closest zoom (Google's) at which `bounds` sits inside the padded frame, the camera's centre unmoved. */
-export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport: Viewport, padding: Padding): number {
+/**
+ * MapLibre's camera (4.7.1, as vendored): a 36.87° vertical field of view, so it
+ * stands 1.5 frame heights from the centre it looks at.
+ */
+const CAMERA_FOV = 0.6435011087932844;
+
+/**
+ * The closest zoom (Google's) at which `bounds` sits inside the padded frame, the
+ * camera's centre unmoved, the map tilted `pitchDeg` (north up).
+ *
+ * ⚠ The video is tilted 50° (T-339): its near half, the bottom of the frame, is
+ * magnified. Held as if seen from straight above, a day on the south coast went
+ * out at the left edge at Caniço (5 Dec 2026). The relief's height is left out.
+ */
+export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport: Viewport, padding: Padding, pitchDeg = 0): number {
   if (bounds === null) return Infinity;
+  if (pitchDeg > 0) return zoomToHoldTilted(camera, bounds, viewport, padding, pitchDeg);
   const [west, south, east, north] = bounds;
   const halfW = viewport.width / 2;
   const halfH = viewport.height / 2;
@@ -251,6 +265,49 @@ export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport:
   allow(mercY(south) - cy, halfH - (padding.bottom ?? 0));
   allow(cy - mercY(north), halfH - (padding.top ?? 0));
   return world === Infinity ? Infinity : Math.log2(world / 256);
+}
+
+function zoomToHoldTilted(camera: VideoCamera, bounds: Bounds, viewport: Viewport, padding: Padding, pitchDeg: number): number {
+  const [west, south, east, north] = bounds;
+  const halfW = viewport.width / 2;
+  const halfH = viewport.height / 2;
+  const distance = (0.5 / Math.tan(CAMERA_FOV / 2)) * viewport.height;
+  const sin = Math.sin((pitchDeg * Math.PI) / 180);
+  const cos = Math.cos((pitchDeg * Math.PI) / 180);
+  const cx = mercX(camera.lon);
+  const cy = mercY(camera.lat);
+  // Offsets from the centre in world units, y toward the viewer (south).
+  const corners = [
+    [mercX(west) - cx, mercY(north) - cy],
+    [mercX(east) - cx, mercY(north) - cy],
+    [mercX(west) - cx, mercY(south) - cy],
+    [mercX(east) - cx, mercY(south) - cy],
+  ];
+  // Every point moves out from the centre as the zoom grows, so the fit is a threshold.
+  const fits = (zoom: number) => {
+    const world = 256 * 2 ** zoom;
+    for (const [dx, dy] of corners) {
+      const gx = dx * world;
+      const gy = dy * world;
+      const depth = distance - gy * sin;
+      if (depth <= 1) return false;
+      const x = (distance * gx) / depth;
+      const y = (distance * gy * cos) / depth;
+      if (x > halfW - (padding.right ?? 0) || -x > halfW - (padding.left ?? 0)) return false;
+      if (y > halfH - (padding.bottom ?? 0) || -y > halfH - (padding.top ?? 0)) return false;
+    }
+    return true;
+  };
+  let low = 0;
+  let high = 24;
+  if (fits(high)) return Infinity;
+  if (!fits(low)) return low;
+  for (let i = 0; i < 40; i += 1) {
+    const mid = (low + high) / 2;
+    if (fits(mid)) low = mid;
+    else high = mid;
+  }
+  return low;
 }
 
 function mercX(lon: number): number {

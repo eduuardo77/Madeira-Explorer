@@ -20,7 +20,7 @@ import { fitBounds } from '../map/cameraFit.ts';
 import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
 import { dayDrawnBoundsAt, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, openCamera, settleCamera, videoCameraAt, videoCameraPath } from './videoCamera.ts';
+import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
 import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -91,11 +91,17 @@ export const PITCH: Record<CameraChoice, number> = { normal: 50, close: 60 };
  */
 export const LOWER: Record<CameraChoice, number> = { normal: 0, close: 150 };
 
-/** Where the day's road must stay, points: under the title and the day, above the card (*Completa*). */
+/**
+ * Where the day's road must stay, points: under the title and the day, above the
+ * card (*Completa*). The sides were 12, and the road's glow is 16 wide at zoom
+ * 12: a day ending at the side (where the mask cuts it near home) looked cut
+ * by the frame, Caniço on 5 Dec 2026 (T-339).
+ */
+const SIDE = 28;
 const KEEP_PADDING: Record<InfoMode, { top: number; bottom: number; left: number; right: number }> = {
-  full: { top: 112, bottom: 214, left: 12, right: 12 },
-  discreet: { top: 112, bottom: 28, left: 12, right: 12 },
-  none: { top: 40, bottom: 28, left: 12, right: 12 },
+  full: { top: 112, bottom: 214, left: SIDE, right: SIDE },
+  discreet: { top: 112, bottom: 28, left: SIDE, right: SIDE },
+  none: { top: 40, bottom: 28, left: SIDE, right: SIDE },
 };
 
 /** The gap kept between the day's road and the free mark's band, points (T-338). */
@@ -188,14 +194,22 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
       options: choices.camera === 'close' ? CLOSE_CAMERA : DAY_CAMERA,
       follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
       // The day's road stays on screen: below the title, above the card, clear of the sides.
-      keep: choices.camera === 'close' ? undefined : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier) },
+      keep:
+        choices.camera === 'close'
+          ? undefined
+          : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier), pitch: PITCH[choices.camera] },
     });
-    const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: { top: 120, bottom: bottom + 20, left: 24, right: 24 } });
+    const restPadding = { top: 120, bottom: bottom + 20, left: SIDE, right: SIDE };
+    const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: restPadding });
     if (rest === null) return path;
     // Opens on the whole trip, centred, as it closes: the smoothed path was
     // already leaning toward the first day under the title, the island's far
-    // end cut off (25 Nov). It joins the path as the pen starts.
-    const centred = { lon: rest.coordinates.longitude, lat: rest.coordinates.latitude, zoom: rest.zoom };
+    // end cut off (25 Nov). It joins the path as the pen starts. Fitted as seen
+    // tilted: from straight above, the near corners went to the frame's edge (T-339).
+    const centre = { lon: rest.coordinates.longitude, lat: rest.coordinates.latitude, zoom: rest.zoom };
+    const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, PITCH[choices.camera]);
+    // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
+    const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
     return settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500);
   }
 

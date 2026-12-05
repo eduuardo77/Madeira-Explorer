@@ -517,6 +517,19 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-339** ✅ **Seen on the P30 5 Dec, 19:40** (field build, R8). **A day video's road ran out at
+      the frame's left edge** (5 Dec, Caniço, *Discreta*; the lead: "fix the road being cut off at
+      Caniço too"). Two causes, measured in the preview's WebView over the debugger: (1) the
+      cameras fitted the road as if seen from straight above, and the video is tilted 50°, so the
+      near half (the bottom, the south coast) is magnified; `zoomToHold` now takes the pitch and
+      uses MapLibre's own perspective (fov 36.87°), held to MapLibre within 0.2 points (asked
+      for 12 from the edge, MapLibre drew it at 12.2). The day camera's keep and the whole trip
+      close both use it; the close also allows for its drift in (`DRIFT_ZOOM`). (2) The side
+      margin was 12 points and the road's glow is 16 wide at zoom 12, so a day that ends near
+      the side (where the mask cuts it near home) looked cut by the frame: now 28. **Measured**
+      over a whole loop of 5 Dec's preview: the drawn road between x 28.2 and 315.9 of 360
+      (`tools/out/t339-side-p30.png`). The trip's west end in the whole trip video (review
+      item 6) is not this: there the frame centres on the drawn roads, untouched.
 - [x] **T-338** ✅ **Seen on the P30 5 Dec, 19:30** (field build, R8, over T-337's). **Three day video defects from the content review** (`docs/content-polish-review-2026-12-05.md`,
       items 2 to 4; the lead: "Yes, fix them"). (1) The free BRUMA mark sat at two thirds of the
       height, on the day's road around Caniço; it now has a band of its own low in the frame

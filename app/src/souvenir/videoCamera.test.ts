@@ -109,6 +109,21 @@ test('zoomToHold: a box fits at the zoom it gives, and not much closer', () => {
   assert.equal(zoomToHold(camera, null, viewport, {}), Infinity);
 });
 
+test('zoomToHold tilted (T-339): the near half needs more room, the far half less, flat is flat', () => {
+  const camera = { lon: -16.95, lat: 32.75, zoom: 0 };
+  const none = { top: 0, bottom: 0, left: 0, right: 0 };
+  const box = (south: number, north: number): [number, number, number, number] => [-17.1, south, -16.8, north];
+  // Barely tilted: the same answer as from straight above.
+  const flat = zoomToHold(camera, box(32.7, 32.8), viewport, none);
+  assert.ok(Math.abs(zoomToHold(camera, box(32.7, 32.8), viewport, none, 1e-6) - flat) < 1e-6);
+  // A day below the centre (Caniço, the south coast): magnified, so held further out.
+  const near = box(32.6, 32.74);
+  assert.ok(zoomToHold(camera, near, viewport, none, 50) < zoomToHold(camera, near, viewport, none) - 0.1);
+  // A day above it: shrunk by the distance, so it may come closer.
+  const far = box(32.76, 32.8);
+  assert.ok(zoomToHold(camera, far, viewport, none, 50) > zoomToHold(camera, far, viewport, none));
+});
+
 test('cameraBreath: opens wide, settles, and drifts in only after the close', () => {
   const at = { openMs: 1600, driftFromMs: 16_000, endMs: 20_000 };
   assert.equal(cameraBreath(0, at), -OPEN_ZOOM);

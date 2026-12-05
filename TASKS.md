@@ -689,6 +689,12 @@ permission, L3 privacy contact.
       `bruma-1.0.0-vc17-mapping.txt`; the 0.1.0 one renamed `…-OLD-version-name-do-not-upload`.
       Field build of ae10050 on the P30 (backup `p30-2026-12-05-before-vc17-1.0.0`): smoke passes,
       Settings reads *Bruma · Versão 1.0.0 (17)*.
+      **Play's verdict on internal testing (5 Dec, the lead's screenshot): DEX optimisation *Alta*,
+      obfuscation 90% (was 1%), uncompressed DEX 11.8 MB (was 42.4).** R8: full mode and resource
+      shrinking ticked; *optimised resource shrinking* and *class repackaging* not, both optional
+      (Play ties the best results to AGP 9, which the deadline does not need). Play found the
+      mapping inside the bundle by itself. **Left:** promote 17 to production, then a week of
+      Play's crash reports.
 - [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the

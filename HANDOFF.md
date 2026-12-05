@@ -11,7 +11,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **5 Dec: version 17 built with R8 for good** (T-333): R8 now lives in `app.json`, so a prebuild
   keeps it. `bruma-1.0.0-vc17.aab` (version name 1.0.0 from now), SHA-256 `81bfadfa…a7af9a`, from ae10050,
   smoke passes on the P30.
-  Left: the lead uploads it to internal testing to read Play's DEX score, then production. The
+  On internal testing Play reads it *Alta*, obfuscation 90%: the February warning is answered. Left:
+  production, then a week of crash reports. The
   prebuild also put the A2 icon back; `android/` had held a stray one, shipped in 16.
 - **4 Dec: R8 under test for Play's February deadline** (T-333, *Requer atenção* in the Console:
   obfuscation 1%). The P30 runs an **R8 field build** of version 16 plus the video name fix, for

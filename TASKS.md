@@ -517,6 +517,13 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [ ] **T-337** **The video draws no road behind the pen on the 3D map (found 5 Dec, cause found,
+      not fixed).** A day video's road appears only at the close; the whole trip's in jumps.
+      MapLibre GL JS 4.7.1 caches line layers per terrain tile and a feature state change does
+      not clear it; `renderer.js` lights roads by feature state. Measured in a browser with the
+      shipped build: switched on 0 road pixels, after clearing the cache 3,378 (control 3,378).
+      Fix: `map.terrain.sourceCache.freeRtt()` after `roadsAt` changes anything; measure preview
+      fps and save time on the P30 after. Full account: `docs/content-polish-review-2026-12-05.md`.
 - [ ] **T-336** **Three small fixes from the 5 Dec polish review** (`docs/polish-review-2026-12-05.md`,
       items 1 to 3; the lead: "can you still do the fix?"). Desk only: **not built, not on the P30**,
       which carries the R8 build for its trips. (1) A free stamp's trophy card drew the locked

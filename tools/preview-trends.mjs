@@ -337,6 +337,30 @@ const REELS = {
       ['IMG_2760', 2.0, cta('O que falta? 👇', 'What is missing?')],
     ],
   },
+
+  // 5 Dec, filling the two 21:00 slots the voice videos left. Levels of height, each shown as it
+  // is: a cable car, a glass viewpoint, a cable car down a cliff, the Areeiro ridge path.
+  'medo-de-alturas': {
+    title: ['Medo de alturas?', 'Scared of heights?'],
+    shots: [
+      ['IMG_2665', 2.4, hook('Madeira para quem tem medo de alturas 😅', 'Madeira if you are scared of heights')],
+      ['IMG_7338', 1.9, item('1', 'Teleférico do Monte', 'Monte cable car')],
+      ['IMG_3190', 1.9, item('2', 'Um miradouro de vidro', 'A glass viewpoint')],
+      ['IMG_7711', 1.9, item('3', 'Teleférico do Garajau', 'Garajau cable car')],
+      ['IMG_2660', 2.0, item('4', 'Vereda do Areeiro', 'Pico do Areeiro trail')],
+      ['IMG_2665', 2.0, cta('Até onde chegavas? 👇', 'How far would you get?')],
+    ],
+  },
+
+  // Skies only, no time of day claimed (sunrise and sunset cannot be told apart in a photo).
+  'ceus-da-madeira': {
+    title: ['Os céus da Madeira', "Madeira's skies"],
+    shots: [
+      ['IMG_3502', 2.4, hook('Ninguém fala dos céus da Madeira ☁️', "Nobody talks about Madeira's skies")],
+      ...['IMG_4037', 'IMG_7704', 'IMG_7960', 'IMG_0137'].map((p) => [p, 1.7, pin]),
+      ['IMG_3502', 2.0, cta('Qual é o teu céu preferido? 👇', 'Which sky is your favourite?')],
+    ],
+  },
 };
 
 // Carousels, 1080 x 1350: the lists again, as save-for-later slides.

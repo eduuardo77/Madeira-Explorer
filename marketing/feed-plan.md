@@ -108,10 +108,10 @@ publish*; the lead deletes them to be sure.
 | Sat 5 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
 | Sun 6 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
 | Mon 7 Dec | `trends/qual-escolhes.mp4` | golden hour, JVKE |
-| Tue 8 Dec | ~~`trends/vo-app-pt.mp4`~~ held 5 Dec, free slot | |
+| Tue 8 Dec | `trends/medo-de-alturas.mp4` (new 5 Dec, in place of the held `vo-app-pt`) | Mission Impossible Flute Fail, Kayhin |
 | Wed 9 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
 | Thu 10 Dec | `trends/nao-e-o-japao.mp4` | Merry Christmas Mr. Lawrence, Ryuichi Sakamoto |
-| Fri 11 Dec | ~~`trends/vo-5-erros.mp4`~~ held 5 Dec, free slot | |
+| Fri 11 Dec | `trends/ceus-da-madeira.mp4` (new 5 Dec, in place of the held `vo-5-erros`) | Gymnopédie No. 1, Erik Satie |
 | Sat 12 Dec | `trends/nao-devia-partilhar.mp4` | BIRDS OF A FEATHER, Billie Eilish |
 | Sun 13 Dec | `trends/joias-escondidas.mp4` | Sunflower, Post Malone and Swae Lee |
 | Mon 14 Dec | `trends/madeira-em-15-segundos.mp4` | Houdini, Dua Lipa |

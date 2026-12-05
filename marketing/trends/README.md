@@ -302,6 +302,38 @@ Didn't know Madeira had flamingos. They're in Monte Palace Tropical Garden, Func
 #Madeira #Funchal #MontePalace #Flamingos #VisitMadeira
 ```
 
+## Batch 5, 5 December: the two slots the voice videos left
+
+Photos are reused here (only two fresh ones are usable), each in a new angle and kept apart from
+the videos of the days around it.
+
+### `medo-de-alturas.mp4`: 15.7 s
+
+Levels of height, each shown as it is: the Monte cable car, the glass viewpoint at Guindaste, the
+Garajau cable car down the cliff, the Areeiro ridge path. Sound on Instagram: Mission Impossible
+Flute Fail, Kayhin.
+
+```
+Madeira para quem tem medo de alturas 😅 Até onde chegavas? 1, 2, 3 ou 4? 👇
+
+Madeira if you're scared of heights. How far would you get?
+
+#Madeira #MadeiraIsland #VisitMadeira #Portugal #TravelTok
+```
+
+### `ceus-da-madeira.mp4`: 14.8 s
+
+Skies only. No sunset or sunrise is claimed: a photo cannot tell them apart. Sound on Instagram:
+Gymnopédie No. 1, Erik Satie.
+
+```
+Ninguém fala dos céus da Madeira ☁️ Qual é o teu preferido? 👇
+
+Nobody talks about Madeira's skies. Which one is your favourite?
+
+#Madeira #MadeiraIsland #VisitMadeira #Portugal #TravelTok
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

@@ -410,6 +410,82 @@ Down there, at the foot of this cliff, is Fajã dos Padres. Have you been down?
 #Madeira #FajaDosPadres #MadeiraIsland #VisitMadeira #Portugal
 ```
 
+## Batch 7, 5 December: more of the lead's photos
+
+Every shot looked at full size. Formats: a quiz, a road trip in numbered stops, one place at three hours, and three place pieces. Found and fixed in review: two emojis that wrapped onto a line of their own, two near identical Areeiro shots, an end shot with a sign and posts across it, and English lines that only repeated a place name (now left out by the renderer).
+
+### `onde-e-isto-curral.mp4`
+
+A quiz: the view first, then the answer. Ends on the opening view, not on the wooden sign at the stream. Sound on Instagram: Experience, Ludovico Einaudi.
+
+```
+Sabes onde é isto? 🤔 Uma aldeia no fundo de um vale, rodeada de montanhas. Diz nos comentários se acertaste 👇
+
+Do you know where this is? A village at the bottom of a valley, ringed by mountains. Tell us in the comments if you got it.
+
+#Madeira #CurralDasFreiras #MadeiraIsland #VisitMadeira #Portugal
+```
+
+### `costa-norte-de-carro.mp4`
+
+A road trip, west to east, the stops numbered in the order you reach them. Sound on Instagram: Dreams, Fleetwood Mac.
+
+```
+Costa norte de carro, em 4 paragens: Miradouro do Véu da Noiva, São Vicente, São Jorge e Rocha do Navio. Que paragem juntavas? 👇
+
+The north coast by car, in 4 stops: the Véu da Noiva viewpoint, São Vicente, São Jorge and Rocha do Navio. Which stop would you add?
+
+#Madeira #MadeiraRoadTrip #SaoVicente #Santana #Portugal
+```
+
+### `canico-a-qualquer-hora.mp4`
+
+The same coast at three hours of the day; the times on screen are the photos' own (EXIF). Sound on Instagram: Here Comes The Sun, The Beatles.
+
+```
+Caniço às 11h45, às 19h15 e às 20h26. A mesma costa, três luzes diferentes. A que horas preferes? 👇
+
+Caniço at 11:45 am, 7:15 pm and 8:26 pm. The same coast, three different lights. Which time do you prefer?
+
+#Madeira #Canico #MadeiraIsland #VisitMadeira #Portugal
+```
+
+### `acima-das-nuvens.mp4`
+
+Pico do Areeiro above the clouds, then the railed path and the valley. Sound on Instagram: Nuvole Bianche, Ludovico Einaudi.
+
+```
+Acima das nuvens no Pico do Areeiro ☁️ Já subiste? 👇
+
+Above the clouds at Pico do Areeiro. Have you been up?
+
+#Madeira #PicoDoAreeiro #MadeiraIsland #MadeiraHiking #Portugal
+```
+
+### `costa-oeste.mp4`
+
+Paul do Mar, Jardim do Mar and Calheta, opened and closed on a street of coloured houses. Sound on Instagram: Sunset Lover, Petit Biscuit.
+
+```
+A costa oeste da Madeira tem outras cores: Paul do Mar, Jardim do Mar e Calheta. Já foste? 👇
+
+Madeira's west coast has other colours: Paul do Mar, Jardim do Mar and Calheta. Have you been?
+
+#Madeira #Calheta #JardimDoMar #PaulDoMar #Portugal
+```
+
+### `sao-jorge.mp4`
+
+One village, three views: the stone house, the sea arch, the house again. Sound on Instagram: Banana Pancakes, Jack Johnson.
+
+```
+São Jorge, na costa norte. Já paraste aqui? Guarda para a próxima volta 📌
+
+São Jorge, on the north coast. Have you stopped here? Save it for your next drive.
+
+#Madeira #SaoJorge #Santana #MadeiraIsland #Portugal
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

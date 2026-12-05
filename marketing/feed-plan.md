@@ -136,6 +136,12 @@ publish*; the lead deletes them to be sure.
 | Sat 12 Dec | `trends/cabo-girao.mp4` (from the lead's photos of 5 Dec) | Cornfield Chase, Hans Zimmer |
 | Sun 13 Dec | `trends/porto-da-cruz.mp4` (from the lead's photos of 5 Dec) | Riptide, Vance Joy |
 | Mon 14 Dec | `trends/faja-dos-padres.mp4` (from the lead's photos of 5 Dec) | ocean eyes, Billie Eilish |
+| Tue 15 Dec | `trends/onde-e-isto-curral.mp4` (batch 7, 5 Dec) | Experience, Ludovico Einaudi |
+| Wed 16 Dec | `trends/costa-norte-de-carro.mp4` (batch 7, 5 Dec) | Dreams, Fleetwood Mac |
+| Thu 17 Dec | `trends/canico-a-qualquer-hora.mp4` (batch 7, 5 Dec) | Here Comes The Sun, The Beatles |
+| Fri 18 Dec | `trends/acima-das-nuvens.mp4` (batch 7, 5 Dec) | Nuvole Bianche, Ludovico Einaudi |
+| Sat 19 Dec | `trends/costa-oeste.mp4` (batch 7, 5 Dec) | Sunset Lover, Petit Biscuit |
+| Sun 20 Dec | `trends/sao-jorge.mp4` (batch 7, 5 Dec) | Banana Pancakes, Jack Johnson |
 
 Also on 3 Dec, posted by the lead from the phone (off the grid, which the app allows):
 `trends/nao-e-a-irlanda.mp4` and `trends/levada-ou-vereda.mp4`, made that day for it.

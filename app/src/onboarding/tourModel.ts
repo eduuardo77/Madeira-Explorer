@@ -72,8 +72,8 @@ export function tourModel(input: TourInput): TourModel {
     },
     {
       kind: 'stamp',
-      title: say('tour.stamp.title'),
-      line: say('tour.stamp.line', { count: String(input.placeCount) }),
+      title: say('tour.stamp.title', { count: String(input.placeCount) }),
+      line: say('tour.stamp.line'),
     },
     {
       kind: 'passport',

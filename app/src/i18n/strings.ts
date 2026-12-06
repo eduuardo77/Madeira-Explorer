@@ -60,23 +60,24 @@ export const STRINGS = {
   'tour.skip': s('Skip', 'Saltar', 'Überspringen'),
   'tour.next': s('Next', 'Seguinte', 'Weiter'),
   'tour.page': s('Page {step} of {of}', 'Página {step} de {of}', 'Seite {step} von {of}'),
-  'tour.roads.title': s('Your roads light up', 'As tuas estradas acendem-se', 'Ihre Straßen leuchten auf'),
+  // T-346: each page leads with what you get, not how it works (the lead: "could be better").
+  'tour.roads.title': s('Your map draws itself', 'O teu mapa desenha-se sozinho', 'Ihre Karte zeichnet sich selbst'),
   'tour.roads.line': s(
-    'Walk or drive wherever you like. {app} draws where you have been.',
-    'Anda ou conduz por onde quiseres. O {app} desenha por onde passaste.',
-    'Gehen oder fahren Sie, wohin Sie wollen. {app} zeichnet, wo Sie waren.'
+    'Walk or drive, nothing to press. Every road you travel lights up, and {app} keeps it.',
+    'Anda a pé ou de carro, sem carregar em nada. Cada estrada por onde passas fica acesa, e o {app} guarda-a.',
+    'Zu Fuß oder mit dem Auto, ohne etwas zu drücken. Jede Straße, die Sie nehmen, leuchtet auf, und {app} behält sie.'
   ),
-  'tour.stamp.title': s('Every place gives a stamp', 'Cada sítio dá um carimbo', 'Jeder Ort gibt einen Stempel'),
+  'tour.stamp.title': s('{count} places worth the trip', '{count} lugares que valem a viagem', '{count} Orte, die die Reise lohnen'),
   'tour.stamp.line': s(
-    'Get to any of the {count} places and its stamp appears by itself.',
-    'Chega a um dos {count} sítios e o carimbo aparece sozinho.',
-    'Erreichen Sie einen der {count} Orte, und sein Stempel erscheint von selbst.'
+    'Reach one and its stamp appears by itself, with the day you were there.',
+    'Chega a um e o carimbo aparece sozinho, com o dia em que lá estiveste.',
+    'Kommen Sie hin, und der Stempel erscheint von selbst, mit dem Tag, an dem Sie dort waren.'
   ),
-  'tour.passport.title': s('Your passport', 'O teu passaporte', 'Ihr Reisepass'),
+  'tour.passport.title': s('A passport to fill', 'Um passaporte para encher', 'Ein Reisepass zum Füllen'),
   'tour.passport.line': s(
-    'Your first {free} stamps are free. The others wait for you, already earned, until you unlock them.',
-    'Os primeiros {free} carimbos são teus de graça. Os outros ficam à tua espera, já ganhos, até os desbloqueares.',
-    'Ihre ersten {free} Stempel sind kostenlos. Die anderen warten auf Sie, schon verdient, bis Sie sie freischalten.'
+    'Fill it as you go. Your first {free} stamps are free; the others wait for you, already earned, until you unlock them.',
+    'Enche-o à medida que passeias. Os primeiros {free} carimbos são grátis, os outros ficam à tua espera, já ganhos, até os desbloqueares.',
+    'Füllen Sie ihn unterwegs. Ihre ersten {free} Stempel sind kostenlos, die anderen warten auf Sie, schon verdient, bis Sie sie freischalten.'
   ),
   'settings.about.tour': s('See the introduction again', 'Ver a introdução outra vez', 'Die Einführung noch einmal ansehen'),
   'onboarding.welcome.title': s('Welcome to {app}', 'Boas-vindas ao {app}', 'Willkommen bei {app}'),

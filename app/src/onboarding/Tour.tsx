@@ -6,9 +6,12 @@
  * What it says is `tourModel.ts`; this reads the inputs (content, the founder
  * window, the launch price) and draws the pages. Nothing here asks for a
  * permission or sells: every page has *Saltar*, and the last button only moves
- * on (D-008, D-041). The pictures are crops of the demo database's screens
- * (`app/assets/tour/`, T-317), with no words of their own, so one set serves
- * every language; the founder stamp is drawn, as on the unlock sheet.
+ * on (D-008, D-041). The pictures come from the demo month (`app/assets/tour/`,
+ * T-317): the roads are the video's own renderer, the whole island top down at
+ * the trip's end with the overlay cleared (T-346, "© OpenStreetMap" added as
+ * the video carries it), the passport a crop of whole stamps from *Ver tudo*.
+ * No words of their own beyond place names, so one set serves every language;
+ * the founder stamp is drawn, as on the unlock sheet.
  */
 
 import { useMemo, useRef, useState } from 'react';
@@ -36,9 +39,9 @@ import { colors, fontSize, MIN_TAP_TARGET, spacing } from '../ui/theme';
 import { tourModel, type TourInput, type TourPart, type TourPictureName } from './tourModel';
 
 const PICTURES: Record<Exclude<TourPictureName, 'founder'>, { source: ImageSourcePropType; ratio: number }> = {
-  roads: { source: require('../../assets/tour/roads.jpg'), ratio: 720 / 720 },
+  roads: { source: require('../../assets/tour/roads.jpg'), ratio: 1080 / 742 },
   stamp: { source: require('../../assets/tour/stamp.jpg'), ratio: 720 / 606 },
-  passport: { source: require('../../assets/tour/passport.jpg'), ratio: 720 / 536 },
+  passport: { source: require('../../assets/tour/passport.jpg'), ratio: 810 / 800 },
 };
 
 const TOP = (StatusBar.currentHeight ?? 0) + spacing.lg;

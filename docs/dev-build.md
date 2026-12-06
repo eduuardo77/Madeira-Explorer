@@ -597,6 +597,12 @@ cd app && node -e "const fs=require('fs'),{applyContentBundleInputs:a}=require('
 
 **To check an APK's places:** `unzip -p <apk> assets/index.android.bundle | grep -ac "<a place name>"`.
 
+⚠ **An image replaced in place is not picked up either** (T-346, 2026-12-06). Overwriting
+`app/assets/tour/roads.jpg` with a new picture of the same name built "successfully" twice and
+shipped the old one: the bundle task kept `app/android/app/build/generated/res/react` and said
+up to date. Delete `generated/res/react` and `generated/assets/react` and build again; check by
+the image's size in the APK (`python -c "import zipfile;..."`, the names are shrunk to `res/XX.jpg`).
+
 ⚠ **Run `git status` in `app/` before building an APK for a phone.** The bundle is made from the
 **working tree**, and `app/android/` exists only in the main checkout — which other sessions edit.
 On 2026-09-22 a P30 build started while another session was creating `stampRim.ts` and

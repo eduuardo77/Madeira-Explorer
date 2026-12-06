@@ -517,6 +517,18 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-346** ✅ **Seen on the emulator 6 Dec, in Portuguese** (fresh install). **The three tutorial
+      pages, better** (the lead: "could be better", then "fix all three"). (1) The roads picture
+      was a crop of a Google map screen that cut *Porto Moniz* and *Ponta do Sol* and drew thin
+      red lines; it is now the video's own renderer (demo month, whole trip, top down, overlay
+      cleared), every name whole, with "© OpenStreetMap" as the video carries it. (2) The
+      passport picture cut its right-hand column; it is now three by three whole stamps from
+      *Ver tudo*, two still to collect among them. (3) The words lead with what you get: *O teu
+      mapa desenha-se sozinho*, *84 lugares que valem a viagem*, *Um passaporte para encher*;
+      the free-five line kept, word for word in substance. Stamp page unchanged.
+      `tools/out/t346-tutorial-pages.png`. ⚠ An image replaced in place did not reach the APK:
+      Gradle kept `app/build/generated/res/react` and called the bundle up to date; deleting
+      that folder fixed it (`docs/dev-build.md`).
 - [x] **T-345** ✅ **Seen on the emulator 6 Dec, in Portuguese** (fresh install). **The first run
       reordered** (the lead, from `tools/out/founder-placement-options.png`): *Boas-vindas* first,
       then the three tutorial pages, the Android questions, *Pronto*, and the founder page last,

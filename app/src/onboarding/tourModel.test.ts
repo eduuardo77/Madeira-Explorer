@@ -32,12 +32,12 @@ test('D-113: three pages always, the counts from what comes in, not from the wor
     model.pages.map((page) => page.kind),
     ['roads', 'stamp', 'passport']
   );
-  assert.equal(model.pages[1].line, 'Chega a um dos 84 sítios e o carimbo aparece sozinho.');
+  assert.equal(model.pages[1].title, '84 lugares que valem a viagem');
   assert.equal(
     model.pages[2].line,
-    'Os primeiros 5 carimbos são teus de graça. Os outros ficam à tua espera, já ganhos, até os desbloqueares.'
+    'Enche-o à medida que passeias. Os primeiros 5 carimbos são grátis, os outros ficam à tua espera, já ganhos, até os desbloqueares.'
   );
-  assert.equal(tourModel(input({ placeCount: 90, founderOpen: false })).pages[1].line.includes('90'), true);
+  assert.equal(tourModel(input({ placeCount: 90, founderOpen: false })).pages[1].title.includes('90'), true);
 });
 
 test('D-113: the founder page while its window is open, in the unlock sheet\'s own words, with no price', () => {
@@ -80,10 +80,10 @@ test('D-113: every page in three languages, the position said for the screen rea
     assert.equal(model.pages.length, 4);
     for (const page of model.pages) {
       assert.ok(page.title.length > 0 && page.line.length > 0, `${language} ${page.kind}`);
-      assert.ok(!page.line.includes('{'), `${language} ${page.kind}: a value left unfilled`);
+      assert.ok(!`${page.title} ${page.line}`.includes('{'), `${language} ${page.kind}: a value left unfilled`);
     }
     assert.ok(model.skip && model.next && model.done);
   }
   assert.equal(tourModel(input({ language: 'en' })).position(2), 'Page 2 of 4');
-  assert.equal(tourModel(input({ language: 'en' })).pages[0].line, `Walk or drive wherever you like. ${APP_NAME} draws where you have been.`);
+  assert.equal(tourModel(input({ language: 'en' })).pages[0].line, `Walk or drive, nothing to press. Every road you travel lights up, and ${APP_NAME} keeps it.`);
 });

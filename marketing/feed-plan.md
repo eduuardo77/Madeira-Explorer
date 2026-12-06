@@ -93,8 +93,8 @@ alternate with the last two app posts on the Wednesdays, while the 21:00 Reels a
 stamps run through the same weeks. Captions and why: `carousels/README.md`. Business Suite takes
 feed posts only 29 days ahead: 2 Jan was scheduled on 6 Dec, 6 Jan goes in with the 12 Dec task,
 and the five from 20 Jan go in with a one-time task on Tue 19 Jan (`bruma-schedule-carousels-jan-feb`).
-**Open:** the 21:00 Reels end on Sun 10 Jan; from Mon 11 Jan the weeks need Reels again, or they
-would be only photos.
+The 21:00 Reels for Mon 11 to Sun 17 Jan were made on 6 Dec in seven new looks
+(`trends/README.md`), so that week has videos too; after 17 Jan the 21:00 slot still needs more.
 
 After that the flat colour posts run out; reel 5 is the first colour item to sit between the photos. The stamps carry on every Friday (stamps 1 Areeiro, 3 Alecrim and 8 to 12,
 15 Jan to 26 Feb), and photos 5 (Levada do Alecrim) and 7 (Prainha) wait for colour posts to sit
@@ -157,6 +157,13 @@ publish*; the lead deletes them to be sure.
 | Fri 8 Jan | `trends/bruma-no-seixal.mp4` (boxed), to schedule from 12 Dec | Holocene, Bon Iver |
 | Sat 9 Jan | `trends/camara-de-lobos-ou-porto-moniz.mp4` (split), to schedule from 12 Dec | Saturday Sun, Vance Joy |
 | Sun 10 Jan | `trends/domingo-no-curral.mp4` (serif), to schedule from 12 Dec | Gymnopédie No. 1, Erik Satie |
+| Mon 11 Jan | `trends/adivinha-onde.mp4` (quiz), to schedule from 19 Dec | The Pink Panther Theme, Henry Mancini |
+| Tue 12 Jan | `trends/postais-da-madeira.mp4` (postcard), to schedule from 19 Dec | La Vie en Rose, Louis Armstrong |
+| Wed 13 Jan | `trends/madeira-em-cores.mp4` (big word), to schedule from 19 Dec | Colors, Black Pumas |
+| Thu 14 Jan | `trends/carta-a-madeira.mp4` (letter), to schedule from 19 Dec | Somewhere Only We Know, Keane |
+| Fri 15 Jan | `trends/nove-sitios.mp4` (grid), to schedule from 19 Dec | Dog Days Are Over, Florence + The Machine |
+| Sat 16 Jan | `trends/bora-a-levada.mp4` (chat), to schedule from 19 Dec | Budapest, George Ezra |
+| Sun 17 Jan | `trends/domingo-lento.mp4` (film), to schedule from 19 Dec | Moon River, Audrey Hepburn |
 
 **A second slot at 13:00 since 4 Dec** (the lead asked for more volume), new videos only:
 

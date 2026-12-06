@@ -899,6 +899,109 @@ Sunday in Curral das Freiras: the valley and the church, down among the mountain
 #Madeira #CurralDasFreiras #MadeiraIsland #VisitMadeira
 ```
 
+## The 21:00 week from Mon 11 Jan, made 6 December, NOT YET SCHEDULED
+
+The lead asked for new things and a free hand with the type, so each of these has its own motion
+and its own typeface, none of them the boxed, split or serif looks of the weeks before. Design and
+render: `tools/render-formats.py` (Chrome draws the text with Google Fonts, Python moves the
+photos, every video ends on the shared end shot). Business Suite takes them from 21:00 on Sat 19 Dec
+(Sun 17 Jan 21:00 is then inside 29 days). Upload copies in `tools/out/tiktok-upload/`, the videos
+on the P30 in the Bruma album.
+
+Checked full size, 6 Dec. Fixed on sight: two postcard stamps named the wrong place (Rabaçal for
+Levada do Alecrim, Santana for Rocha do Navio), a sliding card wrapped round to the top of the
+frame, the stamp's perforation drew as a dot grid, and two film subtitles said more than the photo
+shows ("o mar lá em baixo" on a photo taken at sea level, "pedras" where no pebbles show).
+
+| 21:00 | Video | Look, typeface | Sound |
+| --- | --- | --- | --- |
+| Mon 11 | `adivinha-onde.mp4`, guess the place: blurred, 3 2 1, then sharp (Santana, Cabo Girão, Véu da Noiva) | quiz, Anton | The Pink Panther Theme, Henry Mancini |
+| Tue 12 | `postais-da-madeira.mp4`, four postcards slide in with a stamp and a handwritten line | postcard, Caveat | La Vie en Rose, Louis Armstrong |
+| Wed 13 | `madeira-em-cores.mp4`, one colour word per place | big word, Fraunces italic | Colors, Black Pumas |
+| Thu 14 | `carta-a-madeira.mp4`, a letter typed line by line over the levadas, the peaks and the sea | letter, Special Elite | Somewhere Only We Know, Keane |
+| Fri 15 | `nove-sitios.mp4`, a grid of nine places fills tile by tile | grid, Archivo Black | Dog Days Are Over, Florence + The Machine |
+| Sat 16 | `bora-a-levada.mp4`, a chat planning Saturday on Levada do Rei | chat, Inter | Budapest, George Ezra |
+| Sun 17 | `domingo-lento.mp4`, a letterboxed film with quiet subtitles | film, Cormorant Garamond | Moon River, Audrey Hepburn |
+
+Covers are each video's opening frame. Captions:
+
+```
+Adivinha onde é: três sítios da Madeira, desfocados. Conta até três e vê se acertas.
+Quantas acertaste? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Guess where: three places in Madeira, blurred. Count to three and see if you got them. How many did you get?
+
+#Madeira #MadeiraIsland #VisitMadeira #Santana #CaboGirao
+```
+
+```
+Postais da Madeira: uma cascata na Levada do Alecrim, hortênsias na Rocha do Navio, areia em Porto Santo e um baloiço na Ribeira da Janela.
+Para quem mandavas um? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Postcards from Madeira: a waterfall on Levada do Alecrim, hydrangeas at Rocha do Navio, sand on Porto Santo and a swing at Ribeira da Janela. Who would you send one to?
+
+#Madeira #MadeiraIsland #VisitMadeira #PortoSanto #Levadas
+```
+
+```
+A Madeira em cores: o verde da Levada do Rei, o azul do Garajau, o branco das nuvens no Areeiro, o cinzento do Fanal, o dourado de Porto Santo e o vermelho das casas de Santana.
+Qual é a tua? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Madeira in colour: the green of Levada do Rei, the blue of Garajau, the white of the clouds at Areeiro, the grey of Fanal, the gold of Porto Santo and the red of the Santana houses. Which one is yours?
+
+#Madeira #MadeiraIsland #VisitMadeira #Fanal #Santana
+```
+
+```
+Querida Madeira, obrigado pelas levadas, pelas montanhas e pelo mar em todo o lado. Até já.
+E tu, o que lhe escrevias? 👇
+
+O Bruma desenha no teu mapa cada levada que percorres. Grátis no Google Play.
+
+Dear Madeira, thank you for the levadas, the mountains and the sea everywhere. See you soon. What would you write?
+
+#Madeira #MadeiraIsland #VisitMadeira #Levadas #PicoDoAreeiro
+```
+
+```
+9 sítios, 1 ilha: Rabaçal, Ribeira da Janela, São Jorge, Penha d'Águia, Pico do Areeiro, Porto da Cruz, Câmara de Lobos, Praia Formosa e Pico do Facho.
+Quantos já conheces? 👇 Guarda para a próxima volta.
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+9 places, 1 island: Rabaçal, Ribeira da Janela, São Jorge, Penha d'Águia, Pico do Areeiro, Porto da Cruz, Câmara de Lobos, Praia Formosa and Pico do Facho. How many have you been to?
+
+#Madeira #MadeiraIsland #VisitMadeira #PicoDoAreeiro #PortoDaCruz
+```
+
+```
+Sábado, bora a uma levada? A do Rei: a água vai ao lado do caminho, e no fim há vistas assim 🌿
+Quem levavas? 👇
+
+O Bruma desenha no teu mapa cada levada que percorres. Grátis no Google Play.
+
+Saturday, a levada? Levada do Rei: the water runs beside the path, and there are views like this. Who would you bring?
+
+#Madeira #Levadas #LevadaDoRei #Hiking #VisitMadeira
+```
+
+```
+Domingo lento: Praia Formosa, Câmara de Lobos, Porto da Cruz e Porto Santo. E mais nada.
+Qual é o teu domingo ideal? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Slow Sunday: Praia Formosa, Câmara de Lobos, Porto da Cruz and Porto Santo. And nothing else. What is your perfect Sunday?
+
+#Madeira #MadeiraIsland #VisitMadeira #PortoSanto #Domingo
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

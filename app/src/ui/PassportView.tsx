@@ -1256,12 +1256,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.sm,
-    // ⚠ `stampPage`, not `surface` — the album page stays dark while the rest
-    // of the app is light (2026-08-28). All thirty colourways are pale panels
-    // and every one of them measures below 3:1 on a white card; see the token's
-    // own note in `theme.ts`. This is the surface `contrast.test.ts` holds them
-    // against, so the two must not drift apart.
-    backgroundColor: album.background,
+    // A paler sheet on the cream page (D-115). This is the ground
+    // `contrast.test.ts` holds the stamp borders against: keep them together.
+    backgroundColor: album.surface,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: album.hairline,
     borderRadius: radius.card,
@@ -1269,8 +1266,8 @@ const styles = StyleSheet.create({
   },
   /** Collapsed: the same card, holding one scrolling row. */
   stampsStrip: {
-    // The same dark album page as the grid above, for the same measured reason.
-    backgroundColor: album.background,
+    // The same sheet as the grid above.
+    backgroundColor: album.surface,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: album.hairline,
     borderRadius: radius.card,

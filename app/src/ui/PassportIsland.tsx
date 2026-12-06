@@ -66,12 +66,12 @@ export type PassportIslandData = {
   onSeen?: () => void;
 };
 
-const LAND = '#2A2A2E';
-const LAND_LIT = '#3A3424';
-const COAST = '#48484A';
-const GREY = '#6E6E76';
-const BUBBLE = '#2C2C2E';
-const BUBBLE_EDGE = '#48484A';
+const LAND = album.land;
+const LAND_LIT = album.landLit;
+const COAST = album.coast;
+const GREY = album.dotGrey;
+const BUBBLE = album.bubble;
+const BUBBLE_EDGE = album.hairline;
 const BUBBLE_W = 280;
 /** The four sides a `drawnW` x `drawnH` control grows by to reach the 60 dp target (D-015). */
 const slopFor = (drawnH: number, drawnW: number) => {
@@ -119,15 +119,15 @@ export const IslandMark = memo(function IslandMark({
   return (
     <Svg width={map.width} height={map.height} viewBox={`0 0 ${map.width} ${map.height}`}>
       {map.regions.map((region) => (
-        <Path key={region.id} d={region.d} fill={album.surface} stroke="#636366" strokeWidth={0.6} />
+        <Path key={region.id} d={region.d} fill={album.surface} stroke={album.coast} strokeWidth={0.6} />
       ))}
       {roads === '' ? null : (
-        <Path d={roads} fill="none" stroke={reward.gold} strokeWidth={0.7} strokeOpacity={0.7} strokeLinejoin="round" />
+        <Path d={roads} fill="none" stroke={album.goldLine} strokeWidth={0.7} strokeOpacity={0.7} strokeLinejoin="round" />
       )}
       {map.dots
         .filter((dot) => dot.visited)
         .map((dot) => (
-          <Circle key={dot.id} cx={dot.x} cy={dot.y} r={1.3} fill={reward.gold} />
+          <Circle key={dot.id} cx={dot.x} cy={dot.y} r={1.3} fill={album.goldLine} />
         ))}
     </Svg>
   );
@@ -272,8 +272,8 @@ function PassportIsland({
             ))}
             {roads === '' ? null : (
               <G opacity={only === null ? 1 : 0.3}>
-                <Path d={roads} fill="none" stroke={reward.gold} strokeWidth={4.5 * k} strokeOpacity={0.16} strokeLinejoin="round" strokeLinecap="round" />
-                <Path d={roads} fill="none" stroke={reward.gold} strokeWidth={1.3 * k} strokeOpacity={0.8} strokeLinejoin="round" strokeLinecap="round" />
+                <Path d={roads} fill="none" stroke={album.goldLine} strokeWidth={4.5 * k} strokeOpacity={0.16} strokeLinejoin="round" strokeLinecap="round" />
+                <Path d={roads} fill="none" stroke={album.goldLine} strokeWidth={1.3 * k} strokeOpacity={0.8} strokeLinejoin="round" strokeLinecap="round" />
               </G>
             )}
             {/* Grey first, gold last, so a visited place is never under one not visited. */}
@@ -289,11 +289,11 @@ function PassportIsland({
                     {burst && freshSet.has(dot.id) ? <Burst x={dot.x} y={dot.y} k={k} /> : null}
                     {state === 'open' ? (
                       <>
-                        <Circle cx={dot.x} cy={dot.y} r={8 * k} fill={reward.gold} opacity={0.25} />
-                        <Circle cx={dot.x} cy={dot.y} r={4.2 * k} fill={reward.gold} />
+                        <Circle cx={dot.x} cy={dot.y} r={8 * k} fill={album.goldLine} opacity={0.25} />
+                        <Circle cx={dot.x} cy={dot.y} r={4.2 * k} fill={album.goldLine} />
                       </>
                     ) : state === 'waiting' ? (
-                      <Circle cx={dot.x} cy={dot.y} r={3.6 * k} fill={album.background} stroke={reward.gold} strokeWidth={1.8 * k} />
+                      <Circle cx={dot.x} cy={dot.y} r={3.6 * k} fill={album.background} stroke={album.goldLine} strokeWidth={1.8 * k} />
                     ) : (
                       <Circle cx={dot.x} cy={dot.y} r={2.6 * k} fill={GREY} />
                     )}
@@ -452,7 +452,7 @@ function Burst({ x, y, k }: { x: number; y: number; k: number }) {
             y1={y + Math.sin(a) * 8 * k}
             x2={x + Math.cos(a) * 12 * k}
             y2={y + Math.sin(a) * 12 * k}
-            stroke={reward.gold}
+            stroke={album.goldLine}
             strokeWidth={1.6 * k}
             strokeLinecap="round"
           />
@@ -575,7 +575,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: BUBBLE_EDGE,
   },
-  toastDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: reward.gold },
+  toastDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: album.goldLine },
   toastText: { color: album.text, fontSize: fontSize.small },
   bubble: {
     position: 'absolute',
@@ -592,8 +592,8 @@ const styles = StyleSheet.create({
   where: { color: album.textMuted, fontSize: fontSize.small },
   name: { color: album.text, fontSize: fontSize.label, fontWeight: '700', marginTop: 1 },
   line: { color: album.textMuted, fontSize: fontSize.small, marginTop: 1 },
-  lineGold: { color: reward.goldInk },
-  action: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: '#5AA9FF26' },
+  lineGold: { color: album.goldInk },
+  action: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0A5AAE1F' },
   actionGold: { backgroundColor: reward.goldButton },
   chevron: { color: album.tint, fontSize: fontSize.title, fontWeight: '600', marginTop: -2 },
   pressed: { opacity: 0.7 },
@@ -604,19 +604,19 @@ const styles = StyleSheet.create({
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: MIN_TAP_TARGET, paddingHorizontal: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: BUBBLE_EDGE },
   listName: { flex: 1, color: album.text, fontSize: fontSize.small },
   tag: { fontSize: fontSize.small },
-  tagGold: { color: reward.goldInk },
+  tagGold: { color: album.goldInk },
   tagGrey: { color: album.textMuted },
   legend: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 14, marginTop: 10 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   legendText: { color: album.textMuted, fontSize: fontSize.small },
   showAll: { color: album.tint, fontSize: fontSize.small },
-  lgOpen: { width: 9, height: 9, borderRadius: 5, backgroundColor: reward.gold },
-  lgWaiting: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.8, borderColor: reward.gold },
+  lgOpen: { width: 9, height: 9, borderRadius: 5, backgroundColor: album.goldLine },
+  lgWaiting: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.8, borderColor: album.goldLine },
   lgNew: { width: 6, height: 6, borderRadius: 3, backgroundColor: GREY },
   chipStrip: { marginTop: 12, marginRight: -spacing.md },
   chips: { gap: 6, paddingRight: spacing.md },
   chip: { borderWidth: 1, borderColor: album.hairline, borderRadius: 16, paddingHorizontal: 11, paddingTop: 5, paddingBottom: 7, overflow: 'hidden' },
-  chipOn: { backgroundColor: '#3A3A3C', borderColor: album.text },
+  chipOn: { backgroundColor: album.chipOn, borderColor: album.text },
   chipText: { color: album.text, fontSize: fontSize.small },
   chipCount: { color: album.textMuted, fontWeight: '600' },
   chipCountOn: { color: album.text, fontWeight: '600' },

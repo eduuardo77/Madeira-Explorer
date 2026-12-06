@@ -17,7 +17,7 @@ import { designFor } from '../passport/stampArt';
 import type { PassportStamp } from './PassportView';
 import StampArt from './StampArt';
 import { stacksNudgeButton } from './textScale';
-import { fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
+import { album, fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
 
 /** Three is a stack; more would only be smaller. */
 const STACK = 3;
@@ -73,8 +73,8 @@ export default function UnlockNudge({
       <Svg style={StyleSheet.absoluteFill} preserveAspectRatio="none" viewBox="0 0 100 100">
         <Defs>
           <LinearGradient id="nudge-panel" x1="0" y1="0" x2="1" y2="0.4">
-            <Stop offset="0" stopColor={reward.nudgeFrom} />
-            <Stop offset="1" stopColor={reward.panelTop} />
+            <Stop offset="0" stopColor={album.nudgeFrom} />
+            <Stop offset="1" stopColor={album.nudgeTo} />
           </LinearGradient>
         </Defs>
         <Rect width="100" height="100" fill="url(#nudge-panel)" />
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     minHeight: MIN_TAP_TARGET + 12,
     borderRadius: radius.sheet,
     borderWidth: 1,
-    borderColor: reward.nudgeEdge,
+    borderColor: album.nudgeEdge,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     marginTop: spacing.md,
@@ -138,12 +138,12 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.sm,
   },
   title: {
-    color: reward.text,
+    color: album.text,
     fontSize: fontSize.body,
     fontWeight: '800',
   },
   body: {
-    color: reward.textMuted,
+    color: album.textMuted,
     fontSize: fontSize.label,
   },
   button: {

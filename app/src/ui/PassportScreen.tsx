@@ -733,7 +733,7 @@ export default function PassportScreen({
     <View style={styles.root}>
       {/* T-203: the passport is the dark album, so the status bar goes light
           while it is on screen; the rest of the app keeps the dark one. */}
-      {active ? <StatusBar style="light" /> : null}
+      {active ? <StatusBar style="dark" /> : null}
       {progress === null ? (
         <View style={styles.loading}>
           <ActivityIndicator size="large" color={album.tint} />

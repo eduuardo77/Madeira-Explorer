@@ -244,38 +244,30 @@ test('the emblem is readable on its paper, in every colourway', () => {
 });
 
 test('the sticker is visible against the passport page behind it', () => {
-  // ⚠ **This test asserted the wrong thing first, and the wrong version
-  // failed ten colourways.** It measured the *outer border* against the page
-  // and would have forced ten carefully-chosen colours lighter to satisfy a
-  // rule that does not follow.
+  // ⚠ **D-115 (2026-12-06): the page is cream, and the BORDER is the edge.**
+  // Until then this measured the pale paper against a dark page, and it was the
+  // reason the page stayed dark: on a light ground every paper fades to ~1:1,
+  // and nobody here could judge whether the coloured border makes up for it.
+  // The project lead looked at all of them on this cream and judged that it
+  // does. So the border is measured now, against the sheet the stamps sit on
+  // (`album.surface`).
   //
-  // What the user actually needs is to see where one sticker ends and the
-  // page begins — and that edge is carried by the **paper panel**, which is
-  // always light. A dark outer border against a dark page does not hide the
-  // sticker; it makes its edge softer, and the bright panel a millimetre
-  // inside is what the eye reads. Loosening a test because it failed is
-  // usually wrong, so the reasoning is written down here rather than in a
-  // commit nobody will find.
-  //
-  // The stamps are drawn on `surface`, not `background` — they sit inside the
-  // category row's card. Measuring against the wrong one was a second error
-  // in the same assertion.
-  //
-  // ⚠⚠ **AND THE CARD IS `stampPage` SINCE 2026-08-28, NOT `surface`.** The app
-  // went light and the album page did not, because this very assertion said it
-  // could not: measured against a white card **all thirty** papers fail, worst
-  // 1.07:1. That is not a threshold to loosen — a sticker with no edge on a page
-  // that is mostly stickers (D-058) is the passport failing to be a passport.
-  // Re-deriving thirty colourways for a light ground is artwork (D-046) and
-  // needs an eye; until somebody does that, the page stays dark and this test is
-  // what stops the two drifting apart.
+  // Nine warm or bright borders (orange, coral, cyan, teal, green, yellow) sit
+  // under 3:1 by luminance; hue carries them, which a luminance ratio cannot
+  // see. Seven are on places today and were looked at by eye; two are not on
+  // any place yet (beach #F5C518 at 1.51:1, levada #8CB369 at 2.22:1), so look
+  // at those when a new place draws one. This test stops it getting worse: no
+  // border paler than 1.5:1, and no more than nine under 3:1. Changing either
+  // number needs another look, not an edit here.
+  const weak: string[] = [];
   for (const { category, colourway } of allColourways()) {
-    const ratio = contrastRatio(colourway.paper, colors.stampPage);
-    assert.ok(
-      ratio >= BOUNDARY,
-      `${category} sticker ${colourway.paper} is ${ratio.toFixed(2)}:1 on the page`
-    );
+    const ratio = contrastRatio(colourway.border, album.surface);
+    assert.ok(ratio >= 1.5, `${category} border ${colourway.border} is ${ratio.toFixed(2)}:1 on the album`);
+    if (ratio < BOUNDARY) {
+      weak.push(`${category} ${colourway.border}`);
+    }
   }
+  assert.ok(weak.length <= 9, `${weak.length} borders under ${BOUNDARY}:1: ${weak.join(', ')}`);
 });
 
 test('an uncollected stamp is dimmer than a collected one, and still legible', () => {
@@ -313,7 +305,7 @@ test('an uncollected sticker is visible as a SHAPE on the page', () => {
   // of the uncollected state.
   for (const { category, colourway } of allColourways()) {
     const palette = uncollectedFor(colourway);
-    const edge = contrastRatio(palette.border, album.background);
+    const edge = contrastRatio(palette.border, album.surface);
     assert.ok(
       edge >= BOUNDARY,
       `${category}: the uncollected sticker's edge is ${edge.toFixed(2)}:1 on the album`
@@ -324,7 +316,7 @@ test('an uncollected sticker is visible as a SHAPE on the page', () => {
     );
   }
   // The grey it is built from still clears the same bars on its own.
-  assert.ok(contrastRatio(UNCOLLECTED.border, colors.stampPage) >= BOUNDARY);
+  assert.ok(contrastRatio(UNCOLLECTED.border, album.surface) >= BOUNDARY);
 });
 
 test('option E (2026-10-04): every hue belongs to the collected stamps', () => {
@@ -336,8 +328,8 @@ test('option E (2026-10-04): every hue belongs to the collected stamps', () => {
   assert.equal(papers.size, 1, `${papers.size} distinct unvisited papers`);
 });
 
-test('T-203: everything on the dark passport album is readable', () => {
-  // Option D makes the passport screen one dark album. Its text, links and
+test('T-203, D-115: everything on the cream passport album is readable', () => {
+  // The passport screen is one album (cream since D-115). Its text, links and
   // button are measured here against both grounds they sit on.
   for (const ground of [album.background, album.surface]) {
     for (const [name, ink] of [['text', album.text], ['muted', album.textMuted], ['link', album.tint]] as const) {
@@ -349,7 +341,12 @@ test('T-203: everything on the dark passport album is readable', () => {
   // The button is a tap target: its fill must stand out from the card it is on.
   assert.ok(contrastRatio(album.action, album.surface) >= BOUNDARY, 'the button against its card');
   // T-307 E: the place card's unlock link is gold on both tones.
-  assert.ok(contrastRatio(reward.goldInk, album.surface) >= BODY, 'gold unlock link on the dark card');
+  assert.ok(contrastRatio(album.goldInk, album.surface) >= BODY, 'gold unlock link on the album card');
+  // The unlock banner's words, on both ends of its gradient.
+  for (const ground of [album.nudgeFrom, album.nudgeTo]) {
+    assert.ok(contrastRatio(album.text, ground) >= BODY, 'banner title');
+    assert.ok(contrastRatio(album.textMuted, ground) >= BODY, 'banner body');
+  }
   assert.ok(contrastRatio(colors.buyInk, colors.surfaceRaised) >= BODY, 'gold unlock link on the light card');
   assert.ok(contrastRatio(colors.buyInk, colors.surface) >= BODY, 'gold unlock row in Settings');
 });

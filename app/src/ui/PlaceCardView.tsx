@@ -55,13 +55,13 @@ import type { PlaceCard } from '../places/placeCard';
 import StampArt from './StampArt';
 import Padlock from './Padlock';
 import { LOCKED_BLUR, LOCK_SHARE } from './PassportView';
-import { album, colors, fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
+import { album, colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
 import { t } from '../i18n';
 
 /** The stamp beside the name, in dp: big enough to read its name band. */
 const CARD_STAMP_SIZE = 88;
 
-/** The card's colours on each ground: the app's light page, or the dark album. */
+/** The card's colours on each ground: the app's light page, or the cream album. */
 const TONES = {
   light: {
     sheet: colors.surfaceRaised,
@@ -82,7 +82,7 @@ const TONES = {
     tint: album.tint,
     action: album.action,
     actionText: album.actionText,
-    buy: reward.goldInk,
+    buy: album.goldInk,
   },
 } as const;
 

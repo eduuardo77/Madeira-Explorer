@@ -6156,3 +6156,23 @@ project treats as a broken promise.
 **Known gap.** The passport capture behind screenshot 3 still shows its own total (*43 / 81*).
 Recapture it scrolled below the total, or choose another screen, before the next upload.
 
+
+## D-115 — The passport page is cream paper, not a dark album
+
+**Status: Accepted 2026-12-06** (the project lead: the stamp page "is too dark", asked for the
+cream of the tutorial's passport, then approved a side-by-side mockup: "Yes, build it").
+Supersedes the dark ground of T-203 option D.
+
+**The decision.** The passport screen, its stamp rows, the island map and its bubbles, the unlock
+banner and the place card opened from it use cream paper: page `#F5EEDC`, cards `#FBF6EA` (the
+tutorial's paper, so the first run and the passport are one book), dark warm text, the app's own
+blue for links and buttons, and the light pages' deep gold for gold words. Tokens in `album`
+(`theme.ts`). The full-screen reward moments (unlock sheet, celebrations) stay dark violet.
+
+**Why it was not the obvious thing.** The page was dark *because of a measurement*: every one of
+the pale stamp papers fades to about 1:1 on a light ground, and nobody could judge whether the
+coloured border carries the edge instead. The lead judged it by eye on a mockup of all 93 stamps,
+earned and grey: it does, and the grey unearned stamps read better on cream than on dark.
+`contrast.test.ts` now measures the border on the card: nine colourways sit under 3:1 by
+luminance (hue carries them), two of them on no place yet (beach `#F5C518` at 1.51:1, levada
+`#8CB369` at 2.22:1); the test holds the floor at 1.5:1 and the count at nine.

@@ -135,22 +135,17 @@ export const colors = {
   tint: '#0A5AAE',
 
   /**
-   * ⚠⚠ THE PASSPORT'S STAMP PAGE, AND IT IS STILL DARK. MEASURED, NOT CHOSEN.
+   * THE PASSPORT'S STAMP PAGE: CREAM SINCE 2026-12-06 (D-115), DARK BEFORE.
    *
-   * The thirty stamp colourways (D-046) are pale paper panels designed to sit
-   * on a dark card. Measured against a light one, **all thirty fail** the 3:1
-   * boundary floor — worst 1.07:1 on white. A sticker whose paper matches the
-   * page behind it has no edge, and the passport is mostly stickers (D-058).
-   *
-   * The border cannot rescue it either: 8 of 30 borders fail on white. Only the
-   * name band clears it (worst 6.08:1), and a band is not an edge.
-   *
-   * So the album page keeps the dark ground the artwork was drawn for, and the
-   * rest of the app is light. That is a deliberate two-surface design, not an
-   * oversight — and the alternative is re-deriving thirty colourways, which is
-   * artwork and needs an eye (D-046, and nobody here can see).
+   * It was dark because the thirty pale stamp papers (D-046) measure no edge
+   * on a light ground, and "nobody here can see" to judge whether the coloured
+   * border carries the edge instead. On 6 Dec the project lead looked: every
+   * stamp drawn on this cream (a mockup of all of them, and the
+   * tutorial already drew them on the same paper) and judged it better, the
+   * grey unearned stamps most of all. The paper still fades into the page;
+   * the border is the edge now, and `contrast.test.ts` holds it there.
    */
-  stampPage: '#1C1C1E',
+  stampPage: '#F5EEDC',
 
   /**
    * The dimmed backdrop behind a sheet (T-201, review P1-4): the coloured
@@ -162,27 +157,39 @@ export const colors = {
 } as const;
 
 /**
- * The passport as one dark album (T-203, option D, chosen 2026-09-24).
- *
- * The review (P2-6) read dark stamp panels on a light page as two design
- * languages. The panels had to stay dark (`colors.stampPage`: all thirty
- * colourways fail on a light ground), so the passport screen joins them: page
- * and panels are the one album colour, separated by a hairline. The rest of the
- * app stays light. Every pairing is measured in `contrast.test.ts`.
+ * The passport as one album of cream paper (D-115, 2026-12-06; dark before,
+ * T-203 option D). The paper is the tutorial's (`TourSceneView`), so the first
+ * run and the passport are the same book. Every pairing is measured in
+ * `contrast.test.ts`.
  */
 export const album = {
   background: colors.stampPage,
-  /** The "did you walk it?" card: one step up from the page. */
-  surface: '#2C2C2E',
-  /** Between the page and a stamp panel of the same colour. Decorative. */
-  hairline: '#48484A',
-  text: '#F2F2F7',
-  textMuted: '#AEAEB2',
-  /** Links and plain buttons. `colors.tint` is 2.5:1 here. */
-  tint: '#5AA9FF',
-  /** The filled button: the light blue, with dark ink on it. */
-  action: '#5AA9FF',
-  actionText: '#1C1C1E',
+  /** The stamp rows and the "did you walk it?" card: a paler sheet on the page. */
+  surface: '#FBF6EA',
+  /** Card edges and dividers. Decorative. */
+  hairline: '#E3D7BA',
+  text: '#2A251E',
+  textMuted: '#6B604E',
+  /** Links and plain buttons: the app's own blue, as on its light pages. */
+  tint: colors.tint,
+  /** The filled button. */
+  action: colors.tint,
+  actionText: '#FFFFFF',
+  /** Gold words (unlock links, "waiting" tags): the light pages' deep gold. */
+  goldInk: colors.buyInk,
+  /** Gold lines and dots on the island map: `reward.gold` vanishes on cream. */
+  goldLine: '#C98A00',
+  /** The unlock banner: warm gold paper, not the dark violet panel. */
+  nudgeFrom: '#FFF1C9',
+  nudgeTo: '#FBF6EA',
+  nudgeEdge: '#E9B949',
+  /** The island map's land, coast and bubbles. */
+  land: '#EFE5CD',
+  landLit: '#F6E3B0',
+  coast: '#B9AB8C',
+  dotGrey: '#9C9384',
+  bubble: '#FFFDF7',
+  chipOn: '#EDE2C8',
 } as const;
 
 /**

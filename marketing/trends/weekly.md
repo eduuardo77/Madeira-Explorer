@@ -11,6 +11,12 @@ Business Suite, one a day at 21:00 (`feed-plan.md`); the lead only removes each 
 1. `git pull` on `main`. If the working tree has changes in `marketing/trends/` that are not
    this task's, stop and say so in the week sheet's place (the summary): never overwrite.
 2. Read `marketing/trends/queue.md`. Take the next rows that are *queued*, in order: **two a day (13:00 and 19:00) on the run of Sun 6 Dec, so fourteen; one a day from the run of Sun 13 Dec, so seven.** The lead asked for volume while the account is new (3 Dec 2026); it was three a week, Monday, Wednesday and Friday.
+   **Shuffle the formats (the lead, 6 Dec 2026): never a week of only one format.** Every week
+   also gets **one TikTok photo carousel**, posted by hand on Wednesday at 13:00: the next one in
+   `marketing/carousels/README.md` whose TikTok date falls in that week (Wed 9 Dec 2026 to
+   Wed 6 Jan 2027), or, from the week of 11 Jan 2027 when those are used, a **new one** (below).
+   Its caption is in that README; its slides go in the sheet with the song from the When table. Among the week's videos, never two of the same
+   look (boxed, split, serif, map) on consecutive days, and never the same place two days running.
 3. **If fewer than the run needs are left, make new ones** (below). If there is not enough material for
    them either, take what there is and say in the sheet, first line, how many are missing and
    that new photos or clips are needed in `marketing/photos/`.
@@ -22,8 +28,11 @@ Business Suite, one a day at 21:00 (`feed-plan.md`); the lead only removes each 
 7. If the P30 is connected (`adb devices` lists `XPHDU19C02001808`), copy the week's MP4s to
    `/sdcard/DCIM/Bruma/` and run a media scan on each
    (`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Bruma/<name>`).
+   Then the week's carousel slides (`marketing/carousels/<set>/tiktok-NN.jpg`) to
+   `/sdcard/Pictures/Bruma carrosseis/` named `<set>-tiktok-NN.jpg`, a media scan each, unless
+   they are already there.
    Nothing else on the phone: no app is opened, nothing is posted, no other file touched.
-8. Commit only `queue.md`, the week sheet and any new trend files it made, message written to a
+8. Commit only `queue.md`, the week sheet and any new trend or carousel files it made, message written to a
    file and `git commit -F`, subject `Marketing: week of <date>, TikTok videos ready`,
    ending `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Push to `origin main`.
 9. End the run with three lines: the week's videos, whether they are on the P30, and anything the
@@ -46,6 +55,16 @@ rules below reject and say why in the map's `_note`. Then run `python tools/prep
   face, a readable number plate, a brand, or text over the bottom 420 px or right 180 px.
 - New ones go into the sheet marked **NEW, look before scheduling**, and into the queue as
   *ready*, never *posted*.
+
+## Making a new carousel
+
+A new set is a new entry in `SETS` in `tools/preview-carousels.mjs` (a flat colour cover from
+the palette there, five or six places, one photo each, a line that says only what the photo
+plainly shows), rendered with `python tools/render-carousels.py <set>`. Prefer photos not used
+as a hook elsewhere. Look at every rendered slide full size before queuing it (faces, plates,
+brands, signs of a business). Add its caption, Portuguese first, to `marketing/carousels/README.md`
+and its row to the When table with a premium, well known original song (never a remix or meme
+sound). In the week sheet, mark it **NEW, look before posting**.
 
 ## Rules that never bend (from the marketing record)
 

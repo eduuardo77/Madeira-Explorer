@@ -75,22 +75,26 @@ sound from Business Suite's own library: reel 4 *Experience* and reel 1 *Nuvole 
 | 18 | Mon 28 Dec | Photo 8, Funchal Christmas lights (caption: boas festas e bom ano) | photo | scheduled |
 | 19 | Wed 30 Dec | App post 7, the kinds of place | colour | scheduled |
 | 20 | Fri 1 Jan | Stamp 6, Fanal | photo | to schedule |
-| 21 | Sat 2 Jan | App post 8 | colour | to schedule |
+| 21 | Sat 2 Jan | Carousel, `carousels/vilas-a-beira-mar/` (orange cover) | colour | scheduled 6 Dec |
 | 22 | Mon 4 Jan | Photo 6, Funchal | photo | to schedule |
-| 23 | Wed 6 Jan | App post 9 | colour | to schedule |
+| 23 | Wed 6 Jan | Carousel, `carousels/praias/` (purple cover) | colour | the 12 Dec task schedules it |
 | 24 | Fri 8 Jan | Stamp 2, Santana | photo | to schedule |
 | 25 | Wed 13 Jan | Reel 5, "O Bruma, como ele é" (the app's own screens) | colour | to schedule |
-| 26 | Wed 20 Jan | Carousel, `carousels/praias/` (purple cover) | colour | to schedule from 19 Jan |
-| 27 | Wed 27 Jan | Carousel, `carousels/miradouros/` (blue cover) | colour | to schedule from 19 Jan |
-| 28 | Wed 3 Feb | Carousel, `carousels/caminhar/` (green cover) | colour | to schedule from 19 Jan |
-| 29 | Wed 10 Feb | Carousel, `carousels/costa-norte/` (teal cover) | colour | to schedule from 19 Jan |
-| 30 | Wed 17 Feb | Carousel, `carousels/vilas-a-beira-mar/` (orange cover) | colour | to schedule from 19 Jan |
+| 26 | Wed 20 Jan | Carousel, `carousels/costa-norte/` (teal cover) | colour | to schedule from 19 Jan |
+| 27 | Wed 27 Jan | App post 8 (moved from 2 Jan) | colour | to schedule from 19 Jan |
+| 28 | Wed 3 Feb | Carousel, `carousels/miradouros/` (blue cover) | colour | to schedule from 19 Jan |
+| 29 | Wed 10 Feb | App post 9 (moved from 6 Jan) | colour | to schedule from 19 Jan |
+| 30 | Wed 17 Feb | Carousel, `carousels/caminhar/` (green cover) | colour | to schedule from 19 Jan |
 
-**6 Dec: the photo carousels fill the colour slots.** Each opens on a flat colour slide, so it
-counts as a colour post; one every Wednesday from 20 Jan sits between the Friday stamps and the
-checkerboard holds to the launch price post on Mon 22 Feb. Captions, order and why:
-`carousels/README.md`. Business Suite takes feed posts only 29 days ahead, so all five can go in
-from Tue 19 Jan (a one-time task, `bruma-schedule-carousels-jan-feb`, does it at 10:00 that day).
+**6 Dec: the photo carousels fill the colour slots, and formats are shuffled.** Each opens on a
+flat colour slide, so it counts as a colour post. The lead asked that no week be all one format
+(not a week of videos, then a week of carousels), so the carousels start on Sat 2 Jan and
+alternate with the last two app posts on the Wednesdays, while the 21:00 Reels and the Friday
+stamps run through the same weeks. Captions and why: `carousels/README.md`. Business Suite takes
+feed posts only 29 days ahead: 2 Jan was scheduled on 6 Dec, 6 Jan goes in with the 12 Dec task,
+and the five from 20 Jan go in with a one-time task on Tue 19 Jan (`bruma-schedule-carousels-jan-feb`).
+**Open:** the 21:00 Reels end on Sun 10 Jan; from Mon 11 Jan the weeks need Reels again, or they
+would be only photos.
 
 After that the flat colour posts run out; reel 5 is the first colour item to sit between the photos. The stamps carry on every Friday (stamps 1 Areeiro, 3 Alecrim and 8 to 12,
 15 Jan to 26 Feb), and photos 5 (Levada do Alecrim) and 7 (Prainha) wait for colour posts to sit

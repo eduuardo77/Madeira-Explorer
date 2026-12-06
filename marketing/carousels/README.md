@@ -21,23 +21,28 @@ Reis Magos stay: nobody can be told apart.
 
 ## When
 
-The order keeps each carousel away from the Friday stamp of the same place (Rocha do Navio
-29 Jan, Ponta do Rosto 19 Feb, Pico do Facho 26 Feb).
+The lead's rule (6 Dec): shuffle the formats, never a week of only videos and then a week of only
+carousels. So the carousels start early and come one a week at most, between the Reels and the
+stamps. The Instagram order also keeps each away from the Friday stamp of the same place.
 
-| Instagram, 19:00 | TikTok, 13:00 | Carousel | Cover | TikTok sound |
+| Carousel | Instagram, 19:00 (grid) | TikTok, 13:00 (photo post) | Cover | TikTok sound |
 | --- | --- | --- | --- | --- |
-| Wed 20 Jan | Wed 20 Jan | `praias/`, 8 slides | purple | Summer Breeze, Seals and Crofts |
-| Wed 27 Jan | Wed 27 Jan | `miradouros/`, 8 slides | blue | Viva La Vida, Coldplay |
-| Wed 3 Feb | Wed 3 Feb | `caminhar/`, 7 slides | green | Walking On A Dream, Empire of the Sun |
-| Wed 10 Feb | Wed 10 Feb | `costa-norte/`, 8 slides | teal | Take Me Home, Country Roads, John Denver |
-| Wed 17 Feb | Wed 17 Feb | `vilas-a-beira-mar/`, 7 slides | orange | (Sittin' On) The Dock of the Bay, Otis Redding |
+| `vilas-a-beira-mar/`, 7 slides | Sat 2 Jan, scheduled 6 Dec | Wed 9 Dec | orange | (Sittin' On) The Dock of the Bay, Otis Redding |
+| `praias/`, 8 slides | Wed 6 Jan, by the 12 Dec task | Wed 16 Dec | purple | Summer Breeze, Seals and Crofts |
+| `costa-norte/`, 8 slides | Wed 20 Jan, by the 19 Jan task | Wed 23 Dec | teal | Take Me Home, Country Roads, John Denver |
+| `miradouros/`, 8 slides | Wed 3 Feb, by the 19 Jan task | Wed 30 Dec | blue | Viva La Vida, Coldplay |
+| `caminhar/`, 7 slides | Wed 17 Feb, by the 19 Jan task | Wed 6 Jan | green | Walking On A Dream, Empire of the Sun |
 
-**Instagram:** Business Suite schedules a feed post at most 29 days ahead, so on 6 Dec none of
-these could go in. All five fit from Tue 19 Jan 2027 (the first day 17 Feb is inside 29 days);
-a one-time task (`bruma-schedule-carousels-jan-feb`, approved 6 Dec) schedules them at 10:00 that day. Business Suite has no music for feed carousels; they go up silent.
+App posts 8 and 9 moved to Wed 27 Jan and Wed 10 Feb, so on Instagram carousel and app post
+Wednesdays alternate. From the week of 11 Jan the Sunday task (`../trends/weekly.md`) adds one new
+TikTok carousel a week, so TikTok never runs a week of only videos either.
+
+**Instagram:** Business Suite schedules a feed post at most 29 days ahead. TikTok has no grid and no such limit, so there they start sooner, on Wed 9 Dec. Business Suite has no
+music for feed carousels; they go up silent.
 
 **TikTok:** by hand in the app, as a photo post (the steps are in the TikTok guide doc linked
-from `../README.md`). The slides are on the P30 in the album **Bruma carrosseis**.
+from `../README.md`). The slides are on the P30 in the album **Bruma carrosseis**, the captions
+in Download, `legendas-carrosseis.txt`.
 
 ## Captions
 

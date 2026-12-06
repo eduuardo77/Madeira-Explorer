@@ -135,6 +135,13 @@ publish*; the lead deletes them to be sure.
 | Fri 1 Jan | `trends/em-2027-na-madeira.mp4` (boxed) | Celebration, Kool and The Gang |
 | Sat 2 Jan | `trends/serra-ou-mar.mp4` (split) | Young Folks, Peter Bjorn and John |
 | Sun 3 Jan | `trends/domingo-em-porto-santo.mp4` (serif) | Sunday Morning, Maroon 5 |
+| Mon 4 Jan | `trends/fogo-de-ano-novo.mp4` (boxed), to schedule from 12 Dec | A Sky Full of Stars, Coldplay |
+| Tue 5 Jan | `trends/aterrar-ou-ver-aterrar.mp4` (split), to schedule from 12 Dec | Leaving on a Jet Plane, John Denver |
+| Wed 6 Jan | `trends/navio-em-machico.mp4` (boxed), to schedule from 12 Dec | Sailing, Rod Stewart |
+| Thu 7 Jan | `trends/agua-doce-ou-salgada.mp4` (split), to schedule from 12 Dec | River, Leon Bridges |
+| Fri 8 Jan | `trends/bruma-no-seixal.mp4` (boxed), to schedule from 12 Dec | Holocene, Bon Iver |
+| Sat 9 Jan | `trends/camara-de-lobos-ou-porto-moniz.mp4` (split), to schedule from 12 Dec | Saturday Sun, Vance Joy |
+| Sun 10 Jan | `trends/domingo-no-curral.mp4` (serif), to schedule from 12 Dec | Gymnopédie No. 1, Erik Satie |
 
 **A second slot at 13:00 since 4 Dec** (the lead asked for more volume), new videos only:
 

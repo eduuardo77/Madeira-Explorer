@@ -82,6 +82,13 @@ REELS = {
         shots=[('IMG_0121', 'Porto Santo', 'A praia', 'The beach'), ('IMG_0142', 'Porto Santo', 'Vila Baleira', None),
                ('IMG_0135', 'Porto Santo', 'Mais praia', 'More beach')],
         close=('Já atravessaste?', 'Have you made the crossing?')),
+    # Sun 10 Jan (6 Dec). The full name ran off the frame; the photo of the Poço dos Chefes sign
+    # was dropped because the words landed on the sign's own.
+    'domingo-no-curral': dict(kind='dated', top=0.75, bottom=0.7, mid=0.18, each=2.4,
+        title=('Domingo no Curral.', 'Sunday in Curral.'),
+        shots=[('IMG_0974', 'Curral das Freiras', 'O vale', 'The valley'),
+               ('IMG_0971', 'Curral das Freiras', 'A igreja', 'The church')],
+        close=('Já desceste ao Curral?', 'Have you been down to Curral?')),
 }
 # Replaced 5 Dec: the lead found the serif driving tips too serious; the relaxed version is a
 # boxed trend video in tools/preview-trends.mjs under the same name. Kept for the 'tips' kind.

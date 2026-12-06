@@ -50,12 +50,15 @@ for entry in mapping.get('trendVideos', []):
     if original is None:
         raise SystemExit(f'{name}: not found in {SRC}')
     target = OUT / f'{name}.mp4'
+    # An optional crop, fractions of the upright frame (x, y, w, h), keeps someone out of shot (6 Dec).
+    x, y, w, h = entry.get('crop', (0, 0, 1, 1))
+    crop = f'crop=trunc(iw*{w}/2)*2:trunc(ih*{h}/2)*2:iw*{x}:ih*{y},' if 'crop' in entry else ''
     if target.exists() and target.stat().st_mtime > original.stat().st_mtime:
         continue
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', str(original),
                     # iPhone video is HDR (HLG): mapped to ordinary colour, or it posts grey and flat.
                     '-vf', 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,'
-                           'zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
+                           'zscale=t=bt709:m=bt709:r=tv,format=yuv420p,' + crop +
                            'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30',
                     '-an', '-map_metadata', '-1', '-map_chapters', '-1', '-c:v', 'libx264', '-crf', '17',
                     '-preset', 'medium', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709',

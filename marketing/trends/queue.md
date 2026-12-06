@@ -58,6 +58,13 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/em-2027-na-madeira.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Fri 1 Jan 21:00 |
 | `trends/serra-ou-mar.mp4` | ready 5 Dec, NEW, split; Instagram scheduled Sat 2 Jan 21:00 |
 | `trends/domingo-em-porto-santo.mp4` | ready 5 Dec, NEW, serif; Instagram scheduled Sun 3 Jan 21:00 |
+| `trends/fogo-de-ano-novo.mp4` | ready 6 Dec, NEW, boxed; for Instagram Mon 4 Jan 21:00, not yet scheduled (29 day limit) |
+| `trends/aterrar-ou-ver-aterrar.mp4` | ready 6 Dec, NEW, split; for Instagram Tue 5 Jan 21:00, not yet scheduled (29 day limit) |
+| `trends/navio-em-machico.mp4` | ready 6 Dec, NEW, boxed; for Instagram Wed 6 Jan 21:00, not yet scheduled (29 day limit) |
+| `trends/agua-doce-ou-salgada.mp4` | ready 6 Dec, NEW, split; for Instagram Thu 7 Jan 21:00, not yet scheduled (29 day limit) |
+| `trends/bruma-no-seixal.mp4` | ready 6 Dec, NEW, boxed; for Instagram Fri 8 Jan 21:00, not yet scheduled (29 day limit) |
+| `trends/camara-de-lobos-ou-porto-moniz.mp4` | ready 6 Dec, NEW, split; for Instagram Sat 9 Jan 21:00, not yet scheduled (29 day limit) |
+| `trends/domingo-no-curral.mp4` | ready 6 Dec, NEW, serif; for Instagram Sun 10 Jan 21:00, not yet scheduled (29 day limit) |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |

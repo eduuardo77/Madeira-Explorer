@@ -800,6 +800,104 @@ Sunday on Porto Santo: the beach, Vila Baleira and more beach. Have you made the
 #PortoSanto #Madeira #VisitMadeira #VisitPortoSanto
 ```
 
+## The 21:00 week from Mon 4 Jan, made 6 December, NOT YET SCHEDULED
+
+Business Suite schedules a Reel at most 29 days ahead, so on 6 Dec none of these could go in.
+All seven fit in one sitting from 21:00 on Sat 12 Dec (Sun 10 Jan 21:00 is then inside 29 days).
+Upload copies in `tools/out/tiktok-upload/`. Six use the clips the lead added on 6 Dec; left out of
+those: the Machico parade (faces), Câmara de Lobos bathers, an empty apron, one filmed in Lisbon, two
+exact duplicates. Seixal is cropped above two children at the waterline (`crop` in photos-map.json).
+The plane window clip stops before an airline's livery comes close.
+
+| 21:00 | Video | Look | Sound |
+| --- | --- | --- | --- |
+| Mon 4 | `fogo-de-ano-novo.mp4`, Funchal at midnight on 1 Jan 2026 | boxed | A Sky Full of Stars, Coldplay |
+| Tue 5 | `aterrar-ou-ver-aterrar.mp4`, the plane window or Pico do Facho | split | Leaving on a Jet Plane, John Denver |
+| Wed 6 | `navio-em-machico.mp4`, an old-style ship off Machico, 6 June | boxed | Sailing, Rod Stewart |
+| Thu 7 | `agua-doce-ou-salgada.mp4`, Levada do Rei or the sea at Caniço | split | River, Leon Bridges |
+| Fri 8 | `bruma-no-seixal.mp4`, light through the mist, 11 Jan | boxed | Holocene, Bon Iver |
+| Sat 9 | `camara-de-lobos-ou-porto-moniz.mp4`, the bay or the pools | split | Saturday Sun, Vance Joy |
+| Sun 10 | `domingo-no-curral.mp4`, the valley and the church | serif | Gymnopédie No. 1, Erik Satie |
+
+Covers are each video's opening frame. Captions:
+
+```
+Passagem de ano no Funchal: à meia-noite, o céu enche-se de fogo de artifício. Este foi o de 2026, filmado no meio da multidão.
+Estiveste lá este ano? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+New Year in Funchal: at midnight the sky fills with fireworks. This was the 2026 show, filmed from the crowd. Were you there this year?
+
+#Madeira #Funchal #FimDeAno #NewYear #VisitMadeira
+```
+
+```
+Aterrar ou ver aterrar? Da janela do avião, ou lá de cima, do Pico do Facho, com a baía de Machico e a pista aos pés.
+Qual preferes? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Landing or watching the landings? From the plane window, or from up on Pico do Facho, with Machico bay and the runway below. Which do you prefer?
+
+#Madeira #MadeiraAirport #PicoDoFacho #Machico #VisitMadeira
+```
+
+```
+Um navio à antiga ao largo de Machico, num dia de junho ⛵
+Já tinhas visto? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+An old-style ship off Machico, one day in June. Had you seen it?
+
+#Madeira #Machico #MadeiraIsland #VisitMadeira
+```
+
+```
+Água doce ou água salgada? A levada a correr para o tanque, na Levada do Rei, ou o mar visto do alto da falésia, no Caniço.
+Qual escolhes? 👇
+
+O Bruma desenha no teu mapa cada levada que percorres. Grátis no Google Play.
+
+Fresh water or salt water? The levada running into its tank on Levada do Rei, or the sea from the clifftop at Caniço. Which do you pick?
+
+#Madeira #Levadas #LevadaDoRei #Canico #VisitMadeira
+```
+
+```
+Seixal, num dia de janeiro: a luz a atravessar a bruma na serra.
+Já foste ao Seixal? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Seixal, one January day: light coming through the mist on the mountain. Have you been to Seixal?
+
+#Madeira #Seixal #MadeiraIsland #VisitMadeira
+```
+
+```
+Sábado: Câmara de Lobos ou Porto Moniz? A baía dos barcos, a sul, ou as piscinas naturais, a norte.
+Para onde vais? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Saturday: Câmara de Lobos or Porto Moniz? The bay with the boats in the south, or the natural pools in the north. Where are you going?
+
+#Madeira #CamaraDeLobos #PortoMoniz #VisitMadeira
+```
+
+```
+Domingo no Curral: o vale e a igreja, lá em baixo, entre as montanhas.
+Já desceste ao Curral? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Sunday in Curral das Freiras: the valley and the church, down among the mountains. Have you been down to Curral?
+
+#Madeira #CurralDasFreiras #MadeiraIsland #VisitMadeira
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

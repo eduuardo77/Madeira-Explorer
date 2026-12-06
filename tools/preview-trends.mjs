@@ -599,6 +599,67 @@ const REELS = {
       ['IMG_0766', 2.2, cta('Serra ou mar? 👇', 'Mountains or sea?')],
     ],
   },
+
+  // The 21:00 week from Mon 4 Jan (6 Dec), from the clips the lead added that morning. Each video
+  // shot's last number is where in the clip it starts.
+  'fogo-de-ano-novo': {
+    title: ['Passagem de ano no Funchal', 'New Year in Funchal'],
+    shots: [
+      ['IMG_7290', 3.2, hook('Meia-noite no Funchal 🎆', 'Midnight in Funchal'), 0.3],
+      ['IMG_7290', 3.0, pin, 3.5],
+      ['IMG_7290', 2.6, cta('Estiveste lá? 👇', 'Were you there?'), 6.5],
+    ],
+  },
+
+  // The halves share one start; the plane only shows in the Facho clip from about 14 s, so the
+  // split opens on the window and the bay, and the pins carry the landing.
+  'aterrar-ou-ver-aterrar': {
+    title: ['Aterrar ou ver aterrar?', 'Landing or watching the landings?'],
+    shots: [
+      ['IMG_7166|IMG_9813', 2.8, { kind: 'split', pt: 'Aterrar ou ver aterrar?', en: 'Landing or watching the landings?', a: 'Da janela', b: 'Do Pico do Facho' }, 1.5],
+      ['IMG_7166', 4.8, pin, 2.4],
+      ['IMG_9813', 5.2, pin, 14.6],
+      ['IMG_9813', 2.2, cta('Janela ou miradouro? 👇', 'Window or viewpoint?'), 19.8],
+    ],
+  },
+
+  'navio-em-machico': {
+    title: ['Um navio em Machico', 'A ship in Machico'],
+    shots: [
+      ['IMG_1447', 3.2, hook('Um navio à antiga na baía de Machico ⛵', 'An old-style ship in Machico bay'), 0],
+      ['IMG_1447', 3.4, pin, 3.2],
+      ['IMG_1447', 3.0, cta('Já tinhas visto? 👇', 'Had you seen it?'), 6.8],
+    ],
+  },
+
+  'agua-doce-ou-salgada': {
+    title: ['Água doce ou salgada?', 'Fresh water or salt water?'],
+    shots: [
+      ['IMG_2280|IMG_2563', 2.8, { kind: 'split', pt: 'Água doce ou água salgada?', en: 'Fresh water or salt water?', a: 'A levada', b: 'O mar' }, 0],
+      ['IMG_2280', 3.0, pin, 3.0],
+      ['IMG_2563', 2.6, pin, 3.0],
+      ['IMG_2280', 2.2, cta('Doce ou salgada? 👇', 'Fresh or salt?'), 5.7],
+    ],
+  },
+
+  'bruma-no-seixal': {
+    title: ['Bruma no Seixal', 'Mist at Seixal'],
+    shots: [
+      ['IMG_7857', 3.0, hook('Seixal, num dia de janeiro ☀️', 'Seixal, one January day'), 0],
+      ['IMG_7857', 3.4, hook('A luz a atravessar a bruma ✨', 'Light coming through the mist'), 3.0],
+      ['IMG_7857', 2.8, cta('Já foste ao Seixal? 👇', 'Have you been to Seixal?'), 6.4],
+    ],
+  },
+
+  'camara-de-lobos-ou-porto-moniz': {
+    title: ['Sábado: Câmara de Lobos ou Porto Moniz?', 'Saturday: Câmara de Lobos or Porto Moniz?'],
+    shots: [
+      ['IMG_3316|IMG_2785', 2.8, { kind: 'split', pt: 'Sábado: Câmara de Lobos ou Porto Moniz?', en: 'Saturday: Câmara de Lobos or Porto Moniz?' }],
+      ['IMG_3316', 2.2, pin],
+      ['IMG_2785', 2.2, pin],
+      ['IMG_3316', 2.2, cta('Sul ou norte? 👇', 'South or north?')],
+    ],
+  },
 };
 
 // Carousels, 1080 x 1350: the lists again, as save-for-later slides.

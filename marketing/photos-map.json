@@ -526,7 +526,8 @@
       "label": [
         "Porto Moniz",
         "Porto Moniz"
-      ]
+      ],
+      "note": "Taken at Porto Moniz, but it shows a plate of limpets, not the place: never as a view of Porto Moniz (6 Dec)."
     },
     {
       "photo": "IMG_2496",
@@ -1047,6 +1048,68 @@
         "Cascata do Paul do Mar",
         "Paul do Mar waterfall"
       ]
+    },
+    {
+      "photo": "IMG_7290",
+      "label": [
+        "Funchal",
+        "Funchal"
+      ],
+      "note": "Fireworks, 00:01 on 1 Jan 2026. The stage carries the council's name (funchal.pt), no business; the crowd is silhouettes and phone screens. Use up to about 9 s: after that it is smoke."
+    },
+    {
+      "photo": "IMG_7166",
+      "label": [
+        "Aeroporto da Madeira",
+        "Madeira airport"
+      ],
+      "note": "From a plane window on the runway, 26 Dec 2025. A plane lands far off from about 2 s; past about 8 s the airline's livery comes close, so stop before."
+    },
+    {
+      "photo": "IMG_9813",
+      "label": [
+        "Pico do Facho",
+        "Pico do Facho"
+      ],
+      "note": "Machico bay and the runway from Pico do Facho, 3 Sep; a plane on approach from about 14 s."
+    },
+    {
+      "photo": "IMG_1447",
+      "label": [
+        "Machico",
+        "Machico"
+      ],
+      "note": "An old-style sailing ship off Machico, 6 Jun. Its companion IMG_1460 (the parade) is out: faces in the crowd."
+    },
+    {
+      "photo": "IMG_2280",
+      "label": [
+        "Levada do Rei",
+        "Levada do Rei"
+      ],
+      "note": "Water running down to a tank, 16 Aug."
+    },
+    {
+      "photo": "IMG_2563",
+      "label": [
+        "Caniço",
+        "Caniço"
+      ],
+      "note": "The sea from a clifftop, 31 Aug evening, between Reis Magos and Garajau."
+    },
+    {
+      "photo": "IMG_7857",
+      "label": [
+        "Seixal",
+        "Seixal"
+      ],
+      "crop": [
+        0,
+        0,
+        1,
+        0.58
+      ],
+      "note": "Seixal, 11 Jan: light through the mist. Cropped above the shoreline, where two children play."
     }
   ]
 }

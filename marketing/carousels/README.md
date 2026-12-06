@@ -1,0 +1,97 @@
+# Photo carousels, made 6 December 2026
+
+Five carousels from the lead's photos, one place per slide, Bruma last. Each folder holds two
+sets of the same slides:
+
+- `instagram-NN.jpg`, 1080 x 1350, for the grid.
+- `tiktok-NN.jpg`, 1080 x 1920, for TikTok photo mode (the words sit clear of TikTok's buttons).
+
+Design: `tools/preview-carousels.mjs`. Render: `python tools/render-carousels.py [set]`.
+
+**Why a flat colour cover.** The grid alternates colour and photo posts (`../feed-plan.md`), and
+the colour posts run out after 13 Jan while the Friday stamps carry on to 26 Feb. A carousel
+whose first slide is a flat colour counts as a colour post, so these fill the Wednesdays between
+the stamps and the checkerboard holds.
+
+**Checked full size, 6 Dec.** Swapped on sight: Miradouro do Guindaste (football club stickers
+on the glass posts), Câmara de Lobos boats (a fuel brand's sign), Ribeira Brava pier (people
+fishing near enough to recognise), Porto Moniz (the photo is a plate of food). The far-off
+walkers on Pico do Areeiro and Ponta do Garajau and the bathers seen from above at Prainha and
+Reis Magos stay: nobody can be told apart.
+
+## When
+
+The order keeps each carousel away from the Friday stamp of the same place (Rocha do Navio
+29 Jan, Ponta do Rosto 19 Feb, Pico do Facho 26 Feb).
+
+| Instagram, 19:00 | TikTok, 13:00 | Carousel | Cover | TikTok sound |
+| --- | --- | --- | --- | --- |
+| Wed 20 Jan | Wed 20 Jan | `praias/`, 8 slides | purple | Summer Breeze, Seals and Crofts |
+| Wed 27 Jan | Wed 27 Jan | `miradouros/`, 8 slides | blue | Viva La Vida, Coldplay |
+| Wed 3 Feb | Wed 3 Feb | `caminhar/`, 7 slides | green | Walking On A Dream, Empire of the Sun |
+| Wed 10 Feb | Wed 10 Feb | `costa-norte/`, 8 slides | teal | Take Me Home, Country Roads, John Denver |
+| Wed 17 Feb | Wed 17 Feb | `vilas-a-beira-mar/`, 7 slides | orange | (Sittin' On) The Dock of the Bay, Otis Redding |
+
+**Instagram:** Business Suite schedules a feed post at most 29 days ahead, so on 6 Dec none of
+these could go in. All five fit from Tue 19 Jan 2027 (the first day 17 Feb is inside 29 days);
+a one-time task to schedule them then awaits the lead's OK. Business Suite has no music for feed carousels; they go up silent.
+
+**TikTok:** by hand in the app, as a photo post (the steps are in the TikTok guide doc linked
+from `../README.md`). The slides are on the P30 in the album **Bruma carrosseis**.
+
+## Captions
+
+```
+Praias da Madeira: calhau, areia e dunas. Machico, Garajau, Reis Magos, Praia Formosa, Prainha e Porto Santo.
+Calhau ou areia? 👇 Guarda para o verão.
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Madeira's beaches: pebbles, sand and dunes. Machico, Garajau, Reis Magos, Praia Formosa, Prainha and Porto Santo. Pebbles or sand? Save it for summer.
+
+#Madeira #MadeiraIsland #VisitMadeira #MadeiraBeaches #PortoSanto
+```
+
+```
+Miradouros que valem a paragem: Cabo Girão, Pico do Areeiro, Pico do Facho, Ponta do Rosto, Véu da Noiva e Ribeira da Janela.
+Qual é o teu preferido? 👇 Guarda para a próxima volta.
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Viewpoints worth the stop: Cabo Girão, Pico do Areeiro, Pico do Facho, Ponta do Rosto, Véu da Noiva and Ribeira da Janela. Which is your favourite? Save it for your next drive.
+
+#Madeira #MadeiraIsland #VisitMadeira #Miradouros #CaboGirao
+```
+
+```
+Para caminhar na Madeira: Levada do Rei, Levada do Alecrim, Vereda do Areeiro, Fanal e Ponta do Garajau.
+Qual fazes primeiro? 👇 Guarda para o fim de semana.
+
+O Bruma desenha no teu mapa cada levada que percorres. Grátis no Google Play.
+
+Walks in Madeira: Levada do Rei, Levada do Alecrim, Vereda do Areeiro, Fanal and Ponta do Garajau. Which one first? Save it for the weekend.
+
+#Madeira #Levadas #Hiking #VisitMadeira #MadeiraIsland
+```
+
+```
+A costa norte, de ponta a ponta: São Vicente, Rocha do Navio, Santana, São Jorge, Penha d'Águia e Faial.
+Norte ou sul? 👇 Guarda para a próxima volta à ilha.
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+The north coast, end to end: São Vicente, Rocha do Navio, Santana, São Jorge, Penha d'Águia and Faial. North or south? Save it for your next trip round the island.
+
+#Madeira #MadeiraIsland #VisitMadeira #Santana #PortoDaCruz
+```
+
+```
+Vilas à beira-mar, a sul e a oeste: Câmara de Lobos, Paul do Mar, Jardim do Mar, Machico e Calheta.
+Em qual ficavas? 👇 Guarda para a próxima volta.
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Seaside towns, south and west: Câmara de Lobos, Paul do Mar, Jardim do Mar, Machico and Calheta. Which would you stay in? Save it for your next trip.
+
+#Madeira #MadeiraIsland #VisitMadeira #CamaraDeLobos #Calheta
+```

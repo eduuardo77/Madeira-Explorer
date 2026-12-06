@@ -517,6 +517,15 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-344** ✅ **Seen on the emulator 6 Dec, in Portuguese** (first run, fresh install). **The first
+      location card, lighter** (the lead: "quite crowded... an user seeing that for the first time
+      can become quite overstimulated", and the *Precise* / *Approximate* pair "caught me off
+      guard"). The disclosure is shorter with Play's three facts kept (`i18n.test.ts`), the
+      no-account note dropped, so the card's drawing has room again. The pair T-343 had added
+      to the copy of Android's dialog is gone: on the emulator Android's own dialog opens with
+      *Precise* already chosen (`checked=true`), so only somebody who switches gets
+      approximate, and T-343's card catches that. Before and after:
+      `tools/out/t344-location-card.png`.
 - [x] **T-343** ✅ **Seen 5 Dec, 20:40, on the emulator (Android 14) and the P30 (Android 10, no
       change).** **Approximate location went unnoticed** (`docs/first-run-review-2026-12-05.md`,
       item 1; the lead: "fix it"). Android 12+ lets the user grant *Approximate* only, good to a

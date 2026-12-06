@@ -71,9 +71,8 @@ test('T-311: the later disclosure shows the same Always answer as first run, sin
   }
 });
 
-test('T-343: Android 12 and later show Precise or Approximate above the buttons, Precise picked', () => {
+test('6 Dec: the location replica draws the buttons only, not Precise or Approximate (Android already picks Precise)', () => {
   const ask = systemAskFor('location', { android: true, apiLevel: 34, language: 'en' })!;
-  assert.deepEqual(ask.accuracy, { options: ['Precise', 'Approximate'], pick: 0 });
-  assert.equal(systemAskFor('location', { android: true, apiLevel: 30, language: 'en' })!.accuracy, undefined);
-  assert.equal(systemAskFor('location', P30)!.accuracy, undefined);
+  assert.deepEqual(ask.options, ['While using the app', 'Only this time', 'Don’t allow']);
+  assert.equal('accuracy' in ask, false);
 });

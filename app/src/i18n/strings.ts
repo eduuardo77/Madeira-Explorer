@@ -133,20 +133,18 @@ export const STRINGS = {
     'Cada estrada fica acesa',
     'Jede Straße leuchtet auf'
   ),
+  // 6 Dec 2026, the lead: the card was crowded for a first look. Shortened,
+  // the three facts kept; the no-account note dropped (body2 says the data
+  // never reaches us).
   'onboarding.location.body1': s(
-    'To light up the roads you travel and give you your stamps, {app} collects location data, even when the app is closed or not in use.',
-    'Para acender as estradas que percorres e te dar os carimbos, o {app} recolhe dados de localização, mesmo com a app fechada ou sem estar a ser usada.',
-    'Um die Straßen, auf denen Sie unterwegs sind, aufleuchten zu lassen und Ihnen Ihre Stempel zu geben, erfasst {app} Standortdaten, auch dann, wenn die App geschlossen ist oder nicht verwendet wird.'
+    '{app} collects location data to light up your roads and give you your stamps, even when the app is closed or not in use.',
+    'O {app} recolhe dados de localização para acender as tuas estradas e te dar os carimbos, mesmo com a app fechada ou sem estar a ser usada.',
+    '{app} erfasst Standortdaten, um Ihre Straßen aufleuchten zu lassen und Ihnen Stempel zu geben, auch wenn die App geschlossen ist oder nicht verwendet wird.'
   ),
   'onboarding.location.body2': s(
-    'That data is used only to draw your map, here on your phone. It never reaches us, is never sold, and is never used for advertising.',
-    'Esses dados servem só para desenhar o teu mapa, aqui no telemóvel. Nunca nos chegam, nunca são vendidos e nunca servem para publicidade.',
-    'Diese Daten dienen nur dazu, Ihre Karte hier auf Ihrem Telefon zu zeichnen. Sie erreichen uns nie, werden nie verkauft und nie für Werbung genutzt.'
-  ),
-  'onboarding.location.note': s(
-    'You need no account, and your trip is never sent to us.',
-    'Não precisas de conta, e a tua viagem nunca nos é enviada.',
-    'Sie brauchen kein Konto, und Ihre Reise wird nie an uns gesendet.'
+    'It is used only to draw your map, on your phone. Never sent to us, never sold.',
+    'Servem só para desenhar o teu mapa, no teu telemóvel. Nunca nos são enviados, nunca são vendidos.',
+    'Sie dienen nur dazu, Ihre Karte auf Ihrem Telefon zu zeichnen. Nie an uns gesendet, nie verkauft.'
   ),
 
   // ── O2: all the time, with Play's prominent disclosure ──────────────────
@@ -331,10 +329,6 @@ export const STRINGS = {
   ),
   'os.whileUsing': s('While using the app', 'Enquanto uso a app', 'Bei Nutzung der App'),
   'os.onlyThisTime': s('Only this time', 'Apenas desta vez', 'Nur dieses Mal'),
-  // T-343: the pair at the top of Android 12+'s location dialog. English read
-  // off the emulator (Android 14); Portuguese and German not yet off a phone.
-  'os.precise': s('Precise', 'Precisa', 'Genau'),
-  'os.approximate': s('Approximate', 'Aproximada', 'Ungefähr'),
   'os.settings.whileUsing': s(
     'Allow only while using the app',
     'Permitir apenas enquanto uso a app',

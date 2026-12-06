@@ -117,7 +117,7 @@ function copyFor(screen: OnboardingScreen, props: OnboardingViewProps): Copy {
         art: 'location',
         title: t('onboarding.location.title'),
         body: [t('onboarding.location.body1'), t('onboarding.location.body2')],
-        note: batterySentence(deviceLanguage()) ?? t('onboarding.location.note'),
+        note: batterySentence(deviceLanguage()) ?? undefined,
         continueLabel: t('onboarding.action.continue'),
         skipLabel: t('onboarding.action.notNow'),
       };
@@ -349,24 +349,6 @@ function SystemReplica({ ask, dense }: { ask: SystemAsk; dense: boolean }) {
     <View style={styles.replicaWrap}>
       <Text style={styles.replicaLead}>{lead}</Text>
       <View style={[styles.replica, ask.kind === 'buttons' && styles.replicaButtons, dense && styles.replicaDense]}>
-        {/* T-343: Android 12+'s *Precise* or *Approximate*, above the buttons. */}
-        {ask.accuracy === undefined ? null : (
-          <View style={styles.accuracyRow}>
-            {ask.accuracy.options.map((option, index) => {
-              const picked = index === ask.accuracy?.pick;
-              return (
-                <View
-                  key={option}
-                  style={[styles.accuracyOption, picked && styles.accuracyPicked]}
-                  accessible
-                  accessibilityLabel={picked ? `${option}. ${pickLabel}` : option}
-                >
-                  <Text style={[styles.optionText, picked ? styles.optionTextPicked : styles.optionTextOther]}>{option}</Text>
-                </View>
-              );
-            })}
-          </View>
-        )}
         {ask.options.map((option, index) => {
           const picked = index === ask.pick;
           return (
@@ -627,9 +609,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
   },
   replicaButtons: { flexDirection: 'row', alignItems: 'stretch' },
-  accuracyRow: { flexDirection: 'row', gap: 6 },
-  accuracyOption: { flex: 1, minHeight: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
-  accuracyPicked: { borderWidth: 2, borderColor: colors.action, backgroundColor: PICK_FILL },
   optionSideBySide: { flex: 1, paddingHorizontal: spacing.sm + 4 },
   /**
    * The answer to pick takes more of the row than the other: it carries the

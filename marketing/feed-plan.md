@@ -107,7 +107,7 @@ publish*; the lead deletes them to be sure.
 | Fri 4 Dec | `trends/red-flags.mp4` | Espresso, Sabrina Carpenter |
 | Sat 5 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
 | Sun 6 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
-| Mon 7 Dec | `trends/qual-escolhes.mp4` | golden hour, JVKE |
+| Mon 7 Dec | `trends/qual-escolhes.mp4` | Yellow, Coldplay (was golden hour, JVKE; re-scheduled 6 Dec) |
 | Tue 8 Dec | `trends/medo-de-alturas.mp4` (new 5 Dec, in place of the held `vo-app-pt`) | Mission Impossible Flute Fail, Kayhin |
 | Wed 9 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
 | Thu 10 Dec | `trends/nao-e-o-japao.mp4` | Merry Christmas Mr. Lawrence, Ryuichi Sakamoto |
@@ -115,9 +115,9 @@ publish*; the lead deletes them to be sure.
 | Sat 12 Dec | `trends/nao-devia-partilhar.mp4` | BIRDS OF A FEATHER, Billie Eilish |
 | Sun 13 Dec | `trends/joias-escondidas.mp4` | Sunflower, Post Malone and Swae Lee |
 | Mon 14 Dec | `trends/madeira-em-15-segundos.mp4` | Houdini, Dua Lipa |
-| Tue 15 Dec | `trends/red-flags-2.mp4` | Espresso, as part 1 |
-| Wed 16 Dec | `trends/porto-santo-vs-algarve.mp4` | the banana's Banana remix (same loop format) |
-| Thu 17 Dec | `trends/isto-e-bruma.mp4` | Oh No, Kreepa |
+| Tue 15 Dec | `trends/red-flags-2.mp4` | Feeling Good, Michael Bublé (was Espresso; re-scheduled 6 Dec) |
+| Wed 16 Dec | `trends/porto-santo-vs-algarve.mp4` | Sweet Disposition, The Temper Trap (was the Banana remix; re-scheduled 6 Dec) |
+| Thu 17 Dec | `trends/isto-e-bruma.mp4` | Midnight City, M83 (was Oh No, Kreepa; re-scheduled 6 Dec) |
 | Fri 18 Dec | `trends/5-coisas-para-fazer.mp4` | Here Comes The Sun, The Beatles |
 | Sat 19 Dec | `trends/porto-santo.mp4` | Three Little Birds, Bob Marley and The Wailers |
 | Sun 20 Dec | `trends/um-dia-no-funchal.mp4` | Sunday Best, Surfaces |

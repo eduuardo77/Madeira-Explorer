@@ -806,7 +806,8 @@ Business Suite schedules a Reel at most 29 days ahead, so on 6 Dec none of these
 All seven fit in one sitting from 21:00 on Sat 12 Dec (Sun 10 Jan 21:00 is then inside 29 days).
 Upload copies in `tools/out/tiktok-upload/`. Six use the clips the lead added on 6 Dec; left out of
 those: the Machico parade (faces), Câmara de Lobos bathers, an empty apron, one filmed in Lisbon, two
-exact duplicates. Seixal is cropped above two children at the waterline (`crop` in photos-map.json).
+exact duplicates. Seixal is the full frame (the lead: cropped, it no longer read as Seixal; the two on
+the shore are far-off figures) and stops at 6.8 s, before they run close enough for faces to show.
 The plane window clip stops before an airline's livery comes close.
 
 | 21:00 | Video | Look | Sound |
@@ -815,7 +816,7 @@ The plane window clip stops before an airline's livery comes close.
 | Tue 5 | `aterrar-ou-ver-aterrar.mp4`, the plane window or Pico do Facho | split | Leaving on a Jet Plane, John Denver |
 | Wed 6 | `navio-em-machico.mp4`, an old-style ship off Machico, 6 June | boxed | Sailing, Rod Stewart |
 | Thu 7 | `agua-doce-ou-salgada.mp4`, Levada do Rei or the sea at Caniço | split | River, Leon Bridges |
-| Fri 8 | `bruma-no-seixal.mp4`, light through the mist, 11 Jan | boxed | Holocene, Bon Iver |
+| Fri 8 | `bruma-no-seixal.mp4`, light through the mist over the black sand, 11 Jan | boxed | Holocene, Bon Iver |
 | Sat 9 | `camara-de-lobos-ou-porto-moniz.mp4`, the bay or the pools | split | Saturday Sun, Vance Joy |
 | Sun 10 | `domingo-no-curral.mp4`, the valley and the church | serif | Gymnopédie No. 1, Erik Satie |
 

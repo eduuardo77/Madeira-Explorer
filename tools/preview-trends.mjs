@@ -642,12 +642,14 @@ const REELS = {
     ],
   },
 
+  // Full frame, as the lead asked (6 Dec): the two on the shore are far-off figures. It stops at
+  // 6.8 s, because from about 7.5 s they run towards the camera and their faces show.
   'bruma-no-seixal': {
     title: ['Bruma no Seixal', 'Mist at Seixal'],
     shots: [
-      ['IMG_7857', 3.0, hook('Seixal, num dia de janeiro ☀️', 'Seixal, one January day'), 0],
-      ['IMG_7857', 3.4, hook('A luz a atravessar a bruma ✨', 'Light coming through the mist'), 3.0],
-      ['IMG_7857', 2.8, cta('Já foste ao Seixal? 👇', 'Have you been to Seixal?'), 6.4],
+      ['IMG_7857', 2.6, hook('Seixal, num dia de janeiro ☀️', 'Seixal, one January day'), 0],
+      ['IMG_7857', 2.2, hook('A luz a atravessar a bruma ✨', 'Light coming through the mist'), 2.6],
+      ['IMG_7857', 2.0, cta('Já foste ao Seixal? 👇', 'Have you been to Seixal?'), 4.8],
     ],
   },
 

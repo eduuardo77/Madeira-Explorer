@@ -517,6 +517,19 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-347** ✅ **Seen on the emulator 6 Dec, in Portuguese** (fresh install, and from Settings);
+      **not yet on the P30, so its smoothness there is unmeasured.** **The tutorial as one moving
+      scene** (the lead: the three pages were "a box with an image and that's all", the dark
+      stamp pictures did not help, "more interactive"; chosen from `tools/out/tutorial-mock.html`).
+      No frames: the island (the regions' outlines) on the page itself; page 1 its roads draw
+      themselves; page 2 the camera closes in and three stamps land one after another; page 3
+      the island rises and fades and the stamps fly into a cream passport page, four waiting in
+      grey. Camera, flight and passport follow the finger as it swipes (native driver); each
+      page's own moment plays when it settles, again on a tap; reduced motion shows the ends.
+      Geometry pure in `tourScene.ts` (tested on the real content), drawn by `TourSceneView.tsx`.
+      The route and the places are `content/tour.json` (D-017), built from the demo month by
+      `tools/build-tour.mjs`. The T-346 pictures stay as the fallback if that file will not
+      parse. `tools/out/t347-scene-pages-2-3.png`.
 - [x] **T-346** ✅ **Seen on the emulator 6 Dec, in Portuguese** (fresh install). **The three tutorial
       pages, better** (the lead: "could be better", then "fix all three"). (1) The roads picture
       was a crop of a Google map screen that cut *Porto Moniz* and *Ponta do Sol* and drew thin

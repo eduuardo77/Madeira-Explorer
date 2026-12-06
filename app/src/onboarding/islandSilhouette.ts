@@ -17,11 +17,23 @@ import type { Region } from '../content/regionPack.ts';
 const MIN_STEP = 1.5;
 
 /**
- * One SVG path per municipality, fitted together into `width` by `height`
- * with the island's proportions kept and centred. Empty when no region has an
- * outline, which costs the welcome its picture and nothing else.
+ * The main island's projection into `width` by `height`, proportions kept and
+ * centred, shared by the welcome's silhouette and the tutorial's scene
+ * (T-347) so the island and what is drawn on it line up. Null when no region
+ * has an outline.
  */
-export function silhouettePaths(regions: readonly Region[], width: number, height: number): string[] {
+export function islandProjection(
+  regions: readonly Region[],
+  width: number,
+  height: number
+): {
+  project: (lon: number, lat: number) => [number, number];
+  /** One path per municipality. */
+  paths: string[];
+  /** The island's top and height as drawn. */
+  top: number;
+  height: number;
+} | null {
   const counts = new Map<string, number>();
   for (const region of regions) {
     if (region.islandId !== null && region.outline !== null) {
@@ -32,7 +44,7 @@ export function silhouettePaths(regions: readonly Region[], width: number, heigh
   const rings = regions
     .filter((region) => region.islandId === main && region.outline !== null && region.outline.length >= 3)
     .map((region) => region.outline as Array<[number, number]>);
-  if (rings.length === 0) return [];
+  if (rings.length === 0) return null;
 
   // One projection for every ring, so they meet where the municipalities do:
   // longitude scaled by the cosine of the latitude, north up.
@@ -48,12 +60,13 @@ export function silhouettePaths(regions: readonly Region[], width: number, heigh
   const scale = Math.min(width / spanX, height / spanY);
   const offsetX = (width - spanX * scale) / 2;
   const offsetY = (height - spanY * scale) / 2;
+  const project = (lon: number, lat: number): [number, number] => [
+    offsetX + (lon * k - minX) * scale,
+    offsetY + (-lat - minY) * scale,
+  ];
 
-  return rings.map((ring) => {
-    const points = ring.map(([lon, lat]): [number, number] => [
-      offsetX + (lon * k - minX) * scale,
-      offsetY + (-lat - minY) * scale,
-    ]);
+  const paths = rings.map((ring) => {
+    const points = ring.map(([lon, lat]) => project(lon, lat));
     const kept = [points[0]];
     for (const point of points.slice(1)) {
       const last = kept[kept.length - 1];
@@ -61,4 +74,14 @@ export function silhouettePaths(regions: readonly Region[], width: number, heigh
     }
     return `M${kept.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`;
   });
+  return { project, paths, top: offsetY, height: spanY * scale };
+}
+
+/**
+ * One SVG path per municipality, fitted together into `width` by `height`
+ * with the island's proportions kept and centred. Empty when no region has an
+ * outline, which costs the welcome its picture and nothing else.
+ */
+export function silhouettePaths(regions: readonly Region[], width: number, height: number): string[] {
+  return islandProjection(regions, width, height)?.paths ?? [];
 }

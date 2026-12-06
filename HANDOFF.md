@@ -8,6 +8,9 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **6 Dec, 17:05: T-349 on the P30 too** (padlock on the map's count, names under the passport
+  line, the trip viewer's day track, a shorter locked medal line). Version 18 should carry
+  T-343 to T-349; the lead chose polish first, the build later.
 - **6 Dec, 16:50: T-348 on the P30 as a field build**, not in Play:
   Google's place pins off on every map (D-102 amended by the lead, `'none'`), and a locked stamp's
   card leads with the gold unlock button. Check-up the same day: smoke passes, 1,392 tests, no

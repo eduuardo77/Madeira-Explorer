@@ -108,6 +108,7 @@ export default function TripViewerScreen({
   const [view, setView] = useState<TripView | null | 'loading'>('loading');
   const [styleName, setStyleName] = useState<MapStyleName>('light');
   const [dayIndex, setDayIndex] = useState(-1);
+  const [trackWidth, setTrackWidth] = useState(0);
   /** ▶ was pressed: this day, or the whole trip. */
   const [choosing, setChoosing] = useState(false);
   /** Every stamp's time on the map, the *Horas* pill. Off, the picture is clean. */
@@ -479,14 +480,34 @@ export default function TripViewerScreen({
               ? stampsLine.first
               : t('trip.stamps.more', { name: stampsLine.first, count: stampsLine.more })}
         </Text>
-        <View style={styles.dots} importantForAccessibility="no-hide-descendants">
-          {days.map((d, index) => (
-            <View key={d.startTs} style={[styles.dot, index === dayIndex && styles.dotOn]} />
-          ))}
+        {/* ⚠ One track and a marker, not a dot per day (6 Dec check-up, the
+            lead's pick): the dots shrank as days were added, already filled
+            the card at 24, and past about 100 the gaps alone were wider than
+            the phone. The count is said above (*Dia 24 de 24*); this only
+            shows where in the trip the day sits. */}
+        <View
+          style={styles.dayTrack}
+          importantForAccessibility="no-hide-descendants"
+          onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
+        >
+          {days.length < 2 || trackWidth === 0 ? null : (
+            <View style={[styles.dayMarker, dayMarkerBox(dayIndex, days.length, trackWidth)]} />
+          )}
         </View>
       </View>
     </View>
   );
+}
+
+/**
+ * Where the day's marker sits on the track, in points: one day's share of the
+ * width, never under 14 points so it stays visible over a long trip, and its
+ * left edge spread so the first day is flush left and the last flush right.
+ */
+function dayMarkerBox(index: number, count: number, width: number): { left: number; width: number } {
+  const markerWidth = Math.min(width, Math.max(14, width / count));
+  const at = count < 2 ? 0 : Math.max(0, Math.min(1, index / (count - 1)));
+  return { left: at * (width - markerWidth), width: markerWidth };
 }
 
 function Arrow({
@@ -640,13 +661,17 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
   stampsLine: { color: colors.text, fontSize: fontSize.small, fontWeight: '600', textAlign: 'center', marginTop: spacing.sm },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xs, marginTop: spacing.md },
-  dot: {
-    flexShrink: 1,
-    width: 14,
+  dayTrack: {
     height: 5,
     borderRadius: 3,
+    marginTop: spacing.md,
     backgroundColor: colors.surfaceRaised,
   },
-  dotOn: { backgroundColor: mapChrome.light.link },
+  dayMarker: {
+    position: 'absolute',
+    top: 0,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: mapChrome.light.link,
+  },
 });

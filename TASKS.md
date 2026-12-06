@@ -517,6 +517,15 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-349** ✅ **The rest of the 6 Dec check-up's polish (the lead: "only the polish").** (1) The
+      map's gold *27* carries a dark padlock, so it reads as stamps waiting, not notifications.
+      (2) The passport's five-piece line names each piece under it (12 sp; *Monumentos* still
+      shrinks a little on the P30's 411 dp). (3) The trip viewer's dot per day is one track with a
+      sliding marker (min 14 dp), which holds for any trip length; the count is already in *Dia N
+      de M*. (4) The locked medal line is *Completa, por desbloquear* (two lines, was three).
+      **Not changed:** the map's opening view (T-304's item). The island already spans the phone's
+      width; the sea above and below is a wide island on a tall phone, and closer would cut an
+      end. **Seen on the P30** (field build, `install -r`), smoke passes. Not in Play.
 - [x] **T-348** ✅ **Two items of the 6 Dec check-up (the lead: "fix 1 and 2").** (1) Google's place
       pins and names off on every map (D-102 amended, `GOOGLE_POIS = 'none'`): the kept attractions
       read as Bruma places in the trip viewer. (2) A locked stamp's card leads with a gold

@@ -858,12 +858,20 @@ function PassportView({
           ) : (
             // Five pieces, one per category and sized to it, white for what is
             // collected: closed, the island's progress in one line.
+            // ⚠ Each piece names its category under it (6 Dec check-up, the
+            // lead's pick): unlabelled, nobody could tell what the five dashes
+            // were. Shrinks to fit, so German's longer words stay on one line.
             <View style={styles.track} accessible={false} importantForAccessibility="no-hide-descendants">
               {progress.byCategory
                 .filter((row) => row.total > 0)
                 .map((row) => (
-                  <View key={row.category} style={[styles.trackPiece, { flex: row.total }]}>
-                    <View style={[styles.trackFill, { width: `${(row.collected / row.total) * 100}%` }]} />
+                  <View key={row.category} style={[styles.trackColumn, { flex: row.total }]}>
+                    <View style={styles.trackPiece}>
+                      <View style={[styles.trackFill, { width: `${(row.collected / row.total) * 100}%` }]} />
+                    </View>
+                    <Text style={styles.trackLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                      {categoryLabel(row.category)}
+                    </Text>
                   </View>
                 ))}
             </View>
@@ -1125,8 +1133,11 @@ const styles = StyleSheet.create({
     paddingLeft: 3,
   },
   playLabel: { color: album.tint, fontSize: fontSize.small, fontWeight: '600' },
-  track: { flexDirection: 'row', gap: 3, height: 4, marginTop: spacing.md - 2 },
-  trackPiece: { backgroundColor: album.surface, borderRadius: 2, overflow: 'hidden' },
+  track: { flexDirection: 'row', gap: 3, marginTop: spacing.md - 2 },
+  trackColumn: { gap: 4 },
+  trackPiece: { height: 4, backgroundColor: album.surface, borderRadius: 2, overflow: 'hidden' },
+  // 12, one size for all five: at 14 *Monumentos* shrank alone to fit its piece.
+  trackLabel: { color: album.textMuted, fontSize: 12, textAlign: 'center' },
   trackFill: { height: '100%', backgroundColor: album.text, borderRadius: 2 },
   section: {
     gap: spacing.sm,

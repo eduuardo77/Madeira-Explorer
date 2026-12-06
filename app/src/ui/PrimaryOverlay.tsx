@@ -66,6 +66,7 @@ import SettingsMark from './SettingsMark';
 import RecentreMark from './RecentreMark';
 import WalkMark from './WalkMark';
 import WarningMark from './WarningMark';
+import Svg, { Path, Rect } from 'react-native-svg';
 import StampArt from './StampArt';
 import { passportButtonLabel, STAMP_BUTTON_SIZE, type ButtonStamp } from '../passport/passportButton';
 import { designFor, TILT_FIT } from '../passport/stampArt';
@@ -653,6 +654,13 @@ function WaitingBadge({ count }: { count: number }) {
         { transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] },
       ]}
     >
+      {/* A closed padlock before the number (6 Dec check-up, the lead's
+          pick from the polish list): a bare gold number on a corner read as
+          27 notifications, not 27 stamps waiting behind the unlock. */}
+      <Svg width={11} height={13} viewBox="0 0 11 13" style={styles.badgeLock}>
+        <Path d="M2.6 6V4.2a2.9 2.9 0 0 1 5.8 0V6" stroke={reward.goldButtonText} strokeWidth={1.6} fill="none" />
+        <Rect x={0.8} y={5.6} width={9.4} height={6.8} rx={1.4} fill={reward.goldButtonText} />
+      </Svg>
       <Text style={styles.badgeText}>{count}</Text>
     </Animated.View>
   );
@@ -669,10 +677,12 @@ const styles = StyleSheet.create({
     backgroundColor: reward.goldButton,
     borderWidth: 2,
     borderColor: reward.badgeEdge,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 6,
+    paddingHorizontal: 7,
   },
+  badgeLock: { marginRight: 3 },
   count: {
     position: 'absolute',
     right: -2,

@@ -1021,11 +1021,9 @@ export const STRINGS = {
   ),
   'medal.set.progress': s('{collected} of {total}', '{collected} de {total}', '{collected} von {total}'),
   'medal.set.complete': s('Completed {date}', 'Completa a {date}', 'Vollständig am {date}'),
-  'medal.set.locked': s(
-    'Complete. Unlock to see it',
-    'Completa. Desbloqueia para a veres',
-    'Vollständig. Freischalten, um sie zu sehen'
-  ),
+  // Shortened 6 Dec (check-up, the lead's pick): the old line wrapped to
+  // three lines under the medal. The padlock drawn on it says the rest.
+  'medal.set.locked': s('Complete, to unlock', 'Completa, por desbloquear', 'Vollständig, noch gesperrt'),
   'medal.founder.detail': s(
     'Bought on {date}, while {app} was new',
     'Comprado a {date}, quando o {app} era novo',

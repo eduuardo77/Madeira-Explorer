@@ -50,7 +50,8 @@ import TourSceneView, { type SceneClocks, type SceneStamp } from './TourSceneVie
 
 const TOUR = parseTourPack(rawTour);
 /** The roads' drawing on page 1, and the pause before page 2's first stamp. */
-const DRAW_MS = 2600;
+const DRAW_MS = 2200;
+const DRAW_DELAY_MS = 400;
 const LAND_DELAY_MS = 250;
 const LAND_STAGGER_MS = 650;
 
@@ -161,11 +162,13 @@ export default function Tour({ onDone, part = 'all' }: { onDone: () => void; par
         drops.forEach((drop) => drop.setValue(0));
         heroBig.setValue(1);
         draw.setValue(0);
+        // After a beat: the tutorial's first frames are spent building it.
         running.current = Animated.timing(draw, {
+          delay: DRAW_DELAY_MS,
           toValue: 1,
           duration: DRAW_MS,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: false,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
         });
       } else {
         draw.setValue(1);

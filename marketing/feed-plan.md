@@ -128,6 +128,13 @@ publish*; the lead deletes them to be sure.
 | Fri 25 Dec | `trends/ponta-do-rosto-dois-dias.mp4` (split) | Last Christmas, Wham! |
 | Sat 26 Dec | `trends/um-dia-no-norte.mp4` (serif) | Re: Stacks, Bon Iver |
 | Sun 27 Dec | `trends/praias-de-calhau.mp4` (boxed) | Kokomo, The Beach Boys |
+| Mon 28 Dec | `trends/ver-o-mar.mp4` (serif) | Sea of Love, Cat Power |
+| Tue 29 Dec | `trends/levada-do-rei-agua-ou-vista.mp4` (split) | Rivers and Roads, The Head and the Heart |
+| Wed 30 Dec | `trends/um-dia-no-monte.mp4` (boxed) | Mr. Blue Sky, Electric Light Orchestra |
+| Thu 31 Dec | `trends/2026-mes-a-mes.mp4` (serif) | Happy New Year, ABBA |
+| Fri 1 Jan | `trends/em-2027-na-madeira.mp4` (boxed) | Celebration, Kool and The Gang |
+| Sat 2 Jan | `trends/serra-ou-mar.mp4` (split) | Young Folks, Peter Bjorn and John |
+| Sun 3 Jan | `trends/domingo-em-porto-santo.mp4` (serif) | Sunday Morning, Maroon 5 |
 
 **A second slot at 13:00 since 4 Dec** (the lead asked for more volume), new videos only:
 

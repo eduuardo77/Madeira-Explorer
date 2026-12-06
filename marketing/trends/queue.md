@@ -51,6 +51,13 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/ponta-do-rosto-dois-dias.mp4` | ready 5 Dec, NEW, split; Instagram scheduled Fri 25 Dec 21:00 |
 | `trends/um-dia-no-norte.mp4` | ready 5 Dec, NEW, serif; Instagram scheduled Sat 26 Dec 21:00 |
 | `trends/praias-de-calhau.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Sun 27 Dec 21:00 |
+| `trends/ver-o-mar.mp4` | ready 5 Dec, NEW, serif; Instagram scheduled Mon 28 Dec 21:00 |
+| `trends/levada-do-rei-agua-ou-vista.mp4` | ready 5 Dec, NEW, split; Instagram scheduled Tue 29 Dec 21:00 |
+| `trends/um-dia-no-monte.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Wed 30 Dec 21:00 |
+| `trends/2026-mes-a-mes.mp4` | ready 5 Dec, NEW, serif; Instagram scheduled Thu 31 Dec 21:00 |
+| `trends/em-2027-na-madeira.mp4` | ready 5 Dec, NEW, boxed; Instagram scheduled Fri 1 Jan 21:00 |
+| `trends/serra-ou-mar.mp4` | ready 5 Dec, NEW, split; Instagram scheduled Sat 2 Jan 21:00 |
+| `trends/domingo-em-porto-santo.mp4` | ready 5 Dec, NEW, serif; Instagram scheduled Sun 3 Jan 21:00 |
 | `trends/notas-honestas.mp4` | queued |
 | `trends/nao-e-o-japao.mp4` | queued |
 | `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |

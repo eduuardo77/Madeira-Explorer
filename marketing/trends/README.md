@@ -698,6 +698,108 @@ In Madeira, many beaches are pebbles: Praia Formosa, Garajau, Reis Magos. And ye
 #Madeira #MadeiraIsland #VisitMadeira #MadeiraBeaches
 ```
 
+## The 21:00 week from Mon 28 Dec, made 5 December evening, scheduled 6 December
+
+Same rules as the week before. Swapped on sight: a beach restaurant with diners (IMG_3502) and
+recognisable people on Porto Santo (IMG_0145). Sounds follow the music rule of 6 Dec: original
+versions of well known songs, never a remix or a cover (the search often offers those first).
+
+| 21:00 | Video | Look | Sound |
+| --- | --- | --- | --- |
+| Mon 28 | `ver-o-mar.mp4`, Garajau, a sea cave at Praia Formosa, Reis Magos | serif | Sea of Love, Cat Power |
+| Tue 29 | `levada-do-rei-agua-ou-vista.mp4`, the water or the valley | split | Rivers and Roads, The Head and the Heart |
+| Wed 30 | `um-dia-no-monte.mp4`, cable car, toboggan, Monte Palace flamingos | boxed | Mr. Blue Sky, Electric Light Orchestra |
+| Thu 31 | `2026-mes-a-mes.mp4`, one photo a month, closing on Feliz 2027 | serif | Happy New Year, ABBA |
+| Fri 1 Jan | `em-2027-na-madeira.mp4`, five things for the new year | boxed | Celebration, Kool and The Gang |
+| Sat 2 | `serra-ou-mar.mp4`, Pico do Areeiro or Porto da Cruz | split | Young Folks, Peter Bjorn and John |
+| Sun 3 | `domingo-em-porto-santo.mp4`, the beach, Vila Baleira, more beach | serif | Sunday Morning, Maroon 5 |
+
+Covers are each video's opening frame. Captions:
+
+```
+Ver o mar. Ponta do Garajau, uma gruta na Praia Formosa e os Reis Magos.
+Qual destes? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Watching the sea: Ponta do Garajau, a sea cave at Praia Formosa and Reis Magos. Which one?
+
+#Madeira #MadeiraIsland #VisitMadeira #Funchal #Canico
+```
+
+```
+Levada do Rei: a água ou a vista? De um lado a levada, do outro o vale.
+Qual escolhes? 👇
+
+O Bruma desenha no teu mapa cada levada que percorres. Grátis no Google Play.
+
+Levada do Rei: the water or the view? The levada on one side, the valley on the other. Which do you pick?
+
+#Madeira #MadeiraIsland #VisitMadeira #Levadas #LevadaDoRei
+```
+
+```
+Um dia no Monte: sobe de teleférico, desce de carro de cesto e, pelo meio, flamingos nos jardins do Monte Palace.
+Já fizeste as três? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+A day in Monte: up by cable car, down by toboggan, and flamingos in the Monte Palace gardens along the way. Have you done all three?
+
+#Madeira #MadeiraIsland #VisitMadeira #Monte #Funchal
+```
+
+```
+2026 na Madeira, mês a mês: uma foto por mês, de janeiro a dezembro.
+Que mês foi o teu? 👇
+
+Feliz 2027! O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+2026 in Madeira, month by month: one photo a month, January to December. Which month was yours? Happy 2027!
+
+#Madeira #MadeiraIsland #VisitMadeira #FelizAnoNovo #HappyNewYear
+```
+
+```
+Em 2027, na Madeira: 5 coisas para fazer.
+
+1. Subir ao Pico do Areeiro.
+2. Ver o Fanal no nevoeiro.
+3. Ir até ao fim da Ponta de São Lourenço.
+4. Nadar no Porto Moniz.
+5. Atravessar para o Porto Santo.
+
+Qual fazes primeiro? 👇 Guarda para o ano.
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+In 2027, in Madeira: climb Pico do Areeiro, see Fanal in the fog, walk to the end of Ponta de São Lourenço, swim at Porto Moniz, cross over to Porto Santo. Which one first?
+
+#Madeira #MadeiraIsland #VisitMadeira #Madeira2027
+```
+
+```
+Sábado: serra ou mar? O Pico do Areeiro ou o Porto da Cruz.
+Para onde vais? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Saturday: mountains or sea? Pico do Areeiro or Porto da Cruz. Where are you going?
+
+#Madeira #MadeiraIsland #VisitMadeira #PicoDoAreeiro #PortoDaCruz
+```
+
+```
+Domingo em Porto Santo: a praia, Vila Baleira e mais praia.
+Já atravessaste? 👇
+
+O Bruma guarda no teu mapa os sítios onde estiveste. Grátis no Google Play.
+
+Sunday on Porto Santo: the beach, Vila Baleira and more beach. Have you made the crossing?
+
+#PortoSanto #Madeira #VisitMadeira #VisitPortoSanto
+```
+
 ## Voice over videos
 
 Made by `python tools/render-voice-reels.py`. The voice is Microsoft's neural text to speech

@@ -3,9 +3,14 @@
  *
  * Three pages always: the roads lighting up, a place giving a stamp, the
  * passport and its free stamps. A fourth, the founder stamp, only while buying
- * would still earn it, with the launch price under it while that lasts. It
- * shows and never sells: no price, no button to buy, and the words are the
- * unlock sheet's own where they say the same thing.
+ * would still earn it. It shows and never sells: no price, no button to buy,
+ * one date, and the words are the unlock sheet's own where they say the same
+ * thing (the launch price stays on the sheet: two deadlines on a first look
+ * was one too many, first-run review 2026-12-05).
+ *
+ * The first run splits it (2026-12-06, the lead): the three pages after the
+ * welcome card (`part: 'tutorial'`), the founder page alone after *Ready*
+ * (`part: 'founder'`). Settings shows all of it.
  *
  * Every number comes in: the place count from content, the free count from
  * `FREE_STAMP_ALLOWANCE`, the dates from the content pack. Pure: takes the
@@ -24,8 +29,6 @@ export type TourPage = {
   kind: TourPictureName;
   title: string;
   line: string;
-  /** A second, smaller line: the launch price on the founder page, else null. */
-  note: string | null;
 };
 
 export type TourInput = {
@@ -38,16 +41,18 @@ export type TourInput = {
   founderOpen: boolean;
   /** The first millisecond after the founder window, for its date. */
   founderEndMs: number | null;
-  /** The first millisecond after the launch price, from content (D-110). */
-  launchPriceEndMs: number | null;
   nowMs: number;
+  /** Which pages: all (Settings), the three (first run), or the founder page alone. */
+  part?: TourPart;
 };
+
+export type TourPart = 'all' | 'tutorial' | 'founder';
 
 export type TourModel = {
   pages: TourPage[];
   skip: string;
   next: string;
-  /** The last page's button: on into the first run, or back to Settings. */
+  /** The last page's button: on to the Android questions, into the map, or back to Settings. */
   done: string;
   /** "Page 2 of 4", for the screen reader on each page. */
   position: (step: number) => string;
@@ -58,35 +63,31 @@ export function tourModel(input: TourInput): TourModel {
   const say = (key: keyof typeof STRINGS, values?: Record<string, string>) =>
     translate(STRINGS[key], language, values);
 
-  const pages: TourPage[] = [
+  const part = input.part ?? 'all';
+  const tutorial: TourPage[] = [
     {
       kind: 'roads',
       title: say('tour.roads.title'),
       line: say('tour.roads.line', { app: APP_NAME }),
-      note: null,
     },
     {
       kind: 'stamp',
       title: say('tour.stamp.title'),
       line: say('tour.stamp.line', { count: String(input.placeCount) }),
-      note: null,
     },
     {
       kind: 'passport',
       title: say('tour.passport.title'),
       line: say('tour.passport.line', { free: String(input.freeCount) }),
-      note: null,
     },
   ];
+  const pages: TourPage[] = part === 'founder' ? [] : tutorial;
 
-  if (input.founderOpen && input.founderEndMs !== null && input.nowMs < input.founderEndMs) {
-    const launch = input.launchPriceEndMs;
+  if (part !== 'tutorial' && input.founderOpen && input.founderEndMs !== null && input.nowMs < input.founderEndMs) {
     pages.push({
       kind: 'founder',
       title: say('unlock.page.founder', { date: lastDay(input.founderEndMs, language) }),
       line: say('unlock.page.founderSub'),
-      note:
-        launch !== null && input.nowMs < launch ? say('unlock.launchPrice', { date: lastDay(launch, language) }) : null,
     });
   }
 
@@ -95,7 +96,7 @@ export function tourModel(input: TourInput): TourModel {
     pages,
     skip: say('tour.skip'),
     next: say('tour.next'),
-    done: say('onboarding.action.start'),
+    done: say(part === 'tutorial' ? 'onboarding.action.continue' : part === 'founder' ? 'onboarding.ready.open' : 'onboarding.action.start'),
     position: (step: number) => say('tour.page', { step: String(step), of }),
   };
 }

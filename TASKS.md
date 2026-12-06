@@ -517,6 +517,15 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-345** ✅ **Seen on the emulator 6 Dec, in Portuguese** (fresh install). **The first run
+      reordered** (the lead, from `tools/out/founder-placement-options.png`): *Boas-vindas* first,
+      then the three tutorial pages, the Android questions, *Pronto*, and the founder page last,
+      whose button opens the map. Before, the founder page was the tutorial's fourth, ahead of any
+      setup. The welcome now says what follows (a quick look, then Android's questions); *Pronto*
+      says *Continuar* when the founder page follows. The founder page carries one date: the
+      launch price line is gone from it (review item 3), and stays on the unlock sheet. Settings
+      still shows all four pages. Order seen: `tools/out/t345-first-run-order.png`. The lead
+      also said the three tutorial pages "could be better": open.
 - [x] **T-344** ✅ **Seen on the emulator 6 Dec, in Portuguese** (first run, fresh install). **The first
       location card, lighter** (the lead: "quite crowded... an user seeing that for the first time
       can become quite overstimulated", and the *Precise* / *Approximate* pair "caught me off

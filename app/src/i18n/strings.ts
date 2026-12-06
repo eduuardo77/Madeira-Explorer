@@ -91,11 +91,11 @@ export const STRINGS = {
     '{destination} tem {count} carimbos à tua espera no passaporte. Basta lá chegares: o carimbo aparece sozinho.',
     '{destination} hat {count} Stempel, die in Ihrem Reisepass auf Sie warten. Kommen Sie einfach hin: Der Stempel erscheint von selbst.'
   ),
-  // T-320: after the tutorial, which has just said what body1 and body2 say.
-  'onboarding.welcome.afterTour': s(
-    'Before you start, Android asks a few questions. Each card explains why.',
-    'Antes de começares, o Android faz algumas perguntas. Cada cartão explica porquê.',
-    'Bevor es losgeht, stellt Android ein paar Fragen. Jede Karte erklärt, warum.'
+  // T-345: before the tutorial, which is about to say what body1 and body2 say.
+  'onboarding.welcome.beforeTour': s(
+    'First a quick look at how it works. Then Android asks a few questions, and each card explains why.',
+    'Primeiro, uma vista rápida de como funciona. Depois, o Android faz algumas perguntas e cada cartão explica porquê.',
+    'Zuerst ein kurzer Blick darauf, wie es funktioniert. Dann stellt Android ein paar Fragen, und jede Karte erklärt, warum.'
   ),
   'onboarding.welcome.body2': s(
     'And every road you travel lights up on your map.',

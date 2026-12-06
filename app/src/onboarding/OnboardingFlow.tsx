@@ -34,6 +34,7 @@ import {
 } from './permissionPolicy';
 import { alwaysOpensSettings, systemAskFor } from './systemAsk';
 import { deviceLanguage } from '../i18n';
+import Tour, { founderPageDue } from './Tour';
 import type { PermissionLevel } from '../recording/LocationProvider';
 import {
   activityAvailable,
@@ -59,10 +60,16 @@ const API_LEVEL = Platform.OS === 'android' && typeof Platform.Version === 'numb
 export default function OnboardingFlow({
   initialScreen,
   onFinished,
-  afterTour = false,
+  tour = false,
+  onTourSeen,
 }: {
-  /** The tutorial was just shown (T-320): the welcome card does not repeat it. */
-  afterTour?: boolean;
+  /**
+   * The tutorial is still to see (T-320). Since T-345 it comes right after the
+   * welcome card, and the founder page, split from it, after *Ready*.
+   */
+  tour?: boolean;
+  /** The tutorial was seen or skipped. */
+  onTourSeen?: () => void;
   /**
    * Show exactly this screen instead of running the first-run sequence.
    *
@@ -92,6 +99,24 @@ export default function OnboardingFlow({
   /** The ready card says what location ended up as. */
   const [finalLocation, setFinalLocation] = useState<PermissionLevel>('undetermined');
   const [finalPrecise, setFinalPrecise] = useState(true);
+  /**
+   * T-345: the tutorial's pages and the founder page are drawn by `Tour`, over
+   * the welcome and the ready card; not policy steps, so not in the plan.
+   */
+  const [tourPart, setTourPart] = useState<'tutorial' | 'founder' | null>(null);
+  const tourDone = useRef(!tour);
+  /** Worked out once: the founder window can only close while the run is open. */
+  const founderNext = useRef<boolean | null>(null);
+  if (founderNext.current === null) founderNext.current = initialScreen === undefined && founderPageDue();
+
+  /** On from the welcome card: the tutorial if it is still to see, else location. */
+  const afterWelcome = useCallback(() => {
+    if (!tourDone.current) {
+      setTourPart('tutorial');
+      return;
+    }
+    setScreen('location');
+  }, []);
 
   const finish = useCallback(async () => {
     await appStateDao.setFlag(appStateDao.AppStateKey.OnboardingCompleted, true);
@@ -192,7 +217,7 @@ export default function OnboardingFlow({
       try {
         switch (screen) {
           case 'welcome':
-            setScreen('location');
+            afterWelcome();
             return;
           case 'location':
             // While-Using first. "All the time" is its own card right after
@@ -217,6 +242,10 @@ export default function OnboardingFlow({
             await locationProvider.requestAlwaysPermission();
             break;
           case 'ready':
+            if (founderNext.current === true) {
+              setTourPart('founder');
+              return;
+            }
             await finish();
             return;
           case 'activity':
@@ -283,7 +312,7 @@ export default function OnboardingFlow({
         working.current = false;
       }
     })();
-  }, [screen, advance, onFinished, initialScreen]);
+  }, [screen, advance, onFinished, initialScreen, afterWelcome]);
 
   const handleSkip = useCallback(() => {
     if (working.current) return;
@@ -316,7 +345,7 @@ export default function OnboardingFlow({
         return;
       }
       if (screen === 'welcome') {
-        setScreen('location');
+        afterWelcome();
         return;
       }
       // Skipping a system ask is the same as declining it, as far as the
@@ -356,7 +385,24 @@ export default function OnboardingFlow({
       }
       await finish();
     }
-  }, [screen, finish, onFinished, initialScreen, advance]);
+  }, [screen, finish, onFinished, initialScreen, advance, afterWelcome]);
+
+  if (tourPart === 'tutorial') {
+    return (
+      <Tour
+        part="tutorial"
+        onDone={() => {
+          tourDone.current = true;
+          onTourSeen?.();
+          setTourPart(null);
+          setScreen('location');
+        }}
+      />
+    );
+  }
+  if (tourPart === 'founder') {
+    return <Tour part="founder" onDone={() => void finish()} />;
+  }
 
   if (screen === null) {
     return null;
@@ -383,7 +429,8 @@ export default function OnboardingFlow({
       opensSettings={alwaysOpensSettings({ android, apiLevel: API_LEVEL })}
       location={finalLocation}
       precise={finalPrecise}
-      afterTour={afterTour}
+      tourNext={!tourDone.current}
+      founderNext={founderNext.current === true}
     />
   );
 }

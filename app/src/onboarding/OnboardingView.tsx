@@ -61,8 +61,10 @@ export type OnboardingScreen =
 
 export type OnboardingViewProps = {
   screen: OnboardingScreen;
-  /** The tutorial came just before (T-320): the welcome says what is next instead of repeating it. */
-  afterTour?: boolean;
+  /** The tutorial comes next (T-320): the welcome says so instead of saying what it will. */
+  tourNext?: boolean;
+  /** The `ready` card: the founder page follows, so its button moves on rather than opening the map. */
+  founderNext?: boolean;
   /** The affirmative action. Triggers the system dialog where there is one. */
   onContinue: () => void;
   /** The decline. Moves on, like the affirmative (D-008). */
@@ -96,8 +98,8 @@ function copyFor(screen: OnboardingScreen, props: OnboardingViewProps): Copy {
       return {
         art: 'stamps',
         title: t('onboarding.welcome.title'),
-        body: props.afterTour === true
-          ? [t('onboarding.welcome.afterTour')]
+        body: props.tourNext === true
+          ? [t('onboarding.welcome.beforeTour')]
           : [
           // The pack's own facts (D-017): never the island's name in app/.
           t('onboarding.welcome.body1', {
@@ -196,7 +198,7 @@ function copyFor(screen: OnboardingScreen, props: OnboardingViewProps): Copy {
         body: [line],
         // N28: the recent-apps line only matters when something is recording.
         note: props.location === undefined || !locationGranted(props.location) || Platform.OS !== 'android' ? undefined : t('onboarding.ready.tip'),
-        continueLabel: t('onboarding.ready.open'),
+        continueLabel: props.founderNext === true ? t('onboarding.action.continue') : t('onboarding.ready.open'),
       };
     }
 

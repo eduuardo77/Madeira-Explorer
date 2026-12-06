@@ -7,7 +7,6 @@ import type { Place } from './src/content/contentPack';
 // screen on our offline tile pack, kept deliberately — swapping this import
 // back is the whole of the way back.
 import MapScreen, { type FocusPlace } from './src/map/NativeMapScreen';
-import Tour from './src/onboarding/Tour';
 import OnboardingFlow, {
   pendingPermissionPrompt,
 } from './src/onboarding/OnboardingFlow';
@@ -111,10 +110,9 @@ function AppScreens({ onShown }: { onShown: () => void }) {
   });
   /** null until checked; false once onboarding is behind us. */
   const [onboarding, setOnboarding] = useState<boolean | null>(null);
-  // T-320, D-113: the tutorial before onboarding, on a fresh install only.
+  // T-320, D-113: the tutorial, on a fresh install only; since T-345 it comes
+  // right after the welcome card, inside the first run.
   const [tour, setTour] = useState(false);
-  // Whether the tutorial was shown in this run, so the welcome card does not repeat it.
-  const [tourShown, setTourShown] = useState(false);
   /** The Always upgrade or downgrade prompt, when one is due (T-043, T-044). */
   const [prompt, setPrompt] = useState<OnboardingScreen | null>(null);
   /**
@@ -260,27 +258,18 @@ function AppScreens({ onShown }: { onShown: () => void }) {
     return <View style={styles.root} />;
   }
 
-  if (onboarding && tour) {
-    return (
-      <View style={styles.root}>
-        <StatusBar style="dark" />
-        <Tour
-          onDone={() => {
-            setTour(false);
-            setTourShown(true);
-            // Seen or skipped, it is not shown again on its own; Settings has it.
-            void appStateDao.setFlag(appStateDao.AppStateKey.TourSeen, true).catch(() => undefined);
-          }}
-        />
-      </View>
-    );
-  }
-
   if (onboarding) {
     return (
       <View style={styles.root}>
         <StatusBar style="dark" />
-        <OnboardingFlow afterTour={tourShown} onFinished={() => setOnboarding(false)} />
+        <OnboardingFlow
+          tour={tour}
+          onTourSeen={() => {
+            // Seen or skipped, it is not shown again on its own; Settings has it.
+            void appStateDao.setFlag(appStateDao.AppStateKey.TourSeen, true).catch(() => undefined);
+          }}
+          onFinished={() => setOnboarding(false)}
+        />
       </View>
     );
   }

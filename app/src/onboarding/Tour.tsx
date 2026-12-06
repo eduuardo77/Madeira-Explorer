@@ -1,6 +1,7 @@
 /**
- * The first-run tutorial (T-320, D-113): three or four pages swiped before
- * the welcome card, and again from Settings.
+ * The first-run tutorial (T-320, D-113): three pages swiped after the welcome
+ * card, the founder page alone after *Ready* (`part`), and all of it again from
+ * Settings.
  *
  * What it says is `tourModel.ts`; this reads the inputs (content, the founder
  * window, the launch price) and draws the pages. Nothing here asks for a
@@ -26,13 +27,13 @@ import {
 } from 'react-native';
 import { getContentPack } from '../content/poiCatalogue';
 import { FREE_STAMP_ALLOWANCE } from '../entitlement/freeTier';
-import { founderWindowEndMs, founderWindowOpen, founderYear, launchPriceEndMs } from '../entitlement/founder';
+import { founderWindowEndMs, founderWindowOpen, founderYear } from '../entitlement/founder';
 import { deviceLanguage, t } from '../i18n';
 import type { FounderWords } from '../passport/medalArt';
 import { passportPlacesNow } from '../progress/islandGateStore';
 import MedalArt from '../ui/MedalArt';
 import { colors, fontSize, MIN_TAP_TARGET, spacing } from '../ui/theme';
-import { tourModel, type TourPictureName } from './tourModel';
+import { tourModel, type TourInput, type TourPart, type TourPictureName } from './tourModel';
 
 const PICTURES: Record<Exclude<TourPictureName, 'founder'>, { source: ImageSourcePropType; ratio: number }> = {
   roads: { source: require('../../assets/tour/roads.jpg'), ratio: 720 / 720 },
@@ -42,31 +43,41 @@ const PICTURES: Record<Exclude<TourPictureName, 'founder'>, { source: ImageSourc
 
 const TOP = (StatusBar.currentHeight ?? 0) + spacing.lg;
 
-export default function Tour({ onDone }: { onDone: () => void }) {
+function tourInput(part: TourPart): TourInput {
+  const pack = getContentPack();
+  const nowMs = Date.now();
+  return {
+    language: deviceLanguage(),
+    placeCount: passportPlacesNow(null).length,
+    freeCount: FREE_STAMP_ALLOWANCE,
+    founderOpen: founderWindowOpen(nowMs, pack.founderWindow),
+    founderEndMs: founderWindowEndMs(pack.founderWindow),
+    nowMs,
+    part,
+  };
+}
+
+/** Whether the first run has a founder page to end on: buying now would still earn the stamp. */
+export function founderPageDue(): boolean {
+  return tourModel(tourInput('founder')).pages.length > 0;
+}
+
+export default function Tour({ onDone, part = 'all' }: { onDone: () => void; part?: TourPart }) {
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(0);
   const pager = useRef<ScrollView>(null);
 
   const { model, founder } = useMemo(() => {
     const pack = getContentPack();
-    const nowMs = Date.now();
-    const founderOpen = founderWindowOpen(nowMs, pack.founderWindow);
-    const words: FounderWords | null = founderOpen
+    const input = tourInput(part);
+    const words: FounderWords | null = input.founderOpen
       ? { title: t('medal.founder.title'), destination: pack.destination ?? null, year: founderYear(pack.founderWindow) }
       : null;
-    return {
-      model: tourModel({
-        language: deviceLanguage(),
-        placeCount: passportPlacesNow(null).length,
-        freeCount: FREE_STAMP_ALLOWANCE,
-        founderOpen,
-        founderEndMs: founderWindowEndMs(pack.founderWindow),
-        launchPriceEndMs: launchPriceEndMs(pack.launchPriceUntil),
-        nowMs,
-      }),
-      founder: words,
-    };
-  }, []);
+    return { model: tourModel(input), founder: words };
+  }, [part]);
+  // The founder page alone, at the end of the first run: one page, nothing to
+  // count and nothing to skip to.
+  const alone = model.pages.length === 1;
 
   const last = page === model.pages.length - 1;
   // The picture's box: the width less the margins, and never more than 42% of
@@ -89,7 +100,12 @@ export default function Tour({ onDone }: { onDone: () => void }) {
 
   return (
     <View style={styles.root}>
-      <View style={styles.top}>
+      <View
+        style={[styles.top, alone && styles.hidden]}
+        pointerEvents={alone ? 'none' : 'auto'}
+        accessibilityElementsHidden={alone}
+        importantForAccessibility={alone ? 'no-hide-descendants' : 'auto'}
+      >
         <View style={styles.bars} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {model.pages.map((p, i) => (
             <View key={p.kind} style={[styles.bar, i <= page && styles.barOn]} />
@@ -125,13 +141,12 @@ export default function Tour({ onDone }: { onDone: () => void }) {
             picture = <Image source={art.source} style={[styles.picture, { width: fit, height: fit / art.ratio }]} />;
           }
           return (
-            <View key={p.kind} style={[styles.page, { width }]} accessible accessibilityLabel={`${model.position(i + 1)}. ${p.title}. ${p.line}${p.note ? ` ${p.note}` : ''}`}>
+            <View key={p.kind} style={[styles.page, { width }]} accessible accessibilityLabel={alone ? `${p.title}. ${p.line}` : `${model.position(i + 1)}. ${p.title}. ${p.line}`}>
               <View style={[styles.art, { height: boxHeight }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 {picture}
               </View>
               <Text style={styles.title}>{p.title}</Text>
               <Text style={styles.line}>{p.line}</Text>
-              {p.note === null ? null : <Text style={styles.note}>{p.note}</Text>}
             </View>
           );
         })}
@@ -187,12 +202,6 @@ const styles = StyleSheet.create({
     lineHeight: fontSize.body * 1.45,
     textAlign: 'center',
   },
-  note: {
-    color: colors.textMuted,
-    fontSize: fontSize.label,
-    lineHeight: fontSize.label * 1.45,
-    textAlign: 'center',
-  },
   actions: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
   primary: {
     minHeight: MIN_TAP_TARGET,
@@ -203,4 +212,5 @@ const styles = StyleSheet.create({
   },
   primaryText: { color: colors.actionText, fontSize: fontSize.body, fontWeight: '700' },
   pressed: { opacity: 0.75 },
+  hidden: { opacity: 0 },
 });

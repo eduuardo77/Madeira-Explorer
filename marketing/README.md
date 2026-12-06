@@ -122,6 +122,9 @@ Two living docs in Claude Docs, the full text of each:
   metadata-free copies `tools/prep-photos.py` makes; the originals in `marketing/photos/` carry
   GPS and stay out of git. Nobody in a photo who has not agreed to be there.
 - **Portuguese first, English after**, German where tourists will read it. No dashes.
+- **Music: mainstream but premium** (the lead, 6 Dec). Well-known songs with some class: classics,
+  polished pop, piano and film scores, always the original version. Never meme sounds, sped-up or
+  DJ remixes, or viral novelty audio: the Banana remix on the banana Reel read as cheap.
 - **The launch price** is €2.99 until 28 February 2027, then €5.99. The website says so; the
   line changes on 1 March. Print never mentions a price.
 
@@ -173,7 +176,7 @@ never by editing the output.
 | Buy brumamadeira.com, a business email on it | lead |
 | ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
-| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a trending sound in the TikTok app, published at their time. Voice ones: held since 5 Dec. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
+| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a premium, well-known sound in the TikTok app (never a meme or remix), published at their time. Voice ones: held since 5 Dec. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
 | Schedule the January grid posts (from Fri 1 Jan, `feed-plan.md`) in Business Suite | Claude, late December |
 | Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |

@@ -34,7 +34,7 @@ The order keeps each carousel away from the Friday stamp of the same place (Roch
 
 **Instagram:** Business Suite schedules a feed post at most 29 days ahead, so on 6 Dec none of
 these could go in. All five fit from Tue 19 Jan 2027 (the first day 17 Feb is inside 29 days);
-a one-time task to schedule them then awaits the lead's OK. Business Suite has no music for feed carousels; they go up silent.
+a one-time task (`bruma-schedule-carousels-jan-feb`, approved 6 Dec) schedules them at 10:00 that day. Business Suite has no music for feed carousels; they go up silent.
 
 **TikTok:** by hand in the app, as a photo post (the steps are in the TikTok guide doc linked
 from `../README.md`). The slides are on the P30 in the album **Bruma carrosseis**.

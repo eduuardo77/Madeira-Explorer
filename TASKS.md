@@ -517,6 +517,13 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [x] **T-348** ✅ **Two items of the 6 Dec check-up (the lead: "fix 1 and 2").** (1) Google's place
+      pins and names off on every map (D-102 amended, `GOOGLE_POIS = 'none'`): the kept attractions
+      read as Bruma places in the trip viewer. (2) A locked stamp's card leads with a gold
+      *Desbloquear para ver este carimbo* button and *Ver no mapa* steps down to blue text; the label
+      wraps in PT, so it is centred. Free cards unchanged (same code path, not re-seen). **Seen on the
+      P30** (field build, `install -r`, data kept): trip viewer without Google's pins, Porto Moniz's
+      card, its button opening the unlock sheet. Not in Play.
 - [x] **T-347** ✅ **Seen on the emulator 6 Dec, in Portuguese** (fresh install, and from Settings);
       **not yet on the P30, so its smoothness there is unmeasured.** **The tutorial as one moving
       scene** (the lead: the three pages were "a box with an image and that's all", the dark

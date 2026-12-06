@@ -67,6 +67,14 @@ export type ClutterStyleRule = {
 /**
  * ⚠⚠ **THE ONE SWITCH, `GOOGLE_POIS` below.**
  *
+ * **Changed 2026-12-06 by the project lead: `none`** (D-102 amended). The kept
+ * attractions were seen in the trip viewer beside Bruma's stamps (a camera on
+ * Cristo Rei, *Quinta Splendida Botanical Garden* in English) and read as Bruma's
+ * own places, while Bruma's places draw no pin there. Asked whether to reverse
+ * the October choice, the lead said hide them all. Parks and attractions keep
+ * their green shapes; only the pins and names go. Back to `attractions` undoes it.
+ *
+ * The October settlement, kept for the reasoning:
  * **Settled 2026-10-09 by the project lead: `attractions`** (option B of three
  * drawn on the P30; WalkNYC keeps every pin). Shops, restaurants and hotels go,
  * which shows when zoomed in, where they covered the streets walked; museums,
@@ -92,7 +100,7 @@ export type GooglePois = 'all' | 'attractions' | 'none';
  * viewer): `attractions` hides only businesses, so museums, gardens and
  * viewpoints keep Google's look while the shops go.
  */
-export const GOOGLE_POIS = 'attractions' as GooglePois;
+export const GOOGLE_POIS = 'none' as GooglePois;
 
 /** Whether any of Google's points of interest are hidden: what the parity tests check. */
 export const HIDE_GOOGLE_POIS = GOOGLE_POIS !== 'all';

@@ -8,6 +8,10 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **6 Dec, 16:50: T-348 on the P30 as a field build**, not in Play:
+  Google's place pins off on every map (D-102 amended by the lead, `'none'`), and a locked stamp's
+  card leads with the gold unlock button. Check-up the same day: smoke passes, 1,392 tests, no
+  crash; the remaining polish list is in the session's reply and `docs/polish-review-2026-12-05.md`.
 - **5 Dec: version 17 (1.0.0) LIVE on Play, built with R8 for good** (T-333): R8 now lives in `app.json`, so a prebuild
   keeps it. `bruma-1.0.0-vc17.aab` (version name 1.0.0 from now), SHA-256 `81bfadfa…a7af9a`, from ae10050,
   smoke passes on the P30.

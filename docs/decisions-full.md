@@ -5705,6 +5705,13 @@ Google's own dark map, so the two styles agree.
 the streets the user walked, which are the product. No pins (C): the cleanest, and the least like
 Google's map.
 
+**Amended 2026-12-06 (the project lead, T-348): option C, no pins.** The check-up of 6 Dec saw the
+kept attractions in the trip viewer beside the day's road (a camera on Cristo Rei do Garajau,
+*Quinta Splendida Botanical Garden* in English) reading as Bruma's own places, while Bruma's places
+draw no pin there (T-303 open). Told it reversed this decision and its OEM-feel reason, the lead
+chose to hide them all. `GOOGLE_POIS = 'none'`: every Google pin and name goes on light and dark
+alike; park and attraction shapes keep their green. Seen on the P30's trip viewer.
+
 ## D-103 — Buttons stay three colours, each with a reason
 
 **Status:** Accepted — the project lead, 2026-10-09 (review item E), after seeing the home, a place

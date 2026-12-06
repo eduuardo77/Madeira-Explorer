@@ -55,7 +55,7 @@ import type { PlaceCard } from '../places/placeCard';
 import StampArt from './StampArt';
 import Padlock from './Padlock';
 import { LOCKED_BLUR, LOCK_SHARE } from './PassportView';
-import { album, colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
+import { album, colors, fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
 import { t } from '../i18n';
 
 /** The stamp beside the name, in dp: big enough to read its name band. */
@@ -222,6 +222,23 @@ export default function PlaceCardView({
           way out — the iOS convention (D-054). Each row is full width, because
           controls sharing a phone's width is how a 60 dp target quietly
           becomes a 40 dp one at large text sizes. */}
+      {/* ⚠ A locked stamp's card leads with the unlock (2026-12-06, the
+          project lead: "fix 2"). It was gold text under a big blue *Ver no
+          mapa*, the weakest control on the card for the one action that
+          pays; T-157's "never pushed" was superseded by D-097. So on a locked
+          card the unlock is the filled gold button (gold is buying, T-307 E)
+          and *Ver no mapa* steps down to tinted text. Every other card keeps
+          the blue button. One filled button per card either way. */}
+      {onUnlock === undefined ? null : (
+        <Pressable
+          accessibilityRole="button"
+          onPress={onUnlock}
+          style={({ pressed }) => [styles.directions, styles.unlockButton, pressed && styles.pressed]}
+        >
+          <Text style={[styles.directionsText, styles.unlockButtonText]}>{t('placeCard.unlock')}</Text>
+        </Pressable>
+      )}
+
       {onShowOnMap === undefined ? null : (
         <Pressable
           accessibilityRole="button"
@@ -231,27 +248,21 @@ export default function PlaceCardView({
               : t('placeCard.a11y.show', { name: card.name })
           }
           onPress={onShowOnMap}
-          style={({ pressed }) => [
-            styles.directions,
-            { backgroundColor: ink.action },
-            pressed && styles.pressed,
-          ]}
+          style={({ pressed }) =>
+            onUnlock === undefined
+              ? [styles.directions, { backgroundColor: ink.action }, pressed && styles.pressed]
+              : [styles.plainButton, pressed && styles.pressed]
+          }
         >
-          <Text style={[styles.directionsText, { color: ink.actionText }]}>
+          <Text
+            style={
+              onUnlock === undefined
+                ? [styles.directionsText, { color: ink.actionText }]
+                : [styles.plainButtonText, tint]
+            }
+          >
             {t('placeCard.showOnMap')}
           </Text>
-        </Pressable>
-      )}
-
-      {/* Tinted text, not a filled button: the card is about the place, and the
-          offer is there for whoever wants it, never pushed (T-157). */}
-      {onUnlock === undefined ? null : (
-        <Pressable
-          accessibilityRole="button"
-          onPress={onUnlock}
-          style={({ pressed }) => [styles.plainButton, pressed && styles.pressed]}
-        >
-          <Text style={[styles.plainButtonText, { color: ink.buy }]}>{t('placeCard.unlock')}</Text>
         </Pressable>
       )}
 
@@ -368,6 +379,10 @@ const styles = StyleSheet.create({
     fontSize: fontSize.body,
     fontWeight: '700',
   },
+  // The gold button the rest of the app buys with (trophy, new stamp, map).
+  unlockButton: { backgroundColor: reward.goldButton },
+  // Centred: in Portuguese and German the label wraps to two lines.
+  unlockButtonText: { color: reward.goldButtonText, textAlign: 'center' },
   plainButton: {
     // No fill and no border: on iOS a secondary action is tinted text, and
     // the 60 dp target is held by the row's height rather than by a box drawn

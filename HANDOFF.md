@@ -10,7 +10,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 - **7 Dec: version 18 (1.0.1) built** (T-350) from afc6c3f, `bruma-1.0.1-vc18.aab`, SHA-256
   `6e0ed133…4bef40`, R8, upload key; carries T-337 to T-349. Smoke passes on the P30 (field build,
-  backup `p30-2026-12-07-before-vc18`). Notes `store/release-notes/vc18.txt`. Left: the lead uploads it.
+  backup `p30-2026-12-07-before-vc18`). Notes `store/release-notes/vc18.txt`. **Uploaded by the lead 7 Dec.**
 - **6 Dec, 17:05: T-349 on the P30 too** (padlock on the map's count, names under the passport
   line, the trip viewer's day track, a shorter locked medal line). Version 18 should carry
   T-343 to T-349; the lead chose polish first, the build later.

@@ -527,7 +527,7 @@ permission, L3 privacy contact.
       `smoke-release.mjs` passes, `dumpsys` reads 1.0.1 (18). ⚠ **Found while building:** main had one
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
-      **Left:** the lead uploads it; Google's rating sheet is still unseen from a Play install.
+      **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
 - [x] **T-349** ✅ **The rest of the 6 Dec check-up's polish (the lead: "only the polish").** (1) The
       map's gold *27* carries a dark padlock, so it reads as stamps waiting, not notifications.
       (2) The passport's five-piece line names each piece under it (12 sp; *Monumentos* still

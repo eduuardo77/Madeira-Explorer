@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mergeTrace, packTrace, type LatLng } from './mergedTrace.ts';
+import { mergeTrace, packLitRoads, packTrace, type LatLng } from './mergedTrace.ts';
 
 const p = (latitude: number, longitude: number): LatLng => ({ latitude, longitude });
 
@@ -116,4 +116,51 @@ test('packTrace with no free ends is the one merged line; nothing in, nothing ou
   ];
   assert.deepEqual(packTrace(closed), [mergeTrace(closed)]);
   assert.deepEqual(packTrace([[p(1, 1)], []]), []);
+});
+
+/** Undirected segments, for comparing what is drawn regardless of order. */
+const segments = (pieces: LatLng[][]) =>
+  pieces
+    .flatMap((piece) =>
+      piece.slice(1).map((end, k) => [JSON.stringify(piece[k]), JSON.stringify(end)].sort().join('|'))
+    )
+    .sort();
+const drawnOf = (line: ReturnType<typeof mergeTrace>) => drawnPieces(line).filter((piece) => piece.length >= 2);
+
+test('a hidden piece keeps the shape of the line but draws none of its own segments (T-351)', () => {
+  const road = [p(0, 0), p(0, 1)];
+  const tunnel = [p(0, 1), p(0, 2), p(0, 3)];
+  const after = [p(0, 3), p(0, 4)];
+  const line = mergeTrace([road, tunnel, after], [false, true, false]);
+  assert.deepEqual(line.coordinates, mergeTrace([road, tunnel, after]).coordinates);
+  assert.deepEqual(line.gaps, [1, 2]);
+  assert.deepEqual(segments(drawnOf(line)), segments([road, after]));
+  // Hidden after a gap, and walked backwards.
+  const apart = mergeTrace([road, [p(5, 5), p(5, 6)], [p(5, 7), p(5, 6)]], [false, false, true]);
+  assert.deepEqual(apart.gaps, [1, 3]);
+});
+
+test('packLitRoads: surface drawn as packTrace would, tunnels only in the one dashed line', () => {
+  const lines = [
+    { points: [p(0, 0), p(0, 1)], underground: false },
+    { points: [p(0, 1), p(0, 2), p(0, 3)], underground: true },
+    { points: [p(0, 3), p(1, 3)], underground: false },
+    { points: [p(1, 3), p(2, 3)], underground: false },
+    { points: [p(9, 9), p(9, 8)], underground: true },
+  ];
+  const { surface, underground } = packLitRoads(lines);
+  // Every polyline's ends are where plain packing put them: same shapes, same count
+  // (less one, the lone tunnel, which would draw nothing).
+  const plain = packTrace(lines.map((line) => line.points));
+  assert.equal(surface.length, plain.length - 1);
+  assert.deepEqual(
+    segments(surface.flatMap(drawnOf)),
+    segments(lines.filter((line) => !line.underground).map((line) => line.points))
+  );
+  assert.ok(underground !== null);
+  assert.deepEqual(
+    segments(drawnOf(underground)),
+    segments(lines.filter((line) => line.underground).map((line) => line.points))
+  );
+  assert.equal(packLitRoads(lines.filter((line) => !line.underground)).underground, null);
 });

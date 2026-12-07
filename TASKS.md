@@ -528,6 +528,14 @@ permission, L3 privacy contact.
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
       **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
+- [ ] **T-351** **Lit roads: tunnels dashed again, and a white edge (7 Dec, the lead: "build it").**
+      From `docs/lit-roads-look-research-2026-12-07.md` (Calheta: the orange ran beside Google's
+      road because it was a tunnel, drawn solid since T-278). Home map only: `packLitRoads` lays
+      tunnels in as gaps, so every round end stays where T-278 put it, and draws them as one dashed
+      line; an edge in `TRACE_PAINT`'s casing colour (white 0.9 light, dark 0.7 night) at twice the
+      line's width under every line. ~180 polylines on the lead's map, was 89. Trip viewer, film
+      and share card unchanged. ⚠ **Field build, for the lead's eye, not in Play.** To see: the
+      edge renders right (the 14 Aug failure), tunnels on Calheta and the VR1, a pan's smoothness.
 - [x] **T-349** ✅ **The rest of the 6 Dec check-up's polish (the lead: "only the polish").** (1) The
       map's gold *27* carries a dark padlock, so it reads as stamps waiting, not notifications.
       (2) The passport's five-piece line names each piece under it (12 sp; *Monumentos* still

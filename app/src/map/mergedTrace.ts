@@ -40,25 +40,41 @@ export type MergedTrace = {
 const same = (a: LatLng, b: LatLng): boolean =>
   a.latitude === b.latitude && a.longitude === b.longitude;
 
-/** The pieces, in order, as one line: continued where they meet, a gap where they do not. */
-export function mergeTrace(lines: readonly (readonly LatLng[])[]): MergedTrace {
+/**
+ * The pieces, in order, as one line: continued where they meet, a gap where they do not.
+ * A piece marked in `hidden` is laid in like any other, so the line's shape and
+ * ends are unchanged, but its own segments become gaps too (T-351: a tunnel is
+ * left to the dashed line drawn over it).
+ */
+export function mergeTrace(
+  lines: readonly (readonly LatLng[])[],
+  hidden?: readonly boolean[]
+): MergedTrace {
   const coordinates: LatLng[] = [];
   const gaps: number[] = [];
-  for (const line of lines) {
+  lines.forEach((line, index) => {
     // A single point draws nothing as a line, and would only add a gap.
-    if (line.length < 2) continue;
+    if (line.length < 2) return;
     const last = coordinates[coordinates.length - 1];
+    let firstSegment: number;
     if (last === undefined) {
+      firstSegment = 0;
       coordinates.push(...line);
     } else if (same(line[0], last)) {
+      firstSegment = coordinates.length - 1;
       for (let i = 1; i < line.length; i += 1) coordinates.push(line[i]);
     } else if (same(line[line.length - 1], last)) {
+      firstSegment = coordinates.length - 1;
       for (let i = line.length - 2; i >= 0; i -= 1) coordinates.push(line[i]);
     } else {
       gaps.push(coordinates.length - 1);
+      firstSegment = coordinates.length;
       coordinates.push(...line);
     }
-  }
+    if (hidden?.[index] === true) {
+      for (let i = 0; i < line.length - 1; i += 1) gaps.push(firstSegment + i);
+    }
+  });
   return { coordinates, gaps };
 }
 
@@ -69,36 +85,79 @@ const key = (point: LatLng): string => `${point.latitude},${point.longitude}`;
  * piece free at both ends alone; pieces free at one end two to a polyline, the
  * first turned so its free end leads and the second so its free end trails;
  * the covered pieces between the first pair, or on their own if there is none.
+ * `hidden` marks pieces to lay in as gaps (`mergeTrace`); a polyline left with
+ * nothing to draw is dropped.
  */
-export function packTrace(lines: readonly (readonly LatLng[])[]): MergedTrace[] {
-  const drawn = lines.filter((line) => line.length >= 2);
+export function packTrace(
+  lines: readonly (readonly LatLng[])[],
+  hidden?: readonly boolean[]
+): MergedTrace[] {
+  type Piece = { line: readonly LatLng[]; hidden: boolean };
+  const drawn: Piece[] = [];
+  lines.forEach((line, index) => {
+    if (line.length >= 2) drawn.push({ line, hidden: hidden?.[index] === true });
+  });
   // How many pieces pass through or end at each point.
   const pieces = new Map<string, number>();
-  for (const line of drawn) {
+  for (const { line } of drawn) {
     for (const point of new Set(line.map(key))) pieces.set(point, (pieces.get(point) ?? 0) + 1);
   }
   const free = (point: LatLng) => pieces.get(key(point)) === 1;
 
-  const bothFree: (readonly LatLng[])[] = [];
+  const bothFree: Piece[] = [];
   /** Turned so the free end is the first point. */
-  const oneFree: LatLng[][] = [];
-  const covered: (readonly LatLng[])[] = [];
-  for (const line of drawn) {
+  const oneFree: Piece[] = [];
+  const covered: Piece[] = [];
+  for (const piece of drawn) {
+    const { line } = piece;
     const head = free(line[0]);
     const tail = free(line[line.length - 1]);
-    if (head && tail) bothFree.push(line);
-    else if (head) oneFree.push([...line]);
-    else if (tail) oneFree.push([...line].reverse());
-    else covered.push(line);
+    if (head && tail) bothFree.push(piece);
+    else if (head) oneFree.push(piece);
+    else if (tail) oneFree.push({ line: [...line].reverse(), hidden: piece.hidden });
+    else covered.push(piece);
   }
 
-  const packed = bothFree.map((line) => mergeTrace([line]));
-  let middle: readonly (readonly LatLng[])[] = covered;
+  const merge = (group: readonly Piece[]) =>
+    mergeTrace(
+      group.map((piece) => piece.line),
+      group.map((piece) => piece.hidden)
+    );
+  const packed = bothFree.map((piece) => merge([piece]));
+  let middle: readonly Piece[] = covered;
   for (let i = 0; i < oneFree.length; i += 2) {
-    const trailing = oneFree[i + 1] === undefined ? [] : [[...oneFree[i + 1]].reverse()];
-    packed.push(mergeTrace([oneFree[i], ...middle, ...trailing]));
+    const next = oneFree[i + 1];
+    const trailing = next === undefined ? [] : [{ line: [...next.line].reverse(), hidden: next.hidden }];
+    packed.push(merge([oneFree[i], ...middle, ...trailing]));
     middle = [];
   }
-  if (middle.length > 0) packed.push(mergeTrace(middle));
-  return packed;
+  if (middle.length > 0) packed.push(merge(middle));
+  return packed.filter(drawsSomething);
+}
+
+/** Whether any segment of the line is drawn. */
+function drawsSomething({ coordinates, gaps }: MergedTrace): boolean {
+  return new Set(gaps).size < coordinates.length - 1;
+}
+
+/**
+ * The lit roads as the home map draws them (T-351): every piece packed as
+ * before, so the round ends land where they did, with the tunnels and cable
+ * cars left as gaps; and the tunnels again as **one** line of their own, drawn
+ * dashed by the map. Dashed tunnels were the project lead's choice on 8 Oct
+ * (`679447e`), lost when T-278 packed every piece together: since then a
+ * tunnel was drawn as a solid road, and OpenStreetMap and Google place
+ * tunnels up to ~50 m apart (Calheta, 7 Dec), so it read as a road drawn
+ * beside the real one. 19% of the lead's lit roads are underground.
+ * Packing tunnels and surface apart instead gave 343 polylines against 89.
+ */
+export function packLitRoads(
+  lines: readonly { points: readonly LatLng[]; underground: boolean }[]
+): { surface: MergedTrace[]; underground: MergedTrace | null } {
+  const surface = packTrace(
+    lines.map((line) => line.points),
+    lines.map((line) => line.underground)
+  );
+  const tunnels = mergeTrace(lines.filter((line) => line.underground).map((line) => line.points));
+  return { surface, underground: tunnels.coordinates.length >= 2 ? tunnels : null };
 }

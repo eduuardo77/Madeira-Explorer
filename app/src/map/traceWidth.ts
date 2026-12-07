@@ -54,10 +54,12 @@ export type NativeWidthStep = { fromZoom: number; width: number };
  * crossing, it rebuilt and resent every lit road mid-pinch, and each crossing
  * froze the map for 100 to 200 ms on the P30. Highest zoom first, like
  * `TRACE_WIDTH_STEPS`; the open-ended floor becomes zoom 0, the lowest there is.
+ * `scale` widens every step alike: the edge drawn under the lit roads (T-351)
+ * keeps its proportion to the line at every zoom.
  */
-export function nativeWidthSteps(pixelRatio: number): NativeWidthStep[] {
+export function nativeWidthSteps(pixelRatio: number, scale = 1): NativeWidthStep[] {
   return TRACE_WIDTH_STEPS.map((step) => ({
     fromZoom: Number.isFinite(step.fromZoom) ? step.fromZoom : 0,
-    width: step.widthDp * pixelRatio,
+    width: step.widthDp * scale * pixelRatio,
   }));
 }

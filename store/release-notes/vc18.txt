@@ -1,0 +1,24 @@
+<pt-PT>
+• Nova apresentação animada: as estradas desenham-se e os carimbos voam para o passaporte.
+• O passaporte em papel creme, mais leve de ler.
+• Os vídeos de viagem e de um dia ficam mais bem enquadrados, com a estrada sempre à vista.
+• O mapa já não mostra os pinos de lugares do Google.
+• A app avisa se a localização estiver em modo aproximado, que não chega para as estradas.
+• Pequenas melhorias no passaporte, no visualizador de viagens e nos carimbos por desbloquear.
+</pt-PT>
+<en-US>
+• A new first run: an animated tour, with the roads drawing themselves and the stamps flying into the passport.
+• The passport on cream paper, easier to read.
+• Trip and day videos are framed better, with the road always in view.
+• The map no longer shows Google's place pins.
+• The app tells you if location is set to approximate, which is not enough for the roads.
+• Small improvements to the passport, the trip viewer and locked stamps.
+</en-US>
+<de-DE>
+• Neue animierte Einführung: Die Straßen zeichnen sich selbst, die Stempel fliegen in den Pass.
+• Der Pass auf cremefarbenem Papier, leichter zu lesen.
+• Reise und Tagesvideos sind besser eingerahmt, die Straße bleibt immer im Bild.
+• Die Karte zeigt keine Orts-Pins von Google mehr.
+• Die App sagt Ihnen, wenn der Standort auf ungefähr steht, was für die Straßen nicht reicht.
+• Kleine Verbesserungen am Pass, an der Reiseansicht und an gesperrten Stempeln.
+</de-DE>

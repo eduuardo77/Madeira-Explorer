@@ -517,6 +517,17 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
+- [ ] **T-350** **Version 18 (1.0.1) for the Play Store (7 Dec, the lead: "build 18").** Carries
+      T-337 to T-349 and D-115; the rating ask (T-326) unchanged. **`bruma-1.0.1-vc18.aab`**
+      (`Madeira-fieldwork/apks/`) from afc6c3f, SHA-256 `6e0ed133…4bef40`, 64.7 MB, upload key
+      `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.3 MiB in 2 files), `MotionWakeTaskConsumer` and
+      `RNHeadlessAppLoader` map to themselves, Play's map inside; mapping
+      `bruma-1.0.1-vc18-mapping.txt`. Notes `store/release-notes/vc18.txt` (all three under 500).
+      Field build of afc6c3f on the P30 (backup `p30-2026-12-07-before-vc18`, integrity ok):
+      `smoke-release.mjs` passes, `dumpsys` reads 1.0.1 (18). ⚠ **Found while building:** main had one
+      failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
+      same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
+      **Left:** the lead uploads it; Google's rating sheet is still unseen from a Play install.
 - [x] **T-349** ✅ **The rest of the 6 Dec check-up's polish (the lead: "only the polish").** (1) The
       map's gold *27* carries a dark padlock, so it reads as stamps waiting, not notifications.
       (2) The passport's five-piece line names each piece under it (12 sp; *Monumentos* still

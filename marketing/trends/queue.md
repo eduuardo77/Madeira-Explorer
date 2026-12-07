@@ -65,22 +65,22 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/bruma-no-seixal.mp4` | ready 6 Dec, NEW, boxed; for Instagram Fri 8 Jan 21:00, not yet scheduled (29 day limit) |
 | `trends/camara-de-lobos-ou-porto-moniz.mp4` | ready 6 Dec, NEW, split; for Instagram Sat 9 Jan 21:00, not yet scheduled (29 day limit) |
 | `trends/domingo-no-curral.mp4` | ready 6 Dec, NEW, serif; for Instagram Sun 10 Jan 21:00, not yet scheduled (29 day limit) |
-| `trends/notas-honestas.mp4` | queued |
-| `trends/nao-e-o-japao.mp4` | queued |
+| `trends/notas-honestas.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `trends/nao-e-o-japao.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/vo-5-erros.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
-| `trends/nao-devia-partilhar.mp4` | queued |
-| `trends/joias-escondidas.mp4` | queued |
+| `trends/nao-devia-partilhar.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `trends/joias-escondidas.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/vo-app-en.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
-| `trends/red-flags-2.mp4` | queued |
-| `trends/notas-honestas-2.mp4` | queued |
-| `trends/porto-santo-vs-algarve.mp4` | queued |
+| `trends/red-flags-2.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `trends/notas-honestas-2.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `trends/porto-santo-vs-algarve.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/vo-5-mistakes-en.mp4` | **held** 5 Dec: the voice videos are not good enough yet, off every schedule until improved |
-| `trends/isto-e-bruma.mp4` | queued |
-| `reels/reel-1-how-much-have-you-seen.mp4` | queued |
-| `trends/5-coisas-para-fazer.mp4` | queued |
-| `trends/porto-santo.mp4` | queued |
+| `trends/isto-e-bruma.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `reels/reel-1-how-much-have-you-seen.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `trends/5-coisas-para-fazer.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
+| `trends/porto-santo.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/um-dia-no-funchal.mp4` | queued |
-| `reels/reel-5-the-app-as-it-is.mp4` | queued |
+| `reels/reel-5-the-app-as-it-is.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/adivinha-onde.mp4` | ready 6 Dec, NEW look (quiz), the lead posts it on TikTok with a sound; Instagram 21:00 Mon 11 Jan, to schedule from 19 Dec |
 | `trends/postais-da-madeira.mp4` | ready 6 Dec, NEW look (postcard), the lead posts it on TikTok with a sound; Instagram 21:00 Tue 12 Jan, to schedule from 19 Dec |
 | `trends/madeira-em-cores.mp4` | ready 6 Dec, NEW look (big word), the lead posts it on TikTok with a sound; Instagram 21:00 Wed 13 Jan, to schedule from 19 Dec |

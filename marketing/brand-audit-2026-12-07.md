@@ -3,6 +3,9 @@
 Read on 7 Dec from the live site, the live Instagram profile, the app's own theme, and the record
 in `README.md`, `feed-plan.md` and `research-2026-12-05.md`. Nothing public was changed.
 
+**The standing rules from this audit now live in `BRAND.md`**, which wins where the two differ.
+This file keeps the diagnosis, the five Reels and the calendar.
+
 Facts on that day: 8 grid posts, 575 followers, following 867. Reels on the profile show 95 to
 479 views each. On 5 Dec Business Suite showed watch time of 3 to 8 seconds on 15 to 19 second
 Reels and 0 link clicks. November in Play Console: 376 listing views, 25 store page opens, 0

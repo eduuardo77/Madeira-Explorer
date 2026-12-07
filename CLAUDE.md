@@ -27,6 +27,9 @@ grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the wa
 - `CONTEXT.md` — the *why*. **§6 conventions** and **§9 the doc protocol** before writing code;
   the rest on demand.
 
+**Marketing content of any kind** (posts, Reels, captions, the site, the listing): read
+`marketing/BRAND.md` first and follow it. It wins over any older marketing file.
+
 **Mode: EXECUTION.** Do not open research threads or propose decisions unless genuinely blocked.
 
 ## Keep sessions cheap

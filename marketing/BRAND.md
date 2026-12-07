@@ -1,0 +1,270 @@
+# Bruma: the brand
+
+**The standing reference for everything Bruma publishes**: posts, Reels, TikToks, stories,
+captions, the website, the store listing, print. Read it before making anything. If a piece of
+content disagrees with this file, the content is wrong. If this file turns out to be wrong, change
+it on purpose (see the end), not quietly in one post.
+
+Agreed with the lead on 7 Dec 2026. The reasoning behind it is in `brand-audit-2026-12-07.md`; the
+running record of what was posted is in `README.md`.
+
+---
+
+## 1. What Bruma is
+
+An Android app for Madeira and Porto Santo that draws every road and levada you travel onto your
+own map, by itself, and gives you a stamp for each place worth going to.
+
+**The one sentence:** *Bruma doesn't tell you where to go. It remembers where you went.*
+
+**The line, used everywhere, never reworded:**
+
+- Portuguese: *Cada caminho que fazes, no teu mapa.*
+- English: *Every road you take, on your map.*
+
+**What we are selling emotionally is exploration itself.** The app is the tool. The feeling is
+the one in this sentence: *one day you'll look at your map and see how much of Madeira you've
+really explored.*
+
+## 2. What Bruma is not
+
+Never present it as any of these, not even by implication:
+
+- A navigation app. It gives no directions.
+- A hiking planner or a safety app. It plans no routes and keeps nobody safe.
+- A guide that tells you what to do. It records; you choose.
+- An offline map. **Recording** keeps working with no signal; the **map** needs a connection.
+
+## 3. Goals
+
+**The goal is installs that turn into use.** Followers, views and likes count only as steps
+towards it.
+
+What we measure, in order of importance:
+
+1. Play installs, and where they came from (Play Console, referrer tags).
+2. Link clicks and profile visits.
+3. Saves and shares (they say the content was worth keeping).
+4. Watch time as a share of the video's length (the hook works or it doesn't).
+5. Reach and followers, last.
+
+Targets get set once there is an install baseline; until then the measure is whether each month
+beats the one before. Never publish a goal or a number we have not measured.
+
+## 4. Who we talk to
+
+One brand, five kinds of people. Each piece of content is made for one of them, and the rest of
+them should still recognise it as Bruma.
+
+| Who | What they want | What we say to them |
+| --- | --- | --- |
+| **Visitors** to Madeira | to make the most of one trip, and keep it | Install it before you fly. By the airport you'll have the whole trip on one map. |
+| **Walkers** | levadas, veredas, views | Every levada you walk stays drawn. The passport keeps them. |
+| **Locals** | to see more of their own island | How much of your own island have you actually seen? |
+| **Travel collectors** | to keep a record of where they've been | Your holiday deserves more than photos. |
+| **Map and stats people** | the satisfaction of a map filling in | Watch the island light up, road by road. |
+
+Visitors come first in reach and in installs; locals come first in trust and word of mouth.
+
+## 5. Personality
+
+If Bruma were a person, it would be **a friend from Madeira who knows the island well, has been
+almost everywhere, and never brags about it.** It tells you about a place because it loves it,
+not to sell you something.
+
+| Bruma is | Bruma is not |
+| --- | --- |
+| Calm | Loud, urgent, excited |
+| Warm | Cute or childish |
+| Precise | Vague or hyped |
+| Curious | Know-it-all |
+| Local | Touristy or generic |
+| Lightly funny, a dry smile | Meme, sarcasm, provocation |
+| Premium through restraint | Premium through effects |
+
+## 6. Voice and words
+
+- **Short sentences. Facts over adjectives.** "The road was cut into the cliff in 1950" beats
+  "an incredible, breathtaking road".
+- **Speak to one person**: *tu* in Portuguese, *you* in English.
+- **A joke is welcome; an argument is not.** No content built to start a fight in the comments,
+  no rankings of other places, no *red flags*, no hot takes.
+- **No dashes** (— or –) anywhere, in any language. They read as AI written. Use a comma, a colon
+  or a full stop.
+- **Emoji: none on screen.** At most one in a caption, and only if it adds meaning.
+- **Words to avoid:** *download* on its own, *hidden gem*, *paradise*, *breathtaking*, *must-see*,
+  *ultimate*, *secret*, *you won't believe*.
+- **Languages:** Portuguese first, English after, German where tourists will read it. **One
+  language on screen per video**, the other in the caption. Content for visitors may lead in
+  English.
+
+### What we may claim, and what we may not
+
+| Say | Never say |
+| --- | --- |
+| Recording keeps working with no signal | Works offline |
+| The app never sends your trip to us | Nothing leaves your phone |
+| No account, no subscription, no ads | Free (alone, without saying what is free) |
+| The map is free, with no limit; one payment unlocks the passports | Any count of places, levadas or stamps (D-114) |
+| Places worth going to, a stamp for each | Any battery figure (D-041) |
+| | Any review, rating, testimonial, award or statistic we do not have |
+| | Any feature the version on Play does not have |
+
+The launch price (€2.99 until 28 Feb 2027, then €5.99) appears only on the website and in a
+dedicated post; never in print, never in a Reel.
+
+## 7. Visual identity
+
+### Colour
+
+All from the app itself, so posts and app look like one thing.
+
+| Role | Colour | Use |
+| --- | --- | --- |
+| **Trace** | `#FF9A3C` | the line, and at most one highlighted word per screen. Never a background |
+| Ink | `#1C1C1E` | text on light backgrounds |
+| Paper | `#F5EEDC` | cards, carousels, the end card |
+| Mist | `#E7E7EE` | secondary panels |
+| White | `#FFFFFF` | all text over footage |
+| Gold | `#F2B820` | stamps and the unlock only |
+
+No other colour blocks. The teal, blue, green and brown flat backgrounds of the first posts are
+retired.
+
+### Type
+
+- **Headlines:** *Instrument Serif*, regular, sentence case. Never bold, never all caps.
+- **Everything else:** *Inter*: 600 for subtitles, 400 for small text.
+- **No third typeface, ever.**
+
+### The signature: the orange line
+
+**Every video contains the orange line once.** In order of preference: the real app trace on the
+real map; a line drawn over footage following the road in the shot (4 px, `#FF9A3C`, for no more
+than 2 s); a short rule under the hook text that draws itself.
+
+### Hook text (first 1 to 3 seconds)
+
+White Instrument Serif, 88 to 104 px on a 1080 wide frame, centred in the top third, at most two
+lines and eight words, on screen for at least 2 s. No box, no outline, no emoji. A soft shadow
+(black 25%, blur 12) only when the background is bright.
+
+### Subtitles
+
+Inter 600, 50 px, white, the same soft shadow, centred, lower third, never below y 1450 on a 1920
+frame (the apps' buttons). One line, two at most. They change on cuts; no word by word bouncing.
+
+### The end card (2.5 s, the same on every video)
+
+Paper background; the island outline thin in Ink; the orange trace draws across it in 1.2 s; then
+*Bruma* in Instrument Serif and the line in Inter 400; *Grátis no Google Play* (or *Free on Google
+Play*) small at the bottom. One shared file, never redrawn per video.
+
+### Logo
+
+The app icon (the Madeira flag with the island) stays as the app's icon and the profile picture.
+Social content leads with the orange line, not the flag. Any change to the icon is a separate
+decision for the lead.
+
+## 8. How videos look and sound
+
+- **Real footage of Madeira, always.** Moving footage over still photos wherever possible.
+- **No AI-generated footage or photos of Madeira, people or app screens.** AI may help in the edit
+  (subtitles, stabilising, colour matching, abstract plates such as mist or paper texture).
+- **Camera:** slow and steady. Moving forward, a slow pan, or locked off. Shots held long enough to
+  breathe; the first shot 1.5 to 2.5 s.
+- **Cuts, not effects.** Hard cuts on the beat. One transition only, the **mist dissolve**, once per
+  video, from footage into the app. No zoom punches, shakes, stickers, glitches or 3D phone spins.
+- **Length:** 12 to 25 s; up to 40 s only when a story needs it.
+- **Colour grade:** natural and slightly soft. Blacks lifted a touch, greens towards olive and a
+  little less saturated, stone and skin warm. One saved preset for every clip. No teal and orange,
+  no heavy contrast, no grain filters.
+- **Music:** well known and premium, always the original version: classics, polished pop, piano,
+  film scores, quiet indie. **Never** meme sounds, sped up or slowed + reverb versions, DJ remixes or
+  viral novelty audio. A mood per kind of content: piano and strings for discovery and emotion; warm
+  and steady for the product; soft classics for light, useful pieces.
+- **Real sound under the music** at about 20%: wind, levada water, gravel, a car on cobbles. Two
+  signature effects only: a soft wind on the mist dissolve, a quiet pen stroke as the line draws.
+- **People:** backs or distance only, unless they have agreed. No children's faces.
+- **Driving footage** only from a passenger or a fixed mount, never by the driver.
+
+### App on screen
+
+Two ways only: **a hand holding the phone outdoors**, at the place in the video, filmed for real;
+or **a clean screen recording** in a thin flat phone outline on Paper. Demo data only, never a
+real person's trip (D-016). Never a screen the app does not have. Notifications hidden, movements
+slow.
+
+### Covers and grid
+
+Covers are full-bleed footage stills with the hook in the serif, inside the central 1080 x 1440
+area (Instagram's grid crops to 3:4). Every grid post is a photo or a frame of footage. App
+explainers live in the pinned posts and the Highlights.
+
+## 9. What we post
+
+### Five pillars
+
+| Pillar | Purpose | Share of posts |
+| --- | --- | --- |
+| **Madeira discovery** | the island itself, beautifully; reach | about 35% |
+| **The Bruma experience** | the line, the stamps, the map filling in | about 25% |
+| **Useful** | things worth knowing about Madeira; saves | about 15% |
+| **Emotional** | why exploring matters; shares | about 15% |
+| **Conversion** | how it works, why install before a trip | about 10% |
+
+The account must never read as an advert. If three posts in a row sell the app, the next three
+do not.
+
+### Rhythm
+
+About six posts a week, not more: Instagram four Reels (Mon, Wed, Fri, Sun at 19:00), a carousel,
+a photo; Stories daily; TikTok the same Reels plus one casual phone-in-hand video. **An empty slot
+is better than a weak post.** Formats shuffle every week: never a run of one kind.
+
+### Series
+
+Recurring formats make a brand recognisable. Current: ***Onde fica?***, one unbroken walk to a
+place whose name is held back to the end, then its stamp. Add a series only when it can run for
+at least six weeks.
+
+### Calls to action
+
+Rotate; never the same one twice in a row:
+
+- *Start your line.* / *Começa a tua linha.*
+- *Install it before you fly.*
+- *Your first levada is free.*
+- *See how much of Madeira you've really seen.*
+- *Reach it and the stamp is yours.*
+- *Comment MAPA and we'll send you the link.*
+
+The profile does the selling. The bio link goes straight to Google Play, tagged.
+
+## 10. The check before anything goes out
+
+Every item, every time. One "no" means it is not ready.
+
+1. Does the first second make someone stop, with the sound off?
+2. Is there a reason to watch to the end?
+3. Is it real footage, real places, real app screens?
+4. Is every claim true of the version on Play today, with no counts?
+5. One language on screen, two typefaces, the palette, no emoji, no dashes?
+6. The orange line once, the end card, one transition at most?
+7. Is the music premium and original, with real sound under it?
+8. Looked at full size, on a phone, sound on and off?
+9. Would it look at home on a premium outdoor or travel brand's account?
+10. Will someone save it, share it, or go to the profile because of it?
+
+## 11. Changing this file
+
+The lead decides. A change is made here first, dated, with one line on why, and the content
+follows it; never the other way round.
+
+**Known exception:** the Reels already made and scheduled up to Sun 17 Jan 2027 (including the
+seven new-look Reels of 11 to 17 Jan) predate this file and go out as made, by the lead's
+decision of 7 Dec. Everything from Mon 18 Jan follows it.
+
+| Date | Change |
+| --- | --- |
+| 7 Dec 2026 | First version, from the brand audit of the same day |

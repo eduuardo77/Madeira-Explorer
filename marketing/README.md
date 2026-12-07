@@ -4,6 +4,10 @@ The record of the marketing work begun on 2 December 2026, nine days after Bruma
 Google Play (23 Nov). The older `docs/marketing-plan.md` (August) covers the listing and ASO
 before launch; this file covers the push after it. Keep it current as items close.
 
+**`BRAND.md` is the standing brand guide** (identity, goals, personality, voice, look, what we
+post, the check before posting). Anything made from now on follows it; where an older rule in
+this file disagrees, `BRAND.md` wins.
+
 ## Where it started
 
 Play Console, 2 to 29 November:

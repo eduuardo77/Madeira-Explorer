@@ -34,8 +34,12 @@
 export const REVIEW_RULES = {
   /** Not in the first days: a visitor's first outing is not the moment. */
   minDaysInstalled: 3,
-  /** Stamps collected, this one included. Three is a real use of the app. */
-  minStamps: 3,
+  /**
+   * Stamps collected, this one included. Two since 7 Dec (the lead): at
+   * three the offer to buy took the third stamp, so the first ask fell on
+   * the fourth, which few users reach.
+   */
+  minStamps: 2,
   /** Between two asks. Play's own quota is of the same order. */
   minDaysBetween: 120,
   /** In the app's whole life on this phone. */

@@ -6063,7 +6063,8 @@ everyone, not a mode.
 
 **Decision.** The only ask is the Play In-App Review sheet, requested as a stamp's celebration
 closes, when every rule in `app/src/review/reviewAsk.ts` holds: three days since install, at least
-three stamps, the stamp free and its pop-up not offering the unlock, nothing else about to rise,
+two stamps (three until 7 Dec 2026: the unlock offer takes the third, so the first ask fell on
+the fourth; the lead lowered it), the stamp free and its pop-up not offering the unlock, nothing else about to rise,
 not a beta, 120 days since the last ask, fewer than three asks so far, and the store page never
 opened from Settings. Settings has *Rate Bruma*, which opens the store page itself (the user asked,
 and Google's sheet may silently not appear).

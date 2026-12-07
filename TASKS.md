@@ -1069,6 +1069,8 @@ permission, L3 privacy contact.
       stored. ⚠ `market://` opened Huawei's chooser (AppGallery or Play), so the row uses the
       `https://play.google.com` link, which resolves to Play directly. Left: see the sheet once
       from an internal-test install.
+      **7 Dec, the lead: from the second stamp** (`minStamps` 2). At 3 the unlock offer took the
+      third stamp, so the first ask fell on the fourth. Not in version 18; ships in 19.
 - [ ] **T-325** **The passport's front page, and an island you can use (the lead, 23 Nov).** The
       lead found the top of the passport too plain and too tall for what it says. Three rounds of
       sketches (`tools/preview-passport-cover-options.mjs`, rounds 1 to 3; round 2 rejected as

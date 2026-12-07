@@ -35,7 +35,7 @@ test('never in the first days, nor with the install time unknown', () => {
   assert.equal(shouldAskForReview({ ...happy, installedTs: NOW - REVIEW_RULES.minDaysInstalled * DAY }, EMPTY_HISTORY), true);
 });
 
-test('not before the third stamp', () => {
+test('not before the second stamp', () => {
   assert.equal(shouldAskForReview({ ...happy, collected: REVIEW_RULES.minStamps - 1 }, EMPTY_HISTORY), false);
   assert.equal(shouldAskForReview({ ...happy, collected: REVIEW_RULES.minStamps }, EMPTY_HISTORY), true);
 });

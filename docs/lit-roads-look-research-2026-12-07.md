@@ -108,6 +108,24 @@ cutting straight across valleys. At street zoom: the line beside Google's road.
 
 Still unmeasured: everything above outdoors in sunlight (T-065), and on any phone but the P30.
 
+## 7. Addendum, same day: performance is part of the answer
+
+The lead, after T-351: the map already lags a little on the P30 because of the number of lines,
+so **a look is only an answer if it also holds the map's speed.** Measured with
+`tools/measure-map-frames.sh` on plain builds (T-351 has every variant): today's map pans at 57.2 fps
+at the island view and 58.8 at street zoom; dashes and edge together took the island view to 19.2.
+
+What this changes in section 6:
+- **Every option is judged with its fps beside it**, island view and street zoom, against the same
+  build without it.
+- **Prefer drawing less to drawing more.** Levers that reduce the map's work: a zoom floor per line
+  (edge and dashes only from town zoom), coarser simplification at low zoom (7,459 points today at
+  3 m tolerance), dropping the 57 short spurs, one line for twin carriageways at low zoom, packing
+  into fewer polylines.
+- ⚠ **The lead's phone runs field builds, which are debuggable**, and ART runs those less optimised
+  (`docs/dev-build.md`). Some of the lag felt day to day may be that, not the lines. Unmeasured: a
+  probe run on the field build against the plain one would say how much.
+
 ## Sources
 
 - [Esri: make lines legible with casing](https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/make-lines-legible-and-pop-with-casing)

@@ -546,6 +546,10 @@ permission, L3 privacy contact.
       snaps to 33 or 50 ms. Not shippable as is. The cheap way out, not built: a zoom floor per
       line in the expo-maps patch (`visible`, and the dash pattern only above it), so the island
       view draws what it drew before and the dashes and edge appear from town zoom.
+      **Unwired 7 Dec (the lead: "put it back"):** `NativeMapScreen` is back to its pre-T-351 form
+      and the P30 back on a field build without it; `packLitRoads`, the `hidden` gaps and the width
+      scale stay, tested, for the next attempt. The lead's bar: *"the answer visually needs to also
+      answer and be solid performance wise"*, so the next attempt comes with its fps.
 - [x] **T-349** ✅ **The rest of the 6 Dec check-up's polish (the lead: "only the polish").** (1) The
       map's gold *27* carries a dark padlock, so it reads as stamps waiting, not notifications.
       (2) The passport's five-piece line names each piece under it (12 sp; *Monumentos* still

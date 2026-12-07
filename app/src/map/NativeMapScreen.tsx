@@ -124,8 +124,7 @@ import { decodeMapSnapshot, encodeMapSnapshot } from './mapSnapshot';
 import { onReturnToFront } from '../navigation/onReturnToFront';
 import { nextSeenTs, returnFraming } from './returnFraming';
 import { TRACE_PAINT } from './traceStyle';
-import { packLitRoads } from './mergedTrace';
-import { withOpacity } from './collectedMarks';
+import { packTrace } from './mergedTrace';
 import { maybeAskForReview } from '../review/reviewPrompt';
 import { nativeWidthSteps, traceWidthDp } from './traceWidth';
 
@@ -206,20 +205,28 @@ type Polyline = {
   width: number;
   gaps?: number[];
   widthSteps?: { fromZoom: number; width: number }[];
-  /** Drawn dashed by the map itself: tunnels and cable cars (T-351). */
-  dashed?: boolean;
 };
 
 /**
- * THE EDGE UNDER THE LIT ROADS (T-351, a field build for the lead's eye).
+ * ⚠ NO CASING, AND THAT IS A RETREAT RATHER THAN A CHOICE.
  *
- * Tried on 14 Aug as two polylines, edge first, and it rendered wrong: one
- * segment a bare white edge with a hairline core. The suspected cause was
- * `expo-maps` binding polylines by position rather than by id, which T-278's
- * patch since changed. Back on 7 Dec after the research in
- * `docs/lit-roads-look-research-2026-12-07.md`: the line is half the width of
- * Google's roads and 2.25:1 over its slate major roads, and an edge both lifts
- * it there and hides small offsets between OpenStreetMap's roads and Google's.
+ * MapLibre drew a casing under the trace for free, and it earned its place:
+ * it separates a coloured line from ground of a similar tone. `expo-maps` has
+ * no such concept, so it was tried as two polylines — the wide pale one first,
+ * the core after, with every casing emitted before every core so one segment's
+ * casing could not paint over another's core.
+ *
+ * **It rendered wrong on the device anyway.** One segment came out as a bare
+ * white casing with a hairline core; another came out correct. The colours and
+ * widths in the array were right, so the most likely cause is `expo-maps`
+ * binding polyline updates by **position** rather than by `id` — which is the
+ * kind of thing an alpha library does, and which no amount of care on this side
+ * fixes.
+ *
+ * So: one polyline per segment, weighted to carry itself. Google's basemap is
+ * pale enough that the trace reads without a casing, which is exactly the
+ * property our own dark hillshaded style did *not* have. Worth revisiting when
+ * `expo-maps` leaves alpha — the casing matters more on the dark map (D-026).
  *
  * ⚠ **Widths are in PIXELS here; the style constants are in points.** MapLibre
  * scaled them itself. A width of 4 on a 2.75× screen is four physical pixels —
@@ -457,47 +464,21 @@ export default function NativeMapScreen({
    * zooms out (D-104, `traceWidth.ts`): the steps go to the native map, which
    * switches the width itself; set from here, each step crossed in a pinch
    * resent every road and froze the map for 100 to 200 ms.
-   *
-   * T-351 (field build, for the lead's eye): tunnels and cable cars dashed
-   * again, as one line of their own (`packLitRoads`), and an edge in the
-   * casing colour under every line, drawn first. The edge was dropped on
-   * 14 Aug when it rendered wrong, suspected to be lines bound by position;
-   * since T-278 they are bound by id. The edge doubles the polylines (89 to
-   * about 180 on the lead's map, against 160 measured at 60 fps).
    */
   const tracePolylines = useMemo<Polyline[]>(() => {
     const width = px(traceWidthDp(Infinity));
     const widthSteps = nativeWidthSteps(PixelRatio.get());
-    const edgeScale = tracePaint.casingWidth / tracePaint.coreWidth;
-    const edgeSteps = nativeWidthSteps(PixelRatio.get(), edgeScale);
-    const edgeColor = withOpacity(tracePaint.casingColor, tracePaint.casingOpacity);
-    const { surface, underground } = packLitRoads(
-      traceLines.map((line) => ({
-        points: line.points.map(([latitude, longitude]) => ({ latitude, longitude })),
-        underground: line.faded,
-      }))
-    );
-    const line = (
-      id: string,
-      { coordinates, gaps }: { coordinates: Polyline['coordinates']; gaps: number[] },
-      edge: boolean,
-      dashed: boolean
-    ): Polyline => ({
-      id,
+    return packTrace(
+      traceLines.map((line) => line.points.map(([latitude, longitude]) => ({ latitude, longitude })))
+    ).map(({ coordinates, gaps }, index) => ({
+      id: `trace-${index}`,
       coordinates,
       gaps,
-      color: edge ? edgeColor : tracePaint.coreColor,
-      width: edge ? width * edgeScale : width,
-      widthSteps: edge ? edgeSteps : widthSteps,
-      dashed,
-    });
-    return [
-      ...surface.map((piece, index) => line(`trace-edge-${index}`, piece, true, false)),
-      ...(underground === null ? [] : [line('trace-tunnel-edge', underground, true, true)]),
-      ...surface.map((piece, index) => line(`trace-${index}`, piece, false, false)),
-      ...(underground === null ? [] : [line('trace-tunnel', underground, false, true)]),
-    ];
-  }, [traceLines, tracePaint]);
+      color: tracePaint.coreColor,
+      width,
+      widthSteps,
+    }));
+  }, [traceLines, tracePaint.coreColor]);
 
   useEffect(() => {
     let cancelled = false;

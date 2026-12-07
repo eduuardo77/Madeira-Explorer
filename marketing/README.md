@@ -106,7 +106,8 @@ the diagnosis (four visual languages on one grid, stills where footage wins, fol
 followers), the positioning (*Bruma doesn't tell you where to go. It remembers where you went.*),
 one visual identity built from the app's own colours with the orange trace as the signature,
 five Reels to film, 30 days from 18 Jan, and the path to installs. Nothing scheduled was changed;
-four questions for the lead at its end, the scheduled January looks among them.
+four questions for the lead at its end. The lead kept the scheduled Reels to 17 Jan as made; the
+new identity starts on 18 Jan.
 
 ## The plan and the press release
 

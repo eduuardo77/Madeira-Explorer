@@ -486,6 +486,6 @@ nobody who opened the store page installed. Each step gets one fix.
 2. **The souvenir video:** is it in the version on Play now? Reels 1 and 3 depend on it.
 3. **Filming kit:** do you have a gimbal or a phone mount for the car? It decides which Reels can be
    made first.
-4. **The scheduled weeks:** the seven new-look Reels for 11 to 17 Jan are due to be scheduled by a
-   task on Sat 19 Dec, and the 21:00 Reels to 17 Jan use three other looks. Keep them, or pull
-   them back and start the new identity sooner?
+4. ~~**The scheduled weeks:** keep them, or pull them back?~~ **Kept** (the lead, 7 Dec). The
+   21:00 Reels to 17 Jan and the seven new-look Reels of 11 to 17 Jan go out as made; the
+   Sat 19 Dec task runs as planned. The new identity starts on Mon 18 Jan.

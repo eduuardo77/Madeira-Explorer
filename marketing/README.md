@@ -121,6 +121,12 @@ now reads `BRAND.md` first and, for any day from 18 Jan, makes only brand-look v
 (`tools/render-brand-reels.py`, first one `trends/ha-dias-de-bruma.mp4`) and carousels, four
 videos and a carousel a week. The kit they share: `tools/lib/brand-kit.mjs`.
 
+**7 December, evening: the app recorded again from version 18** (`app-screens/v18/`, its README
+says how): five stills and four clips, the demo month on the emulator, built from version 18's
+own source. The old captures had an old build's trace, a 43/81 badge and Google's place pins.
+Found: the map users see draws lit roads in `#B33A0A`, not the brand guide's `#FF9A3C` (which is
+the share picture's line); which orange is the brand's is open for the lead, noted in `BRAND.md`.
+
 ## The plan and the press release
 
 Two living docs in Claude Docs, the full text of each:

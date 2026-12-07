@@ -131,6 +131,12 @@ All from the app itself, so posts and app look like one thing.
 No other colour blocks. The teal, blue, green and brown flat backgrounds of the first posts are
 retired.
 
+⚠ **Open, found 7 Dec while recording the app:** the map users see draws lit roads in a deeper
+burnt orange, `#B33A0A` (the light map; the dark map, whose line is `#FF9A3C`, is switched off).
+`#FF9A3C` is the line on the share picture people post, and in our graphics. So a real map
+recording and our drawn line are two oranges. Which one is the brand's is the lead's call; until
+then the graphics keep `#FF9A3C`.
+
 ### Type
 
 - **Headlines:** *Instrument Serif*, regular, sentence case. Never bold, never all caps.

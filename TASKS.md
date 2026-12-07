@@ -5187,8 +5187,16 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       under. To settle before any code: what is ranked (stamps, % of roads, km), global or
       friends only, how people identify (none today), opt-in and what leaves the phone (the
       privacy policy and the Play data safety form change), and cheating (a mocked location
-      would top the board in a day). Look at WalkNYC's own leaderboard first and say what it
-      ranks and how it handles these.
+      would top the board in a day).
+      **How Sidewalk does it** (thesidewalk.app, the page the lead pointed to, read 7 Dec; it
+      does not name WalkNYC): ranks **blocks walked**, one global board, windows today, week,
+      month, year and all time. **No account**: a random device id made at first launch, an
+      optional display name and neighbourhood, blank shows *Anonymous*. Only totals leave the
+      phone (blocks, distance, walks, walking time, speed), **never routes or coordinates**.
+      Imported walks (Strava, GPX) light the map but **do not count** on the board. No friends,
+      no anti-cheat described, opt-in or default not stated, deletion by email with the id.
+      That shape fits Bruma's privacy promise better than accounts would: a small server, a
+      device id, totals only. It still breaks D-001.
 
 ---
 

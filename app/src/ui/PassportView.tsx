@@ -1137,7 +1137,8 @@ const styles = StyleSheet.create({
   trackColumn: { gap: 4 },
   trackPiece: { height: 4, backgroundColor: album.surface, borderRadius: 2, overflow: 'hidden' },
   // 12, one size for all five: at 14 *Monumentos* shrank alone to fit its piece.
-  trackLabel: { color: album.textMuted, fontSize: 12, textAlign: 'center' },
+  // Written from the scale so a change to `small` carries it along.
+  trackLabel: { color: album.textMuted, fontSize: fontSize.small - 2, textAlign: 'center' },
   trackFill: { height: '100%', backgroundColor: album.text, borderRadius: 2 },
   section: {
     gap: spacing.sm,

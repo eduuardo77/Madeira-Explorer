@@ -201,6 +201,15 @@ town carousels at 13:00 on Wed 9 and 16 Dec. The list, with sounds, heads
 open. `notas-honestas` and `notas-honestas-2` were left out (their scores wait for the lead);
 `levada-do-rei` and `nao-e-o-japao` took their slots.
 
+**7 December, night: the Instagram duplicates removed by Claude** (the lead: "You can delete
+them"). Re-scheduling with a new sound had left two posts in nine slots, and Business Suite shows
+"Original audio" for both copies, so the old one could not be told from the new. Both were deleted
+in each pair and the new-sound version scheduled once: flamingos and *medo de alturas* (8 Dec),
+*Fanal* (10), *céus* (11), *Fajã dos Padres* (14), *Red flags parte 2* (15, Feeling Good),
+*Opinião impopular* (16, Sweet Disposition), *Expectativa vs realidade* (17, Midnight City). The
+serious cut of *Conduzir na Madeira* (22 Dec) is gone too. A scan afterwards: 58 posts from 8 Dec,
+no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before the scan began.
+
 ## Open, and whose
 
 | Item | Who |
@@ -227,9 +236,6 @@ open. `notas-honestas` and `notas-honestas-2` were left out (their scores wait f
 | From Mon 18 Jan the Instagram Reels follow `BRAND.md` instead of this row: four a week at 19:00 (Mon, Wed, Fri, Sun), brand look only. Until then: schedule the next trend Reels, daily at 21:00 from Mon 18 Jan, and fill the 13:00 slot from Fri 25 Dec as new videos are made (21:00 filled to Sun 3 Jan on 6 Dec and 13:00 to Thu 24 Dec; three looks, serif, split and boxed, never two of one kind back to back) | Claude |
 | Schedule the seven ready Reels for 21:00 Mon 4 to Sun 10 Jan (captions and sounds in trends/README.md): Business Suite takes at most 29 days ahead, so from 21:00 on Sat 12 Dec | Claude |
 | Schedule the seven new-look Reels for 21:00 Mon 11 to Sun 17 Jan (quiz, postcards, colours, letter, grid, chat, film; captions and sounds in trends/README.md): Business Suite takes them from 21:00 on Sat 19 Dec; a one-time task does it then (`bruma-schedule-reels-11-to-17-jan`, Sat 19 Dec 21:30) | Claude |
-| Delete the four old 21:00 Reels whose sounds broke the music rule: Mon 7 Dec *Qual escolhes*, Tue 15 Dec *Red flags parte 2*, Wed 16 Dec *Opinião impopular* (Porto Santo vs Algarve), Thu 17 Dec *Expectativa vs realidade*. Each slot now holds two posts with the same caption; Business Suite lists the newer first, so delete the **lower** one in each pair (the new ones carry Yellow, Feeling Good, Sweet Disposition and Midnight City) | lead |
-| Delete the five old Instagram Reels whose sounds missed the 7 Dec bar. Claude re-scheduled each with a new sound on 7 Dec, so each slot holds two posts with the same caption; Business Suite lists the newer first, so delete the **lower** one in each pair: Tue 8 Dec 13:00 flamingos (old: Flamingo, Kero Kero Bonito; new: Isn't She Lovely), Tue 8 Dec 21:00 *Madeira para quem tem medo de alturas* (old: Mission Impossible Flute Fail; new: Don't Stop Me Now), Thu 10 Dec 13:00 *Fanal com nevoeiro ou com sol* (old: Holocene; new: Sunny), Fri 11 Dec 21:00 *Ninguém fala dos céus da Madeira* (old: Gymnopédie; new: Blue Skies), Mon 14 Dec 13:00 *Fajã dos Padres* (old: ocean eyes; new: La Mer). The two on 8 Dec before 13:00 that day. Claude could not do it: the row menu would not open for it | lead |
-| Delete the first, serious cut of *Conduzir na Madeira* in Business Suite (Tue 22 Dec 13:00, caption opens "Conduzir na Madeira: o que convém saber"); the relaxed one ("o guia descontraído") stays at the same time | lead |
 | Post the four of 4 Dec on TikTok by hand (they are already scheduled on Instagram) | lead |
 | ~~New photos~~ 95 added 5 Dec; six videos made from them, more to come. Short vertical clips are still welcome | lead |
 | New photos and short vertical clips into `marketing/photos/`: the queue lasts to about 21 Dec | lead |

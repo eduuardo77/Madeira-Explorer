@@ -101,6 +101,13 @@ the account is new, controversy included, and a video that sells the app with an
   `da-nota-a-vista`, `flamingos`), scheduled on Instagram as a second daily Reel at 13:00, Sat 5
   to Tue 8; on TikTok the lead posts them by hand (`trends/weeks/2026-12-04.md`).
 
+**7 December 2026: a brand audit and a new direction, proposed.** `brand-audit-2026-12-07.md`:
+the diagnosis (four visual languages on one grid, stills where footage wins, following 867 to 575
+followers), the positioning (*Bruma doesn't tell you where to go. It remembers where you went.*),
+one visual identity built from the app's own colours with the orange trace as the signature,
+five Reels to film, 30 days from 18 Jan, and the path to installs. Nothing scheduled was changed;
+four questions for the lead at its end, the scheduled January looks among them.
+
 ## The plan and the press release
 
 Two living docs in Claude Docs, the full text of each:

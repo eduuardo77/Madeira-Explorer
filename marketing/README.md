@@ -192,6 +192,15 @@ never by editing the output.
   "Bruma: Madeira Levadas & Roads" (TikTok's once a week limit).
 - Not yet claimed: Facebook, YouTube.
 
+**7 December, night: TikTok scheduled to 17 Dec by Claude** (the lead: "schedule and upload all
+the videos you have", songs "premium sophisticated aesthetic and not sad nor ratchet"). Seventeen
+posts in TikTok Studio from the lead's Chrome, each with an original studio recording from TikTok's
+library, faded out over 2 s: two a day to Sun 13 Dec, then one at 19:00, plus the two beach and
+town carousels at 13:00 on Wed 9 and 16 Dec. The list, with sounds, heads
+`trends/weeks/2026-12-07.md`. Studio takes nothing past ten days ahead, so 18 Dec on is still
+open. `notas-honestas` and `notas-honestas-2` were left out (their scores wait for the lead);
+`levada-do-rei` and `nao-e-o-japao` took their slots.
+
 ## Open, and whose
 
 | Item | Who |
@@ -208,7 +217,7 @@ never by editing the output.
 | Buy brumamadeira.com, a business email on it | lead |
 | ~~Claim the TikTok name~~ done; claim Facebook and YouTube | lead |
 | TikTok name to "Bruma: Madeira Levadas & Roads", from 9 Dec (once a week limit) | lead |
-| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). Silent ones: drafts with a premium, well-known sound in the TikTok app (never a meme or remix), published at their time. Voice ones: held since 5 Dec. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
+| Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). **8 to 17 Dec are scheduled in TikTok Studio** (Claude, 7 Dec); from 18 Dec as before. Silent ones: drafts with a premium, well-known sound in the TikTok app (never a meme or remix), published at their time. Voice ones: held since 5 Dec. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
 | TikTok, the 21:00 Reels of 21 Dec to 10 Jan, one a day, as drafts with the sound named, published at 21:00. Guide doc with calendar and captions: https://claude.ai/artifact/JDFVDCubg5bGBJviximUxw. Videos on the P30 in the Bruma album, captions in Download/legendas-tiktok-21dez-10jan.txt (6 Dec) | lead |
 | Photo carousels (`carousels/`), shuffled with the videos at the lead's ask (never a week of one format). Instagram grid at 19:00: Sat 2 Jan (scheduled), Wed 6 Jan (12 Dec task), Wed 20 Jan, 3 Feb, 17 Feb (19 Jan task, with app posts 8 and 9 on 27 Jan and 10 Feb). TikTok photo posts at 13:00 by hand on Wed 9, 16, 23, 30 Dec and 6 Jan (the Sunday task puts each in its week sheet), then one new a week from that task. Steps in the TikTok guide doc | lead, Claude |
 | Schedule the January grid posts (from Fri 1 Jan, `feed-plan.md`) in Business Suite | Claude, late December |
@@ -219,6 +228,7 @@ never by editing the output.
 | Schedule the seven ready Reels for 21:00 Mon 4 to Sun 10 Jan (captions and sounds in trends/README.md): Business Suite takes at most 29 days ahead, so from 21:00 on Sat 12 Dec | Claude |
 | Schedule the seven new-look Reels for 21:00 Mon 11 to Sun 17 Jan (quiz, postcards, colours, letter, grid, chat, film; captions and sounds in trends/README.md): Business Suite takes them from 21:00 on Sat 19 Dec; a one-time task does it then (`bruma-schedule-reels-11-to-17-jan`, Sat 19 Dec 21:30) | Claude |
 | Delete the four old 21:00 Reels whose sounds broke the music rule: Mon 7 Dec *Qual escolhes*, Tue 15 Dec *Red flags parte 2*, Wed 16 Dec *Opinião impopular* (Porto Santo vs Algarve), Thu 17 Dec *Expectativa vs realidade*. Each slot now holds two posts with the same caption; Business Suite lists the newer first, so delete the **lower** one in each pair (the new ones carry Yellow, Feeling Good, Sweet Disposition and Midnight City) | lead |
+| Instagram sounds already scheduled that miss the lead's 7 Dec bar (premium, not sad, not novelty): *Mission Impossible Flute Fail* (Tue 8 Dec 21:00, medo-de-alturas) and *Flamingo* by Kero Kero Bonito (Tue 8 Dec 13:00) clearly; Holocene (10 Dec 13:00), Gymnopédie (11 Dec 21:00 and 10 Jan) and ocean eyes (14 Dec 13:00) lean sad. Replace or keep | lead decides, Claude replaces
 | Delete the first, serious cut of *Conduzir na Madeira* in Business Suite (Tue 22 Dec 13:00, caption opens "Conduzir na Madeira: o que convém saber"); the relaxed one ("o guia descontraído") stays at the same time | lead |
 | Post the four of 4 Dec on TikTok by hand (they are already scheduled on Instagram) | lead |
 | ~~New photos~~ 95 added 5 Dec; six videos made from them, more to come. Short vertical clips are still welcome | lead |

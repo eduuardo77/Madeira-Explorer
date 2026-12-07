@@ -8,6 +8,9 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **7 Dec evening: T-354 on the P30 as a field build** (lit roads as one polyline, zoom 45.6 to
+  about 48.6 fps, fewer stalls; T-353 found the map's cost is the number of polylines). T-351 is
+  unwired. Not in Play.
 - **7 Dec, 16:44: T-351 on the P30 as a field build** (tunnels dashed again, a white edge under
   the lit roads; backup `p30-2026-12-07-before-t351`). Looks right, but the island view pans at
   19 fps against 57 (TASKS T-351 has every variant measured). Not for Play until a zoom floor

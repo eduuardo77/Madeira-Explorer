@@ -533,6 +533,11 @@ permission, L3 privacy contact.
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as
       one polyline with gaps. Price: loose ends stop square, seen only magnified on the P30.
       Tunnels unchanged (solid). Trip viewer still packs (`TripViewerScreen`), not measured.
+      **Measured** (plain build of 18c731d, P30, three zoom runs): pan 58.7, zoom 48.5, 47.9, 49.3
+      with 1 to 2 stalls over 50 ms, against today's 44.9, 42.3, 49.7 with 2 to 5. Smaller than
+      the T-353 prototype's 51, steadier. **On the P30 7 Dec** as a field build of 18c731d (backup
+      `p30-2026-12-07-before-t354`, integrity ok): island view whole, no stray line across a gap,
+      recording on, no crash. ⚠ Not in Play. To judge: the zoom by hand, and loose ends outdoors.
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
       reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56

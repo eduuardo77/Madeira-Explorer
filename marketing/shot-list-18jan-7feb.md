@@ -5,7 +5,7 @@ Wed, Fri, Sun), three Saturday TikToks and three Thursday photos, from the calen
 `brand-audit-2026-12-07.md` §E. The clips go into `marketing/photos/` as usual; I make the clean
 copies (no GPS, no sound) and build the Reels as they arrive.
 
-Six outings cover all of it. Each one below lists its shots in the order you'll meet them, what
+Seven outings cover all of it. Each one below lists its shots in the order you'll meet them, what
 each shot feeds, and a deadline that leaves a week to edit.
 
 ## How to film every shot

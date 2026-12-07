@@ -127,7 +127,7 @@ own source. The old captures had an old build's trace, a 43/81 badge and Google'
 Found: the map users see draws lit roads in `#B33A0A`, not the brand guide's `#FF9A3C` (which is
 the share picture's line); the lead chose the bright `#FF9A3C` the same evening (`BRAND.md` §7, `app-screens/v18/two-oranges.png`).
 
-**7 December, night: what to film for 18 Jan to 7 Feb** (`shot-list-18jan-7feb.md`). Six
+**7 December, night: what to film for 18 Jan to 7 Feb** (`shot-list-18jan-7feb.md`). Seven
 outings (Pico do Areeiro, the north coast by car, the cloud drive, Caldeirão Verde, the east
 end, Levada do Rei, a quiet coast), each shot tied to its Reel, deadlines from 10 to 31 Jan. Open
 with the lead: whether the P30's own map may appear in the phone in hand shots, and three driving

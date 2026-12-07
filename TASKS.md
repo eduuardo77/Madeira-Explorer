@@ -548,6 +548,22 @@ permission, L3 privacy contact.
       zoom, not the other stalls: 1 to 2 hitches of ~66 ms remain with a fixed width too, i.e. the
       line itself. Not worth a fixed width (too heavy at island view); no app change. P30 back on
       the field build of 18c731d (DEBUGGABLE, recording on, no crash, integrity ok).
+- [ ] **T-355** **Lit roads as map tiles painted on the phone (7 Dec, the lead: "continue
+      researching other ways to draw the roads").** Prototype: a Google `TileOverlay` whose
+      provider paints the lit pieces into 256 dp tiles (Android Canvas, round ends and joins,
+      PNG), so a pinch only scales images. Code: `tools/t355-lit-tiles-prototype.py` (patches
+      expo-maps' `GoogleMapsView.kt`; switched on by a polyline id starting `tiles-`). **Measured**
+      (plain builds, P30, four zoom runs each alternated with T-354): tiles 55.8, 55.3, 55.9, 56.4
+      fps with **no stall over 50 ms in any run**; T-354 55.3, 57.2, 51.1, 50.3 with 6 stalls.
+      Pan 58.9 against 57.6. Equal to the map with no lit roads (56). **Seen:** crisp at street
+      zoom once settled, Google's street names stay on top of the line; for about a second after a
+      zoom the line is drawn thicker (the previous level's tile stretched), then sharpens
+      (screenshot kept local, `tools/out/t355-tiles-zoom-settle-2026-12-07.png`, it shows home).
+      Opens the look again: dashed tunnels, a white edge and round ends everywhere cost nothing
+      more on a tile. Not built into the app; the P30 back on the field build of 18c731d. To do if
+      the lead agrees: a real prop in the patch, widths tuned so the stretch is less visible,
+      tunnels and edge drawn, the trip viewer, a fresh tile set when a new road lights, and the
+      LEGACY renderer checked.
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
       reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56

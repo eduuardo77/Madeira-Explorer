@@ -178,6 +178,12 @@ stalls, worst 66.2 ms every run. The steps add one ~83 ms hitch per zoom; the re
 ~66 ms hitches come from drawing the line at all (none without lit roads). A fixed width is not
 worth that: the street width is too heavy at island view.
 
+**Tiles painted on the phone (T-355, prototype):** a `TileOverlay` that rasterises the lit roads
+into tiles. Four alternated zoom runs: 55.3 to 56.4 fps, no stall over 50 ms, as fast as no lit
+roads at all; one polyline 50.3 to 57.2 with 6 stalls. The price is visual and brief: after a zoom
+the stretched tile shows a thicker line for about a second. Every style (dashes, edge, round ends)
+costs the same on a tile, so this is the first option that answers the look and the speed together.
+
 ## Sources
 
 - [Esri: make lines legible with casing](https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/make-lines-legible-and-pop-with-casing)

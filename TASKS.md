@@ -571,6 +571,18 @@ permission, L3 privacy contact.
       recording on, no crash). ⚠ Not in Play. Not checked: the LEGACY renderer (emulator), a road
       lit while the map is open (a new painter is made, so the tiles should repaint). To judge:
       the look and the zoom by hand, and whether the island view is too heavy.
+      **The lead, 7 Dec night:** *"overall the performance is good"*, three flaws. (1) Lines
+      vanish for a moment at each zoom: Android's PNG encoder took 60 to 110 ms a tile (probe
+      build, P30) on Google's 2 or 3 tile threads. Now a PNG of our own at zlib's fastest level,
+      ~25 ms, and an LRU of painted tiles (24 MB) so a pinch back shows them at once. (2) Lone
+      pieces: **not the tiles**, the matcher; T-354 drew them too. 19 of 1,110 lit lines touch no
+      other (2.7 km of 393), most from slow walks in Funchal's old town, matched as separate
+      chains 5 to 8 min and 30 to 170 m apart, past `MAX_BRIDGE_S` (5 min); fixes about one a
+      minute at 20 to 50 m there. Not changed here. (3) Chubby zoomed out: Google shows a tile from
+      its zoom to the next (camera 9.44 takes zoom 9 tiles, seen at 1.36x), so below tile zoom 13
+      the line is painted at 0.75 of its width and without the edge. Measured (plain build, three
+      zoom runs): 56.5, 55.9, 55.6 fps, **no stall**; pan 58.4. On the P30 (backup
+      `p30-2026-12-07-before-t355-probe`, integrity ok, recording on, no crash).
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
       reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56

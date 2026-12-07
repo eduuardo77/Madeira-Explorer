@@ -33,7 +33,7 @@ index e7b12c8..cc2dd1a 100644
          view.selectMarker(id, options)
        }
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
-index 82450b6..28ce08a 100644
+index 82450b6..a8b5a1f 100644
 --- a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 +++ b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 @@ -3,6 +3,9 @@ package expo.modules.maps
@@ -459,7 +459,7 @@ index 82450b6..28ce08a 100644
      return marker.icon?.let { icon ->
        val bitmap = if (icon.`is`(toKClass<SharedRef<Drawable>>())) {
          icon.get(toKClass<SharedRef<Drawable>>()).ref.toBitmap()
-@@ -457,3 +731,109 @@ private fun MapCircles(
+@@ -457,3 +731,174 @@ private fun MapCircles(
      )
    }
  }
@@ -469,7 +469,10 @@ index 82450b6..28ce08a 100644
 +// a pinch costs no line work however long the line. Round ends and joints
 +// everywhere; an edge and dashes cost nothing more. Widths by zoom as the
 +// polyline's steps; dashes as the polyline's (30 and 22 px), from zoom 13.
-+private const val DASH_FROM_ZOOM = 13
++// From this tile zoom up the lit roads are drawn at street detail: dashed
++// tunnels and the edge. Below it, thinner and plain (T-355).
++private const val STREET_FROM_ZOOM = 13
++private const val LOW_ZOOM_WIDTH = 0.75f
 +
 +private class LitTiles(layers: List<Layer>, density: Float) : TileProvider {
 +  class Layer(val runs: List<List<LatLng>>, val record: PolylineRecord)
@@ -505,18 +508,33 @@ index 82450b6..28ce08a 100644
 +    chunks
 +  }
 +
-+  private fun widthAt(record: PolylineRecord, zoom: Int): Float =
-+    (record.widthSteps.firstOrNull { zoom >= it.fromZoom } ?: record.widthSteps.lastOrNull())?.width ?: record.width
++  // Google shows a tile from its zoom up to the next (camera 9.44 asks for
++  // zoom 9 tiles), so a tile is seen at 1 to 2 times its size. Zoomed out the
++  // lines read chubby (the lead, 7 Dec): there they are painted at
++  // `LOW_ZOOM_WIDTH` of the step's width, and with no edge.
++  private fun widthAt(record: PolylineRecord, zoom: Int): Float {
++    val step = (record.widthSteps.firstOrNull { zoom >= it.fromZoom } ?: record.widthSteps.lastOrNull())?.width ?: record.width
++    return if (zoom < STREET_FROM_ZOOM) step * LOW_ZOOM_WIDTH else step
++  }
 +
-+  private fun hasEdge(record: PolylineRecord) = android.graphics.Color.alpha(record.edgeColor) > 0
++  private fun hasEdge(record: PolylineRecord, zoom: Int) =
++    zoom >= STREET_FROM_ZOOM && android.graphics.Color.alpha(record.edgeColor) > 0
++
++  // Tiles already painted, by zoom/x/y: a pinch back and forth shows them at
++  // once instead of painting them again. About 40 KB each.
++  private val cache = object : android.util.LruCache<Long, ByteArray>(24 * 1024 * 1024) {
++    override fun sizeOf(key: Long, value: ByteArray) = value.size
++  }
 +
 +  override fun getTile(x: Int, y: Int, zoom: Int): Tile {
++    val cacheKey = (zoom.toLong() shl 58) or (x.toLong() shl 29) or y.toLong()
++    cache.get(cacheKey)?.let { return Tile(tilePx, tilePx, it) }
 +    val n = (1 shl zoom).toDouble()
 +    val x0 = x / n; val y0 = y / n; val x1 = (x + 1) / n; val y1 = (y + 1) / n
 +    val scale = n * tilePx
 +    val paths = prepared.map { layer ->
 +      val width = widthAt(layer.record, zoom)
-+      val reach = (if (hasEdge(layer.record)) width * layer.record.edgeScale else width) / tilePx / n
++      val reach = (if (hasEdge(layer.record, zoom)) width * layer.record.edgeScale else width) / tilePx / n
 +      val path = android.graphics.Path()
 +      var any = false
 +      for (c in layer.xy.indices) {
@@ -541,7 +559,7 @@ index 82450b6..28ce08a 100644
 +      strokeCap = android.graphics.Paint.Cap.ROUND
 +      strokeJoin = android.graphics.Paint.Join.ROUND
 +      // Dashed from street level only: zoomed out the dashes say nothing.
-+      if (record.dashed && zoom >= DASH_FROM_ZOOM) {
++      if (record.dashed && zoom >= STREET_FROM_ZOOM) {
 +        pathEffect = android.graphics.DashPathEffect(floatArrayOf(30f, 22f), 0f)
 +        strokeCap = android.graphics.Paint.Cap.BUTT
 +      }
@@ -549,7 +567,7 @@ index 82450b6..28ce08a 100644
 +    for (i in prepared.indices) {
 +      val record = prepared[i].record
 +      val path = paths[i] ?: continue
-+      if (!hasEdge(record)) continue
++      if (!hasEdge(record, zoom)) continue
 +      canvas.drawPath(path, paintFor(record).apply {
 +        color = record.edgeColor
 +        strokeWidth = widthAt(record, zoom) * record.edgeScale
@@ -563,10 +581,57 @@ index 82450b6..28ce08a 100644
 +        strokeWidth = widthAt(record, zoom)
 +      })
 +    }
-+    val out = java.io.ByteArrayOutputStream()
-+    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
++    val bytes = fastPng(bitmap)
 +    bitmap.recycle()
-+    return Tile(tilePx, tilePx, out.toByteArray())
++    cache.put(cacheKey, bytes)
++    return Tile(tilePx, tilePx, bytes)
++  }
++
++  // A PNG at zlib's fastest level. Android's own encoder took 60 to 110 ms a
++  // tile on the P30, and with Google's two or three tile threads the lines
++  // vanished for a moment at every zoom (the lead, 7 Dec).
++  private fun fastPng(bitmap: Bitmap): ByteArray {
++    val w = bitmap.width
++    val h = bitmap.height
++    val argb = IntArray(w * h)
++    bitmap.getPixels(argb, 0, w, 0, 0, w, h) // unpremultiplied, as PNG wants
++    val raw = ByteArray(h * (1 + w * 4))
++    var o = 0
++    var i = 0
++    for (row in 0 until h) {
++      raw[o++] = 0 // filter: none
++      for (col in 0 until w) {
++        val c = argb[i++]
++        raw[o++] = (c shr 16).toByte()
++        raw[o++] = (c shr 8).toByte()
++        raw[o++] = c.toByte()
++        raw[o++] = (c ushr 24).toByte()
++      }
++    }
++    val deflater = java.util.zip.Deflater(java.util.zip.Deflater.BEST_SPEED)
++    deflater.setInput(raw)
++    deflater.finish()
++    val zipped = java.io.ByteArrayOutputStream(64 * 1024)
++    val buffer = ByteArray(64 * 1024)
++    while (!deflater.finished()) zipped.write(buffer, 0, deflater.deflate(buffer))
++    deflater.end()
++    val out = java.io.ByteArrayOutputStream(zipped.size() + 64)
++    out.write(byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A))
++    fun chunk(type: String, data: ByteArray) {
++      val crc = java.util.zip.CRC32()
++      val typeBytes = type.toByteArray(Charsets.US_ASCII)
++      val length = data.size
++      out.write(byteArrayOf((length ushr 24).toByte(), (length ushr 16).toByte(), (length ushr 8).toByte(), length.toByte()))
++      out.write(typeBytes); out.write(data)
++      crc.update(typeBytes); crc.update(data)
++      val v = crc.value
++      out.write(byteArrayOf((v ushr 24).toByte(), (v ushr 16).toByte(), (v ushr 8).toByte(), v.toByte()))
++    }
++    val header = java.nio.ByteBuffer.allocate(13).putInt(w).putInt(h).put(8).put(6).put(0).put(0).put(0).array()
++    chunk("IHDR", header)
++    chunk("IDAT", zipped.toByteArray())
++    chunk("IEND", ByteArray(0))
++    return out.toByteArray()
 +  }
 +}
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/Records.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/Records.kt

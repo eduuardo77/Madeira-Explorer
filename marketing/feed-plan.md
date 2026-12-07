@@ -80,11 +80,11 @@ sound from Business Suite's own library: reel 4 *Experience* and reel 1 *Nuvole 
 | 23 | Wed 6 Jan | Carousel, `carousels/praias/` (purple cover) | colour | the 12 Dec task schedules it |
 | 24 | Fri 8 Jan | Stamp 2, Santana | photo | to schedule |
 | 25 | Wed 13 Jan | Reel 5, "O Bruma, como ele é" (the app's own screens) | colour | to schedule |
-| 26 | Wed 20 Jan | Carousel, `carousels/costa-norte/` (teal cover) | colour | to schedule from 19 Jan |
-| 27 | Wed 27 Jan | App post 8 (moved from 2 Jan) | colour | to schedule from 19 Jan |
-| 28 | Wed 3 Feb | Carousel, `carousels/miradouros/` (blue cover) | colour | to schedule from 19 Jan |
-| 29 | Wed 10 Feb | App post 9 (moved from 6 Jan) | colour | to schedule from 19 Jan |
-| 30 | Wed 17 Feb | Carousel, `carousels/caminhar/` (green cover) | colour | to schedule from 19 Jan |
+| 26 | Wed 20 Jan | Carousel, `carousels/costa-norte/`, brand look, 7 slides (photo cover, Penha d'Águia) | photo | to schedule from 19 Jan |
+| 27 | Wed 27 Jan | App post 8 as a brand carousel, `instagram/sem-rede/`, 3 slides | photo | to schedule from 19 Jan |
+| 28 | Wed 3 Feb | Carousel, `carousels/miradouros/`, brand look, 7 slides (photo cover, Pico do Facho) | photo | to schedule from 19 Jan |
+| 29 | Wed 10 Feb | App post 9 as a brand carousel, `instagram/feito-na-madeira/`, 3 slides | photo | to schedule from 19 Jan |
+| 30 | Wed 17 Feb | Carousel, `carousels/caminhar/`, brand look, 6 slides (photo cover, Vereda do Areeiro) | photo | to schedule from 19 Jan |
 
 **6 Dec: the photo carousels fill the colour slots, and formats are shuffled.** Each opens on a
 flat colour slide, so it counts as a colour post. The lead asked that no week be all one format
@@ -93,6 +93,10 @@ alternate with the last two app posts on the Wednesdays, while the 21:00 Reels a
 stamps run through the same weeks. Captions and why: `carousels/README.md`. Business Suite takes
 feed posts only 29 days ahead: 2 Jan was scheduled on 6 Dec, 6 Jan goes in with the 12 Dec task,
 and the five from 20 Jan go in with a one-time task on Tue 19 Jan (`bruma-schedule-carousels-jan-feb`).
+
+**From 18 Jan the grid follows `BRAND.md`** (7 Dec): every grid post is a photo, so the colour and
+photo alternation ends there. The five posts above were rebuilt in the brand look on 7 Dec, and
+the flat colour app posts leave the grid.
 The 21:00 Reels for Mon 11 to Sun 17 Jan were made on 6 Dec in seven new looks
 (`trends/README.md`), so that week has videos too; after 17 Jan the 21:00 slot still needs more.
 

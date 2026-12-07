@@ -144,7 +144,11 @@ Viewpoints, levadas, villages, beaches and landmarks, each one chosen because it
 
 Alt text: Six Bruma stamps: Ponta de São Lourenço, Levada das 25 Fontes, Porto Moniz, Praia do Porto do Seixal, Cabo Girão and Pico do Castelo.
 
-### Post 8: `post-8.png`
+### Post 8: `sem-rede/instagram-01..03.jpg` (was `post-8.png`)
+
+Rebuilt 7 Dec in the brand look (`../BRAND.md`) as a three slide carousel: Levada do Rei under the
+ferns with the headline, the explanation on Paper, the end card. `post-8.png` stays for the record
+and is not posted. Render: `python tools/render-carousels.py sem-rede`.
 
 ```
 Na Laurissilva ou no fundo de um vale, sem rede, o Bruma continua a gravar. A viagem aparece no mapa quando voltares a ter ligação. O mapa em si precisa de ligação para carregar.
@@ -156,7 +160,11 @@ Under the laurel forest or deep in a valley, with no signal, Bruma keeps recordi
 
 Alt text: A close map of Madeira's roads in red on the Bruma app.
 
-### Post 9: `post-9.png`
+### Post 9: `feito-na-madeira/instagram-01..03.jpg` (was `post-9.png`)
+
+Rebuilt 7 Dec in the brand look as a three slide carousel: clouds in a valley with the headline,
+what is free on Paper, the end card. `post-9.png` stays for the record and is not posted. Render:
+`python tools/render-carousels.py feito-na-madeira`.
 
 ```
 O Bruma é feito na Madeira, por quem quis guardar a sua própria ilha num mapa. O mapa e a gravação são grátis para sempre. Os primeiros cinco carimbos e a primeira levada também.

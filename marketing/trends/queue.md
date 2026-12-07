@@ -80,6 +80,7 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/5-coisas-para-fazer.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/porto-santo.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/um-dia-no-funchal.mp4` | queued |
+| `trends/ha-dias-de-bruma.mp4` | brand look (7 Dec), the first; for a day from Mon 18 Jan, not before. NEW, look before posting |
 | `reels/reel-5-the-app-as-it-is.mp4` | ready week of 7 Dec (weeks/2026-12-07.md) |
 | `trends/adivinha-onde.mp4` | ready 6 Dec, NEW look (quiz), the lead posts it on TikTok with a sound; Instagram 21:00 Mon 11 Jan, to schedule from 19 Dec |
 | `trends/postais-da-madeira.mp4` | ready 6 Dec, NEW look (postcard), the lead posts it on TikTok with a sound; Instagram 21:00 Tue 12 Jan, to schedule from 19 Dec |

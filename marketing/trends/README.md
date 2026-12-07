@@ -1125,6 +1125,24 @@ Every Sunday at 18:00 a scheduled task readies the next three from `queue.md` (M
 Wednesday, Friday) with a caption sheet in `weeks/`, and makes new ones from unused photos when
 the queue runs dry. It never posts. How it works: `weekly.md`.
 
+## The brand look, from 18 Jan: `ha-dias-de-bruma.mp4` (7 Dec)
+
+The first Reel made by `tools/render-brand-reels.py`, the one look of `../BRAND.md`. 13.2 s:
+Seixal's light through the mist (the lead's clip), clouds in a valley, Fanal's cows in the fog,
+then the end card. Hook *Há dias em que a ilha se esconde.*; the last subtitle gives the name's
+meaning. For a day from Mon 18 Jan, not before (the lead kept everything made before to 17 Jan).
+Sound: *Holocene*, Bon Iver, or *Saman*, Ólafur Arnalds.
+
+```
+Há dias em que a ilha se esconde. Os madeirenses chamam-lhe bruma, e foi daí que veio o nome.
+O Bruma desenha no teu mapa cada estrada e levada que percorres, com ou sem nevoeiro. Grátis no Google Play.
+
+Some days the island hides. Madeirans call it bruma, and that is where the name comes from.
+Bruma draws every road and levada you travel on your map, fog or no fog. Free on Google Play.
+
+#Madeira #MadeiraIsland #Fanal #Seixal #VisitMadeira
+```
+
 ## More of these
 
 The engine takes any photo or video in `marketing/photos-map.json` (`trends`, `trendVideos`).

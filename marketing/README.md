@@ -113,6 +113,14 @@ five Reels to film, 30 days from 18 Jan, and the path to installs. Nothing sched
 four questions for the lead at its end. The lead kept the scheduled Reels to 17 Jan as made; the
 new identity starts on 18 Jan.
 
+**7 December, later: the pipeline brought in line with `BRAND.md`** (the lead: "align both").
+The five grid posts of 20 Jan to 17 Feb were rebuilt as photo-led carousels in the brand look
+(the three photo carousels, and app posts 8 and 9 as `instagram/sem-rede/` and
+`instagram/feito-na-madeira/`); their 19 Jan task was rewritten to match. The Sunday TikTok task
+now reads `BRAND.md` first and, for any day from 18 Jan, makes only brand-look videos
+(`tools/render-brand-reels.py`, first one `trends/ha-dias-de-bruma.mp4`) and carousels, four
+videos and a carousel a week. The kit they share: `tools/lib/brand-kit.mjs`.
+
 ## The plan and the press release
 
 Two living docs in Claude Docs, the full text of each:
@@ -195,7 +203,7 @@ never by editing the output.
 | Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |
 | Post `nao-e-a-irlanda` and `levada-ou-vereda` now, TikTok and Instagram Reels (off the grid), with a sound | lead |
-| Schedule the next trend Reels, daily at 21:00 from Mon 18 Jan, and fill the 13:00 slot from Fri 25 Dec as new videos are made (21:00 filled to Sun 3 Jan on 6 Dec and 13:00 to Thu 24 Dec; three looks, serif, split and boxed, never two of one kind back to back) | Claude |
+| From Mon 18 Jan the Instagram Reels follow `BRAND.md` instead of this row: four a week at 19:00 (Mon, Wed, Fri, Sun), brand look only. Until then: schedule the next trend Reels, daily at 21:00 from Mon 18 Jan, and fill the 13:00 slot from Fri 25 Dec as new videos are made (21:00 filled to Sun 3 Jan on 6 Dec and 13:00 to Thu 24 Dec; three looks, serif, split and boxed, never two of one kind back to back) | Claude |
 | Schedule the seven ready Reels for 21:00 Mon 4 to Sun 10 Jan (captions and sounds in trends/README.md): Business Suite takes at most 29 days ahead, so from 21:00 on Sat 12 Dec | Claude |
 | Schedule the seven new-look Reels for 21:00 Mon 11 to Sun 17 Jan (quiz, postcards, colours, letter, grid, chat, film; captions and sounds in trends/README.md): Business Suite takes them from 21:00 on Sat 19 Dec; a one-time task does it then (`bruma-schedule-reels-11-to-17-jan`, Sat 19 Dec 21:30) | Claude |
 | Delete the four old 21:00 Reels whose sounds broke the music rule: Mon 7 Dec *Qual escolhes*, Tue 15 Dec *Red flags parte 2*, Wed 16 Dec *Opinião impopular* (Porto Santo vs Algarve), Thu 17 Dec *Expectativa vs realidade*. Each slot now holds two posts with the same caption; Business Suite lists the newer first, so delete the **lower** one in each pair (the new ones carry Yellow, Feeling Good, Sweet Disposition and Midnight City) | lead |

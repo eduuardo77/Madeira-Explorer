@@ -6,6 +6,29 @@ prepares; **it never publishes**. (Since 3 Dec: a scheduled TikTok cannot be edi
 (tiktok.com/tiktokstudio, *Carregar*, *Agendar*). Instagram Reels are scheduled by Claude in Meta
 Business Suite, one a day at 21:00 (`feed-plan.md`); the lead only removes each from the grid once live. Change the procedure here, not in the task.
 
+## From the run of Sun 17 Jan 2027: the brand look, and nothing else
+
+**Read `marketing/BRAND.md` first, every run.** It wins over anything below that disagrees. Every
+post for a day from Mon 18 Jan follows it; the videos and carousels made before (old looks: boxed,
+split, serif, map, the seven new looks of 11 to 17 Jan) are not used for those days.
+
+- **Rhythm (BRAND.md §9):** four videos a week, Monday, Wednesday, Friday and Sunday at 19:00, and
+  one carousel on Tuesday at 13:00. Saturday is the lead's own phone in hand video: the sheet only
+  reminds them what to film. **An empty slot is better than a weak post**: if there is not enough
+  material, the week has fewer, and the sheet's first line says which shots would fill it.
+- **Videos** come only from `tools/render-brand-reels.py`: an entry in its `REELS` (a hook, shots
+  with subtitles), rendered with `python tools/render-brand-reels.py <id>`. **At least half of
+  each video's time is real clips** (`trendVideos`), photos only between them. One language on
+  screen (Portuguese), the English in the caption. Each subtitle says only what its shot shows.
+  The hook is an idea, not a list, and never a fight: no rankings, red flags, ratings or hot takes.
+- **Carousels** are new sets with `look: 'brand'` in `tools/preview-carousels.mjs` (tiktok slides
+  on, so leave out `tiktok: false`).
+- **Captions:** Portuguese first, English after; no dashes; at most one emoji; one call to action
+  from BRAND.md §9, never the same twice in a row; no more than six hashtags.
+- **Sound advice:** BRAND.md §8, a premium, well known original song; the sheet names one.
+- Look at every new video as a frame strip and every slide full size before it goes in the
+  sheet, and run the ten point check of BRAND.md §11 on each.
+
 ## What a run does
 
 1. `git pull` on `main`. If the working tree has changes in `marketing/trends/` that are not

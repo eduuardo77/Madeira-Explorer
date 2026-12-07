@@ -241,7 +241,19 @@ Rotate; never the same one twice in a row:
 
 The profile does the selling. The bio link goes straight to Google Play, tagged.
 
-## 10. The check before anything goes out
+## 10. The tools that draw it
+
+The brand is built into the generators, so following it is the default, not an effort:
+
+- `tools/lib/brand-kit.mjs`: the palette, the two typefaces, the island and the trace.
+- `tools/preview-carousels.mjs`, `look: 'brand'`: carousels and app posts (photo cover, serif
+  title, the orange rule, Paper end card). `python tools/render-carousels.py <id>`.
+- `tools/render-brand-reels.py`: Reels (clips first, serif hook with the rule drawing under it,
+  Inter subtitles, the grade, the animated end card). First one: `ha-dias-de-bruma`.
+
+A design change goes into these, never into one post by hand.
+
+## 11. The check before anything goes out
 
 Every item, every time. One "no" means it is not ready.
 
@@ -256,7 +268,7 @@ Every item, every time. One "no" means it is not ready.
 9. Would it look at home on a premium outdoor or travel brand's account?
 10. Will someone save it, share it, or go to the profile because of it?
 
-## 11. Changing this file
+## 12. Changing this file
 
 The lead decides. A change is made here first, dated, with one line on why, and the content
 follows it; never the other way round.

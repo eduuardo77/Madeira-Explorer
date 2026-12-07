@@ -15,6 +15,7 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PALETTE as B, FONTS_URL, islandSvg } from './lib/brand-kit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ICON = '../../app/assets/icon.png';
@@ -22,7 +23,11 @@ const C = { green: '#1f6f4a', teal: '#12807a', blue: '#1b5f8c', orange: '#b5651d
 
 // [photo, name, what the photo shows (pt), (en)]
 export const SETS = {
+  // From 18 Jan 2027 every set is in the brand look (marketing/BRAND.md): `look: 'brand'`, a photo
+  // cover (`cover` is the index of the place whose photo it is), Portuguese only on the slides.
+  // `tiktok: false` keeps the TikTok slides made on 6 Dec in the old look: they post before 18 Jan.
   miradouros: {
+    look: 'brand', cover: 2, tiktok: false,
     bg: C.blue,
     title: ['Miradouros que valem <em>a paragem.</em>', 'Viewpoints worth the stop.'],
     places: [
@@ -35,6 +40,7 @@ export const SETS = {
     ],
   },
   caminhar: {
+    look: 'brand', cover: 2, tiktok: false,
     bg: C.green,
     title: ['Para caminhar <em>na Madeira.</em>', 'Walks in Madeira.'],
     places: [
@@ -46,6 +52,7 @@ export const SETS = {
     ],
   },
   'costa-norte': {
+    look: 'brand', cover: 4, tiktok: false,
     bg: C.teal,
     title: ['A costa norte, <em>de ponta a ponta.</em>', 'The north coast, end to end.'],
     places: [
@@ -98,7 +105,63 @@ const end = () => `<div class="slide flat end"><img class="icon" src="${ICON}"><
   <div class="esub">Every road and levada you travel, on your map.</div>
   <div class="eplay">Grátis no Google Play · Free on Google Play</div></div>`;
 
-const slides = Object.fromEntries(Object.entries(SETS).map(([id, s]) => [id, [cover(s), ...s.places.map((p, i) => place(p, i + 1)), end()]]));
+// ---------- the brand look (BRAND.md §7): photo cover, serif, Inter, the orange rule, Paper end ----------
+
+const plain = (t) => t.replace(/<\/?em>/g, '');
+
+const coverB = (s) => {
+  const p = s.places[s.cover ?? 0];
+  return `<div class="slide"><img class="bg" src="photos/${p[0]}.jpg"><div class="topshade"></div><div class="botshade"></div>
+  <div class="bhead"><div class="btitle">${plain(s.title[0])}</div><div class="rule"></div></div>
+  <div class="bfoot"><div class="bplace">${p[1]}</div><div class="bswipe">Desliza</div></div></div>`;
+};
+
+const placeB = (p, n) => `<div class="slide"><img class="bg" src="photos/${p[0]}.jpg"><div class="botshade"></div>
+  <div class="bitem"><div class="bnum">${String(n).padStart(2, '0')}</div><div class="bname">${p[1]}</div><div class="bline">${p[2]}</div></div></div>`;
+
+const textB = (title, lines, note = '') => `<div class="slide paper"><div class="ptext">
+  <div class="ptitle">${title}</div><div class="rule"></div>
+  ${lines.map((l) => `<div class="pline">${l}</div>`).join('')}
+  ${note ? `<div class="pnote">${note}</div>` : ''}</div></div>`;
+
+const endB = () => `<div class="slide paper bend"><div class="eisland">${islandSvg(840, 420)}</div>
+  <div class="bbrand">Bruma</div><div class="bclaim">Cada caminho que fazes, no teu mapa.</div>
+  <div class="bplay">Grátis no Google Play</div></div>`;
+
+const brandSlides = (s) => [coverB(s), ...s.places.filter((_, i) => i !== (s.cover ?? 0)).map((p, i) => placeB(p, i + 2)), endB()];
+
+// App posts as two slide carousels in the brand look (they replace post-8.png and post-9.png on
+// the grid, where every post is now a photo). Instagram only.
+export const POSTS = {
+  'sem-rede': [
+    `<div class="slide"><img class="bg" src="photos/IMG_7668.jpg"><div class="topshade strong"></div><div class="botshade"></div>
+      <div class="bhead"><div class="btitle">Sem rede, continua a gravar.</div><div class="rule"></div></div>
+      <div class="bfoot"><div class="bplace">Levada do Rei</div><div class="bswipe">Desliza</div></div></div>`,
+    textB('A gravação não precisa de rede.', [
+      'Debaixo da Laurissilva ou no fundo de um vale, o Bruma continua a gravar.',
+      'A viagem aparece no mapa quando voltares a ter ligação.',
+    ], 'O mapa em si precisa de ligação para carregar.'),
+    endB(),
+  ],
+  'feito-na-madeira': [
+    `<div class="slide"><img class="bg" src="photos/IMG_4037.jpg"><div class="topshade strong"></div><div class="botshade"></div>
+      <div class="bhead"><div class="btitle">Feito na Madeira.</div><div class="rule"></div></div>
+      <div class="bfoot"><div class="bplace">Nuvens na serra</div><div class="bswipe">Desliza</div></div></div>`,
+    textB('Grátis, sem limite.', [
+      'O mapa e a gravação, para sempre.',
+      'Os primeiros cinco carimbos e a primeira levada também.',
+      'Sem conta, sem anúncios, sem subscrição.',
+    ], 'Só Android, por agora.'),
+    endB(),
+  ],
+};
+
+const slides = {
+  ...Object.fromEntries(Object.entries(SETS).map(([id, s]) => [id,
+    s.look === 'brand' ? brandSlides(s) : [cover(s), ...s.places.map((p, i) => place(p, i + 1)), end()]])),
+  ...POSTS,
+};
+const tiktokOf = (id) => !(id in POSTS) && SETS[id].tiktok !== false;
 
 const CSS = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -127,10 +190,36 @@ html, body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .eline { margin-top: 26px; font: 700 48px/1.25 Inter, sans-serif; }
 .esub { margin-top: 18px; font: 600 36px/1.3 Inter, sans-serif; opacity: .7; }
 .eplay { margin-top: 60px; font: 700 36px Inter, sans-serif; color: #f5c542; }
+
+/* brand look */
+.topshade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.42), rgba(0,0,0,0) 46%); }
+.topshade.strong { background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.12) 40%, rgba(0,0,0,0) 55%); }
+.botshade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 38%); }
+.bhead { position: absolute; left: 90px; right: var(--right); top: var(--btop); text-align: center; }
+.btitle { text-wrap: balance; font: 400 104px/1.02 'Instrument Serif', serif; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.rule { width: 120px; height: 5px; border-radius: 3px; background: ${B.trace}; margin: 34px auto 0; }
+.bfoot { position: absolute; left: 90px; right: var(--right); bottom: var(--bbot); display: flex; justify-content: space-between; align-items: baseline; }
+.bplace { font: 600 34px Inter, sans-serif; color: #fff; }
+.bswipe { font: 400 30px Inter, sans-serif; color: rgba(255,255,255,.85); }
+.bitem { position: absolute; left: 90px; right: var(--right); bottom: var(--bbot); color: #fff; }
+.bnum { font: 600 28px Inter, sans-serif; letter-spacing: 3px; color: ${B.trace}; }
+.bname { margin-top: 10px; font: 400 92px/1.02 'Instrument Serif', serif; }
+.bline { margin-top: 14px; font: 400 38px/1.3 Inter, sans-serif; color: rgba(255,255,255,.92); }
+.paper { background: ${B.paper}; color: ${B.ink}; }
+.ptext { position: absolute; left: 110px; right: var(--right2); top: 0; bottom: var(--pbot); display: flex; flex-direction: column; justify-content: center; }
+.ptitle { text-wrap: balance; font: 400 88px/1.05 'Instrument Serif', serif; }
+.ptext .rule { margin: 34px 0 44px; }
+.pline { font: 400 42px/1.4 Inter, sans-serif; margin-bottom: 26px; }
+.pnote { margin-top: 18px; font: 400 32px/1.4 Inter, sans-serif; color: #6B604E; }
+.bend { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: var(--endpad); }
+.bbrand { margin-top: 40px; font: 400 128px/1 'Instrument Serif', serif; }
+.bclaim { margin-top: 22px; font: 400 40px/1.3 Inter, sans-serif; }
+.bplay { margin-top: 70px; font: 600 30px Inter, sans-serif; color: #6B604E; }
 `;
 
 const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block" rel="stylesheet">
+<link href="${FONTS_URL}" rel="stylesheet">
 <style>${CSS}</style></head><body><div id="root"></div>
 <script>
   const SLIDES = ${JSON.stringify(slides)};
@@ -143,9 +232,17 @@ const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">
   r.setProperty('--toc', (tall ? 420 : 190) + 'px');
   r.setProperty('--mb', (tall ? 300 : 72) + 'px');
   r.setProperty('--itop', (tall ? 230 : 90) + 'px');
+  // Brand look. Instagram's grid shows the middle 1080 x 1440 of a tall post, so on 1350 the whole
+  // slide is safe; on TikTok the words keep clear of its buttons (right 180, bottom 420).
+  r.setProperty('--right', (tall ? 180 : 90) + 'px');
+  r.setProperty('--right2', (tall ? 180 : 110) + 'px');
+  r.setProperty('--btop', (tall ? 300 : 150) + 'px');
+  r.setProperty('--bbot', (tall ? 440 : 80) + 'px');
+  r.setProperty('--pbot', (tall ? 420 : 60) + 'px');
+  r.setProperty('--endpad', (tall ? 260 : 0) + 'px');
   document.getElementById('root').innerHTML = SLIDES[q.get('set')][Number(q.get('n'))];
 </script></body></html>`;
 
 writeFileSync(path.join(here, 'out', 'carousels.html'), html);
-writeFileSync(path.join(here, 'out', 'carousels.json'), JSON.stringify(Object.fromEntries(Object.entries(slides).map(([id, s]) => [id, s.length]))));
+writeFileSync(path.join(here, 'out', 'carousels.json'), JSON.stringify(Object.fromEntries(Object.entries(slides).map(([id, s]) => [id, { count: s.length, tiktok: tiktokOf(id), dir: id in POSTS ? `marketing/instagram/${id}` : `marketing/carousels/${id}` }]))));
 console.log('tools/out/carousels.html');

@@ -8,7 +8,14 @@ sets of the same slides:
 
 Design: `tools/preview-carousels.mjs`. Render: `python tools/render-carousels.py [set]`.
 
-**Why a flat colour cover.** The grid alternates colour and photo posts (`../feed-plan.md`), and
+**7 Dec: the three that post on Instagram after 18 Jan are rebuilt in the brand look** (`../BRAND.md`):
+`costa-norte`, `miradouros` and `caminhar` now open on a photo with the title in Instrument Serif and
+the orange rule, show one place per slide with its line in Portuguese only (English stays in the
+caption), and close on the Paper end card with the island. Their Instagram slides are now 7, 7 and
+6 (the cover is one of the places). **Their TikTok slides are the 6 Dec ones, kept**: they post
+before 18 Jan (`tiktok: false` in the generator). Any new set from now on is `look: 'brand'`.
+
+**Why a flat colour cover** (the 6 Dec sets; retired from 18 Jan). The grid alternates colour and photo posts (`../feed-plan.md`), and
 the colour posts run out after 13 Jan while the Friday stamps carry on to 26 Feb. A carousel
 whose first slide is a flat colour counts as a colour post, so these fill the Wednesdays between
 the stamps and the checkerboard holds.
@@ -29,9 +36,9 @@ stamps. The Instagram order also keeps each away from the Friday stamp of the sa
 | --- | --- | --- | --- | --- |
 | `vilas-a-beira-mar/`, 7 slides | Sat 2 Jan, scheduled 6 Dec | Wed 9 Dec | orange | (Sittin' On) The Dock of the Bay, Otis Redding |
 | `praias/`, 8 slides | Wed 6 Jan, by the 12 Dec task | Wed 16 Dec | purple | Summer Breeze, Seals and Crofts |
-| `costa-norte/`, 8 slides | Wed 20 Jan, by the 19 Jan task | Wed 23 Dec | teal | Take Me Home, Country Roads, John Denver |
-| `miradouros/`, 8 slides | Wed 3 Feb, by the 19 Jan task | Wed 30 Dec | blue | Viva La Vida, Coldplay |
-| `caminhar/`, 7 slides | Wed 17 Feb, by the 19 Jan task | Wed 6 Jan | green | Walking On A Dream, Empire of the Sun |
+| `costa-norte/`, 8 TikTok, 7 Instagram (brand) | Wed 20 Jan, by the 19 Jan task | Wed 23 Dec | teal on TikTok, photo on Instagram | Take Me Home, Country Roads, John Denver |
+| `miradouros/`, 8 TikTok, 7 Instagram (brand) | Wed 3 Feb, by the 19 Jan task | Wed 30 Dec | blue on TikTok, photo on Instagram | Viva La Vida, Coldplay |
+| `caminhar/`, 7 TikTok, 6 Instagram (brand) | Wed 17 Feb, by the 19 Jan task | Wed 6 Jan | green on TikTok, photo on Instagram | Walking On A Dream, Empire of the Sun |
 
 App posts 8 and 9 moved to Wed 27 Jan and Wed 10 Feb, so on Instagram carousel and app post
 Wednesdays alternate. From the week of 11 Jan the Sunday task (`../trends/weekly.md`) adds one new

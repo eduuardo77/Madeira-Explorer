@@ -534,8 +534,18 @@ permission, L3 privacy contact.
       tunnels in as gaps, so every round end stays where T-278 put it, and draws them as one dashed
       line; an edge in `TRACE_PAINT`'s casing colour (white 0.9 light, dark 0.7 night) at twice the
       line's width under every line. ~180 polylines on the lead's map, was 89. Trip viewer, film
-      and share card unchanged. ⚠ **Field build, for the lead's eye, not in Play.** To see: the
-      edge renders right (the 14 Aug failure), tunnels on Calheta and the VR1, a pan's smoothness.
+      and share card unchanged. ⚠ **Field build, for the lead's eye, not in Play.**
+      **On the P30 7 Dec 16:44** (field build of 5ea1a58, backup `p30-2026-12-07-before-t351`,
+      integrity ok). **Seen:** the edge renders right, an even white rim (the 14 Aug failure is
+      gone); tunnels dashed from Paúl do Mar to Estreito da Calheta, over Google's own tunnels.
+      ⚠ **Too slow at the island view.** `measure-map-frames.sh`, plain (non-debuggable) builds,
+      same view, same phone: island view **57.2 fps before, 19.2 with T-351**; dashes alone 29.8,
+      the edge alone 29.9 (opaque edge 29.9, so not the alpha), the tunnel line solid instead of
+      dashed 52.6. Street zoom (*Centrar*): 58.8 before, 53.1 with it. So the dash pattern is
+      the dear part, and the edge costs as lines, not as alpha: past the frame budget each frame
+      snaps to 33 or 50 ms. Not shippable as is. The cheap way out, not built: a zoom floor per
+      line in the expo-maps patch (`visible`, and the dash pattern only above it), so the island
+      view draws what it drew before and the dashes and edge appear from town zoom.
 - [x] **T-349** ✅ **The rest of the 6 Dec check-up's polish (the lead: "only the polish").** (1) The
       map's gold *27* carries a dark padlock, so it reads as stamps waiting, not notifications.
       (2) The passport's five-piece line names each piece under it (12 sp; *Monumentos* still

@@ -8,6 +8,10 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **7 Dec, 16:44: T-351 on the P30 as a field build** (tunnels dashed again, a white edge under
+  the lit roads; backup `p30-2026-12-07-before-t351`). Looks right, but the island view pans at
+  19 fps against 57 (TASKS T-351 has every variant measured). Not for Play until a zoom floor
+  keeps the dashes and edge off the island view. Research: `docs/lit-roads-look-research-2026-12-07.md`.
 - **7 Dec: version 18 (1.0.1) built** (T-350) from afc6c3f, `bruma-1.0.1-vc18.aab`, SHA-256
   `6e0ed133…4bef40`, R8, upload key; carries T-337 to T-349. Smoke passes on the P30 (field build,
   backup `p30-2026-12-07-before-vc18`). Notes `store/release-notes/vc18.txt`. **Uploaded by the lead 7 Dec.**

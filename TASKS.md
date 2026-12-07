@@ -5175,6 +5175,21 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
 
 ---
 
+## Future goals (not scheduled)
+
+- [ ] **T-352** **A leaderboard, as WalkNYC has** (the lead, 7 Dec 2026). People compete on who
+      has the most achievements (stamps, places, islands) or has walked the most of the island
+      (roads lit, km walked). A goal only: nothing designed or built yet.
+      ⚠ **Needs a tier 3 decision first.** It contradicts **D-001/D-031 (no backend)** and
+      **D-091 (no account)**: a ranking needs somewhere to send scores and a name to rank them
+      under. To settle before any code: what is ranked (stamps, % of roads, km), global or
+      friends only, how people identify (none today), opt-in and what leaves the phone (the
+      privacy policy and the Play data safety form change), and cheating (a mocked location
+      would top the board in a day). Look at WalkNYC's own leaderboard first and say what it
+      ranks and how it handles these.
+
+---
+
 ## Critical path
 
 The longest dependency chain, and therefore the schedule driver:

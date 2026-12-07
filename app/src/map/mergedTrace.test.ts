@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mergeTrace, packLitRoads, packTrace, type LatLng } from './mergedTrace.ts';
+import { litRoadLines, mergeTrace, packLitRoads, packTrace, type LatLng } from './mergedTrace.ts';
 
 const p = (latitude: number, longitude: number): LatLng => ({ latitude, longitude });
 
@@ -163,4 +163,27 @@ test('packLitRoads: surface drawn as packTrace would, tunnels only in the one da
     segments(lines.filter((line) => line.underground).map((line) => line.points))
   );
   assert.equal(packLitRoads(lines.filter((line) => !line.underground)).underground, null);
+});
+
+test('litRoadLines: one surface line without the tunnels, one line of tunnels alone', () => {
+  const lines = [
+    { points: [p(0, 0), p(0, 1)], underground: false },
+    { points: [p(0, 1), p(0, 2), p(0, 3)], underground: true },
+    { points: [p(0, 3), p(1, 3)], underground: false },
+    { points: [p(9, 9), p(9, 8)], underground: true },
+  ];
+  const { surface, underground } = litRoadLines(lines);
+  assert.ok(surface !== null && underground !== null);
+  assert.deepEqual(
+    segments(drawnOf(surface)),
+    segments(lines.filter((line) => !line.underground).map((line) => line.points))
+  );
+  assert.deepEqual(
+    segments(drawnOf(underground)),
+    segments(lines.filter((line) => line.underground).map((line) => line.points))
+  );
+  // A layer with nothing to draw is no line at all.
+  assert.equal(litRoadLines(lines.filter((line) => !line.underground)).underground, null);
+  assert.equal(litRoadLines(lines.filter((line) => line.underground)).surface, null);
+  assert.deepEqual(litRoadLines([]), { surface: null, underground: null });
 });

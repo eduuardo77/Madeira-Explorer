@@ -151,6 +151,25 @@ function drawsSomething({ coordinates, gaps }: MergedTrace): boolean {
  * beside the real one. 19% of the lead's lit roads are underground.
  * Packing tunnels and surface apart instead gave 343 polylines against 89.
  */
+/**
+ * The lit roads as two lines (T-355, drawn as map tiles): the surface with
+ * tunnels and cable cars laid in as gaps, so its shape is the whole network's,
+ * and the underground pieces alone, drawn dashed under it. On tiles the
+ * number of lines costs nothing, so nothing is packed.
+ */
+export function litRoadLines(
+  lines: readonly { points: readonly LatLng[]; underground: boolean }[]
+): { surface: MergedTrace | null; underground: MergedTrace | null } {
+  const surface = mergeTrace(
+    lines.map((line) => line.points),
+    lines.map((line) => line.underground)
+  );
+  const tunnels = mergeTrace(lines.filter((line) => line.underground).map((line) => line.points));
+  const drawn = (trace: MergedTrace): MergedTrace | null =>
+    trace.coordinates.length >= 2 && trace.gaps.length < trace.coordinates.length - 1 ? trace : null;
+  return { surface: drawn(surface), underground: drawn(tunnels) };
+}
+
 export function packLitRoads(
   lines: readonly { points: readonly LatLng[]; underground: boolean }[]
 ): { surface: MergedTrace[]; underground: MergedTrace | null } {

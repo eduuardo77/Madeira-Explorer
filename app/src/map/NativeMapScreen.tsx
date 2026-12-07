@@ -124,7 +124,8 @@ import { decodeMapSnapshot, encodeMapSnapshot } from './mapSnapshot';
 import { onReturnToFront } from '../navigation/onReturnToFront';
 import { nextSeenTs, returnFraming } from './returnFraming';
 import { TRACE_PAINT } from './traceStyle';
-import { mergeTrace } from './mergedTrace';
+import { litRoadLines } from './mergedTrace';
+import { withOpacity } from './collectedMarks';
 import { maybeAskForReview } from '../review/reviewPrompt';
 import { nativeWidthSteps, traceWidthDp } from './traceWidth';
 
@@ -205,28 +206,20 @@ type Polyline = {
   width: number;
   gaps?: number[];
   widthSteps?: { fromZoom: number; width: number }[];
+  /** Drawn dashed: tunnels and cable cars. */
+  dashed?: boolean;
+  /** Painted into map tiles on the phone rather than drawn as a polyline (T-355). */
+  tiled?: boolean;
+  /** A tiled line's edge, under it at `edgeScale` times its width. */
+  edgeColor?: string;
+  edgeScale?: number;
 };
 
 /**
- * ⚠ NO CASING, AND THAT IS A RETREAT RATHER THAN A CHOICE.
- *
- * MapLibre drew a casing under the trace for free, and it earned its place:
- * it separates a coloured line from ground of a similar tone. `expo-maps` has
- * no such concept, so it was tried as two polylines — the wide pale one first,
- * the core after, with every casing emitted before every core so one segment's
- * casing could not paint over another's core.
- *
- * **It rendered wrong on the device anyway.** One segment came out as a bare
- * white casing with a hairline core; another came out correct. The colours and
- * widths in the array were right, so the most likely cause is `expo-maps`
- * binding polyline updates by **position** rather than by `id` — which is the
- * kind of thing an alpha library does, and which no amount of care on this side
- * fixes.
- *
- * So: one polyline per segment, weighted to carry itself. Google's basemap is
- * pale enough that the trace reads without a casing, which is exactly the
- * property our own dark hillshaded style did *not* have. Worth revisiting when
- * `expo-maps` leaves alpha — the casing matters more on the dark map (D-026).
+ * THE EDGE UNDER THE LIT ROADS is back with T-355, painted into the tiles
+ * with the line. It was dropped on 14 Aug as two polylines (rendered wrong,
+ * suspected binding by position) and again on 7 Dec (T-351: as polylines it
+ * held the island view to 19 fps).
  *
  * ⚠ **Widths are in PIXELS here; the style constants are in points.** MapLibre
  * scaled them itself. A width of 4 on a 2.75× screen is four physical pixels —
@@ -458,33 +451,44 @@ export default function NativeMapScreen({
   }, [active]);
 
   /**
-   * The lit roads as **one** polyline, with invisible gaps between the pieces
-   * (T-354, `mergeTrace`). Google's map pays per polyline on every frame: on
-   * the P30 with the lead's 393 km (T-353, plain builds, three zoom runs
-   * each), the zoom over Funchal ran at 56 fps with no lit roads, 45.6 with
-   * T-278's 89 packed polylines and 51 with one; points and width made no
-   * difference. The price is the round end at a loose end: Google rounds only
-   * a polyline's two ends, so the others stop square, which on the P30 shows
-   * only magnified. Thinner as the camera zooms out (D-104, `traceWidth.ts`):
-   * the steps go to the native map, which switches the width itself; set from
-   * here, each step crossed in a pinch resent every road and froze the map.
+   * The lit roads **painted into map tiles on the phone** (T-355): Google then
+   * only scales images while the camera moves, the way it shows its own map,
+   * so a pinch costs no line work. Drawn as polylines they cost per frame: on
+   * the P30 with the lead's 393 km the zoom over Funchal ran at 56 fps with no
+   * lit roads, 45.6 with T-278's 89 polylines, about 50 with one (T-354) and
+   * 55 to 56 as tiles, with no stall. On a tile the look costs nothing more,
+   * so it is the one T-351 chose and could not afford: round ends everywhere,
+   * tunnels and cable cars dashed from street level (Calheta: a tunnel drawn
+   * solid read as a road beside the real one; zoomed out, dashes read as
+   * beads), and an edge in the casing colour. Thinner as
+   * the camera zooms out (D-104, `traceWidth.ts`), per tile zoom. The price:
+   * for about a second after a zoom the previous level's tile is stretched,
+   * so the line shows thicker, then sharpens.
    */
   const tracePolylines = useMemo<Polyline[]>(() => {
-    const { coordinates, gaps } = mergeTrace(
-      traceLines.map((line) => line.points.map(([latitude, longitude]) => ({ latitude, longitude })))
+    const { surface, underground } = litRoadLines(
+      traceLines.map((line) => ({
+        points: line.points.map(([latitude, longitude]) => ({ latitude, longitude })),
+        underground: line.faded,
+      }))
     );
-    if (coordinates.length < 2) return [];
+    const tiled = (id: string, { coordinates, gaps }: NonNullable<typeof surface>, dashed: boolean): Polyline => ({
+      id,
+      coordinates,
+      gaps,
+      color: tracePaint.coreColor,
+      width: px(traceWidthDp(Infinity)),
+      widthSteps: nativeWidthSteps(PixelRatio.get()),
+      dashed,
+      tiled: true,
+      edgeColor: withOpacity(tracePaint.casingColor, tracePaint.casingOpacity),
+      edgeScale: tracePaint.casingWidth / tracePaint.coreWidth,
+    });
     return [
-      {
-        id: 'trace-0',
-        coordinates,
-        gaps,
-        color: tracePaint.coreColor,
-        width: px(traceWidthDp(Infinity)),
-        widthSteps: nativeWidthSteps(PixelRatio.get()),
-      },
+      ...(underground === null ? [] : [tiled('trace-tunnel', underground, true)]),
+      ...(surface === null ? [] : [tiled('trace-0', surface, false)]),
     ];
-  }, [traceLines, tracePaint.coreColor]);
+  }, [traceLines, tracePaint]);
 
   useEffect(() => {
     let cancelled = false;

@@ -33,7 +33,7 @@ index e7b12c8..cc2dd1a 100644
          view.selectMarker(id, options)
        }
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
-index 82450b6..75de0d4 100644
+index 82450b6..28ce08a 100644
 --- a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 +++ b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 @@ -3,6 +3,9 @@ package expo.modules.maps
@@ -46,7 +46,7 @@ index 82450b6..75de0d4 100644
  import android.graphics.Point
  import android.graphics.drawable.Drawable
  import android.view.MotionEvent
-@@ -15,19 +18,35 @@ import androidx.compose.runtime.State
+@@ -15,24 +18,43 @@ import androidx.compose.runtime.State
  import androidx.compose.runtime.derivedStateOf
  import androidx.compose.runtime.getValue
  import androidx.compose.runtime.key
@@ -82,7 +82,15 @@ index 82450b6..75de0d4 100644
  import com.google.maps.android.compose.Marker
  import com.google.maps.android.compose.MarkerState
  import com.google.maps.android.compose.Polygon
-@@ -84,6 +103,30 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+ import com.google.maps.android.compose.Circle
+ import com.google.maps.android.compose.Polyline
++import com.google.maps.android.compose.TileOverlay
++import com.google.android.gms.maps.model.Tile
++import com.google.android.gms.maps.model.TileProvider
+ import expo.modules.kotlin.AppContext
+ import expo.modules.kotlin.sharedobjects.SharedRef
+ import expo.modules.kotlin.types.toKClass
+@@ -84,6 +106,30 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
    private lateinit var cameraState: CameraPositionState
    private var manualCameraControl = false
  
@@ -113,7 +121,7 @@ index 82450b6..75de0d4 100644
    private var lastTouchPoint: Point? = null
  
    // Selection state management
-@@ -96,12 +139,26 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -96,12 +142,26 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
      return super.dispatchTouchEvent(event)
    }
  
@@ -140,7 +148,7 @@ index 82450b6..75de0d4 100644
      val polygonState by polygonStateFromProps()
      val circleState by circleStateFromProps()
      val mapOptions = props.mapOptions.value.mapId?.let { GoogleMapOptions().mapId(it) } ?: GoogleMapOptions()
-@@ -154,25 +211,32 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -154,25 +214,49 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
        mapColorScheme = props.colorScheme.value.toComposeMapColorScheme(),
        locationSource = locationSource
      ) {
@@ -166,7 +174,24 @@ index 82450b6..75de0d4 100644
 +          BrumaPolyline(line.record, line.points, line.spans, line.record.width, pattern = null, clickable = false) {}
 +        }
 +      }
++      // Bruma (T-355): every tiled line painted by one painter, all edges
++      // first and then every line, so one line's edge never rings another
++      // (as two overlays, the surface's edge ringed every tunnel mouth). A new
++      // painter is a new overlay: Google keeps a provider's tiles, and a lit
++      // road added later must show. Below every polyline (a levada's course
++      // is drawn over the roads).
++      val tiledLayers = polylineState.filter { it.first.tiled }
++      if (tiledLayers.isNotEmpty()) {
++        val density = context.resources.displayMetrics.density
++        val painter = remember(tiledLayers) {
++          LitTiles(tiledLayers.map { (record, points, _) -> LitTiles.Layer(splitAtGaps(points, record.gaps), record) }, density)
++        }
++        key(painter) {
++          TileOverlay(tileProvider = painter, fadeIn = false, zIndex = -1f)
++        }
++      }
 +      polylineState.forEachIndexed { index, (polyline, coordinates, spans) ->
++        if (!polyline.tiled)
 +        BrumaPolyline(
 +          polyline,
 +          coordinates,
@@ -191,7 +216,7 @@ index 82450b6..75de0d4 100644
        }
  
        MapPolygons(
-@@ -194,7 +258,7 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -194,7 +278,7 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
  
        for ((marker, state) in markerState.value) {
          key(marker.id) {
@@ -200,7 +225,7 @@ index 82450b6..75de0d4 100644
  
            Marker(
              state = state,
-@@ -234,7 +298,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -234,7 +318,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
          )
        )
      }
@@ -219,7 +244,7 @@ index 82450b6..75de0d4 100644
      LaunchedEffect(cameraState.cameraMoveStartedReason) {
        // We should stop following the user's location when camera is moved manually.
        if (cameraState.cameraMoveStartedReason == CameraMoveStartedReason.GESTURE || cameraState.cameraMoveStartedReason == CameraMoveStartedReason.API_ANIMATION) {
-@@ -266,7 +341,6 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -266,7 +361,6 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
          )
        )
      }
@@ -227,7 +252,7 @@ index 82450b6..75de0d4 100644
    }
  
    @Composable
-@@ -319,11 +393,96 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -319,11 +413,96 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
      remember {
        derivedStateOf {
          props.polylines.value.map { polyline ->
@@ -325,7 +350,7 @@ index 82450b6..75de0d4 100644
    @Composable
    private fun polygonStateFromProps() =
      remember {
-@@ -361,6 +520,89 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -361,6 +540,89 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
      }
    }
  
@@ -415,7 +440,7 @@ index 82450b6..75de0d4 100644
    suspend fun setCameraPosition(config: SetCameraPositionConfig?) {
      // Stop updating the camera position based on user location.
      manualCameraControl = true
-@@ -415,6 +657,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -415,6 +677,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
    }
  
    private fun getIconDescriptor(marker: MarkerRecord): BitmapDescriptor? {
@@ -434,8 +459,118 @@ index 82450b6..75de0d4 100644
      return marker.icon?.let { icon ->
        val bitmap = if (icon.`is`(toKClass<SharedRef<Drawable>>())) {
          icon.get(toKClass<SharedRef<Drawable>>()).ref.toBitmap()
+@@ -457,3 +731,109 @@ private fun MapCircles(
+     )
+   }
+ }
++
++// Bruma (T-355): a line painted into map tiles on the phone, the way Google
++// shows its own map: while the camera moves Google only scales the images, so
++// a pinch costs no line work however long the line. Round ends and joints
++// everywhere; an edge and dashes cost nothing more. Widths by zoom as the
++// polyline's steps; dashes as the polyline's (30 and 22 px), from zoom 13.
++private const val DASH_FROM_ZOOM = 13
++
++private class LitTiles(layers: List<Layer>, density: Float) : TileProvider {
++  class Layer(val runs: List<List<LatLng>>, val record: PolylineRecord)
++
++  private val tilePx = (256 * density).toInt()
++
++  // A layer's line in world units (0 to 1, Web Mercator), in chunks of at
++  // most 64 points with their bounds, so a tile visits only what it shows.
++  private class Chunks(val record: PolylineRecord) {
++    val xy = ArrayList<DoubleArray>()
++    val boxes = ArrayList<DoubleArray>()
++  }
++  private val prepared: List<Chunks> = layers.map { layer ->
++    val chunks = Chunks(layer.record)
++    for (run in layer.runs) {
++      var i = 0
++      while (i < run.size - 1) {
++        val end = minOf(run.size, i + 64)
++        val xy = DoubleArray((end - i) * 2)
++        var minX = 1.0; var minY = 1.0; var maxX = 0.0; var maxY = 0.0
++        for (k in i until end) {
++          val p = run[k]
++          val x = (p.longitude + 180.0) / 360.0
++          val s = Math.sin(Math.toRadians(p.latitude))
++          val y = 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)
++          xy[(k - i) * 2] = x; xy[(k - i) * 2 + 1] = y
++          minX = minOf(minX, x); maxX = maxOf(maxX, x); minY = minOf(minY, y); maxY = maxOf(maxY, y)
++        }
++        chunks.xy.add(xy); chunks.boxes.add(doubleArrayOf(minX, minY, maxX, maxY))
++        i = end - 1
++      }
++    }
++    chunks
++  }
++
++  private fun widthAt(record: PolylineRecord, zoom: Int): Float =
++    (record.widthSteps.firstOrNull { zoom >= it.fromZoom } ?: record.widthSteps.lastOrNull())?.width ?: record.width
++
++  private fun hasEdge(record: PolylineRecord) = android.graphics.Color.alpha(record.edgeColor) > 0
++
++  override fun getTile(x: Int, y: Int, zoom: Int): Tile {
++    val n = (1 shl zoom).toDouble()
++    val x0 = x / n; val y0 = y / n; val x1 = (x + 1) / n; val y1 = (y + 1) / n
++    val scale = n * tilePx
++    val paths = prepared.map { layer ->
++      val width = widthAt(layer.record, zoom)
++      val reach = (if (hasEdge(layer.record)) width * layer.record.edgeScale else width) / tilePx / n
++      val path = android.graphics.Path()
++      var any = false
++      for (c in layer.xy.indices) {
++        val b = layer.boxes[c]
++        if (b[2] < x0 - reach || b[0] > x1 + reach || b[3] < y0 - reach || b[1] > y1 + reach) continue
++        val xy = layer.xy[c]
++        path.moveTo(((xy[0] - x0) * scale).toFloat(), ((xy[1] - y0) * scale).toFloat())
++        var k = 2
++        while (k < xy.size) {
++          path.lineTo(((xy[k] - x0) * scale).toFloat(), ((xy[k + 1] - y0) * scale).toFloat())
++          k += 2
++        }
++        any = true
++      }
++      if (any) path else null
++    }
++    if (paths.all { it == null }) return TileProvider.NO_TILE
++    val bitmap = Bitmap.createBitmap(tilePx, tilePx, Bitmap.Config.ARGB_8888)
++    val canvas = android.graphics.Canvas(bitmap)
++    fun paintFor(record: PolylineRecord) = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
++      style = android.graphics.Paint.Style.STROKE
++      strokeCap = android.graphics.Paint.Cap.ROUND
++      strokeJoin = android.graphics.Paint.Join.ROUND
++      // Dashed from street level only: zoomed out the dashes say nothing.
++      if (record.dashed && zoom >= DASH_FROM_ZOOM) {
++        pathEffect = android.graphics.DashPathEffect(floatArrayOf(30f, 22f), 0f)
++        strokeCap = android.graphics.Paint.Cap.BUTT
++      }
++    }
++    for (i in prepared.indices) {
++      val record = prepared[i].record
++      val path = paths[i] ?: continue
++      if (!hasEdge(record)) continue
++      canvas.drawPath(path, paintFor(record).apply {
++        color = record.edgeColor
++        strokeWidth = widthAt(record, zoom) * record.edgeScale
++      })
++    }
++    for (i in prepared.indices) {
++      val record = prepared[i].record
++      val path = paths[i] ?: continue
++      canvas.drawPath(path, paintFor(record).apply {
++        color = record.color
++        strokeWidth = widthAt(record, zoom)
++      })
++    }
++    val out = java.io.ByteArrayOutputStream()
++    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
++    bitmap.recycle()
++    return Tile(tilePx, tilePx, out.toByteArray())
++  }
++}
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/Records.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/Records.kt
-index 1585460..f1c76f0 100644
+index 1585460..93d37bc 100644
 --- a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/Records.kt
 +++ b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/Records.kt
 @@ -78,6 +78,11 @@ data class MarkerRecord(
@@ -481,7 +616,7 @@ index 1585460..f1c76f0 100644
  @OptimizedRecord
  data class PolylineRecord(
    @Field
-@@ -103,7 +132,24 @@ data class PolylineRecord(
+@@ -103,7 +132,38 @@ data class PolylineRecord(
    val color: Int = 0xFF0000FF.toInt(),
  
    @Field
@@ -503,12 +638,26 @@ index 1585460..f1c76f0 100644
 +  // width itself when the camera crosses a step. Set from JavaScript, every
 +  // crossing resent every lit road mid-pinch and froze the map 100 to 200 ms.
 +  @Field
-+  val widthSteps: List<WidthStep> = emptyList()
++  val widthSteps: List<WidthStep> = emptyList(),
++
++  // Bruma (T-355): painted into map tiles on the phone, not drawn as a
++  // polyline: Google then only scales images during a pinch, and the zoom
++  // ran as fast as with no lit roads at all (55 to 56 fps, no stall).
++  @Field
++  val tiled: Boolean = false,
++
++  // Bruma (T-355): a tiled line's edge, under it at edgeScale times its
++  // width; 0 (transparent) for none.
++  @Field
++  val edgeColor: Int = 0,
++
++  @Field
++  val edgeScale: Float = 2f
  ) : Record
  
  @OptimizedRecord
 diff --git a/node_modules/expo-maps/build/google/GoogleMaps.types.d.ts b/node_modules/expo-maps/build/google/GoogleMaps.types.d.ts
-index 100005c..9b14e77 100644
+index 100005c..9edab33 100644
 --- a/node_modules/expo-maps/build/google/GoogleMaps.types.d.ts
 +++ b/node_modules/expo-maps/build/google/GoogleMaps.types.d.ts
 @@ -47,6 +47,10 @@ export type GoogleMapsMarker = {
@@ -522,7 +671,7 @@ index 100005c..9b14e77 100644
      /**
       * The anchor used to position the anchor relative to its coordinates.
       * @default bottom-center of the icon
-@@ -82,6 +86,20 @@ export type GoogleMapsPolyline = {
+@@ -82,6 +86,31 @@ export type GoogleMapsPolyline = {
       * Whether the polyline is geodesic.
       */
      geodesic?: boolean;
@@ -540,10 +689,21 @@ index 100005c..9b14e77 100644
 +     * switches the width itself when the camera crosses a step.
 +     */
 +    widthSteps?: { fromZoom: number; width: number }[];
++    /**
++     * Bruma (T-355): drawn into map tiles on the phone instead of as a
++     * polyline, so a pinch only scales images. Not clickable.
++     */
++    tiled?: boolean;
++    /**
++     * Bruma (T-355): a tiled line's edge colour, drawn under it at `edgeScale`
++     * times its width (2 if unset). Leave unset for no edge.
++     */
++    edgeColor?: string;
++    edgeScale?: number;
  };
  /**
   * @platform android
-@@ -435,6 +453,22 @@ export type GoogleMapsViewType = {
+@@ -435,6 +464,22 @@ export type GoogleMapsViewType = {
       * @param config New camera position config.
       */
      setCameraPosition: (config?: SetCameraPositionConfig) => void;
@@ -609,7 +769,7 @@ index cc2b88f..f465245 100644
     * This is an async operation that animates the camera to the marker. If called
     * rapidly, a previous animation may be cancelled, causing the returned promise to reject.
 diff --git a/node_modules/expo-maps/src/google/GoogleMapsView.tsx b/node_modules/expo-maps/src/google/GoogleMapsView.tsx
-index 80b2526..66feece 100644
+index 80b2526..3f36727 100644
 --- a/node_modules/expo-maps/src/google/GoogleMapsView.tsx
 +++ b/node_modules/expo-maps/src/google/GoogleMapsView.tsx
 @@ -3,6 +3,7 @@ import * as React from 'react';
@@ -647,3 +807,12 @@ index 80b2526..66feece 100644
        async selectMarker(id?: string, options?: { zoom?: number; moveCamera?: boolean }) {
          return nativeRef.current?.selectMarker(id, options);
        },
+@@ -72,6 +93,8 @@ export const GoogleMapsView = React.forwardRef<GoogleMapsViewType, GoogleMapsVie
+     const parsedPolylines = polylines?.map((polyline) => ({
+       ...polyline,
+       color: processColor(polyline.color) ?? undefined,
++      // Bruma (T-355): the tiled line's edge, parsed like its colour.
++      edgeColor: polyline.edgeColor == null ? undefined : (processColor(polyline.edgeColor) ?? undefined),
+     }));
+ 
+     const parsedCircles = circles?.map((circle) => ({

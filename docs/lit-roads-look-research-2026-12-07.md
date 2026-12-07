@@ -183,6 +183,9 @@ into tiles. Four alternated zoom runs: 55.3 to 56.4 fps, no stall over 50 ms, as
 roads at all; one polyline 50.3 to 57.2 with 6 stalls. The price is visual and brief: after a zoom
 the stretched tile shows a thicker line for about a second. Every style (dashes, edge, round ends)
 costs the same on a tile, so this is the first option that answers the look and the speed together.
+Built (T-355) with the edge and tunnels dashed from street level, all in one painter: 52.3 to 56.1
+fps, one stall in three runs. As two overlays the surface edge ringed every tunnel mouth (beads
+along the south coast at island view); edges must be painted before every line, in one tile.
 
 ## Sources
 

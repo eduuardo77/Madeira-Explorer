@@ -549,21 +549,28 @@ permission, L3 privacy contact.
       line itself. Not worth a fixed width (too heavy at island view); no app change. P30 back on
       the field build of 18c731d (DEBUGGABLE, recording on, no crash, integrity ok).
 - [ ] **T-355** **Lit roads as map tiles painted on the phone (7 Dec, the lead: "continue
-      researching other ways to draw the roads").** Prototype: a Google `TileOverlay` whose
-      provider paints the lit pieces into 256 dp tiles (Android Canvas, round ends and joins,
-      PNG), so a pinch only scales images. Code: `tools/t355-lit-tiles-prototype.py` (patches
-      expo-maps' `GoogleMapsView.kt`; switched on by a polyline id starting `tiles-`). **Measured**
-      (plain builds, P30, four zoom runs each alternated with T-354): tiles 55.8, 55.3, 55.9, 56.4
-      fps with **no stall over 50 ms in any run**; T-354 55.3, 57.2, 51.1, 50.3 with 6 stalls.
-      Pan 58.9 against 57.6. Equal to the map with no lit roads (56). **Seen:** crisp at street
-      zoom once settled, Google's street names stay on top of the line; for about a second after a
-      zoom the line is drawn thicker (the previous level's tile stretched), then sharpens
-      (screenshot kept local, `tools/out/t355-tiles-zoom-settle-2026-12-07.png`, it shows home).
-      Opens the look again: dashed tunnels, a white edge and round ends everywhere cost nothing
-      more on a tile. Not built into the app; the P30 back on the field build of 18c731d. To do if
-      the lead agrees: a real prop in the patch, widths tuned so the stretch is less visible,
-      tunnels and edge drawn, the trip viewer, a fresh tile set when a new road lights, and the
-      LEGACY renderer checked.
+      researching other ways to draw the roads", then "build it").** The expo-maps patch takes
+      `tiled`, `edgeColor` and `edgeScale` on a polyline: every tiled line goes to one painter
+      (`LitTiles` in `GoogleMapsView.kt`), a Google `TileOverlay` that paints 256 dp tiles on the
+      phone (Android Canvas, PNG), all edges first and then every line, round ends and joins
+      everywhere, dashes (30/22 px, square ends) from tile zoom 13; below every polyline. The home
+      map (`NativeMapScreen`) sends two tiled lines from `litRoadLines`: the surface with tunnels
+      laid in as gaps, and the tunnels and cable cars dashed; the edge is `TRACE_PAINT`'s casing at
+      its width ratio (white 0.9 at twice the width on the light map). Trip viewer and film unchanged
+      (polylines). **Measured** (plain builds, P30): the bare prototype, four zoom runs alternated
+      with T-354: 55.3 to 56.4 fps, no stall over 50 ms; T-354 50.3 to 57.2 with 6 stalls. With
+      edge and dashes as two overlays, four runs alternated: 53.1 to 55.1, 2 stalls; T-354 47.2 to
+      49.7, 8 stalls. **The final build** (one painter), three runs: 52.3, 55.7, 56.1, 1 stall; pan
+      58.8. **Found on the way:** as two overlays the surface's white edge ringed every tunnel
+      mouth, and the south coast read as beads at island view; one painter fixed it. **Seen on
+      the P30:** island view clean; near Madalena do Mar the tunnel dashed with its edge, the road
+      beside it solid (`tools/out/t355-madalena-tunnel-2026-12-07.png`). For about a second after
+      a zoom the line shows thicker (the previous level's tile stretched). At island view the line
+      reads heavier than the polyline did (a tile is shown up to twice its size between levels).
+      **On the P30 7 Dec** as a field build (backup `p30-2026-12-07-before-t355`, integrity ok,
+      recording on, no crash). ⚠ Not in Play. Not checked: the LEGACY renderer (emulator), a road
+      lit while the map is open (a new painter is made, so the tiles should repaint). To judge:
+      the look and the zoom by hand, and whether the island view is too heavy.
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
       reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56

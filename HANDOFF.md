@@ -8,6 +8,9 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **7 Dec night: T-355 on the P30 as a field build** (lit roads painted into map tiles on the
+  phone, with a white edge and dashed tunnels; zoom 52 to 56 fps, about one stall in three runs,
+  against T-354's ~49 with 2 per run). Not in Play; the lead to judge the look and feel.
 - **7 Dec evening: T-354 on the P30 as a field build** (lit roads as one polyline, zoom 45.6 to
   about 48.6 fps, fewer stalls; T-353 found the map's cost is the number of polylines). T-351 is
   unwired. Not in Play.

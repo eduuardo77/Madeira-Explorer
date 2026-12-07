@@ -124,7 +124,7 @@ import { decodeMapSnapshot, encodeMapSnapshot } from './mapSnapshot';
 import { onReturnToFront } from '../navigation/onReturnToFront';
 import { nextSeenTs, returnFraming } from './returnFraming';
 import { TRACE_PAINT } from './traceStyle';
-import { packTrace } from './mergedTrace';
+import { mergeTrace } from './mergedTrace';
 import { maybeAskForReview } from '../review/reviewPrompt';
 import { nativeWidthSteps, traceWidthDp } from './traceWidth';
 
@@ -458,26 +458,32 @@ export default function NativeMapScreen({
   }, [active]);
 
   /**
-   * The lit roads in as few polylines as their round ends allow (T-278,
-   * `mergedTrace.ts`): Google's map pays per polyline on every frame, and one
-   * per piece (636) held a pan to 30 fps on the P30. Thinner as the camera
-   * zooms out (D-104, `traceWidth.ts`): the steps go to the native map, which
-   * switches the width itself; set from here, each step crossed in a pinch
-   * resent every road and froze the map for 100 to 200 ms.
+   * The lit roads as **one** polyline, with invisible gaps between the pieces
+   * (T-354, `mergeTrace`). Google's map pays per polyline on every frame: on
+   * the P30 with the lead's 393 km (T-353, plain builds, three zoom runs
+   * each), the zoom over Funchal ran at 56 fps with no lit roads, 45.6 with
+   * T-278's 89 packed polylines and 51 with one; points and width made no
+   * difference. The price is the round end at a loose end: Google rounds only
+   * a polyline's two ends, so the others stop square, which on the P30 shows
+   * only magnified. Thinner as the camera zooms out (D-104, `traceWidth.ts`):
+   * the steps go to the native map, which switches the width itself; set from
+   * here, each step crossed in a pinch resent every road and froze the map.
    */
   const tracePolylines = useMemo<Polyline[]>(() => {
-    const width = px(traceWidthDp(Infinity));
-    const widthSteps = nativeWidthSteps(PixelRatio.get());
-    return packTrace(
+    const { coordinates, gaps } = mergeTrace(
       traceLines.map((line) => line.points.map(([latitude, longitude]) => ({ latitude, longitude })))
-    ).map(({ coordinates, gaps }, index) => ({
-      id: `trace-${index}`,
-      coordinates,
-      gaps,
-      color: tracePaint.coreColor,
-      width,
-      widthSteps,
-    }));
+    );
+    if (coordinates.length < 2) return [];
+    return [
+      {
+        id: 'trace-0',
+        coordinates,
+        gaps,
+        color: tracePaint.coreColor,
+        width: px(traceWidthDp(Infinity)),
+        widthSteps: nativeWidthSteps(PixelRatio.get()),
+      },
+    ];
   }, [traceLines, tracePaint.coreColor]);
 
   useEffect(() => {

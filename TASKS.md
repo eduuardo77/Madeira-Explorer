@@ -528,6 +528,11 @@ permission, L3 privacy contact.
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
       **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
+- [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
+      T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
+      none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as
+      one polyline with gaps. Price: loose ends stop square, seen only magnified on the P30.
+      Tunnels unchanged (solid). Trip viewer still packs (`TripViewerScreen`), not measured.
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
       reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56

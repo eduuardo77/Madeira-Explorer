@@ -126,6 +126,52 @@ What this changes in section 6:
   (`docs/dev-build.md`). Some of the lag felt day to day may be that, not the lines. Unmeasured: a
   probe run on the field build against the plain one would say how much.
 
+## 8. What the map's speed depends on (measured 7 Dec evening, T-353)
+
+Plain (non-debuggable) builds on the P30, each install verified, the island view panned once and
+the zoom over Funchal run **three times** (`measure-map-frames.sh`, `measure-map-zoom.sh`). The same
+build zoomed eight times ranged 32.6 to 50.0 fps, so one zoom run proves nothing; pans are steady
+(54.1 to 57.5).
+
+| Variant | Polylines | Pan | Zoom, three runs | Stalls > 50 ms |
+|---|---|---|---|---|
+| No lit roads at all (control) | 0 | 57.4 | 54.1, 57.9, 56.1 | 0, 0, 0 |
+| **All lit roads as one polyline** | 1 | 57.3 | 49.5, 52.6, 51.2 | 3, 2, 1 |
+| Today (packed, T-278) | 89 | 56.6 | 44.9, 42.3, 49.7 | 5, 5, 2 |
+| One polyline plus a white edge | 2 | 56.5 | 44.4, 44.8, 44.8 | 9, 6, 7 |
+| Half the pieces (more loose ends) | 295 | 34.0 | 44.3, 37.9, 38.2 | 4, 8, 7 |
+| Lines at half width | 89 | 56.2 | 44.2, 49.1, 44.1 | 7, 4, 4 |
+| Points every 40 m, not 3 m (7,459 to ~3,000) | 89 | 55.7 | 43.3, 44.1, 45.4 | 6, 7, 5 |
+| Tunnels dashed by cutting (~3,000 dashes as gaps) | 4 | 11.8 | 38.0, 21.9, 32.8 | |
+| Field build, debuggable (one run each) | 89 | 55.7 | 42.9 | 6 |
+
+Earlier the same day (T-351, one run each): Google's dash pattern on one tunnel line took the
+island pan to 29.8; the tunnel line solid, 52.6.
+
+**What it says.**
+- **The lit roads are what make zooming lag**: without them the zoom runs at 56 with no stalls.
+- **The cost is the number of polylines**, not points or width: one polyline 51, 89 polylines 45.6,
+  295 polylines 40. Simplifying points or thinning lines buys nothing.
+- **Gaps are cheap in hundreds, ruinous in thousands**: one polyline with 384 gaps is fine;
+  ~3,000 cut dashes fell to 12 fps.
+- **There is no cheap dashed tunnel with Google's polylines**: the native pattern costs about half
+  the frame rate, cut dashes more. The cheap tunnel treatments are a gap (draw nothing underground)
+  or one extra solid polyline (thinner or paler).
+- **An edge costs about 6 fps of zoom even as a single polyline**, and more stalls.
+- **The debuggable field build is not the cause**: 55.7 against 56.6 panning.
+- **One polyline loses round ends at loose ends** (T-278's reason for packing). At street zoom on
+  the P30 the difference shows only magnified three times: a squarer tip of a 4 dp line.
+
+**So, performance first:**
+1. **Draw all lit roads as one polyline.** The only change measured to make zooming better (45.6 to
+   51, fewer stalls) with nothing lost to the eye at street zoom. Small code change; the LEGACY
+   renderer path (T-316) splits at gaps either way.
+2. **Tunnels: a gap, or one thin solid line**, not dashes. Both cost at most one polyline.
+3. **The white edge only if the lead prefers the look at today's speed** (one line + edge is
+   about today's zoom, with more stalls), never on top of today's packing (T-351: 19 fps).
+4. Untested and the only dashed option left: a stamped texture on the tunnel line
+   (`StampStyle`, needs the expo-maps patch). Measure before believing it.
+
 ## Sources
 
 - [Esri: make lines legible with casing](https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/make-lines-legible-and-pop-with-casing)

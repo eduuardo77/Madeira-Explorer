@@ -528,6 +528,16 @@ permission, L3 privacy contact.
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
       **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
+- [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
+      solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
+      reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56
+      fps, today 45.6, all of them as **one polyline 51**; points and width make no difference;
+      thousands of gaps or Google's dash pattern halve it. ⚠ **Found on the way:** a probe script
+      of mine first ran 16 readings on the installed field build because adb could not read a
+      `/c/...` path and the error was filtered out; they were kept only as the noise measurement
+      (zoom 32.6 to 50.0 on one build). Install now checked before each run. P30 back on the field
+      build of f6514dd (backup `p30-2026-12-07-before-t351-revert-b`; the folder without `-b` holds
+      a failed pull and can be deleted). No app change.
 - [ ] **T-351** **Lit roads: tunnels dashed again, and a white edge (7 Dec, the lead: "build it").**
       From `docs/lit-roads-look-research-2026-12-07.md` (Calheta: the orange ran beside Google's
       road because it was a tunnel, drawn solid since T-278). Home map only: `packLitRoads` lays

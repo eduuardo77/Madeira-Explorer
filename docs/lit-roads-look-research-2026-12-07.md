@@ -172,6 +172,12 @@ island pan to 29.8; the tunnel line solid, 52.6.
 4. Untested and the only dashed option left: a stamped texture on the tunnel line
    (`StampStyle`, needs the expo-maps patch). Measure before believing it.
 
+**The width steps (T-354 follow-up, five alternated zoom runs each):** the one polyline with
+`widthSteps` 49.3 fps, 9 stalls, worst 82.8 ms in four of five runs; with one fixed width 50.0, 7
+stalls, worst 66.2 ms every run. The steps add one ~83 ms hitch per zoom; the remaining one or two
+~66 ms hitches come from drawing the line at all (none without lit roads). A fixed width is not
+worth that: the street width is too heavy at island view.
+
 ## Sources
 
 - [Esri: make lines legible with casing](https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/make-lines-legible-and-pop-with-casing)

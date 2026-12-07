@@ -542,6 +542,12 @@ permission, L3 privacy contact.
       good improvement."* Kept. Open: the remaining spikes (1 to 2 stalls per zoom run; none
       without lit roads). Untested guess: each width step crossed (`widthSteps`, four of them)
       makes Google rebuild the whole 393 km line at once.
+      **Tested 7 Dec, the lead: "test it"** (plain builds, five zoom runs each, alternated): with
+      the four steps 49.3 fps average, 9 stalls, worst 82.8 ms in four runs of five; one fixed width
+      50.0, 7 stalls, worst 66.2 ms in every run. So the steps cost **one extra ~83 ms hitch** per
+      zoom, not the other stalls: 1 to 2 hitches of ~66 ms remain with a fixed width too, i.e. the
+      line itself. Not worth a fixed width (too heavy at island view); no app change. P30 back on
+      the field build of 18c731d (DEBUGGABLE, recording on, no crash, integrity ok).
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
       reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56

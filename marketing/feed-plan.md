@@ -127,10 +127,10 @@ publish*; the lead deletes them to be sure.
 | Sat 5 Dec | `trends/banana.mp4` | Banana (DJ FLe Minisiren remix), Conkarah and Shaggy |
 | Sun 6 Dec | `trends/madeira-ou-acores.mp4` | Melhor de mim, Mariza |
 | Mon 7 Dec | `trends/qual-escolhes.mp4` | Yellow, Coldplay (was golden hour, JVKE; re-scheduled 6 Dec) |
-| Tue 8 Dec | `trends/medo-de-alturas.mp4` (new 5 Dec, in place of the held `vo-app-pt`) | Mission Impossible Flute Fail, Kayhin |
+| Tue 8 Dec | `trends/medo-de-alturas.mp4` (new 5 Dec, in place of the held `vo-app-pt`) | Don't Stop Me Now, Queen (was Mission Impossible Flute Fail; re-scheduled 7 Dec) |
 | Wed 9 Dec | `trends/notas-honestas.mp4` | Lovely Day, Bill Withers |
 | Thu 10 Dec | `trends/nao-e-o-japao.mp4` | Merry Christmas Mr. Lawrence, Ryuichi Sakamoto |
-| Fri 11 Dec | `trends/ceus-da-madeira.mp4` (new 5 Dec, in place of the held `vo-5-erros`) | Gymnopédie No. 1, Erik Satie |
+| Fri 11 Dec | `trends/ceus-da-madeira.mp4` (new 5 Dec, in place of the held `vo-5-erros`) | Blue Skies, Ella Fitzgerald (was Gymnopédie; re-scheduled 7 Dec) |
 | Sat 12 Dec | `trends/nao-devia-partilhar.mp4` | BIRDS OF A FEATHER, Billie Eilish |
 | Sun 13 Dec | `trends/joias-escondidas.mp4` | Sunflower, Post Malone and Swae Lee |
 | Mon 14 Dec | `trends/madeira-em-15-segundos.mp4` | Houdini, Dua Lipa |
@@ -158,16 +158,16 @@ publish*; the lead deletes them to be sure.
 | Tue 5 Jan | `trends/aterrar-ou-ver-aterrar.mp4` (split), to schedule from 12 Dec | Leaving on a Jet Plane, John Denver |
 | Wed 6 Jan | `trends/navio-em-machico.mp4` (boxed), to schedule from 12 Dec | Sailing, Rod Stewart |
 | Thu 7 Jan | `trends/agua-doce-ou-salgada.mp4` (split), to schedule from 12 Dec | River, Leon Bridges |
-| Fri 8 Jan | `trends/bruma-no-seixal.mp4` (boxed), to schedule from 12 Dec | Holocene, Bon Iver |
+| Fri 8 Jan | `trends/bruma-no-seixal.mp4` (boxed), to schedule from 12 Dec | Intro, The xx (was Holocene; changed 7 Dec) |
 | Sat 9 Jan | `trends/camara-de-lobos-ou-porto-moniz.mp4` (split), to schedule from 12 Dec | Saturday Sun, Vance Joy |
-| Sun 10 Jan | `trends/domingo-no-curral.mp4` (serif), to schedule from 12 Dec | Gymnopédie No. 1, Erik Satie |
+| Sun 10 Jan | `trends/domingo-no-curral.mp4` (serif), to schedule from 12 Dec | Banana Pancakes, Jack Johnson (was Gymnopédie; changed 7 Dec) |
 | Mon 11 Jan | `trends/adivinha-onde.mp4` (quiz), to schedule from 19 Dec | The Pink Panther Theme, Henry Mancini |
 | Tue 12 Jan | `trends/postais-da-madeira.mp4` (postcard), to schedule from 19 Dec | La Vie en Rose, Louis Armstrong |
 | Wed 13 Jan | `trends/madeira-em-cores.mp4` (big word), to schedule from 19 Dec | Colors, Black Pumas |
-| Thu 14 Jan | `trends/carta-a-madeira.mp4` (letter), to schedule from 19 Dec | Somewhere Only We Know, Keane |
+| Thu 14 Jan | `trends/carta-a-madeira.mp4` (letter), to schedule from 19 Dec | The Way You Look Tonight, Frank Sinatra (was Somewhere Only We Know; changed 7 Dec) |
 | Fri 15 Jan | `trends/nove-sitios.mp4` (grid), to schedule from 19 Dec | Dog Days Are Over, Florence + The Machine |
 | Sat 16 Jan | `trends/bora-a-levada.mp4` (chat), to schedule from 19 Dec | Budapest, George Ezra |
-| Sun 17 Jan | `trends/domingo-lento.mp4` (film), to schedule from 19 Dec | Moon River, Audrey Hepburn |
+| Sun 17 Jan | `trends/domingo-lento.mp4` (film), to schedule from 19 Dec | Cheek to Cheek, Ella Fitzgerald and Louis Armstrong (was Moon River; changed 7 Dec) |
 
 **A second slot at 13:00 since 4 Dec** (the lead asked for more volume), new videos only:
 
@@ -176,13 +176,13 @@ publish*; the lead deletes them to be sure.
 | Sat 5 Dec | `trends/onde-vais-a-banhos.mp4` | Sunroof, Nicky Youre |
 | Sun 6 Dec | `trends/coisas-muito-madeira.mp4` | Walking On Sunshine, Katrina and The Waves |
 | Mon 7 Dec | `trends/da-nota-a-vista.mp4` | Comptine d'un autre été, Yann Tiersen |
-| Tue 8 Dec | `trends/flamingos.mp4` | Flamingo, Kero Kero Bonito |
+| Tue 8 Dec | `trends/flamingos.mp4` | Isn't She Lovely, Stevie Wonder (was Flamingo, Kero Kero Bonito; re-scheduled 7 Dec) |
 | Wed 9 Dec | `trends/comida-da-madeira.mp4` (from the lead's photos of 5 Dec) | Put Your Records On, Corinne Bailey Rae |
-| Thu 10 Dec | `trends/fanal-nevoeiro-ou-sol.mp4` (from the lead's photos of 5 Dec) | Holocene, Bon Iver |
+| Thu 10 Dec | `trends/fanal-nevoeiro-ou-sol.mp4` (from the lead's photos of 5 Dec) | Sunny, Bobby Hebb (was Holocene; re-scheduled 7 Dec) |
 | Fri 11 Dec | `trends/levada-do-rei.mp4` (from the lead's photos of 5 Dec) | Bloom, The Paper Kites |
 | Sat 12 Dec | `trends/cabo-girao.mp4` (from the lead's photos of 5 Dec) | Cornfield Chase, Hans Zimmer |
 | Sun 13 Dec | `trends/porto-da-cruz.mp4` (from the lead's photos of 5 Dec) | Riptide, Vance Joy |
-| Mon 14 Dec | `trends/faja-dos-padres.mp4` (from the lead's photos of 5 Dec) | ocean eyes, Billie Eilish |
+| Mon 14 Dec | `trends/faja-dos-padres.mp4` (from the lead's photos of 5 Dec) | La Mer, Charles Trenet (was ocean eyes; re-scheduled 7 Dec) |
 | Tue 15 Dec | `trends/onde-e-isto-curral.mp4` (batch 7, 5 Dec) | Experience, Ludovico Einaudi |
 | Wed 16 Dec | `trends/costa-norte-de-carro.mp4` (batch 7, 5 Dec) | Dreams, Fleetwood Mac |
 | Thu 17 Dec | `trends/canico-a-qualquer-hora.mp4` (batch 7, 5 Dec) | Here Comes The Sun, The Beatles |

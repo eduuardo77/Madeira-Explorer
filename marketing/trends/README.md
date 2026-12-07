@@ -292,7 +292,7 @@ Rate each view from 0 to 10. Which one got a 10?
 
 ### `flamingos.mp4`: 8.6 s
 
-A short loop, the surprise first. Sound on Instagram: Flamingo, Kero Kero Bonito.
+A short loop, the surprise first. Sound on Instagram: Isn't She Lovely, Stevie Wonder (Flamingo until 7 Dec).
 
 ```
 Não sabia que havia flamingos na Madeira 🦩 Estão no Jardim Tropical Monte Palace, no Funchal.
@@ -311,7 +311,7 @@ the videos of the days around it.
 
 Levels of height, each shown as it is: the Monte cable car, the glass viewpoint at Guindaste, the
 Garajau cable car down the cliff, the Areeiro ridge path. Sound on Instagram: Mission Impossible
-Flute Fail, Kayhin.
+Flute Fail, Kayhin, until 7 Dec; now Don't Stop Me Now, Queen.
 
 ```
 Madeira para quem tem medo de alturas 😅 Até onde chegavas? 1, 2, 3 ou 4? 👇
@@ -324,7 +324,7 @@ Madeira if you're scared of heights. How far would you get?
 ### `ceus-da-madeira.mp4`: 14.8 s
 
 Skies only. No sunset or sunrise is claimed: a photo cannot tell them apart. Sound on Instagram:
-Gymnopédie No. 1, Erik Satie.
+Gymnopédie No. 1 until 7 Dec; now Blue Skies, Ella Fitzgerald.
 
 ```
 Ninguém fala dos céus da Madeira ☁️ Qual é o teu preferido? 👇
@@ -352,7 +352,7 @@ Madeira food you have to try: black scabbard fish with banana, limpets, bolo do 
 
 ### `fanal-nevoeiro-ou-sol.mp4`
 
-This or that: a split screen, then each side full. Sound on Instagram: Holocene, Bon Iver.
+This or that: a split screen, then each side full. Sound on Instagram: Sunny, Bobby Hebb (Holocene until 7 Dec).
 
 ```
 Fanal com nevoeiro ou com sol? O mesmo campo, dois dias diferentes. Qual preferes? 👇
@@ -400,7 +400,7 @@ Have you been to Porto da Cruz? Pebbles, sea pools and huge cliffs. Save it for 
 
 ### `faja-dos-padres.mp4`
 
-A reveal: the cliff from the top, then what sits at its foot. Sound on Instagram: ocean eyes, Billie Eilish.
+A reveal: the cliff from the top, then what sits at its foot. Sound on Instagram: La Mer, Charles Trenet (ocean eyes until 7 Dec).
 
 ```
 Lá em baixo, ao pé desta falésia, fica a Fajã dos Padres 🌊 Já desceste? 👇
@@ -816,9 +816,9 @@ The plane window clip stops before an airline's livery comes close.
 | Tue 5 | `aterrar-ou-ver-aterrar.mp4`, the plane window or Pico do Facho | split | Leaving on a Jet Plane, John Denver |
 | Wed 6 | `navio-em-machico.mp4`, an old-style ship off Machico, 6 June | boxed | Sailing, Rod Stewart |
 | Thu 7 | `agua-doce-ou-salgada.mp4`, Levada do Rei or the sea at Caniço | split | River, Leon Bridges |
-| Fri 8 | `bruma-no-seixal.mp4`, light through the mist over the black sand, 11 Jan | boxed | Holocene, Bon Iver |
+| Fri 8 | `bruma-no-seixal.mp4`, light through the mist over the black sand, 11 Jan | boxed | Intro, The xx |
 | Sat 9 | `camara-de-lobos-ou-porto-moniz.mp4`, the bay or the pools | split | Saturday Sun, Vance Joy |
-| Sun 10 | `domingo-no-curral.mp4`, the valley and the church | serif | Gymnopédie No. 1, Erik Satie |
+| Sun 10 | `domingo-no-curral.mp4`, the valley and the church | serif | Banana Pancakes, Jack Johnson |
 
 Covers are each video's opening frame. Captions:
 
@@ -918,10 +918,10 @@ shows ("o mar lá em baixo" on a photo taken at sea level, "pedras" where no peb
 | Mon 11 | `adivinha-onde.mp4`, guess the place: blurred, 3 2 1, then sharp (Santana, Cabo Girão, Véu da Noiva) | quiz, Anton | The Pink Panther Theme, Henry Mancini |
 | Tue 12 | `postais-da-madeira.mp4`, four postcards slide in with a stamp and a handwritten line | postcard, Caveat | La Vie en Rose, Louis Armstrong |
 | Wed 13 | `madeira-em-cores.mp4`, one colour word per place | big word, Fraunces italic | Colors, Black Pumas |
-| Thu 14 | `carta-a-madeira.mp4`, a letter typed line by line over the levadas, the peaks and the sea | letter, Special Elite | Somewhere Only We Know, Keane |
+| Thu 14 | `carta-a-madeira.mp4`, a letter typed line by line over the levadas, the peaks and the sea | letter, Special Elite | The Way You Look Tonight, Frank Sinatra |
 | Fri 15 | `nove-sitios.mp4`, a grid of nine places fills tile by tile | grid, Archivo Black | Dog Days Are Over, Florence + The Machine |
 | Sat 16 | `bora-a-levada.mp4`, a chat planning Saturday on Levada do Rei | chat, Inter | Budapest, George Ezra |
-| Sun 17 | `domingo-lento.mp4`, a letterboxed film with quiet subtitles | film, Cormorant Garamond | Moon River, Audrey Hepburn |
+| Sun 17 | `domingo-lento.mp4`, a letterboxed film with quiet subtitles | film, Cormorant Garamond | Cheek to Cheek, Ella Fitzgerald and Louis Armstrong |
 
 Covers are each video's opening frame. Captions:
 

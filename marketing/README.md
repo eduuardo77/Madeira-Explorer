@@ -125,7 +125,7 @@ videos and a carousel a week. The kit they share: `tools/lib/brand-kit.mjs`.
 says how): five stills and four clips, the demo month on the emulator, built from version 18's
 own source. The old captures had an old build's trace, a 43/81 badge and Google's place pins.
 Found: the map users see draws lit roads in `#B33A0A`, not the brand guide's `#FF9A3C` (which is
-the share picture's line); which orange is the brand's is open for the lead, noted in `BRAND.md`.
+the share picture's line); the lead chose the bright `#FF9A3C` the same evening (`BRAND.md` §7, `app-screens/v18/two-oranges.png`).
 
 ## The plan and the press release
 

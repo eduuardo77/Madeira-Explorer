@@ -131,11 +131,11 @@ All from the app itself, so posts and app look like one thing.
 No other colour blocks. The teal, blue, green and brown flat backgrounds of the first posts are
 retired.
 
-⚠ **Open, found 7 Dec while recording the app:** the map users see draws lit roads in a deeper
-burnt orange, `#B33A0A` (the light map; the dark map, whose line is `#FF9A3C`, is switched off).
-`#FF9A3C` is the line on the share picture people post, and in our graphics. So a real map
-recording and our drawn line are two oranges. Which one is the brand's is the lead's call; until
-then the graphics keep `#FF9A3C`.
+**The brand's orange is `#FF9A3C`, the bright one** (the lead, 7 Dec 2026). It is the line on the
+share picture people post, and it holds over footage, misty and grey shots included. The map users
+see draws lit roads in a deeper `#B33A0A` (the light map, tuned for sunlight), so in a video **let
+our line leave the screen before a real map recording appears**: never the two oranges in one
+frame. Comparison: `app-screens/v18/two-oranges.png`.
 
 ### Type
 
@@ -286,3 +286,4 @@ decision of 7 Dec. Everything from Mon 18 Jan follows it.
 | Date | Change |
 | --- | --- |
 | 7 Dec 2026 | First version, from the brand audit of the same day |
+| 7 Dec 2026 | The orange is `#FF9A3C`, not the map's `#B33A0A`; the two never share a frame |

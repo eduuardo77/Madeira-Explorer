@@ -473,3 +473,4 @@ here:*
 | 8 Dec 2026, evening | | | gate applied: 82 of 92 pulled, 11 remain, all 16 or 17 (§10) |
 | 8 Dec 2026, night | | | Phase 1: renderer fixed; five pieces pass (15 to 17), one fails, scheduling awaits the lead (§12) |
 | 8 Dec 2026, late | | | Phase 1 scheduled (lead's yes); three Instagram cuts swapped; Phase 4 begun: `dia-1-e-dia-7` passes 15, on Instagram 14 Dec, TikTok 23 Dec from 13 Dec |
+| 8 Dec 2026, outside read | 7 live, 10 queued | 6 live, 9 queued | asked to score honestly, from the 22 strips at phone size: the self-gate's 15 to 17 is about 5 points generous. One look now, but 22 still slideshows of the same shape, label hooks, 6 of 22 show Bruma. The gate rewards rule compliance over watching |

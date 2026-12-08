@@ -161,17 +161,18 @@ REELS = {
         shots=[('IMG_1635', 3.0, None, 0),
                ('IMG_1612', 2.4, 'Levada do Alecrim, no Rabaçal.', 0),
                ('IMG_1639', 3.0, 'Ao fim, a cascata.', 0),
-               ('APP:film', 3.2, 'Cada levada que fazes fica no mapa.', 2.0, dict(speed=5))],
+               ('APP:film', 3.2, 'Cada levada que fazes fica no mapa.', 3.5, dict(speed=4.5))],
         bed=['IMG_2280'],   # levada water, recorded at the Levada do Rei
     ),
-    # West to east along the north coast; the line on the São Vicente road, then the map.
+    # West to east along the north coast; the line on the São Vicente road (in its lane: on the kerb it
+    # read as a road marking), then the map.
     'costa-norte-de-carro': dict(
         hook='A costa norte, de carro.',
         shots=[('IMG_2455', 2.8, 'O Véu da Noiva, junto ao Seixal.', 0),
                ('IMG_3119', 2.8, 'São Vicente, à beira-mar.', 0,
-                dict(line=[(1040, 1915), (960, 1700), (880, 1500), (810, 1330), (770, 1240)], at=0.2, draw=1.2)),
+                dict(line=[(1075, 1590), (1030, 1480), (965, 1370), (895, 1285), (830, 1225), (795, 1200)], at=0.2, draw=1.2)),
                ('IMG_6763', 2.8, 'A Rocha do Navio, em Santana.', 0),
-               ('APP:film', 3.2, 'E a estrada fica no teu mapa.', 2.0, dict(speed=5))],
+               ('APP:film', 3.2, 'E a estrada fica no teu mapa.', 3.5, dict(speed=4.5))],
         bed=['IMG_8281', 'IMG_2563'],
     ),
 
@@ -184,8 +185,8 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
         text-shadow: 0 2px 22px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3); }
 .sub { bottom: 470px; font: 600 50px/1.25 Inter, sans-serif; color: #fff; text-wrap: balance;
        text-shadow: 0 2px 12px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4); }
-.sub.ink { color: #1C1C1E; text-shadow: none; }
-.demo { top: 150px; font: 400 26px Inter, sans-serif; color: #6B604E; }
+.sub.ink { color: #1C1C1E; text-shadow: none; top: 150px; bottom: auto; }  /* above the phone */
+.demo { top: 92px; font: 400 26px Inter, sans-serif; color: #6B604E; }
 .brand { top: 1040px; font: 400 132px/1 'Instrument Serif', serif; color: #1C1C1E; }
 .claim { top: 1205px; font: 400 42px/1.3 Inter, sans-serif; color: #1C1C1E; }
 .play { top: 1340px; font: 600 32px Inter, sans-serif; color: #6B604E; }
@@ -494,7 +495,7 @@ def shots_of(spec):
 
 
 APP_SCREENS = ROOT / 'marketing' / 'app-screens' / 'v18'
-APP_W, APP_H, APP_TOP = 520, 1127, 236     # the screen inside the outline: 1080 x 2340 scaled
+APP_W, APP_H, APP_TOP = 600, 1300, 300     # 520 wide left the lit roads as specks at 360 px (8 Dec)
 DISSOLVE = 0.8                              # the mist dissolve, seconds, the last of the shot before
 LINE_PX, LINE_SECS = 4, 2.0                 # BRAND.md §7: 4 px, on screen no more than 2 s
 

@@ -28,6 +28,12 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 | `mapa-3-dias` | 17 | 2 3 3 2 2 2 2 1 | Madeira (the map) | demo map | the lead picks | 2026-12-16 | 2026-12-21 |
 | `a-oeste-onde-o-sol-se-poe` | 16 | 2 2 3 3 2 2 1 1 | Calheta, Jardim do Mar, Paul do Mar | STK-calheta, IMG_6309, IMG_9890, IMG_9908, IMG_7770 | the lead picks | 2026-12-17 | 2026-12-29 |
 | `mapa-2-dias` | 17 | 2 3 3 2 2 2 2 1 | Madeira (the map) | demo map | the lead picks | | 2026-12-31 |
+| `levada-do-alecrim` | 17 | 2 2 3 3 2 2 2 1 | Rabaçal, Levada do Alecrim | IMG_1635, IMG_1612, IMG_1639, APP:film | the lead picks | proposed 2026-12-10 | proposed 2026-12-11 |
+| `fanal-em-dois-dias` | 16 | 2 3 3 3 1 2 1 1 | Fanal | IMG_2639, IMG_2597, IMG_3270 | the lead picks | proposed 2026-12-12 | proposed 2026-12-13 |
+| `quando-a-bruma-desce` | 15 | 2 1 3 3 2 2 1 1 | São Jorge | STK-sao-jorge, IMG_6892, IMG_6890 | the lead picks | proposed 2026-12-15 | proposed 2026-12-15 |
+| `canico-a-qualquer-hora` | 16 | 2 2 3 3 2 2 1 1 | Caniço | IMG_1038, IMG_1011, IMG_2563, IMG_8779 | the lead picks | proposed 2026-12-20 | proposed 2026-12-19 |
+| `costa-norte-de-carro` | 17 | 2 2 3 3 2 2 2 1 | Seixal, São Vicente, Santana | IMG_2455, IMG_3119, IMG_6763, APP:film | the lead picks | proposed 2027-01-10 | proposed 2027-01-11 |
+| `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
 ## History (before the gate; the dates are not the plan)
 

@@ -415,6 +415,49 @@ A new session picks the work up from this section. Phase 0 is done (§10). State
   deletion on TikTok or Instagram need the lead's yes in that session.**
 - §10's table and the score table at the end of this file are updated; commit and push.
 
+### Phase 1, 8 Dec 2026, night: what was done and what it scored
+
+Steps 1 to 6 of §12 are in `tools/render-brand-reels.py`:
+
+- **The hook shade is measured per Reel.** It darkens until white holds 4.5:1 behind the words.
+  Measured in the rendered files: `quando-a-bruma-desce` goes from 2.8:1 to 4.3:1,
+  `esta-praia-tem-teleferico` from 3.8:1 to 5.0:1.
+- **The 360 px strip and the sheet.** Each render writes `tools/out/brand/<id>-strip.png`;
+  `--sheet` lays several covers side by side.
+- **Real sound** at about -30 dB RMS, only from the four clips with no voices
+  (`CLEAN_SOUND`). These were chosen from spectrograms, not by ear, so **the lead listens before
+  posting**.
+- **The orange line over the road**, the **mist dissolve into the app** (v18 timelapse, phone
+  outline 600 px wide; 520 left the lit roads as specks) and the **repeat check** (`--repeats`,
+  reading the Gate table in `trends/queue.md`). A rule check refuses two oranges in one frame.
+
+**Not checked:** whether TikTok and Instagram keep the video's own sound under an added song by
+default. Both have a slider for each. Keep the original sound up when adding the song.
+
+**Scores** (the Gate table in `trends/queue.md` holds the lines and the proposed dates):
+
+| Piece | Score | Note |
+| --- | --- | --- |
+| `levada-do-alecrim` | 17 | rebuilt; ends in the app. Water bed recorded at the Levada do Rei, not the Alecrim |
+| `costa-norte-de-carro` | 17 | rebuilt; the line in the São Vicente lane, then the app. Same app shot as the levada: 30 days apart |
+| `fanal-em-dois-dias` | 16 | new from the old split: 26 May in sun, 17 Oct in fog. Silent, stills. Shares its last shot with `ha-dias-de-bruma` |
+| `canico-a-qualquer-hora` | 16 | rebuilt: 11h45, 19h15, 20h10 (a clip, its own sound), 20h26, each from the file's own time |
+| `quando-a-bruma-desce` | 15 | was 14; the hook now holds. Still two grey stills and no payoff |
+| `acima-das-nuvens` | 14 | **fails**: no reason to stay, silent. Waits for wind on the ridge and a walking shot |
+| `comida-da-madeira` | | **retired**: nothing of Bruma (0 on that line) |
+| `onde-e-isto-curral` | | **waits** for a real walk: the series is one unbroken walk (shot list) |
+| `porto-da-cruz`, `cabo-girao` | | **retired**: the scheduled brand Reels of the same places replace them |
+| The six serif Reels of 5 and 6 Dec | | only `levada-do-alecrim` rebuilt. The rest wait: `inverno-na-madeira` and `2026-mes-a-mes` reuse places scheduled within 7 days; `um-dia-no-norte`, `ver-o-mar` and `domingo-em-porto-santo` are three unrelated stills each, with nothing to pay off |
+
+The three scheduled Reels of 8 Dec (`porto-da-cruz-dia-de-mar`, `por-baixo-do-cabo-girao`,
+`a-oeste-onde-o-sol-se-poe`) are re-rendered with sound and the measured shade. Their scores do
+not change (craft stays 2: still mostly stills). Swapping them on the platforms means deleting and
+re-scheduling, so it waits for the lead's yes. **Nothing new is scheduled yet.**
+
+**Honest limit:** every pass above stands on structure, words and the brand look. Only Caniço
+has more than one moving shot's worth of motion. None reaches 18 until the shot list's sound and
+moving footage arrive.
+
 ---
 
 *Written 8 Dec 2026 by Claude. Re-score both accounts against §3 every Sunday and add a line
@@ -424,3 +467,4 @@ here:*
 | --- | --- | --- | --- |
 | 8 Dec 2026 | 9 | 8 | the starting point |
 | 8 Dec 2026, evening | | | gate applied: 82 of 92 pulled, 11 remain, all 16 or 17 (§10) |
+| 8 Dec 2026, night | | | Phase 1: renderer fixed; five pieces pass (15 to 17), one fails, scheduling awaits the lead (§12) |

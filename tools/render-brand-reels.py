@@ -295,6 +295,54 @@ REELS = {
                ('APP:stamp', 3.4, 'No Bruma, o carimbo aparece sozinho.', 0)],
         bed=['IMG_8281'],
     ),
+    # Fajã dos Padres, 18 Sep 2026: 1315 from the top (340 m) at 14:42, the bottom ten minutes
+    # later, so the lift; the bananas are at the bottom (11 m).
+    'la-em-baixo-ha-uma-praia': dict(
+        hook='Lá em baixo, há uma praia.',
+        shots=[('IMG_1315', 2.8, None, 0),
+               ('IMG_1405', 2.6, 'Fajã dos Padres, ao pé da falésia.', 0),
+               ('IMG_2760', 2.4, 'Com bananeiras, entre a rocha e o mar.', 0),
+               ('IMG_1503', 2.8, 'Desce-se de elevador, pela falésia abaixo.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
+    ),
+    # Levada do Rei, São Jorge, 16 Aug 2026: 16:07 to 17:35 along it; 7668 is the last photo,
+    # the wet rock near its end. Its own water as the bed.
+    'segue-a-agua': dict(
+        hook='Segue a água.',
+        shots=[('IMG_7585', 2.6, None, 0),
+               ('IMG_7608', 2.6, 'A Levada do Rei, em São Jorge.', 0),
+               ('IMG_7637', 2.6, 'Floresta de um lado, o vale do outro.', 0),
+               ('IMG_7668', 2.8, 'E no fim, a água escorre da rocha.', 0)],
+        bed=['IMG_2280'],
+    ),
+    # Penha d'Águia, 2 Oct 2025: from Porto da Cruz (6119, 6128) and from the Faial side (6207).
+    # 590 m is the usual figure; the subtitle says "quase 600".
+    'a-rocha-da-aguia': dict(
+        hook='Esta rocha chama-se Águia.',
+        shots=[('IMG_6119', 2.8, None, 0),
+               ('IMG_6128', 2.6, 'Penha d\'Águia, quase 600 metros sobre o mar.', 0),
+               ('IMG_6207', 2.8, 'Do lado do Faial, é assim.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
+    ),
+    # Three north coast viewpoints, each a stamp in content/pois.json: Pico do Guindaste (3190,
+    # 2 Oct 2025), Rocha do Navio (2174, 8 Aug 2026), Ribeira da Janela (7960, 11 Jan 2026).
+    'tres-miradouros-norte': dict(
+        hook='Três miradouros na costa norte.',
+        shots=[('IMG_3190', 2.6, 'Um de vidro, no Guindaste.', 0),
+               ('IMG_2174', 2.6, 'Um com teleférico, na Rocha do Navio.', 0),
+               ('IMG_7960', 2.6, 'E um com baloiço, na Ribeira da Janela.', 0),
+               ('APP:passport', 3.4, 'No Bruma, cada um é um carimbo.', 2.0)],
+        bed=['IMG_8281'],
+    ),
+    # Monte, 3 Jan 2026: the cable car (17:54) and the wicker toboggans (17:27, only its first
+    # 1.6 s: car plates after that). 2842 is a garden pond beside Monte Palace (by GPS), 11 Oct 2026.
+    'no-monte-desce-se-assim': dict(
+        hook='Ao Monte, de teleférico.',
+        shots=[('IMG_7548', 2.8, None, 0),
+               ('IMG_2842', 2.4, 'Lá em cima, jardins e lagos.', 0),
+               ('IMG_7514', 1.6, 'E para descer, um cesto de vime.', 0)],
+        bed=['IMG_2280', 'IMG_8281'],
+    ),
 }
 
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }

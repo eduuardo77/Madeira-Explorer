@@ -49,6 +49,11 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 | `funchal-a-meia-noite` | 16 | 3 2 3 2 2 1 1 2 | Funchal | IMG_7290, IMG_4086 | the lead picks | yes, TikTok opens 20 Dec: 2026-12-30 21:00 | |
 | `o-carimbo-do-areeiro` | 16 | 2 2 3 3 1 2 2 1 | Pico do Areeiro | IMG_0764, IMG_2627, APP:stamp | the lead picks | yes, TikTok opens 21 Dec: 2026-12-31 21:00 | |
 | `o-fim-da-ilha` | 15 | 2 2 3 3 1 2 1 1 | Ponta de São Lourenço | IMG_4032, IMG_3306, IMG_4036 | the lead picks | yes, TikTok opens 22 Dec: 2027-01-01 21:00 | |
+| `la-em-baixo-ha-uma-praia` | 15 | 3 2 3 3 1 1 1 1 | Fajã dos Padres | IMG_1315, IMG_1405, IMG_2760, IMG_1503 | the lead picks | for 2026-12-27 21:00, awaits the lead (outside read ~11) | |
+| `segue-a-agua` | 14 | 1 2 3 3 1 2 1 1 | Levada do Rei | IMG_7585, IMG_7608, IMG_7637, IMG_7668 | own sound (levada water) | **fails**: vague hook, four green frames alike (outside read ~8) | |
+| `no-monte-desce-se-assim` | 15 | 2 2 3 3 1 2 1 1 | Monte | IMG_7548, IMG_2842, IMG_7514 | the lead picks | for 2026-12-29 21:00, awaits the lead (outside read ~10; toboggan only 1.6 s) | |
+| `tres-miradouros-norte` | 16 | 2 2 3 3 1 1 2 2 | Pico do Guindaste, Rocha do Navio, Ribeira da Janela | IMG_3190, IMG_2174, IMG_7960, APP:passport | the lead picks | for 2027-01-02 21:00, awaits the lead (outside read ~11) | |
+| `a-rocha-da-aguia` | 15 | 2 2 3 3 1 2 1 1 | Penha d'Águia | IMG_6119, IMG_6128, IMG_6207 | the lead picks | for 2027-01-03 21:00, awaits the lead (outside read ~9) | |
 | `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
 ## History (before the gate; the dates are not the plan)

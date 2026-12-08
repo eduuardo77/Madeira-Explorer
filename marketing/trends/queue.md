@@ -20,7 +20,7 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 (7 days), shots and songs (30 days) a piece shares with anything in this table on that platform.
 *Song* is what the lead adds in the app; fill it in when posting, or the song check cannot run.
 
-**8 Dec, the lead: "we agreed it should be 15 or higher. 10 out of 20 is too low."** From now the score that decides is the honest outside read (look at the strip at phone size as a stranger scrolling would), not the rule count; the self-gate ran about 5 points generous on still slideshows (`content-audit-2026-12-08.md`, 8 Dec outside read). Rows scored before this are not re-scored here; what is already scheduled is the lead's call.
+**8 Dec, the lead: "we agreed it should be 15 or higher. 10 out of 20 is too low."** From now the score that decides is the honest outside read (look at the strip at phone size as a stranger scrolling would), not the rule count; the self-gate ran about 5 points generous on still slideshows (`content-audit-2026-12-08.md`, 8 Dec outside read). Rows scored before this are not re-scored. **The lead, 8 Dec: "Keep what's scheduled"**: everything already scheduled, and what the 14 Dec and 22 Dec tasks schedule, stays; nothing new goes on a schedule under 15 on the honest read.
 
 **One time task `bruma-schedule-14-dec`** (14 Dec 10:00, the lead's yes of 8 Dec): schedules Caniço (TikTok 20 Dec) and `dia-1-e-dia-7` (TikTok 23 Dec) and Costa norte (Instagram 11 Jan), then updates this table. Moved from 13 Dec to 14 Dec: on the 13th, 23 Dec 21:00 is more than 10 days out. Costa norte on TikTok opens 31 Dec, by hand.
 

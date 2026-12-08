@@ -1288,3 +1288,105 @@ A week in Madeira on one map: day 1 and day 7. Turn on automatic recording once 
 Gravação do ecrã com dados de demonstração. / Screen recording, demo data.
 #Madeira #MadeiraIsland #RoadTrip #Portugal
 ```
+
+## TikTok volume, 8 Dec night (the lead: "at least for tiktok I need volume")
+
+Eleven new brand cuts from footage not yet posted (`render-brand-reels.py`, the block after
+`dia-1-e-dia-7`), one per empty TikTok evening. Each has a different hook shape: a surprise,
+a place, a myth put right, food, a number, a date, a question. Facts checked against each file's
+GPS and date. Scores and dates in the Gate table of `queue.md`; every one passed the repeat
+check for its date. `mapa-2-dias` stays off TikTok until 15 Jan (the 16 Dec piece uses the same
+demo map). Still empty on TikTok after these: 27, 28, 29 Dec and 2, 3 Jan.
+
+The planes clip and the Pico do Facho clip play their own sound (spectrogram checked, no
+voices). The rest carry the shore beds. No song needed; the lead may add one in the app.
+
+Captions:
+
+```
+Em Santa Cruz, os aviões passam assim, mesmo por cima. Parte da pista do aeroporto assenta em 180 colunas, sobre o mar.
+Liga o Bruma quando aterras: cada estrada que fazes fica acesa no teu mapa.
+
+In Santa Cruz the planes pass this low. Part of Madeira's runway stands on 180 columns over the sea. Switch Bruma on when you land.
+#Madeira #SantaCruz #MadeiraAirport #MadeiraIsland
+```
+
+```
+Isto não é o Japão. É o Monte Palace, um jardim tropical no Monte, por cima do Funchal: pontes vermelhas, pagodes e lagos.
+Sobe de teleférico e guarda o caminho no Bruma.
+
+Not Japan: Monte Palace, a tropical garden above Funchal. Take the cable car up and keep the route in Bruma.
+#Madeira #MontePalace #Funchal #MadeiraIsland
+```
+
+```
+Almoço em Porto Moniz, ao lado das piscinas de lava: lapas com limão, bolo do caco e espada com banana. Parece estranho. Prova.
+Chega lá e o carimbo de Porto Moniz é teu, no Bruma.
+
+Lunch in Porto Moniz by the lava pools: limpets, bolo do caco and black scabbard fish with banana. Try it. The stamp is yours when you get there.
+#Madeira #PortoMoniz #MadeiraFood #MadeiraIsland
+```
+
+```
+Uma tarde no Funchal: o Mercado dos Lavradores, o Teatro Baltazar Dias por dentro, a Fortaleza de São Tiago e a baía.
+A pé, cada rua fica no teu mapa, no Bruma.
+
+An afternoon in Funchal: the market, the Baltazar Dias theatre, the São Tiago fort and the bay. On foot, every street stays on your map.
+#Madeira #Funchal #MadeiraIsland #Portugal
+```
+
+```
+Parece uma cratera, mas o Curral das Freiras é um vale, cavado pela água ao longo de muito tempo.
+Vê quanto da Madeira já viste mesmo: o Bruma guarda cada caminho no teu mapa.
+
+It looks like a crater. Curral das Freiras is a valley, carved by water. See how much of Madeira you've really seen.
+#Madeira #CurralDasFreiras #MadeiraIsland #Portugal
+```
+
+```
+Onde a Madeira começou: Machico, visto do Pico do Facho. Foi aqui que os navegadores portugueses desembarcaram, em 1419.
+Começa a tua linha: o Bruma desenha no teu mapa cada estrada que fazes.
+
+Where Madeira began: Machico, seen from Pico do Facho. The Portuguese navigators landed here in 1419. Start your line.
+#Madeira #Machico #MadeiraIsland #Portugal
+```
+
+```
+Em Santana, as casas são assim: triangulares, com telhado de colmo quase até ao chão.
+Instala o Bruma antes de voares e cada sítio fica no teu mapa.
+
+In Santana the houses look like this: triangles, thatched almost to the ground. Install it before you fly.
+#Madeira #Santana #MadeiraIsland #Portugal
+```
+
+```
+Nove quilómetros de areia, no Porto Santo, a ilha ao lado, a pouco mais de duas horas de barco do Funchal.
+No Bruma, o Porto Santo tem passaporte próprio, com os seus carimbos.
+
+Nine kilometres of sand on Porto Santo, Madeira's neighbour, just over two hours by ferry. In Bruma it has its own passport.
+#PortoSanto #Madeira #MadeiraIsland #Portugal
+```
+
+```
+Funchal, à meia-noite do ano novo. Gravado a 1 de janeiro de 2026, à 00h01. Amanhã é outra vez.
+Onde quer que passes a noite, o Bruma guarda o caminho até lá.
+
+Funchal at midnight on New Year's, filmed 1 Jan 2026 at 00:01. Tomorrow it happens again.
+#Madeira #Funchal #NewYear #FogoDeArtificio
+```
+
+```
+Chegaste ao Pico do Areeiro? A 1818 metros, o trilho para o Pico Ruivo começa aqui.
+No Bruma, o carimbo aparece sozinho quando chegas. Sem tocar no telemóvel.
+
+Made it to Pico do Areeiro? At 1818 m, the trail to Pico Ruivo starts here. In Bruma the stamp appears by itself.
+#Madeira #PicoDoAreeiro #MadeiraHiking #MadeiraIsland
+```
+
+```
+O fim da ilha, a leste: a Ponta de São Lourenço. E para trás, a Madeira inteira.
+Ano novo, mapa novo: liga o Bruma e vê a tua linha crescer.
+
+The east end of the island: Ponta de São Lourenço, and the whole of Madeira behind it. New year, new map.
+#Madeira #PontaDeSaoLourenco #MadeiraIsland #Portugal
+```

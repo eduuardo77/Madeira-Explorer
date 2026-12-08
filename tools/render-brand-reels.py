@@ -62,12 +62,16 @@ TRACE, PAPER = hexrgb(PAL['trace']), hexrgb(PAL['paper'])
 # with syllables; these show none). Not listened to by ear: the lead confirms by ear before posting.
 # name -> (from s, to s, what it is). Clips left out, and why: 1460 parade and 7290 fireworks
 # (crowd, music); 3176 Penha d'Águia (talk throughout); 1447, 7509, 7514 (voices); 7857 Seixal
-# (children at 6 to 7 s); 9813 Pico do Facho (an event at 2 s); 3477, 7166, 7687, 8142 (aircraft).
+# (children at 6 to 7 s); 9813 before 7 s (an event at 2 s); 7166, 8142 (cabin noise). Aircraft
+# are allowed where the aircraft is the subject (3477, 7687, added 8 Dec).
 CLEAN_SOUND = {
     'IMG_2280': (0.0, 7.9, 'water running into a tank, Levada do Rei'),
     'IMG_9908': (0.0, 6.5, 'the waterfall at Paul do Mar'),
     'IMG_2563': (0.0, 6.6, 'the sea below the cliffs between Reis Magos and Garajau, evening'),
     'IMG_8281': (0.0, 7.5, 'the shore at Caniço'),
+    'IMG_3477': (0.0, 12.6, 'an airliner passing low overhead, Santa Cruz'),
+    'IMG_7687': (0.0, 6.0, 'an airliner over the sea, Santa Cruz shore'),
+    'IMG_9813': (7.0, 22.0, 'wind on the Pico do Facho, over Machico'),
 }
 
 # id -> hook (Portuguese, one language on screen), shots: (file, seconds, subtitle or None, start s),
@@ -196,6 +200,101 @@ REELS = {
         bed=['IMG_2563', 'IMG_8281'],
     ),
 
+    # ---- TikTok volume, 8 Dec 2026 night (the lead: "at least for tiktok I need volume"). Each a
+    # different hook shape: a surprise, a place, a myth put right, food, a number, a date. Facts
+    # checked against each file's GPS and date.
+    # Santa Cruz shore by the runway, 5 Oct 2025 and 9 Jan 2026: the plane is the payoff of shot 1.
+    'em-santa-cruz-os-avioes': dict(
+        hook='Em Santa Cruz, os aviões passam assim.',
+        shots=[('IMG_3477', 5.4, None, 7.2),
+               ('IMG_7687', 3.0, 'E descem sobre o mar, até à pista.', 0),
+               ('APP:map', 3.4, 'Liga o Bruma quando aterras. Cada estrada fica no mapa.', 0)],
+        bed=['IMG_8281'],
+    ),
+    # Monte Palace, 3 Jan 2026 (the oriental garden), and the cable car up from the city.
+    'isto-nao-e-o-japao': dict(
+        hook='Isto não é o Japão.',
+        shots=[('IMG_7518', 2.8, None, 0),
+               ('IMG_7522', 2.6, 'É o Monte Palace, no Funchal.', 0),
+               ('IMG_7436', 2.6, 'Um jardim tropical, com lagos.', 0),
+               ('IMG_7338', 2.8, 'Sobe-se de teleférico, desde a cidade.', 0)],
+        bed=['IMG_2280', 'IMG_8281'],
+    ),
+    # Porto Moniz, 26 May 2026, 14:05 to 14:18, one lunch (GPS on both plates).
+    'almoco-em-porto-moniz': dict(
+        hook='Almoço em Porto Moniz.',
+        shots=[('IMG_2785', 2.6, None, 0),
+               ('IMG_2486', 2.6, 'Lapas e bolo do caco.', 0),
+               ('IMG_2496', 3.0, 'Espada com banana. A sério, prova.', 0)],
+        bed=['IMG_8281', 'IMG_2563'],
+    ),
+    # Curral das Freiras, 13 Sep 2026. The crater story is the common myth; it is an erosion valley.
+    'parece-uma-cratera': dict(
+        hook='Parece uma cratera.',
+        shots=[('IMG_0974', 2.8, None, 0),
+               ('IMG_0985', 2.6, 'Curral das Freiras.', 0),   # the sign says so
+               ('IMG_0971', 3.2, 'Não é. É um vale, cavado pela água.', 0)],
+        bed=['IMG_2280'],
+    ),
+    # Porto Santo, 11 Apr 2026. Ferry Funchal to Porto Santo: about 2 h 15.
+    'nove-quilometros-de-areia': dict(
+        hook='Nove quilómetros de areia.',
+        shots=[('IMG_0137', 2.8, None, 0),
+               ('IMG_0121', 3.0, 'Porto Santo, a pouco mais de duas horas de barco.', 0),
+               ('IMG_0145', 2.8, 'No Bruma, tem passaporte próprio.', 0)],
+        bed=['IMG_8281', 'IMG_2563'],
+    ),
+    # Ponta do Rosto over São Lourenço, 18 Oct 2026.
+    'o-fim-da-ilha': dict(
+        hook='O fim da ilha, a leste.',
+        shots=[('IMG_4032', 2.8, None, 0),
+               ('IMG_3306', 2.8, 'A Ponta de São Lourenço.', 0),
+               ('IMG_4036', 2.8, 'E para trás, a ilha inteira.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
+    ),
+    # Machico from the Pico do Facho, 3 Sep 2026, with its own wind. 1419: the landing of Zarco
+    # and Tristão Vaz Teixeira, as tradition places it.
+    'onde-a-madeira-comecou': dict(
+        hook='Onde a Madeira começou.',
+        shots=[('IMG_9813', 3.6, None, 7.5),
+               ('IMG_5883', 2.6, 'A baía de Machico.', 0),
+               ('IMG_0073', 3.2, 'Em 1419, os primeiros navegadores desembarcaram aqui.', 0)],
+        bed=['IMG_9813', 'IMG_2563'],
+    ),
+    # Funchal, 1 Jan 2026 00:01 (the clip's own date and GPS), then 1 Dec 2026's lights. For 30 Dec.
+    'funchal-a-meia-noite': dict(
+        hook='Funchal, à meia-noite do ano novo.',
+        shots=[('IMG_7290', 4.2, None, 4.0),
+               ('IMG_4086', 2.8, 'E o mês inteiro antes, assim.', 0)],
+        bed=['IMG_2563'],
+    ),
+
+    # Santana, 28 May 2026 and 2 Oct 2025 (GPS in the town).
+    'casas-de-santana': dict(
+        hook='Em Santana, as casas são assim.',
+        shots=[('IMG_1207', 2.8, None, 0),
+               ('IMG_3195', 2.8, 'Telhado de colmo, quase até ao chão.', 0),
+               ('IMG_6229', 2.8, 'Santana, na costa norte.', 0)],
+        bed=['IMG_8281'],
+    ),
+    # Funchal: the market (16 Oct 2026), the Teatro Baltazar Dias (23 Jan 2026) and the Fortaleza de
+    # São Tiago (17 Feb 2026), each by its GPS.
+    'uma-tarde-no-funchal': dict(
+        hook='Uma tarde no Funchal.',
+        shots=[('IMG_3026', 2.6, None, 0),
+               ('IMG_8196', 2.6, 'O Teatro Baltazar Dias, por dentro.', 0),
+               ('IMG_8584', 2.6, 'A Fortaleza de São Tiago, junto ao mar.', 0),
+               ('IMG_0050', 2.8, 'E a baía, ao fim da tarde.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
+    ),
+    # Pico do Areeiro, 7 Sep 2026, then the stamp it earns (stamp.mp4 opens the Pico do Areeiro stamp).
+    'o-carimbo-do-areeiro': dict(
+        hook='Chegaste ao Pico do Areeiro?',
+        shots=[('IMG_0764', 2.6, None, 0),
+               ('IMG_2627', 2.6, 'O trilho começa aqui, a 1818 metros.', 0),
+               ('APP:stamp', 3.4, 'No Bruma, o carimbo aparece sozinho.', 0)],
+        bed=['IMG_8281'],
+    ),
 }
 
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }

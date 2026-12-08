@@ -175,6 +175,15 @@ decision for the lead.
 ## 8. How videos look and sound
 
 - **Real footage of Madeira, always.** Moving footage over still photos wherever possible.
+- **Our own footage first; licensed footage from online alongside it** (8 Dec 2026). The lead
+  films one outing a week. Cinematic shots, drone ones especially, may come from **Pexels and
+  Pixabay only**: their licences allow editing and use in marketing with no credit. Never from
+  YouTube, Instagram, TikTok or any creator's account without their written yes. Each clip must
+  be a place we can name and confirm is in Madeira or Porto Santo (stock sites mislabel, and
+  *madeira* is also Portuguese for wood). No people in it shown as if they endorse Bruma. It gets
+  the same grade as our own clips. **At most half the shots in a video are from online**, so the
+  account still looks like someone who is here. Every clip is logged in `footage/SOURCES.md`:
+  the page URL, the author, the licence and the date.
 - **No AI-generated footage or photos of Madeira, people or app screens.** AI may help in the edit
   (subtitles, stabilising, colour matching, abstract plates such as mist or paper texture).
 - **Camera:** slow and steady. Moving forward, a slow pan, or locked off. Shots held long enough to
@@ -291,3 +300,4 @@ decision of 7 Dec. Everything from Mon 18 Jan follows it.
 | 7 Dec 2026 | First version, from the brand audit of the same day |
 | 7 Dec 2026 | The orange is `#FF9A3C`, not the map's `#B33A0A`; the two never share a frame |
 | 8 Dec 2026 | Rhythm from about six posts a week to two Reels a day on each platform (the lead wanted more; three a day could not be held to §11) |
+| 8 Dec 2026 | The lead films one outing a week; licensed online footage from Pexels and Pixabay allowed, at most half of a video's shots (§8) |

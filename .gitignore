@@ -75,3 +75,4 @@ content/pois.candidates.json
 # The lead's original photos: large, and every one carries the GPS position it was taken at.
 # Only rendered, metadata-free derivatives are committed (marketing/instagram, marketing/reels).
 marketing/photos/
+marketing/footage/online/

@@ -224,9 +224,12 @@ do not.
 
 ### Rhythm
 
-About six posts a week, not more: Instagram four Reels (Mon, Wed, Fri, Sun at 19:00), a carousel,
-a photo; Stories daily; TikTok the same Reels plus one casual phone-in-hand video. **An empty slot
-is better than a weak post.** Formats shuffle every week: never a run of one kind.
+**Two Reels a day on each platform** (8 Dec 2026): Instagram at 13:00 and 21:00, off the grid;
+TikTok the same videos at 13:00 and 19:00. On top of that, the Instagram grid keeps a carousel and
+a photo a week at 19:00, and Stories daily. The lead asked for three a day, or two if three could
+not be held to the check in §11; three a day is 21 finished videos a week and the footage for that
+does not exist, so it is two. **An empty slot is still better than a weak post:** a day with one
+good Reel beats a day with two. Formats shuffle every week: never a run of one kind.
 
 ### Series
 
@@ -287,3 +290,4 @@ decision of 7 Dec. Everything from Mon 18 Jan follows it.
 | --- | --- |
 | 7 Dec 2026 | First version, from the brand audit of the same day |
 | 7 Dec 2026 | The orange is `#FF9A3C`, not the map's `#B33A0A`; the two never share a frame |
+| 8 Dec 2026 | Rhythm from about six posts a week to two Reels a day on each platform (the lead wanted more; three a day could not be held to §11) |

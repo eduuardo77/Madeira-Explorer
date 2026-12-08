@@ -1275,8 +1275,7 @@ The same map after day 1 and day 7 of a demo week, then day by day, each day's n
 in, cut with the lead's own shots of places that week passes (Cabo Girão, the Seixal clip, Ponta do
 Rosto, Pico do Areeiro). 16.5 s. Every map is a real screenshot of version 18 with demo data
 (`app-screens/v18/README.md`, `week/`), labelled on screen. Gate 15 (2 2 2 2 2 2 2 1): craft and
-real stay at 2 because the maps are stills and the week is modelled. **Not scheduled: awaits the
-lead.** Proposed Instagram Mon 14 Dec 13:00, TikTok Wed 23 Dec 21:00 (TikTok opens 13 Dec): both at
+real stay at 2 because the maps are stills and the week is modelled. **Scheduled on Instagram Mon 14 Dec 13:00** (the lead's yes, 8 Dec), song Lovely Day, Bill Withers; seen in the scheduled list. TikTok Wed 23 Dec 21:00 can be scheduled from 13 Dec: both at
 least 7 days from the other map Reels (`mapa-3-dias`, `mapa-2-dias`), repeat check clean.
 
 The caption must not call it anyone's holiday (brand audit, Reel 3).

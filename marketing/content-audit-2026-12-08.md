@@ -472,4 +472,4 @@ here:*
 | 8 Dec 2026 | 9 | 8 | the starting point |
 | 8 Dec 2026, evening | | | gate applied: 82 of 92 pulled, 11 remain, all 16 or 17 (§10) |
 | 8 Dec 2026, night | | | Phase 1: renderer fixed; five pieces pass (15 to 17), one fails, scheduling awaits the lead (§12) |
-| 8 Dec 2026, late | | | Phase 1 scheduled (lead's yes); three Instagram cuts swapped; Phase 4 begun: `dia-1-e-dia-7` passes 15, awaits the lead |
+| 8 Dec 2026, late | | | Phase 1 scheduled (lead's yes); three Instagram cuts swapped; Phase 4 begun: `dia-1-e-dia-7` passes 15, on Instagram 14 Dec, TikTok 23 Dec from 13 Dec |

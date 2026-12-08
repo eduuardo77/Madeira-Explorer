@@ -1,0 +1,10 @@
+# Bruma's trip totals inbox (D-116, T-358). Deploy steps in README.md.
+name = "bruma-stats-inbox"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bruma-stats"
+# Filled in by the lead after `npx wrangler d1 create bruma-stats`.
+database_id = "REPLACE_WITH_DATABASE_ID"

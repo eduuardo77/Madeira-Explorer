@@ -528,6 +528,12 @@ permission, L3 privacy contact.
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
       **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
+- [ ] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
+      map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),
+      with a stats page for the lead. Pure payload `souvenir/tripTotals.ts`, sender
+      `souvenir/sendTotals.ts`, card `ui/TotalsAsk.tsx`. Privacy policy rewritten. **Left, the
+      lead's:** deploy the Worker (`server/stats-inbox/README.md`), put its URL in
+      `src/statsInbox.ts`, update Play's Data safety form, then a store build.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
       T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as

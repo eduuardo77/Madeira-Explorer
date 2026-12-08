@@ -6184,3 +6184,38 @@ earned and grey: it does, and the grey unearned stamps read better on cream than
 `contrast.test.ts` now measures the border on the card: nine colourways sit under 3:1 by
 luminance (hue carries them), two of them on no place yet (beach `#F5C518` at 1.51:1, levada
 `#8CB369` at 2.22:1); the test holds the floor at 1.5:1 and the count at nine.
+
+## D-116 — Trip totals the user sends in one tap, to an inbox of our own
+
+**Status: Accepted 2026-12-08** (the project lead asked for average km lit and stamps per user,
+found "Enviar registo" too many steps for anyone to use, and on the recommendation below said
+"Yes, go ahead"). Takes D-069's deferred alternative, *a receive-only endpoint*, for totals only.
+D-069's file flow stays as it was.
+
+**The decision.** When a trip has ended, the next time the map is open the app asks once:
+share this trip's numbers with Bruma, without the route. **Partilhar** sends one small JSON
+object to our own inbox (a Cloudflare Worker, `server/stats-inbox/`) and that is all. **Agora
+não** is final for that trip. Nothing is ever sent without that tap.
+
+**What is sent** (`souvenir/tripTotals.ts`, a test holds the exact key list): format version,
+app version, the trip's month (`YYYY-MM`), days with something recorded, km of road lit (one
+decimal), stamps collected on the trip and per category. **Never** a position, a route, a place
+id, a date finer than the month, a device or install id, or anything linking two reports. The
+Worker stores the body and the day it arrived; it does not keep the sender's address.
+
+**Why not the obvious things.**
+- *The full masked route, one tap.* More useful for tuning, but it is precise location for the
+  Data safety form and it ends the line the brand rests on, *we cannot see where you have been*.
+  The lead's P30 trips with an iPhone track beside them already answer the tuning question better.
+- *Analytics SDK.* Rejected again for D-069's reasons: a third party sees every user, unasked.
+- *A button in Settings.* Almost nobody opens Settings. The end of a trip is when the numbers mean
+  something to the person.
+
+**What it changes.** The privacy policy no longer says the app never sends anything to us; it
+says what this sends, that it is asked each time, and that it cannot be linked to anybody. The
+Play Data safety form needs *App activity, other actions* (or equivalent) as **collected,
+optional, not shared, not linked to the user**; that is the lead's to fill in. A send that fails
+offline is kept and retried at the next opening, once, then dropped.
+
+**Reading the numbers.** Only people who say yes are counted, and they lean keen, so averages run
+high. The stats page shows the count of reports beside every average.

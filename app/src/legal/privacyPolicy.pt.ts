@@ -40,9 +40,9 @@ export const SECTIONS_PT: PolicySection[] = [
     heading: 'A versão curta',
     paragraphs: [
       `O ${APP_NAME} regista por onde andas durante as férias e mostra-te isso de volta como um mapa. Esse registo fica guardado no teu telemóvel, não num servidor.`,
-      'Não há conta, não há registo e não há servidor por trás desta aplicação. Não temos maneira de ver por onde andaste, porque a tua viagem nunca nos é enviada pela aplicação. Não sabemos quem és e não conseguimos descobrir.',
+      'Não há conta e não há registo. Não temos maneira de ver por onde andaste, porque o teu percurso nunca nos é enviado pela aplicação. Não sabemos quem és e não conseguimos descobrir.',
       'O mapa que vês por baixo da tua viagem vem da Google, como na maioria das aplicações de mapas. A Google vê que parte da ilha estás a olhar. A aplicação nunca envia a tua viagem para o mapa.',
-      'Ninguém nos paga pelos teus dados. Não há publicidade e não há nada a medir como usas a aplicação.',
+      'Ninguém nos paga pelos teus dados. Não há publicidade e nada observa como usas a aplicação. No fim de uma viagem, a aplicação pode perguntar-te se nos queres enviar alguns números dela, nunca o teu percurso. A escolha é tua de cada vez.',
     ],
   },
   {
@@ -71,7 +71,18 @@ export const SECTIONS_PT: PolicySection[] = [
       'Partilhar é a forma de a tua viagem sair do telemóvel, e vai para onde a enviares, não para nós. Quem a vir consegue perceber, por alto, por onde andaste.',
       'Antes de a fazer, a aplicação descobre onde dormiste e remove essa parte do mapa. Faz isto sempre, e não há nenhuma definição para desligar. Se não conseguir perceber onde estavas alojado, não faz a imagem de todo, em vez de arriscar mostrar a tua morada.',
       'Todo o resto do mapa é teu, para partilhares ou não.',
-      'As definições também podem preparar um registo para enviar, para ajudar a melhorar a forma como a aplicação reconhece os lugares. Primeiro diz-te o que contém, e o sítio onde dormiste é removido. Se decidires enviá-lo para nós, esse registo é a única coisa que recebemos.',
+      'As definições também podem preparar um registo para enviar, para ajudar a melhorar a forma como a aplicação reconhece os lugares. Primeiro diz-te o que contém, e o sítio onde dormiste é removido. Se decidires enviá-lo para nós, esse registo é o único percurso que alguma vez recebemos.',
+    ],
+  },
+  {
+    heading: 'Os números de uma viagem',
+    paragraphs: [
+      'Quando uma viagem acaba, a aplicação pode perguntar-te uma vez se nos queres enviar os números dela. Nada é enviado a não ser que toques em Partilhar, e dizer que não muda mais nada.',
+      'Os números são: quantos quilómetros de estrada acendeste, quantos carimbos recolheste e de que tipos, quantos dias registaste, o mês em que a viagem acabou e que versão da aplicação tens.',
+      'Nunca incluem o teu percurso, nenhum sítio onde estiveste, o dia da tua viagem, nem nada sobre ti ou o teu telemóvel. Nada liga duas viagens à mesma pessoa, por isso não conseguimos saber se duas delas vieram de ti.',
+      'Vão para um pequeno servidor nosso. O teu endereço de internet chega lá, como acontece com qualquer site, mas não o guardamos.',
+      'Usamos estes números só para perceber como a aplicação é usada, por exemplo, quanto as pessoas andam numa viagem. Nunca os vendemos nem os passamos a ninguém.',
+      'Se não tiveres rede quando tocas em Partilhar, a aplicação tenta mais uma vez da próxima vez que a abrires, e depois desiste.',
     ],
   },
   {
@@ -99,7 +110,7 @@ export const SECTIONS_PT: PolicySection[] = [
     heading: 'Apagar a tua viagem',
     paragraphs: [
       'As definições têm um botão que apaga tudo o que a aplicação registou. Tem efeito imediato e completo.',
-      'Não há conta nem servidor, por isso não há nada para apagarmos do nosso lado nem nada para nos pedires. Apagar do teu telemóvel é tudo o que há.',
+      'Não há conta, por isso não há nada para apagarmos do nosso lado nem nada para nos pedires. Apagar do teu telemóvel é tudo o que há. Os números de viagens que decidiste enviar não se distinguem dos de mais ninguém, por isso não conseguiríamos encontrar os teus para os apagar.',
       'Não guardamos cópia em lado nenhum, por isso apagar não se pode desfazer do nosso lado. Se a cópia de segurança do teu telemóvel ainda guardar uma cópia, essa é tua para remover nas definições do telemóvel.',
       'Desinstalar a aplicação também apaga tudo.',
     ],
@@ -123,7 +134,7 @@ export const SECTIONS_PT: PolicySection[] = [
   {
     heading: 'Crianças',
     paragraphs: [
-      'Esta aplicação não se destina a crianças e não recolhemos conscientemente nada delas. A aplicação não nos envia nada de ninguém, crianças incluídas.',
+      'Esta aplicação não se destina a crianças e não recolhemos conscientemente nada delas. A aplicação não nos envia nada sobre quem alguém é, crianças incluídas.',
     ],
   },
   {

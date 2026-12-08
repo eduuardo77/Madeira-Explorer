@@ -1,6 +1,6 @@
 # Bruma Privacy Policy
 
-**Last changed:** 2026-10-07
+**Last changed:** 2026-12-08
 
 <!--
   GENERATED FILE — DO NOT EDIT.
@@ -15,11 +15,11 @@
 
 Bruma records where you go while you are on holiday, and shows it back to you as a map. It keeps that record on your phone, not on a server.
 
-There is no account, no sign-up and no server behind this app. We have no way to see where you have been, because the app never sends your trip to us. We do not know who you are and we cannot find out.
+There is no account and no sign-up. We have no way to see where you have been, because the app never sends us your route. We do not know who you are and we cannot find out.
 
 The map you see underneath your trip comes from Google, the same as in most map apps. Google sees which part of the island you are looking at. The app never sends your trip to the map.
 
-Nobody is paying us for your data. There are no adverts and nothing is measuring how you use the app.
+Nobody is paying us for your data. There are no adverts and nothing watches how you use the app. At the end of a trip the app may ask whether you want to send us a few of its numbers, never your route. That is your choice each time.
 
 ## What the app records
 
@@ -53,7 +53,21 @@ Before making it, the app finds where you slept and removes that part of your ma
 
 Everything else on the map is yours to share or not.
 
-Settings can also prepare one recording for you to send, to help improve how the app recognises places. It tells you what is in it first, and where you slept is removed. If you choose to send it to us, that recording is the only thing we receive.
+Settings can also prepare one recording for you to send, to help improve how the app recognises places. It tells you what is in it first, and where you slept is removed. If you choose to send it to us, that recording is the only route we ever receive.
+
+## The numbers from a trip
+
+When a trip ends, the app may ask you once whether you want to send us its numbers. Nothing is sent unless you tap Share, and saying no changes nothing else.
+
+The numbers are: how many kilometres of road you lit, how many stamps you collected and of which kinds, how many days you recorded, the month the trip ended, and which version of the app you have.
+
+They never include your route, any place you went, the day of your trip, or anything about you or your phone. Nothing ties two trips to the same person, so we cannot tell whether two of them came from you.
+
+They go to a small server of our own. Your internet address reaches it, as it does with any website, but we do not keep it.
+
+We use these numbers only to see how the app is used, for example how far people travel on a trip. We never sell them and never pass them on.
+
+If you have no signal when you tap Share, the app tries once more the next time you open it, and then gives up.
 
 ## The map itself
 
@@ -85,7 +99,7 @@ You can change any of these later in your phone settings, and the app will carry
 
 Settings has a button that erases everything the app has recorded. It takes effect immediately and completely.
 
-There is no account and no server, so there is nothing for us to delete at our end and nothing to ask us for. Deleting from your phone is the whole of it.
+There is no account, so there is nothing for us to delete at our end and nothing to ask us for. Deleting from your phone is the whole of it. Trip numbers you chose to send cannot be told apart from anyone else’s, so we could not find yours to delete them.
 
 We keep no copy anywhere, so erasing cannot be undone from our side. If your phone backup still holds a copy, that is yours to remove in your phone settings.
 
@@ -109,7 +123,7 @@ If you think something here is wrong, you can complain to the data protection au
 
 ## Children
 
-This app is not aimed at children and we do not knowingly collect anything from them. The app sends nothing to us from anyone, children included.
+This app is not aimed at children and we do not knowingly collect anything from them. The app sends us nothing about who anyone is, children included.
 
 ## If this policy changes
 

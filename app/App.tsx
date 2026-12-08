@@ -28,6 +28,7 @@ import { deviceLanguage } from './src/i18n';
 import TripViewerScreen from './src/souvenir/TripViewerScreen';
 import AnimatedSplash from './src/ui/AnimatedSplash';
 import SettingsScreen from './src/ui/SettingsScreen';
+import TotalsAsk from './src/ui/TotalsAsk';
 import { loadLanguageChoice } from './src/i18n/languageChoice';
 import { dismissUpdateNotice, writeUpdateNotice } from './src/notify/updateNoticeFile';
 import {
@@ -359,6 +360,8 @@ function AppScreens({ onShown }: { onShown: () => void }) {
           onOpenDebug={__DEV__ ? () => setScreen('debug') : undefined}
         />
       ) : __DEV__ && screen === 'debug' ? <DebugScreen /> : null}
+      {/* D-116: once per ended trip, the totals question over the map. */}
+      <TotalsAsk active={screen === 'map'} />
       {/* ⚠ **Only on the debug screen**, where it is the way back.
           It used to float over every screen, including the map and the
           passport, and a screenshot showed what that costs: a stray developer

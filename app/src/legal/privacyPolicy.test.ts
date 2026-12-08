@@ -64,11 +64,15 @@ test('the policy admits that sharing the souvenir publishes where you went', () 
   );
 });
 
-test('the policy states there is no account and no server', () => {
+// D-116 (2026-12-08): there is now a server of ours, for trip numbers the user
+// chooses to send. The promise that replaced "no server" is that the route never
+// reaches it, and that nothing ties two trips to one person.
+test('the policy states there is no account and the route is never sent', () => {
   const text = policyText().toLowerCase();
 
   assert.ok(text.includes('no account'));
-  assert.ok(text.includes('no server'));
+  assert.ok(text.includes('never sends us your route'));
+  assert.ok(text.includes('nothing ties two trips to the same person'));
   assert.ok(text.includes('no adverts') || text.includes('no ads'));
 });
 
@@ -191,8 +195,9 @@ test('⚠ the Portuguese policy makes the same promises as the English one', () 
   // asserted above; this checks the Portuguese did not lose it in translation.
   const promises: [string, string][] = [
     ['no account', 'não há conta'],
-    ['no server', 'não há servidor'],
-    ['never sent to us', 'nunca nos é enviada'],
+    ['never sends us your route', 'o teu percurso nunca nos é enviado'],
+    ['nothing ties two trips', 'nada liga duas viagens'],
+    ['unless you tap share', 'a não ser que toques em partilhar'],
     ['no adverts', 'não há publicidade'],
     ['never sends your trip to the map', 'nunca envia a tua viagem para o mapa'],
   ];

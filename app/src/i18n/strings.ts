@@ -1636,6 +1636,31 @@ export const STRINGS = {
   'donate.failedTitle': s('Could not send', 'Não foi possível enviar', 'Senden nicht möglich'),
   'donate.dialogTitle': s('Send this walk', 'Enviar este passeio', 'Diesen Spaziergang senden'),
 
+  // ── Trip totals, one tap (D-116, T-358) ─────────────────────────────────
+  // ⚠ The strong line is the promise in the privacy policy; keep them saying the same.
+  'totals.title': s(
+    "Share this trip's numbers?",
+    'Partilhar os números desta viagem?',
+    'Die Zahlen dieser Reise teilen?'
+  ),
+  'totals.lead': s(
+    'Road lit: {km}. Stamps: {stamps}. Days: {days}.',
+    'Estradas acesas: {km}. Carimbos: {stamps}. Dias: {days}.',
+    'Straße beleuchtet: {km}. Stempel: {stamps}. Tage: {days}.'
+  ),
+  'totals.strong': s(
+    'Not your route, and nothing that identifies you.',
+    'Sem o teu percurso e sem nada que te identifique.',
+    'Nicht Ihre Route und nichts, was Sie erkennbar macht.'
+  ),
+  'totals.rest': s(
+    'It helps us see how {app} is used.',
+    'Ajuda-nos a perceber como o {app} é usado.',
+    'So sehen wir, wie {app} genutzt wird.'
+  ),
+  'totals.share': s('Share', 'Partilhar', 'Teilen'),
+  'totals.notNow': s('Not now', 'Agora não', 'Jetzt nicht'),
+
 } as const satisfies Record<string, Phrase>;
 
 export type StringKey = keyof typeof STRINGS;

@@ -229,6 +229,11 @@ export const AppStateKey = {
    * trip again replaces that file, one video per trip in the gallery.
    */
   VideoUris: 'video_uris',
+  /**
+   * The trip totals question (D-116, T-358): `TotalsAskState`, the trips
+   * already asked about and any agreed send that has not reached us yet.
+   */
+  TotalsAsk: 'totals_ask',
 } as const;
 
 export type AppStateKeyName =

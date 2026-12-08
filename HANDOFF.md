@@ -11,7 +11,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **8 Dec: T-358, trip totals in one tap (D-116).** Over the map once per ended trip: km lit,
   stamps by kind, days, month, app version, never the route. Inbox `server/stats-inbox/` (Cloudflare
   Worker + D1). Deployed 8 Dec and switched on in `app/src/statsInbox.ts`; Data safety updated and sent 8 Dec; left:
-  and a store build. Privacy policy rewritten (no more "no server"). Not yet seen on the P30.
+  a store build. Privacy policy rewritten (no more "no server"). Not yet seen on the P30.
 - **8 Dec morning: T-356 on the P30 as a field build** (the matcher's hops drawn as short links;
   lit pieces touching nothing 19 to 5, iPhone days unchanged; a walking join was tried and
   rejected for lighting the street beside the one walked). Not in Play.

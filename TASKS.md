@@ -567,7 +567,7 @@ permission, L3 privacy contact.
       along joined roads. 1,397 tests. **On the P30 8 Dec** as a field build (backup
       `p30-2026-12-08-before-t356`, integrity ok, recording on, no crash). ⚠ Not in Play. To see:
       the old town by hand.
-- [ ] **T-357** **Tunnels drawn straight where Google curves them (8 Dec, the lead: "Yes, try
+- [x] **T-357** **Tunnels drawn straight where Google curves them (8 Dec, the lead: "Yes, try
       option 1"). Tried and not built.** The lead's screenshot: the ER113 tunnel at Câmara de Lobos
       (OSM way 244998025) is dashed nearly straight, Google draws it sagging up to ~60 m south. Our
       line is OSM's shape exactly (live OSM checked, same); OSM tunnels are often drawn straight
@@ -578,8 +578,8 @@ permission, L3 privacy contact.
       agrees with OSM and the curve pulls it ~40 m off, and Google draws the VR1/VE1 tunnels at
       Cabo Girão, Santo da Serra and Ribeira Brava straight like OSM, where end hooks would bend
       them. A hook at a portal is the road curving into it, not the tunnel's shape. The lead's trips
-      touch 166 tunnel edges (75.9 km whole). Awaiting the lead: leave as OSM has it, or
-      dash tunnels only zoomed out.
+      touch 166 tunnel edges (75.9 km whole). **Closed 8 Dec, the lead: "Leave as they are"**:
+      tunnels stay on OSM's shape.
 - [ ] **T-355** **Lit roads as map tiles painted on the phone (7 Dec, the lead: "continue
       researching other ways to draw the roads", then "build it").** The expo-maps patch takes
       `tiled`, `edgeColor` and `edgeScale` on a polyline: every tiled line goes to one painter

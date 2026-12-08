@@ -89,6 +89,11 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/nove-sitios.mp4` | ready 6 Dec, NEW look (grid), the lead posts it on TikTok with a sound; Instagram 21:00 Fri 15 Jan, to schedule from 19 Dec |
 | `trends/bora-a-levada.mp4` | ready 6 Dec, NEW look (chat), the lead posts it on TikTok with a sound; Instagram 21:00 Sat 16 Jan, to schedule from 19 Dec |
 | `trends/domingo-lento.mp4` | ready 6 Dec, NEW look (film), the lead posts it on TikTok with a sound; Instagram 21:00 Sun 17 Jan, to schedule from 19 Dec |
+| `trends/porto-da-cruz-dia-de-mar.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
+| `trends/por-baixo-do-cabo-girao.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
+| `trends/quando-a-bruma-desce.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
+| `trends/esta-praia-tem-teleferico.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
+| `trends/a-oeste-onde-o-sol-se-poe.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
 
 Statuses: *queued*, *ready week of D Mon* (put in a week sheet by the task), *posted D Mon*
 (the lead, or the task when the lead says so), *dropped* (with a reason).

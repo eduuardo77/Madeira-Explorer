@@ -1149,3 +1149,61 @@ The engine takes any photo or video in `marketing/photos-map.json` (`trends`, `t
 A new format is a new entry in `REELS` in `tools/preview-trends.mjs`. Good next ones when there
 is material: a levada walk filmed as you go, a sunrise at Pico do Areeiro above the clouds, and
 "what Madeira costs in a day", once there are prices you have checked yourself.
+
+## Five with online footage, 8 Dec: `render-brand-reels.py`, brand look
+
+The first Reels with licensed footage (`../footage/SOURCES.md`): each opens on one stock drone shot
+of a named place and goes on with the lead's own photos and clips from the same place, so stock
+is never more than half (`../BRAND.md` §8). Cropped upright from the 4K copies by
+`tools/prep-stock.py`; checked frame by frame and the first one full size. Not tied to 18 Jan:
+they can fill the open slots now (Instagram 13:00 from 25 Dec, TikTok from 18 Dec).
+
+| Reel | Length | Shots | Sound |
+| --- | --- | --- | --- |
+| `porto-da-cruz-dia-de-mar.mp4` | 14.3 s | Penha d'Águia (stock), the miradouro (clip), waves over the pools (stock), the pools calm | Divenire, Ludovico Einaudi |
+| `por-baixo-do-cabo-girao.mp4` | 14.1 s | Câmara de Lobos and Cabo Girão (stock), the boats, the cliff from the sea, the view down from the top | La Valse d'Amélie, Yann Tiersen |
+| `quando-a-bruma-desce.mp4` | 12.2 s | São Jorge's cliffs in haze (stock), the pebble beach, the valley | Near Light, Ólafur Arnalds |
+| `esta-praia-tem-teleferico.mp4` | 13.9 s | Praia do Garajau (stock, upright), the cable car, the beach, Ponta do Garajau | Dream a Little Dream of Me, Ella Fitzgerald and Louis Armstrong |
+| `a-oeste-onde-o-sol-se-poe.mp4` | 17.5 s | Calheta (stock), the marina, Jardim do Mar, the Paul do Mar waterfall (clip), sunset at Calheta | Harvest Moon, Neil Young |
+
+Captions (each call to action different from the one before):
+
+```
+Porto da Cruz, num dia de mar. A Penha d'Águia de um lado, as piscinas do outro, e o mar a decidir.
+O Bruma desenha no teu mapa cada estrada e levada que fazes. Começa a tua linha.
+
+Porto da Cruz on a rough day: Penha d'Águia on one side, the sea pools on the other. Start your line.
+#Madeira #PortoDaCruz #MadeiraIsland #Portugal
+```
+
+```
+Por baixo do Cabo Girão: os barcos de Câmara de Lobos, a praia ao pé da falésia, e lá em cima o miradouro.
+Instala o Bruma antes de voares e cada sítio fica no teu mapa.
+
+Below Cabo Girão: the boats of Câmara de Lobos, the beach under the cliff, the viewpoint 580 m up. Install it before you fly.
+#Madeira #CaboGirao #CamaraDeLobos #MadeiraIsland
+```
+
+```
+A costa norte, quando a bruma desce. São Jorge, num dia cinzento, e ainda assim.
+Vê quanto da Madeira já viste mesmo: o Bruma guarda cada caminho no teu mapa.
+
+The north coast when the mist comes down. São Jorge on a grey day. See how much of Madeira you've really seen.
+#Madeira #SaoJorge #CostaNorte #MadeiraIsland
+```
+
+```
+Esta praia tem teleférico. Praia do Garajau, no Caniço, e a Ponta do Garajau ao lado.
+Chega lá e o carimbo é teu, no Bruma.
+
+This beach has a cable car. Praia do Garajau, in Caniço, with Ponta do Garajau next to it. Reach it and the stamp is yours.
+#Madeira #Garajau #Canico #MadeiraIsland
+```
+
+```
+A oeste, onde o sol se põe: Calheta, o Jardim do Mar e a cascata do Paul do Mar.
+Começa a tua linha: o Bruma desenha no teu mapa cada estrada que fazes.
+
+Out west, where the sun goes down: Calheta, Jardim do Mar and the Paul do Mar waterfall. Start your line.
+#Madeira #Calheta #JardimDoMar #PaulDoMar
+```

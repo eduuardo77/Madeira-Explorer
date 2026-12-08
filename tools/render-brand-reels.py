@@ -57,6 +57,45 @@ REELS = {
                ('IMG_4037', 2.8, 'Nuvens na serra.', 0),
                ('IMG_3270', 3.4, 'No Fanal. Os madeirenses chamam-lhe bruma.', 0)],
     ),
+    # 8 Dec 2026, the first with online footage (STK-*, marketing/footage/SOURCES.md, cropped
+    # upright by tools/prep-stock.py). One stock clip of a named place, the rest the lead's own
+    # from the same place, so stock is never more than half (BRAND.md §8).
+    'porto-da-cruz-dia-de-mar': dict(
+        hook='Porto da Cruz, num dia de mar.',
+        shots=[('STK-penha-daguia', 2.6, None, 6.0),
+               ('IMG_3176', 3.0, "A Penha d'Águia, do miradouro.", 1.0),
+               ('STK-porto-da-cruz-piscinas', 3.4, 'Há dias em que o mar entra nas piscinas.', 4.0),
+               ('IMG_6030', 2.8, 'E dias em que fica lá fora.', 0)],
+    ),
+    'por-baixo-do-cabo-girao': dict(
+        hook='Por baixo do Cabo Girão.',
+        shots=[('STK-camara-de-lobos', 3.0, None, 30.0),
+               ('IMG_3315', 2.8, 'Os barcos de Câmara de Lobos.', 0),
+               ('IMG_2393', 2.8, 'O Cabo Girão, do lado do mar.', 0),
+               ('IMG_6387', 3.0, 'E lá de cima, 580 metros mais alto.', 0)],
+    ),
+    'quando-a-bruma-desce': dict(
+        hook='A costa norte, quando a bruma desce.',
+        # IMG_6887 left out: upright, its crop loses the beach and repeats IMG_6890's house.
+        shots=[('STK-sao-jorge', 3.5, None, 4.0),
+               ('IMG_6892', 3.2, 'São Jorge, a praia de calhau.', 0),
+               ('IMG_6890', 3.0, 'E o vale, por trás.', 0)],
+    ),
+    'esta-praia-tem-teleferico': dict(
+        hook='Esta praia tem teleférico.',
+        shots=[('STK-garajau', 3.0, None, 2.0),
+               ('IMG_7711', 2.8, 'O teleférico do Garajau.', 0),
+               ('IMG_6044', 2.8, 'Lá em baixo, a praia.', 0),
+               ('IMG_7704', 2.8, 'Ao lado, a Ponta do Garajau.', 0)],
+    ),
+    'a-oeste-onde-o-sol-se-poe': dict(
+        hook='A oeste, onde o sol se põe.',
+        shots=[('STK-calheta', 3.4, None, 14.0),
+               ('IMG_6309', 2.8, 'A marina da Calheta.', 0),
+               ('IMG_9890', 2.8, 'O Jardim do Mar, ao lado.', 0),
+               ('IMG_9908', 3.0, 'A cascata do Paul do Mar.', 1.0),
+               ('IMG_7770', 3.0, 'E o fim do dia, na Calheta.', 0)],
+    ),
 }
 
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }

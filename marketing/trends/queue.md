@@ -20,6 +20,8 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 (7 days), shots and songs (30 days) a piece shares with anything in this table on that platform.
 *Song* is what the lead adds in the app; fill it in when posting, or the song check cannot run.
 
+**One time task `bruma-schedule-14-dec`** (14 Dec 10:00, the lead's yes of 8 Dec): schedules Caniço (TikTok 20 Dec) and `dia-1-e-dia-7` (TikTok 23 Dec) and Costa norte (Instagram 11 Jan), then updates this table. Moved from 13 Dec to 14 Dec: on the 13th, 23 Dec 21:00 is more than 10 days out. Costa norte on TikTok opens 31 Dec, by hand.
+
 | Piece | Score | Lines | Places | Shots | Song | TikTok | Instagram |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `por-baixo-do-cabo-girao` | 16 | 2 2 3 3 2 2 1 1 | Câmara de Lobos, Cabo Girão | STK-camara-de-lobos, IMG_3315, IMG_2393, IMG_6387 | the lead picks | 2026-12-09 | 2026-12-26 |

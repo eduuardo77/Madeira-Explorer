@@ -1,0 +1,306 @@
+# Bruma content audit and fix plan, 8 Dec 2026
+
+**Every piece judged here was made by Claude.** This is a self-audit, written to be acted on, not
+defended. The lead's brief: *fix everything and build something solid; the content and identity on
+Instagram and TikTok must reach at least 15 out of 20.*
+
+`BRAND.md` stays the standing rulebook and wins where this file differs. This file is the
+diagnosis, the bar, and the order of work to reach it. `brand-audit-2026-12-07.md` holds the
+positioning and the five Reels worth making; it is not repeated here.
+
+---
+
+## 1. Verdict
+
+| | Score now | Target |
+| --- | --- | --- |
+| **Overall, both accounts** | **9 / 20** | 15 |
+| Instagram | 9 | 15 |
+| TikTok | 8 | 15 |
+| The five brand Reels of 8 Dec, as single pieces | 12 | 15 |
+| The older pieces (green card, white boxes, split) | 7 to 9 | retire or re-cut |
+
+The raw material (real places, real photos, true claims) and the discipline (scheduled weeks
+ahead, licences logged) are good. The content is a generic Madeira travel page with an app name in
+the caption. It does not look like one brand, it does not show the product, and it is not building
+an audience.
+
+**Measured against our own §11 check in `BRAND.md`, almost nothing in the queue passes.** Every
+older video has two languages on screen, boxes and emoji. The 8 Dec Reels have no real sound
+under the music and a hook that fades into bright sky. One "no" means not ready, and today every
+piece has at least one.
+
+## 2. The evidence
+
+Read on 8 Dec from TikTok Studio, Meta Business Suite and the live Instagram profile.
+
+### Accounts
+
+| | 7 Dec (`brand-audit-2026-12-07.md`) | 8 Dec |
+| --- | --- | --- |
+| Instagram followers | 575 | 621 |
+| Instagram following | 867 | **1,077** |
+| Instagram grid posts | 8 | 6 |
+| TikTok followers | | 11 |
+| TikTok views, last 7 days | | 4,200 |
+| TikTok profile views, last 7 days | | 19 |
+| Comments, both platforms, all posts | | **0** |
+
+Following rose by 210 in one day while followers rose by 46. Whoever is following accounts, it
+reads as follow for follow to anyone who opens the profile, and it fills the follower count with
+people who do not watch (most Reels reach fewer accounts than there are followers).
+
+Known from 5 Dec: Instagram watch time 3 to 8 s on 15 to 19 s Reels, 0 link clicks. November in
+Play Console: 376 listing views, 25 store page opens, 0 installs. **Installs since launch are
+still missing** and they are the number all of this is judged by (`BRAND.md` §3).
+
+### TikTok, published
+
+| Posted | Video | Views | Likes |
+| --- | --- | --- | --- |
+| 2 Dec 20:37 | Madeira em 15 segundos | 1,487 | 40 |
+| 3 Dec 12:59 | Madeira ou Açores | 568 | 6 |
+| 3 Dec 15:40 | Não é a Irlanda | 610 | 13 |
+| 3 Dec 16:14 | Levada ou vereda | 496 | 1 |
+| 4 Dec 15:13 | A aterragem | 996 | 15 |
+| 5 Dec 13:00 | Dia 1 (private, only the lead sees it) | 86 | 1 |
+| 5 Dec 21:05 | Red flags | 117 | 1 |
+| 6 Dec 19:00 | **The held voice video, public by mistake** | 149 | 2 |
+
+Views are falling post by post. The two best on both platforms are real moving footage with a
+feeling in it: the landing, and the island in fifteen seconds. The two worst are the template
+hook (red flags) and the AI voice.
+
+### Instagram, published (reach, then views)
+
+| Posted | Piece | Reach | Views | Follows |
+| --- | --- | --- | --- | --- |
+| Wed 2 Dec | Three launch photos | 221 to 365 | 336 to 589 | 0 |
+| Thu 3 Dec | Não é a Irlanda | 419 | 513 | 1 |
+| Thu 3 Dec | Levada ou vereda | 163 | 211 | 0 |
+| Thu 3 Dec | A aterragem | **943** | **1,149** | 2 |
+| Fri 4 Dec | Quantos destes já conheces | 207 | 253 | 0 |
+| Fri 4 Dec | Red flags | 357 | 494 | 0 |
+| Sat 5 Dec | Praias na Madeira | 315 | 392 | 0 |
+| Sat 5 Dec | Caldeirão Verde (photo) | 213 | 308 | 0 |
+| Sat 5 Dec | Banana (**a DJ remix**, against our own music rule) | 238 | 296 | 0 |
+| Sun 6 Dec | Coisas típicas | 307 | 360 | 1 |
+| Sun 6 Dec | Madeira ou Açores | 207 | 246 | 0 |
+| Mon 7 Dec | Dá nota às vistas | 149 | 196 | 0 |
+| Mon 7 Dec | Santana (photo) | 102 | 175 | 0 |
+| Mon 7 Dec | Qual escolhes | 97 | 113 | 1 |
+
+About 5 follows from a week of daily content. Reach is drifting down too.
+
+### What is queued
+
+- **TikTok:** 30 scheduled, three a day, 8 to 17 Dec. Three a day breaks `BRAND.md` §9 (two a
+  day); Claude set it on 8 Dec after "feel free to spam TikTok". That was the wrong reading of a
+  brief that also said *quality must be high*.
+- **Instagram:** 62 scheduled into January. Of the trend Reels with a format tag in
+  `feed-plan.md`, 5 are serif (closest to the brand), 8 boxed and 7 split (both off brand). The
+  grid still carries the flat colour posts (App posts 5, 6, 7 and Reels 1, 2, 3) whose
+  backgrounds `BRAND.md` §7 retired.
+- **The brand starts too late.** `BRAND.md` applies "from Mon 18 Jan". Until then six weeks of the
+  old look go out on autopilot, on both accounts, every day.
+
+### What the contact sheet shows
+
+The 24 scheduled videos laid side by side (first frame, 1.2 s in):
+
+- **Three identities at once:** one green typographic card, sixteen white box captions with emoji
+  in the style of a phone editing app, seven serif hooks.
+- **Nearly all are still photos with a slow zoom.** No people, no voice, almost no moving water,
+  wind or road.
+- **The English line under each old hook is about 14 px tall in a 1080 frame.** Unreadable on a
+  phone, and it puts two languages on screen.
+- **The serif hooks are thin white letters over pale sky.** At thumbnail size, "A costa norte,
+  quando a bruma desce" and "A oeste, onde o sol se põe" nearly disappear.
+- **Only 4 of 24 show Bruma at all.**
+
+## 3. Every aspect: where it is, and what 15 means
+
+The score column is today. The last column is the bar, written so that it can be checked, not
+felt.
+
+| Aspect | Now | Why | 15 means |
+| --- | --- | --- | --- |
+| Raw material | 13 | Real, named places; too many flat midday shots under white sky | Half of every video is moving footage shot for it; golden hour, mist or weather, never flat noon unless the noon is the point |
+| Editing and motion | 9 | Slideshows of stills, all 12 to 18 s, same zoom | Moving shots first; cuts on the beat; one mist dissolve; a structure (place, reveal, line) and not a list |
+| Hooks | 8 | Borrowed templates: 5 coisas, joias escondidas, red flags, POV, não devia partilhar, opinião impopular | A specific true thing about a named place, in eight words or fewer, that the video then pays off ("Esta praia tem teleférico.") |
+| Text on screen | 9 | Tiny English pills; serif lost on bright sky | Legible at 360 px wide (a phone feed thumbnail): hook on a soft top gradient whenever the sky is bright; subtitles Inter 600 at 50 px; one language |
+| Brand consistency | 6 | Three looks in one week | Every piece from the brand renderer; a stranger scrolling nine posts can tell they come from one account |
+| Music | 14 | Good choices; one remix posted; Riptide and Here Comes the Sun twice on Instagram in days | Original studio recordings only; no song twice on one platform within 30 days; real sound at about 20% under it |
+| Captions | 10 | Long, bilingual walls, one pattern, a comment ask every time and zero comments | One fact the video did not say, one CTA from the rotation, at most one emoji; the comment ask only where there is a real question |
+| The app | 5 | 4 of 24 show it; the map lighting up, the one thing only we have, is nearly absent | About a quarter of posts show Bruma working (`BRAND.md` §9), filmed the two allowed ways (§8, *App on screen*) |
+| Variety | 8 | Cabo Girão, Porto da Cruz, Caniço, Penha d'Águia back within days, often in the same photos | No place twice on one platform within 7 days; no photo or clip twice within 30 |
+| Account health | 6 | Following 1,077 to 621; zero comments; held voice video public; TikTok views falling | Following under followers and falling; no off brand or held piece live; every post answered within a day if anyone writes |
+| Truth and licensing | 17 | No invented claims; stock logged; demo data labelled | Keep it: every claim true of the Play version, every clip in `footage/SOURCES.md` |
+| Cadence | 16 | Steady, scheduled ahead | Keep the rhythm, but **only with pieces that pass the gate**; an empty slot is fine |
+
+**The overall bar:** both accounts average 15 or more across these twelve, and no single aspect
+below 12.
+
+## 4. Why Claude's work came out at 9
+
+Named so it does not happen again:
+
+1. **Volume was chosen over quality, every time the two met.** Slots existed, so they were filled.
+   `BRAND.md` says an empty slot beats a weak post; on 8 Dec Claude still went to three a day on
+   TikTok with older pieces to fill it.
+2. **Everything was cut from one fixed library of stills,** so everything became a slideshow.
+3. **Trend templates were copied** from `research-2026-12-05.md` instead of a point of view. The
+   templates are exactly what the lead called "the typical AI slop".
+4. **The brand was agreed on 7 Dec and dated to start on 18 Jan,** leaving six weeks of the old
+   look queued on autopilot.
+5. **Pieces were judged one at a time, never as a feed.** The three looks only became obvious once
+   the 24 were laid side by side.
+6. **Nothing was checked at phone size in the feed,** which is where legibility fails.
+7. **The product was avoided because it is harder to film** (demo data only, D-016). It is also
+   the only thing no other Madeira account can post.
+8. **The numbers were known and not acted on.** Watch time of 3 to 8 s on 15 to 19 s Reels was in
+   hand on 5 Dec; the format did not change.
+
+## 5. The quality gate, for every piece
+
+Score each piece before it is scheduled. **15 or more, and no line at 0, or it does not go.**
+Claude scores from the rendered file at phone size with sound on and off, and writes the score
+into `trends/queue.md`. The lead can veto anything.
+
+| Line | Points |
+| --- | --- |
+| Stops a thumb in the first second, sound off | 0 to 3 |
+| A reason to watch to the end (a reveal, an answer, the line arriving) | 0 to 3 |
+| Real and specific: real footage, a named place, a fact instead of an adjective | 0 to 3 |
+| On brand: two typefaces, the palette, one language, no emoji or boxes, the line once, the end card | 0 to 3 |
+| Craft: moving shots, grade, cuts on the beat, legible at 360 px, real sound under the music | 0 to 3 |
+| Sound: premium original recording, fits the mood, not repeated on the platform within 30 days | 0 to 2 |
+| Bruma earns its place: the product shown, or the feeling of a map filling in; CTA rotated | 0 to 2 |
+| Fresh: no place on that platform in the last 7 days, no reused shot in 30 | 0 to 1 |
+
+**The feed gate, every Sunday:** a contact sheet of the next week's posts on each platform, laid
+out as the profile will show them. If it does not read as one account, the week is not ready.
+
+## 6. The fix, in order
+
+### Phase 0: stop the damage (now, 1 to 2 days)
+
+| # | Action | Who |
+| --- | --- | --- |
+| 0.1 | Delete the held voice video on TikTok ("A app que a Madeira não sabia que precisava…") | the lead, or Claude on the lead's yes |
+| 0.2 | **Bring `BRAND.md` forward from 18 Jan to now.** Nothing is published that fails the gate in §5 | the lead decides; Claude edits `BRAND.md` |
+| 0.3 | Run the gate over all 30 TikTok and 62 Instagram scheduled items; pull every failure from both schedules and log it in `queue.md` with its score | Claude |
+| 0.4 | Back to at most two a day per platform, fewer while the queue is thin | Claude |
+| 0.5 | Stop following new accounts; unfollow slowly over weeks until following is below followers | the lead (Claude does not touch the profile) |
+| 0.6 | Find out who followed 210 accounts on 7 to 8 Dec, and stop it | the lead |
+
+What is certain to fail 0.3: `red-flags-2`, `joias-escondidas`, `porto-santo-vs-algarve`
+(opinião impopular), `nao-devia-partilhar` (all against `BRAND.md` §6), the flat colour grid
+posts, and every boxed or split Reel (two languages, boxes, emoji). **Expect the queue to drop to
+a handful of days.** That is the honest cost of the bar.
+
+### Phase 1: fix the tools (days 2 to 4)
+
+Fix the renderer once, so every piece after it is right by construction.
+
+1. **Hook legibility:** a soft top gradient (black, about 35% to 0) behind the serif whenever the
+   top third is bright. Test every render at 360 px wide before it ships.
+2. **Real sound under the music:** a wind, water or gravel bed at about 20%, from the lead's own
+   clips (stock clips are silent). TikTok and Instagram add the song over it.
+3. **The orange line drawn over the road in the shot,** as `BRAND.md` §7 prefers, not only the rule
+   under the hook.
+4. **The mist dissolve into a clean app screen recording** (demo data, thin phone outline on
+   Paper).
+5. **An automatic contact sheet and 360 px check** in `render-brand-reels.py`, so the feed gate is
+   one command.
+6. **A repeat check:** places, photos, clips and songs already used per platform, read from
+   `queue.md`, so no repeat gets scheduled by accident.
+
+### Phase 2: re-cut what deserves it (week of 14 Dec)
+
+The photos and clips are not the problem; the packaging is. Re-cut the strongest into the brand
+look, each through the gate:
+
+- `onde-e-isto-curral` becomes the first ***Onde fica?*** (the series in `BRAND.md` §9).
+- `acima-das-nuvens`, `levada-do-alecrim`, `fanal-nevoeiro-ou-sol` (as one Fanal piece, no split
+  badge), `faja-dos-padres`, `costa-norte-de-carro`, `canico-a-qualquer-hora`, `comida-da-madeira`.
+- `porto-da-cruz` and `porto-da-cruz-dia-de-mar` merge into one. Same for the Cabo Girão pair.
+- `a-aterragem` and `madeira-em-15-segundos` are the two that worked: study them, and make the
+  next ones from moving footage the way they were.
+
+Anything that cannot reach 15 in the brand look is retired, not posted in the old one.
+
+### Phase 3: new raw material (from the next outing, then weekly)
+
+The ceiling of stills has been reached. Each weekly outing brings back:
+
+- 8 to 12 **moving** shots of 5 to 10 s each: walking forward, a slow pan, locked off. Golden hour
+  or weather where possible.
+- **The sound of the place** recorded for 30 s: water, wind, gravel, a road.
+- **A person from behind,** walking the levada or at the viewpoint (`BRAND.md` §8, *People*).
+- **The phone in hand at the place,** Bruma open, the stamp arriving. Filmed for real.
+- One passenger drive clip on a named road.
+
+A short list of shots per outing goes in `shot-list-18jan-7feb.md` (brought forward).
+
+### Phase 4: the app pillar (from Phase 1 onward)
+
+The thing only Bruma can post, about a quarter of all posts:
+
+- **A linha**, the brand film (`brand-audit-2026-12-07.md` §D, Reel 1).
+- **Dia 1 e dia 7**: the same demo map on day one and day seven of a trip.
+- **The stamp at the place**: phone in hand, the gold stamp arriving, the view behind it.
+- Screen recordings with demo data only (D-016), slow, no notifications.
+
+### Phase 5: measure and adjust (every Sunday)
+
+| Measure | Baseline, week of 7 Dec | Rule |
+| --- | --- | --- |
+| Play installs and their source | unknown; **needed from the lead** | the number everything answers to |
+| Link clicks, profile visits | IG 0 clicks (5 Dec); TikTok 19 profile views | beat last week |
+| Saves and shares | TikTok 5 shares in 7 days | beat last week |
+| Watch time as a share of length | IG 3 to 8 s on 15 to 19 s | beat last week; drop any format below the account's average two weeks running |
+| Comments | 0 | answer every one within a day |
+| Following against followers | 1,077 to 621 | falling every week |
+
+No target is a public number (`BRAND.md` §3). After two weeks of the gate, a format that is
+below the account's average twice is dropped, and one above it gets a second piece.
+
+## 7. The identity on each profile
+
+Checked lightly on 8 Dec; to do properly in Phase 1 with a screenshot of each profile at phone
+size.
+
+- **Instagram:** name *Bruma: Madeira Levadas & Roads*, bio in two languages, link bruma.lol,
+  Highlights (Como usar, Carimbos, Porto Santo, Privacidade, Novo). The grid holds 6 posts and the
+  scheduled flat colour posts will break its look; replace them with footage frames per
+  `BRAND.md` §7, *Covers and grid*. Pinned posts carry the app explainers.
+- **TikTok:** bio *Cada estrada e levada da Madeira, no teu mapa. Every road and levada, mapped.*
+  It should carry the line from `BRAND.md` §1, word for word, in both platforms' bios. Profile
+  picture, pinned videos and link: to check.
+- **Both:** the same picture, the same line, the same pinned three (what Bruma is, how it records,
+  the passport).
+
+## 8. Not covered by this audit
+
+- **Installs since launch.** The one number that decides whether any of this works.
+- Instagram Stories, and the grid photos and carousels beyond those listed above.
+- TikTok retention curves per video (Studio has them; not read on 8 Dec).
+- How the profiles look on a phone (only the desktop pages were read).
+
+## 9. Decisions for the lead
+
+1. Bring `BRAND.md` forward from 18 Jan to now, accepting days with one post or none? (Claude's
+   recommendation: yes.)
+2. Delete the public voice video now?
+3. Who is following accounts, and can it stop?
+4. The install numbers since launch, from Play Console.
+
+---
+
+*Written 8 Dec 2026 by Claude. Re-score both accounts against §3 every Sunday and add a line
+here:*
+
+| Date | Instagram | TikTok | Note |
+| --- | --- | --- | --- |
+| 8 Dec 2026 | 9 | 8 | the starting point |

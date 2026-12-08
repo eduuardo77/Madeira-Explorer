@@ -7,6 +7,8 @@ it on purpose (see the end), not quietly in one post.
 
 Agreed with the lead on 7 Dec 2026. The reasoning behind it is in `brand-audit-2026-12-07.md`; the
 running record of what was posted is in `README.md`.
+**`content-audit-2026-12-08.md` scores what was made against this file (9/20 on 8 Dec) and sets
+the gate and the plan to reach 15.**
 
 ---
 

@@ -8,6 +8,9 @@ before launch; this file covers the push after it. Keep it current as items clos
 post, the check before posting). Anything made from now on follows it; where an older rule in
 this file disagrees, `BRAND.md` wins.
 
+**`content-audit-2026-12-08.md` is the fix plan** (8 Dec): Claude's own work scored 9/20, the
+bar is 15, with a quality gate every piece must pass and the order of work to get there.
+
 ## Where it started
 
 Play Console, 2 to 29 November:

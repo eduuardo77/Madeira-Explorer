@@ -1328,10 +1328,10 @@ Lunch in Porto Moniz by the lava pools: limpets, bolo do caco and black scabbard
 ```
 
 ```
-Uma tarde no Funchal: o Mercado dos Lavradores, o Teatro Baltazar Dias por dentro, a Fortaleza de São Tiago e a baía.
+Uma tarde no Funchal: o Mercado dos Lavradores, o Teatro Baltazar Dias por dentro, a Fortaleza de São Tiago e o mar.
 A pé, cada rua fica no teu mapa, no Bruma.
 
-An afternoon in Funchal: the market, the Baltazar Dias theatre, the São Tiago fort and the bay. On foot, every street stays on your map.
+An afternoon in Funchal: the market, the Baltazar Dias theatre, the São Tiago fort and the sea. On foot, every street stays on your map.
 #Madeira #Funchal #MadeiraIsland #Portugal
 ```
 
@@ -1376,10 +1376,10 @@ Funchal at midnight on New Year's, filmed 1 Jan 2026 at 00:01. Tomorrow it happe
 ```
 
 ```
-Chegaste ao Pico do Areeiro? A 1818 metros, o trilho para o Pico Ruivo começa aqui.
+Chegaste ao Pico do Areeiro? O trilho para o Pico Ruivo começa aqui, lá no alto.
 No Bruma, o carimbo aparece sozinho quando chegas. Sem tocar no telemóvel.
 
-Made it to Pico do Areeiro? At 1818 m, the trail to Pico Ruivo starts here. In Bruma the stamp appears by itself.
+Made it to Pico do Areeiro? Up there, the trail to Pico Ruivo starts here. In Bruma the stamp appears by itself.
 #Madeira #PicoDoAreeiro #MadeiraHiking #MadeiraIsland
 ```
 

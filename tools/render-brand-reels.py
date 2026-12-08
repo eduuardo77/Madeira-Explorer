@@ -263,7 +263,7 @@ REELS = {
     ),
     # Funchal, 1 Jan 2026 00:01 (the clip's own date and GPS), then 1 Dec 2026's lights. For 30 Dec.
     'funchal-a-meia-noite': dict(
-        hook='Funchal, à meia-noite do ano novo.',
+        hook='Passagem de ano, no Funchal.',
         shots=[('IMG_7290', 4.2, None, 4.0),
                ('IMG_4086', 2.8, 'E o mês inteiro antes, assim.', 0)],
         bed=['IMG_2563'],
@@ -284,14 +284,14 @@ REELS = {
         shots=[('IMG_3026', 2.6, None, 0),
                ('IMG_8196', 2.6, 'O Teatro Baltazar Dias, por dentro.', 0),
                ('IMG_8584', 2.6, 'A Fortaleza de São Tiago, junto ao mar.', 0),
-               ('IMG_0050', 2.8, 'E a baía, ao fim da tarde.', 0)],
+               ('IMG_0050', 2.8, 'E o mar, a oeste da cidade.', 0)],
         bed=['IMG_2563', 'IMG_8281'],
     ),
     # Pico do Areeiro, 7 Sep 2026, then the stamp it earns (stamp.mp4 opens the Pico do Areeiro stamp).
     'o-carimbo-do-areeiro': dict(
         hook='Chegaste ao Pico do Areeiro?',
         shots=[('IMG_0764', 2.6, None, 0),
-               ('IMG_2627', 2.6, 'O trilho começa aqui, a 1818 metros.', 0),
+               ('IMG_2627', 2.6, 'O trilho para o Pico Ruivo começa aqui.', 0),
                ('APP:stamp', 3.4, 'No Bruma, o carimbo aparece sozinho.', 0)],
         bed=['IMG_8281'],
     ),

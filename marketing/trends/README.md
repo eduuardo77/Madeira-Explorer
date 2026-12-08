@@ -1207,3 +1207,62 @@ Começa a tua linha: o Bruma desenha no teu mapa cada estrada que fazes.
 Out west, where the sun goes down: Calheta, Jardim do Mar and the Paul do Mar waterfall. Start your line.
 #Madeira #Calheta #JardimDoMar #PaulDoMar
 ```
+
+## Phase 1 re-cuts, 8 Dec night: `render-brand-reels.py`, through the gate
+
+Scores and dates: the Gate table in `queue.md`. Scheduled 8 Dec, the lead's yes: the first three on both platforms; Caniço and Costa norte wait for the platforms' windows. Each caption gives one fact the video does not
+say and a call to action different from the one before it on that platform. Songs are original
+studio recordings from each platform's library, none used on that platform in the last 30 days.
+
+| Reel | Score | Song | TikTok | Instagram 13:00 |
+| --- | --- | --- | --- | --- |
+| `levada-do-alecrim.mp4` | 17 | Gymnopédie No. 1, Erik Satie | Thu 10 Dec 21:00 | Fri 11 Dec |
+| `fanal-em-dois-dias.mp4` | 16 | Clair de Lune, Claude Debussy | Sat 12 Dec 21:00 | Sun 13 Dec |
+| `quando-a-bruma-desce.mp4` | 15 | Near Light, Ólafur Arnalds | Tue 15 Dec 21:00 | Tue 15 Dec |
+| `canico-a-qualquer-hora.mp4` | 16 | La Mer, Charles Trenet | Sun 20 Dec 21:00 (from 10 Dec: Studio's 10 day limit) | Sat 19 Dec, did not save on 8 Dec, redo |
+| `costa-norte-de-carro.mp4` | 17 | Holocene, Bon Iver | Sun 10 Jan (from 31 Dec) | Mon 11 Jan (from 13 Dec: Business Suite's 29 days) |
+
+When the song added in the app has its own volume slider, keep the video's own sound up: the
+sound bed under it is real sound from the lead's clips.
+
+```
+Levada do Alecrim, no Rabaçal. Da primeira à última fotografia, 43 minutos a seguir a água.
+O Bruma desenha no teu mapa cada levada que fazes, e o carimbo da tua primeira levada é grátis.
+
+Levada do Alecrim, Rabaçal: 43 minutes from the first photo to the last, following the water. Your first levada stamp is free.
+Gravação do ecrã com dados de demonstração. / Screen recording, demo data.
+#Madeira #Levada #Rabacal #MadeiraIsland
+```
+
+```
+O Fanal a 26 de maio, e o mesmo campo a 17 de outubro. As árvores são tis, da Laurissilva.
+Vê quanto da Madeira já viste mesmo: o Bruma guarda cada caminho no teu mapa.
+
+Fanal on 26 May, and the same field on 17 October. The trees are tils, from the Laurisilva. See how much of Madeira you've really seen.
+#Madeira #Fanal #Laurissilva #MadeiraIsland
+```
+
+```
+A costa norte, quando a bruma desce. São Jorge, num dia cinzento, e ainda assim.
+Instala o Bruma antes de voares: cada caminho fica no teu mapa.
+
+The north coast when the mist comes down. São Jorge on a grey day. Install it before you fly.
+#Madeira #SaoJorge #CostaNorte #MadeiraIsland
+```
+
+```
+Caniço, a qualquer hora. O plano das 20h10 foi filmado do alto da falésia, entre os Reis Magos e o Garajau.
+Vê quanto da Madeira já viste mesmo: o Bruma desenha no teu mapa cada estrada que fazes.
+
+Caniço at any hour. The 20:10 shot was filmed from the clifftop between Reis Magos and Garajau. See how much of Madeira you've really seen.
+#Madeira #Canico #MadeiraIsland #Portugal
+```
+
+```
+A costa norte, de carro: o Véu da Noiva, São Vicente e a Rocha do Navio, onde um teleférico desce até ao mar.
+Começa a tua linha: o Bruma desenha no teu mapa cada estrada que fazes.
+
+The north coast by car: Véu da Noiva, São Vicente and Rocha do Navio, where a cable car goes down to the sea. Start your line.
+Gravação do ecrã com dados de demonstração. / Screen recording, demo data.
+#Madeira #CostaNorte #SaoVicente #MadeiraIsland
+```

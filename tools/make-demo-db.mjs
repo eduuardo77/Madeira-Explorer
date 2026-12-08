@@ -46,6 +46,27 @@ const DAYS = [
 ];
 const DRIVE = 'mpr'; // motorway, primary, residential, and their tunnels
 
+// DEMO_WEEK=k: instead of the month, a visitor's week of seven days in a row
+// ending today, cut to its first k days, as one running trip. For the
+// "Dia 1 e dia 7" Reel: the same map after day 1, day 2 ... day 7, each a
+// real screen of the app. Day 1 is the arrival, a short drive in Funchal.
+const WEEK = [
+  ['forte-de-sao-tiago', 'mercado-dos-lavradores', 'se-do-funchal', 'quinta-da-boa-vista'],
+  ['se-do-funchal', 'camara-de-lobos', 'cabo-girao', 'ribeira-brava', 'ponta-do-sol', 'calheta', 'jardim-do-mar', 'paul-do-mar'],
+  ['ribeira-brava', 'boca-da-encumeada', 'sao-vicente', 'seixal', 'porto-moniz', 'piscinas-naturais-do-porto-moniz'],
+  ['ponta-do-garajau', 'santa-cruz', 'machico', 'canical', 'ponta-de-sao-lourenco'],
+  ['camacha', 'miradouro-da-portela', 'porto-da-cruz', 'santana'],
+  ['pico-dos-barcelos', 'eira-do-serrado', 'curral-das-freiras'],
+  ['monte', 'pico-do-areeiro'],
+];
+const WEEK_DAYS = Number(process.env.DEMO_WEEK ?? 0);
+if (WEEK_DAYS > 0) {
+  DAYS.length = 0;
+  for (let i = 0; i < WEEK_DAYS; i += 1) {
+    DAYS.push({ date: new Date(Date.now() - (6 - i) * 86_400_000).toISOString().slice(0, 10), via: WEEK[i] });
+  }
+}
+
 const pois = JSON.parse(readFileSync(path.join(root, 'content/pois.json'), 'utf8'));
 const places = new Map(pois.places.map((place) => [place.id, place]));
 const graph = decodeRoadGraph(JSON.parse(readFileSync(path.join(root, 'content/roads.json'), 'utf8')));
@@ -163,11 +184,15 @@ for (const key of ['map_snapshot', 'passport_summary', 'stamps_shown', 'stamps_n
 // only when there are two: the first two days, ended, and the rest of
 // the month to today, still running. The map and passport show the running
 // one, so every stamp belongs to it.
-const secondDay = Date.parse(`${DAYS[2].date}T00:00:00Z`); // two days: one is under the list's minimum
+// A week (DEMO_WEEK) is one trip, trip 2, running from its first fix: no
+// first trip, no steps (the passport's trip list is not in that Reel).
+const secondDay = WEEK_DAYS > 0 ? -Infinity : Date.parse(`${DAYS[2].date}T00:00:00Z`); // two days: one is under the list's minimum
 const tripOf = (ts) => (ts < secondDay ? 1 : 2);
-const firstDayEnd = fixes.filter((f) => f.ts < secondDay).at(-1).ts;
-db.prepare("INSERT INTO trip (id, started_ts, ended_ts, end_detection_method) VALUES (1, ?, ?, 'manual')").run(fixes[0].ts - 60_000, firstDayEnd + 60_000);
-db.prepare('INSERT INTO trip (id, started_ts, ended_ts, end_detection_method) VALUES (2, ?, NULL, NULL)').run(secondDay + 8 * 3_600_000);
+if (WEEK_DAYS === 0) {
+  const firstDayEnd = fixes.filter((f) => f.ts < secondDay).at(-1).ts;
+  db.prepare("INSERT INTO trip (id, started_ts, ended_ts, end_detection_method) VALUES (1, ?, ?, 'manual')").run(fixes[0].ts - 60_000, firstDayEnd + 60_000);
+}
+db.prepare('INSERT INTO trip (id, started_ts, ended_ts, end_detection_method) VALUES (2, ?, NULL, NULL)').run(WEEK_DAYS > 0 ? fixes[0].ts - 60_000 : secondDay + 8 * 3_600_000);
 const insertFix = db.prepare(
   "INSERT INTO raw_fix (trip_id, ts, lat, lon, accuracy_m, speed_mps, bearing_deg, altitude_m, activity_type, source) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, ?, 'fused')"
 );
@@ -197,6 +222,7 @@ console.log(`${output}: ${fixes.length} fixes, ${awards.size} stamps: ${[...awar
 // holds the first trip alone and still running, and `<out>-step2.sql` ends it
 // and adds the second: push the first, open the app until trip 1 has matched
 // roads, then run the second with sqlite3 on the device.
+if (WEEK_DAYS > 0) process.exit(0);
 const step1 = output.replace(/\.db$/, '') + '-step1.db';
 copyFileSync(output, step1);
 const one = new DatabaseSync(step1);

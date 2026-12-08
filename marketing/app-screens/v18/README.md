@@ -42,3 +42,14 @@ its first 15 s loading.
 
 The APK is kept at `tools/out/demo-v18/bruma-v18-x86_64.apk` (not in git), the demo database at
 `tools/out/demo-v18/demo.db`.
+
+## `week/`: the map after each day of a demo week (8 Dec 2026)
+
+`day1.png` to `day7.png`: the app's map, whole island, after the first one to seven days of a
+modelled week (`DEMO_WEEK=k node tools/make-demo-db.mjs`, seven days in a row ending 8 Dec, one
+running trip, nobody's movements). Each is a screenshot after the app had matched the fixes itself,
+captured by `bash tools/capture-demo-week.sh` on the same emulator and build as above, as root
+(the emulator's Google APIs image allows it; never the P30). Day 1 is a 3 km drive in Funchal and
+barely shows at this zoom, on purpose. The app frames the island up to 36 px differently between
+launches and Google moves its labels a little: `render-brand-reels.py` aligns them and fades in
+only each day's new road. Badge (40/84) and "km hoje" are cropped out by the Reel.

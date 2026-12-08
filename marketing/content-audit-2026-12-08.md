@@ -252,6 +252,10 @@ The thing only Bruma can post, about a quarter of all posts:
 - **The stamp at the place**: phone in hand, the gold stamp arriving, the view behind it.
 - Screen recordings with demo data only (D-016), slow, no notifications.
 
+**Done 8 Dec:** *Dia 1 e dia 7* as `dia-1-e-dia-7` (gate 15, `trends/README.md`), from seven real
+screens of the app with a demo week (`app-screens/v18/week/`). *A linha* and *the stamp at the place*
+need the lead's outing: a hand holding the phone at the place, and moving footage of a road.
+
 ### Phase 5: measure and adjust (every Sunday)
 
 | Measure | Baseline, week of 7 Dec | Rule |
@@ -468,3 +472,4 @@ here:*
 | 8 Dec 2026 | 9 | 8 | the starting point |
 | 8 Dec 2026, evening | | | gate applied: 82 of 92 pulled, 11 remain, all 16 or 17 (§10) |
 | 8 Dec 2026, night | | | Phase 1: renderer fixed; five pieces pass (15 to 17), one fails, scheduling awaits the lead (§12) |
+| 8 Dec 2026, late | | | Phase 1 scheduled (lead's yes); three Instagram cuts swapped; Phase 4 begun: `dia-1-e-dia-7` passes 15, awaits the lead |

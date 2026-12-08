@@ -1268,3 +1268,24 @@ The north coast by car: Véu da Noiva, São Vicente and Rocha do Navio, where a 
 Gravação do ecrã com dados de demonstração. / Screen recording, demo data.
 #Madeira #CostaNorte #SaoVicente #MadeiraIsland
 ```
+
+## Phase 4, the app pillar, 8 Dec night: `dia-1-e-dia-7.mp4`
+
+The same map after day 1 and day 7 of a demo week, then day by day, each day's new roads fading
+in, cut with the lead's own shots of places that week passes (Cabo Girão, the Seixal clip, Ponta do
+Rosto, Pico do Areeiro). 16.5 s. Every map is a real screenshot of version 18 with demo data
+(`app-screens/v18/README.md`, `week/`), labelled on screen. Gate 15 (2 2 2 2 2 2 2 1): craft and
+real stay at 2 because the maps are stills and the week is modelled. **Not scheduled: awaits the
+lead.** Proposed Instagram Mon 14 Dec 13:00, TikTok Wed 23 Dec 21:00 (TikTok opens 13 Dec): both at
+least 7 days from the other map Reels (`mapa-3-dias`, `mapa-2-dias`), repeat check clean.
+
+The caption must not call it anyone's holiday (brand audit, Reel 3).
+
+```
+Uma semana na Madeira, num mapa: o dia 1 e o dia 7. Liga a gravação automática uma vez e cada estrada que fazes fica acesa no mapa, com o telemóvel no bolso.
+Guarda isto para a tua viagem.
+
+A week in Madeira on one map: day 1 and day 7. Turn on automatic recording once and every road you drive lights up, phone in your pocket. Save it for your trip.
+Gravação do ecrã com dados de demonstração. / Screen recording, demo data.
+#Madeira #MadeiraIsland #RoadTrip #Portugal
+```

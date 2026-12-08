@@ -39,7 +39,7 @@ import sys
 
 import imageio_ffmpeg
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PHOTOS = ROOT / 'tools' / 'out' / 'photos'
@@ -176,6 +176,26 @@ REELS = {
         bed=['IMG_8281', 'IMG_2563'],
     ),
 
+    # The app pillar (content-audit Phase 4): the same map after day 1 and day 7 of the demo week
+    # (make-demo-db.mjs DEMO_WEEK, captured by capture-demo-week.sh), then day by day, cut with the
+    # lead's own shots of places that week drives past. Demo data, labelled; nobody's holiday.
+    'dia-1-e-dia-7': dict(
+        week=True,
+        hook='Uma semana na Madeira, num mapa.',
+        shots=[('WEEK:1+7', 3.2, None, 0),
+               ('WEEK:2', 1.0, None, 0),
+               ('IMG_2387', 0.9, 'Cabo Girão.', 0),
+               ('WEEK:3', 1.0, None, 0),
+               ('IMG_7857', 0.9, 'Seixal.', 1.0),
+               ('WEEK:4', 1.0, None, 0),
+               ('IMG_5906', 0.9, 'Ponta do Rosto, Caniçal.', 0),
+               ('WEEK:5', 0.8, None, 0),
+               ('WEEK:6', 0.8, None, 0),
+               ('IMG_2665', 0.9, 'Pico do Areeiro.', 0),
+               ('WEEK:7', 2.6, 'Liga a gravação automática uma vez. O resto fica no mapa.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
+    ),
+
 }
 
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }
@@ -191,6 +211,8 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .claim { top: 1205px; font: 400 42px/1.3 Inter, sans-serif; color: #1C1C1E; }
 .play { top: 1340px; font: 600 32px Inter, sans-serif; color: #6B604E; }
 .isl { position: absolute; left: 117px; top: 497px; }
+.hook.ink { top: 190px; color: #1C1C1E; text-shadow: none; font-size: 88px; }
+.day { position: absolute; font: 400 64px/1 'Instrument Serif', serif; color: #1C1C1E; }
 """
 
 
@@ -610,6 +632,8 @@ def check(spec):
 
 def render(rid):
     spec = REELS[rid]
+    if spec.get('week'):
+        return render_week(rid)
     shots, app_k, line_k = check(spec)
     hook = layer(f'<div class="a hook" id="h">{spec["hook"]}</div>')
     # The rule sits 34 px under the hook's last line: find where Chrome put the text.
@@ -687,6 +711,163 @@ def render(rid):
     proc.wait()
     wav.unlink()
     print(f'{rid}.mp4: {total + END_SECS:.1f} s, sound: {", ".join(spec.get("bed") or ["none"])}; strip {strip(rid).name}')
+
+
+# ---------- the week: the app's map after each day (dia-1-e-dia-7) ----------
+
+WEEK_DIR = APP_SCREENS / 'week'
+_week = {}
+
+
+def week_maps():
+    """Day k's map, aligned to day 7's and cropped to the island, as float RGB. The app does not
+    frame the island to the same pixel on every launch, so each day is moved onto day 7 by the
+    shift that best matches the map (phase correlation over the map, lines and all)."""
+    if _week:
+        return _week
+    ims = {k: np.asarray(Image.open(WEEK_DIR / f'day{k}.png').convert('RGB'), np.float32) / 255.0 for k in range(1, 8)}
+    y0, y1 = 420, 1500
+    gray = lambda a: a[y0:y1] @ np.array([0.299, 0.587, 0.114], np.float32)
+    ref = np.fft.fft2(gray(ims[7]) - gray(ims[7]).mean())
+    shifts = {}
+    for k, a in ims.items():
+        g = gray(a)
+        c = np.abs(np.fft.ifft2(ref * np.conj(np.fft.fft2(g - g.mean()))))
+        dy, dx = np.unravel_index(int(c.argmax()), c.shape)
+        dy, dx = (dy - c.shape[0] if dy > c.shape[0] // 2 else dy), (dx - c.shape[1] if dx > c.shape[1] // 2 else dx)
+        shifts[k] = (int(dy), int(dx))
+        ims[k] = np.roll(a, (dy, dx), axis=(0, 1))
+    # The island's box on day 7: everything in the band that is not sea, plus a margin of sea.
+    band = ims[7][y0:y1]
+    sea = band[40, 20]
+    land = np.abs(band - sea).sum(axis=2) > 0.12
+    land[:, :60] = False   # the map's own "MADEIRA" sea label and edge stay out of the box
+    rows, cols = np.where(land)
+    pad = 36
+    box = (max(0, cols.min() - pad), y0 + rows.min() - pad, min(1080, cols.max() + pad), y0 + rows.max() + pad)
+    print(f'week: shifts {shifts}, island box {box}')
+    for k, a in ims.items():
+        _week[k] = a[box[1]:box[3], box[0]:box[2]]
+    return _week
+
+
+_new = {}
+
+
+def week_new_roads(k):
+    """Where day k's map has lit road that day k-1's has not: the trace's burnt orange, widened by
+    3 px, softened, as an (h, w, 1) mask."""
+    if k not in _new:
+        maps = week_maps()
+        lit = lambda a: ((a[..., 0] - a[..., 1]) > 0.3) & ((a[..., 0] - a[..., 2]) > 0.35)
+        grow = lambda m: np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(7)), np.float32) / 255.0
+        m = np.clip(grow(lit(maps[k])) - grow(lit(maps[k - 1])), 0, 1)
+        m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255.0
+        _new[k] = m[..., None]
+    return _new[k]
+
+
+def map_card(f, img, x, y, w):
+    """The app's map, scaled to width w, in a rounded window with a thin Ink outline, at (x, y)."""
+    h = round(img.shape[0] * w / img.shape[1])
+    im = Image.fromarray((img * 255 + 0.5).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    a = np.asarray(im, np.float32) / 255.0
+    S, r = 2, 34
+    m = Image.new('L', (w * S, h * S), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * S - 1, h * S - 1), radius=r * S, fill=255)
+    m = np.asarray(m.resize((w, h), Image.LANCZOS), np.float32)[..., None] / 255.0
+    o = Image.new('L', ((w + 12) * S, (h + 12) * S), 0)
+    ImageDraw.Draw(o).rounded_rectangle((3 * S, 3 * S, (w + 9) * S, (h + 9) * S), radius=(r + 3) * S, outline=255, width=3 * S)
+    o = np.asarray(o.resize((w + 12, h + 12), Image.LANCZOS), np.float32)[..., None] / 255.0
+    ink = np.array(hexrgb(PAL.get('ink', '#1C1C1E')), np.float32)
+    win = f[y:y + h, x:x + w]
+    f[y:y + h, x:x + w] = win * (1 - m) + a * m
+    ring = f[y - 6:y + h + 6, x - 6:x + w + 6]
+    f[y - 6:y + h + 6, x - 6:x + w + 6] = ring * (1 - o) + ink * o
+    return h
+
+
+def week_frame(name, a=1.0):
+    """The week on Paper: 'WEEK:1+7' the two cards of the hook, 'WEEK:k' one day. For one day,
+    `a` below 1 shows the day before's map with this day's new roads fading in (two real screens
+    of the app, dissolved: how the app's own trip film lights a day)."""
+    maps = week_maps()
+    f = np.ones((H, W, 3), np.float32) * np.array(PAPER, np.float32)
+    days = [int(d) for d in name[5:].split('+')]
+    if len(days) == 2:
+        w = 900
+        x = (W - w) // 2
+        h1 = map_card(f, maps[days[0]], x, 520, w)
+        y2 = 520 + h1 + 110
+        map_card(f, maps[days[1]], x, y2, w)
+        labels = (f'<div class="day" style="left:{x}px;top:{520 - 78}px">Dia {days[0]}</div>'
+                  f'<div class="day" style="left:{x}px;top:{y2 - 78}px">Dia {days[1]}</div>')
+    else:
+        w = 1000
+        x = (W - w) // 2
+        y = 640
+        k = days[0]
+        if a >= 1 or k == 1:
+            m = maps[k]
+        else:
+            # Only this day's new roads fade in, over the day before's pixels there; everything
+            # else is this day's own screen (Google moves its labels a little between launches,
+            # and a whole-frame dissolve doubled them).
+            new = week_new_roads(k)
+            m = maps[k] * (1 - new * (1 - a)) + maps[k - 1] * new * (1 - a)
+        map_card(f, m, x, y, w)
+        labels = f'<div class="day" style="left:{x}px;top:{y - 84}px">Dia {days[0]}</div>'
+    return over(f, layer(labels + '<div class="a demo">Gravação do ecrã com dados de demonstração.</div>'))
+
+
+def render_week(rid):
+    """dia-1-e-dia-7: the app's map stills on Paper, hard cuts to the lead's shots, the end card.
+    The hook is Ink on Paper, so no shade; the sound is the bed (no shot here has clean sound)."""
+    spec = REELS[rid]
+    shots = shots_of(spec)
+    hook = layer(f'<div class="a hook ink">{spec["hook"]}</div>')
+    bottom = bottom_shade()
+    length = sum(s[1] for s in shots) + END_SECS
+    wav = WORK / f'{rid}-bed.f32'
+    sound_track(spec, length).astype('<f4').tofile(wav)
+    proc = subprocess.Popen([FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                             '-r', str(FPS), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', str(wav),
+                             '-map', '0:v', '-map', '1:a', '-map_metadata', '-1',
+                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '19',
+                             '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p',
+                             '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-shortest', '-movflags', '+faststart',
+                             str(OUT / f'{rid}.mp4')], stdin=subprocess.PIPE)
+
+    def emit(f):
+        proc.stdin.write((np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
+
+    for k, (name, secs, sub, start, o) in enumerate(shots):
+        n = round(secs * FPS)
+        is_week = name.startswith('WEEK:')
+        still = week_frame(name) if is_week else None
+        frames = None if is_week or not (PHOTOS / f'{name}.mp4').exists() else clip_frames(name, start, secs)
+        sub_layer = layer(f'<div class="a sub{" ink" if is_week else ""}"'
+                          f'{" style=\"top:auto;bottom:330px\"" if is_week else ""}>{sub}</div>') if sub else None
+        for i in range(n):
+            t = i / FPS
+            if is_week:
+                grow = ease((t - 0.1) / 0.5) if '+' not in name else 1.0
+                f = still.copy() if grow >= 1 else week_frame(name, grow)
+            else:
+                f = grade((frames[i] if frames is not None else photo_frame(name, i / max(1, n - 1))).copy())
+                if sub_layer is not None:
+                    f = f * (1 - bottom)
+            if k == 0:
+                f = over(f, hook)
+            if sub_layer is not None:
+                f = over(f, sub_layer, ease(t / 0.2) if not is_week else ease((t - 0.3) / 0.3))
+            emit(f)
+    for f in end_card():
+        emit(f)
+    proc.stdin.close()
+    proc.wait()
+    wav.unlink()
+    print(f'{rid}.mp4: {length:.1f} s; strip {strip(rid).name}')
 
 
 # ---------- the repeat check (content-audit §12 step 6) ----------

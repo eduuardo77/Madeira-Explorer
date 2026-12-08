@@ -33,6 +33,7 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 | `quando-a-bruma-desce` | 15 | 2 1 3 3 2 2 1 1 | São Jorge | STK-sao-jorge, IMG_6892, IMG_6890 | the lead picks | scheduled 2026-12-15 21:00 | scheduled 2026-12-15 13:00 |
 | `canico-a-qualquer-hora` | 16 | 2 2 3 3 2 2 1 1 | Caniço | IMG_1038, IMG_1011, IMG_2563, IMG_8779 | the lead picks | yes, TikTok opens 10 Dec: 2026-12-20 21:00 | scheduled 2026-12-19 13:00 |
 | `costa-norte-de-carro` | 17 | 2 2 3 3 2 2 2 1 | Seixal, São Vicente, Santana | IMG_2455, IMG_3119, IMG_6763, APP:film | the lead picks | yes, TikTok opens 31 Dec: 2027-01-10 21:00 | yes, Instagram opens ~13 Dec: 2027-01-11 13:00 |
+| `dia-1-e-dia-7` | 15 | 2 2 2 2 2 2 2 1 | Madeira (the map), Cabo Girão, Seixal, Caniçal, Pico do Areeiro | WEEK demo map, IMG_2387, IMG_7857, IMG_5906, IMG_2665 | the lead picks | proposed 2026-12-23 | proposed 2026-12-14 |
 | `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
 ## History (before the gate; the dates are not the plan)

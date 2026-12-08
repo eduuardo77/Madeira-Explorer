@@ -10,6 +10,27 @@ Reel a day or two later, *Mostrar na grelha do perfil* off (`README.md`), unless
 already has it. **Since 3 Dec the Instagram side is scheduled by Claude in Business Suite, one
 Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead of this queue.
 
+## Gate
+
+**Read first. Every piece that may be scheduled, with its gate score** (`content-audit-2026-12-08.md`
+§5: 15 or more, no line at 0), scored from its 360 px strip (`tools/out/brand/<id>-strip.png`)
+and the file played with sound on and off. Lines in §5 order: stop, reason, real, brand, craft,
+sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
+`python tools/render-brand-reels.py --repeats <id> tiktok|instagram <YYYY-MM-DD>` lists the places
+(7 days), shots and songs (30 days) a piece shares with anything in this table on that platform.
+*Song* is what the lead adds in the app; fill it in when posting, or the song check cannot run.
+
+| Piece | Score | Lines | Places | Shots | Song | TikTok | Instagram |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `por-baixo-do-cabo-girao` | 16 | 2 2 3 3 2 2 1 1 | Câmara de Lobos, Cabo Girão | STK-camara-de-lobos, IMG_3315, IMG_2393, IMG_6387 | the lead picks | 2026-12-09 | 2026-12-26 |
+| `porto-da-cruz-dia-de-mar` | 16 | 2 2 3 3 2 2 1 1 | Porto da Cruz, Penha d'Águia | STK-penha-daguia, IMG_3176, STK-porto-da-cruz-piscinas, IMG_6030 | the lead picks | 2026-12-11 | 2026-12-25 |
+| `esta-praia-tem-teleferico` | 17 | 3 2 3 3 2 2 1 1 | Garajau | STK-garajau, IMG_7711, IMG_6044, IMG_7704 | the lead picks | 2026-12-13 | 2026-12-28 |
+| `mapa-3-dias` | 17 | 2 3 3 2 2 2 2 1 | Madeira (the map) | demo map | the lead picks | 2026-12-16 | 2026-12-21 |
+| `a-oeste-onde-o-sol-se-poe` | 16 | 2 2 3 3 2 2 1 1 | Calheta, Jardim do Mar, Paul do Mar | STK-calheta, IMG_6309, IMG_9890, IMG_9908, IMG_7770 | the lead picks | 2026-12-17 | 2026-12-29 |
+| `mapa-2-dias` | 17 | 2 3 3 2 2 2 2 1 | Madeira (the map) | demo map | the lead picks | | 2026-12-31 |
+
+## History (before the gate; the dates are not the plan)
+
 | Video | Status |
 | --- | --- |
 | `trends/madeira-em-15-segundos.mp4` | posted 2 Dec 2026 |

@@ -33,6 +33,7 @@ import hashlib
 import json
 import math
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -92,6 +93,7 @@ REELS = {
                ('IMG_3176', 3.0, "A Penha d'Águia, do miradouro.", 1.0),
                ('STK-porto-da-cruz-piscinas', 3.4, 'Há dias em que o mar entra nas piscinas.', 4.0),
                ('IMG_6030', 2.8, 'E dias em que fica lá fora.', 0)],
+        bed=['IMG_8281', 'IMG_2563'],
     ),
     'por-baixo-do-cabo-girao': dict(
         hook='Por baixo do Cabo Girão.',
@@ -99,6 +101,7 @@ REELS = {
                ('IMG_3315', 2.8, 'Os barcos de Câmara de Lobos.', 0),
                ('IMG_2393', 2.8, 'O Cabo Girão, do lado do mar.', 0),
                ('IMG_6387', 3.0, 'E lá de cima, 580 metros mais alto.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
     ),
     'quando-a-bruma-desce': dict(
         hook='A costa norte, quando a bruma desce.',
@@ -123,7 +126,55 @@ REELS = {
                ('IMG_9890', 2.8, 'O Jardim do Mar, ao lado.', 0),
                ('IMG_9908', 3.0, 'A cascata do Paul do Mar.', 1.0),
                ('IMG_7770', 3.0, 'E o fim do dia, na Calheta.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],   # the Paul do Mar shot plays its own waterfall
     ),
+    # ---- Phase 1 re-cuts, 8 Dec 2026 (content-audit-2026-12-08.md §12 step 8). Every time and
+    # date on screen is the one the photo or clip records (EXIF / creation date).
+    # Caniço at four hours, from four days: the light is the story, the clip is the moving heart.
+    'canico-a-qualquer-hora': dict(
+        hook='Caniço, a qualquer hora.',
+        shots=[('IMG_1038', 2.6, '11h45.', 0),
+               ('IMG_1011', 2.4, '19h15.', 0),
+               ('IMG_2563', 3.4, '20h10. Do alto da falésia.', 1.5),
+               ('IMG_8779', 2.8, '20h26.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],
+    ),
+    # One afternoon, 7 Sep, 16:43 to 17:11. The line walks the ridge path.
+    'acima-das-nuvens': dict(
+        hook='As nuvens ficam por baixo.',
+        shots=[('IMG_0802', 3.0, None, 0),
+               ('IMG_0766', 2.6, 'Pico do Areeiro, 1818 metros.', 0),
+               ('IMG_2651', 3.0, 'O trilho segue pela crista.', 0,
+                dict(line=[(640, 1900), (622, 1640), (605, 1380), (598, 1150), (604, 990), (612, 900)], at=0.2, draw=1.3)),
+               ('IMG_0794', 2.8, 'E a bruma, lá em baixo.', 0)],
+    ),
+    # The same field twice: 26 May in sun, 17 Oct in the fog. The cows prove it is the same place.
+    'fanal-em-dois-dias': dict(
+        hook='O Fanal, em dois dias.',
+        shots=[('IMG_2639', 2.8, None, 0),
+               ('IMG_2597', 2.6, 'Fanal, 26 de maio.', 0),
+               ('IMG_3270', 3.6, '17 de outubro. Os madeirenses chamam-lhe bruma.', 0)],
+    ),
+    # 19 Sep, 12:04 to 12:47: Rabaçal along the water to its end, then the line it leaves.
+    'levada-do-alecrim': dict(
+        hook='Segue a água até ao fim.',
+        shots=[('IMG_1635', 3.0, None, 0),
+               ('IMG_1612', 2.4, 'Levada do Alecrim, no Rabaçal.', 0),
+               ('IMG_1639', 3.0, 'Ao fim, a cascata.', 0),
+               ('APP:film', 3.2, 'Cada levada que fazes fica no mapa.', 2.0, dict(speed=5))],
+        bed=['IMG_2280'],   # levada water, recorded at the Levada do Rei
+    ),
+    # West to east along the north coast; the line on the São Vicente road, then the map.
+    'costa-norte-de-carro': dict(
+        hook='A costa norte, de carro.',
+        shots=[('IMG_2455', 2.8, 'O Véu da Noiva, junto ao Seixal.', 0),
+               ('IMG_3119', 2.8, 'São Vicente, à beira-mar.', 0,
+                dict(line=[(1040, 1915), (960, 1700), (880, 1500), (810, 1330), (770, 1240)], at=0.2, draw=1.2)),
+               ('IMG_6763', 2.8, 'A Rocha do Navio, em Santana.', 0),
+               ('APP:film', 3.2, 'E a estrada fica no teu mapa.', 2.0, dict(speed=5))],
+        bed=['IMG_8281', 'IMG_2563'],
+    ),
+
 }
 
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }
@@ -133,6 +184,8 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
         text-shadow: 0 2px 22px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3); }
 .sub { bottom: 470px; font: 600 50px/1.25 Inter, sans-serif; color: #fff; text-wrap: balance;
        text-shadow: 0 2px 12px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4); }
+.sub.ink { color: #1C1C1E; text-shadow: none; }
+.demo { top: 150px; font: 400 26px Inter, sans-serif; color: #6B604E; }
 .brand { top: 1040px; font: 400 132px/1 'Instrument Serif', serif; color: #1C1C1E; }
 .claim { top: 1205px; font: 400 42px/1.3 Inter, sans-serif; color: #1C1C1E; }
 .play { top: 1340px; font: 600 32px Inter, sans-serif; color: #6B604E; }
@@ -311,7 +364,7 @@ def sound_track(spec, total):
             pos += len(p) - int(X * SR)
             i += 1
     t = 0.0
-    for name, secs, _, start in spec['shots']:
+    for name, secs, _, start, _o in shots_of(spec):
         if name in CLEAN_SOUND:
             a, b = int(t * SR), int((t + secs) * SR)
             own = fade(clip_sound(name, start, secs), 0.03, 0.03)[:b - a]
@@ -337,7 +390,7 @@ def strip(rid, tag='', src=None):
     spec = REELS[rid]
     src = src or OUT / f'{rid}.mp4'
     marks, t = [(0.05, 'first frame'), (1.0, 'hook, 1 s')], 0.0
-    for k, (name, secs, _, _) in enumerate(spec['shots']):
+    for k, (name, secs, _, _, _o) in enumerate(shots_of(spec)):
         if k:
             marks.append((t + secs / 2, f'shot {k + 1}'))
         t += secs
@@ -430,26 +483,157 @@ def end_card():
 
 # ---------- a Reel ----------
 
+def shots_of(spec):
+    """Every shot as (file, seconds, subtitle, start, options). Options, all optional:
+    line=[(x, y), ...]   the orange line over the road in the shot, in frame pixels at the shot's
+                         first frame (a still's slow push carries it along); at=, draw= seconds
+    speed=               an APP: shot's recording played this many times faster
+    A file 'APP:<name>' is a clean screen recording from APP_SCREENS, in a thin phone outline on
+    Paper, entered through the mist dissolve (BRAND.md §8, once per Reel at most)."""
+    return [tuple(s) + ({},) if len(s) == 4 else tuple(s) for s in spec['shots']]
+
+
+APP_SCREENS = ROOT / 'marketing' / 'app-screens' / 'v18'
+APP_W, APP_H, APP_TOP = 520, 1127, 236     # the screen inside the outline: 1080 x 2340 scaled
+DISSOLVE = 0.8                              # the mist dissolve, seconds, the last of the shot before
+LINE_PX, LINE_SECS = 4, 2.0                 # BRAND.md §7: 4 px, on screen no more than 2 s
+
+
+def app_frames(name, start, secs, speed):
+    """A screen recording in its phone outline on Paper. The recording is the emulator's, demo
+    data only (app-screens/v18/README.md); played `speed` times faster, as float RGB frames."""
+    n = round(secs * FPS)
+    src = APP_SCREENS / f'{name}.mp4'
+    reader = imageio_ffmpeg.read_frames(str(src), input_params=['-ss', f'{start}'],
+                                        output_params=['-vf', f'setpts=PTS/{speed},fps={FPS},scale={APP_W}:{APP_H}:flags=lanczos'])
+    next(reader)
+    shots = []
+    for raw in reader:
+        shots.append(np.frombuffer(raw, dtype=np.uint8).reshape(APP_H, APP_W, 3).astype(np.float32) / 255.0)
+        if len(shots) >= n:
+            break
+    reader.close()
+    if len(shots) < n:
+        raise SystemExit(f'APP:{name}: only {len(shots) / FPS:.1f} s at {speed}x from {start} s, wanted {secs} s')
+    # The outline: Ink, 4 px, 22 px clear of the screen, rounded; the screen's own corners rounded.
+    S = 2
+    x0 = (W - APP_W) // 2
+    pad, r_out, r_in = 22, 74, 52
+    ol = Image.new('L', (W * S, H * S), 0)
+    d = ImageDraw.Draw(ol)
+    d.rounded_rectangle(((x0 - pad) * S, (APP_TOP - pad) * S, (x0 + APP_W + pad) * S, (APP_TOP + APP_H + pad) * S),
+                        radius=r_out * S, outline=255, width=4 * S)
+    ol = np.asarray(ol.resize((W, H), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
+    sm = Image.new('L', (APP_W * S, APP_H * S), 0)
+    ImageDraw.Draw(sm).rounded_rectangle((0, 0, APP_W * S - 1, APP_H * S - 1), radius=r_in * S, fill=255)
+    sm = np.asarray(sm.resize((APP_W, APP_H), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
+    ink = np.array(hexrgb(PAL.get('ink', '#1C1C1E')), dtype=np.float32)
+    base = np.ones((H, W, 3), np.float32) * np.array(PAPER, np.float32)
+    base = base * (1 - ol) + ink * ol
+    label = layer('<div class="a demo">Gravação do ecrã com dados de demonstração.</div>')
+    base = over(base, label)
+    out = []
+    for fr in shots:
+        f = base.copy()
+        win = f[APP_TOP:APP_TOP + APP_H, x0:x0 + APP_W]
+        f[APP_TOP:APP_TOP + APP_H, x0:x0 + APP_W] = win * (1 - sm) + fr * sm
+        out.append(f)
+    return out
+
+
+def mist(a, b, x):
+    """The mist dissolve at x (0 to 1): a into b through a soft white haze, never a plain fade."""
+    m = math.sin(math.pi * x) * 0.6
+    mix = a * (1 - ease(x)) + b * ease(x)
+    small = Image.fromarray((np.clip(mix, 0, 1) * 255).astype(np.uint8)).resize((W // 12, H // 12), Image.BILINEAR)
+    blur = np.asarray(small.resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
+    haze = blur * 0.35 + np.array([0.93, 0.93, 0.94], np.float32) * 0.65
+    return mix * (1 - m) + haze * m
+
+
+def push_point(x, y, p, zoom=1.08):
+    """Where a point of a still's first frame sits at push p (photo_frame's slow zoom)."""
+    k = 1 + (zoom - 1) * p
+    return W / 2 + (x - W / 2) * k, H / 2 + (y - H / 2) * k
+
+
+def road_line(f, pts, upto):
+    """The orange line along `pts` (frame pixels) up to the share `upto` of its length, 4 px,
+    smooth edges, with a faint shadow so it holds on bright road."""
+    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
+    total, want = sum(seg), sum(seg) * upto
+    line, run = [pts[0]], 0.0
+    for a, b, d in zip(pts, pts[1:], seg):
+        if run + d >= want:
+            k = (want - run) / d if d else 0
+            line.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+            break
+        line.append(b)
+        run += d
+    if want < 2:
+        return f
+    S = 3
+    x0, y0 = max(int(min(p[0] for p in line)) - 16, 0), max(int(min(p[1] for p in line)) - 16, 0)
+    x1, y1 = min(int(max(p[0] for p in line)) + 16, W), min(int(max(p[1] for p in line)) + 16, H)
+    im = Image.new('L', ((x1 - x0) * S, (y1 - y0) * S), 0)
+    sh = Image.new('L', im.size, 0)
+    sc = [((x - x0) * S, (y - y0) * S) for x, y in line]
+    ImageDraw.Draw(sh).line(sc, fill=90, width=(LINE_PX + 4) * S, joint='curve')
+    ImageDraw.Draw(im).line(sc, fill=255, width=LINE_PX * S, joint='curve')
+    for x, y in (sc[0], sc[-1]):
+        ImageDraw.Draw(im).ellipse((x - LINE_PX / 2 * S, y - LINE_PX / 2 * S, x + LINE_PX / 2 * S, y + LINE_PX / 2 * S), fill=255)
+    a = np.asarray(im.resize((x1 - x0, y1 - y0), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
+    s = np.asarray(sh.resize((x1 - x0, y1 - y0), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
+    box = f[y0:y1, x0:x1] * (1 - s * 0.5)
+    f[y0:y1, x0:x1] = box * (1 - a) + np.array(TRACE, dtype=np.float32) * a
+    return f
+
+
+def check(spec):
+    """The rules a Reel spec must keep before a frame is drawn."""
+    shots = shots_of(spec)
+    apps = [k for k, s in enumerate(shots) if s[0].startswith('APP:')]
+    lines = [k for k, s in enumerate(shots) if s[4].get('line')]
+    assert len(apps) <= 1, 'one mist dissolve into the app at most'
+    assert not apps or apps[0] > 0, 'the app comes after footage, through the mist'
+    assert len(lines) <= 1, 'the orange line once'
+    for k in lines:
+        o = shots[k][4]
+        at, dr = o.get('at', 0.3), o.get('draw', 1.2)
+        end = at + dr + 0.5
+        assert end - at <= LINE_SECS + 1e-6, f'the line is on screen {end - at:.1f} s, at most {LINE_SECS}'
+        if apps and apps[0] == k + 1:
+            assert end <= shots[k][1] - DISSOLVE, 'the line leaves before the app (two oranges, BRAND.md §7)'
+    return shots, (apps[0] if apps else None), (lines[0] if lines else None)
+
+
 def render(rid):
     spec = REELS[rid]
+    shots, app_k, line_k = check(spec)
     hook = layer(f'<div class="a hook" id="h">{spec["hook"]}</div>')
     # The rule sits 34 px under the hook's last line: find where Chrome put the text.
     rows = np.where(hook[..., 3].max(axis=1) > 0.3)[0]
     rule_y = int(rows.max()) + 40 if len(rows) else 560
     bottom = bottom_shade()
+
     def load(k):
-        name, secs, _, start = spec['shots'][k]
+        name, secs, _, start, o = shots[k]
         n = round(secs * FPS)
+        if name.startswith('APP:'):
+            return app_frames(name[4:], start, secs, o.get('speed', 1)), n
         return (clip_frames(name, start, secs) if (PHOTOS / f'{name}.mp4').exists() else None), n
 
+    def frame(k, frames, i, n):
+        name = shots[k][0]
+        f = frames[i] if frames is not None else photo_frame(name, i / max(1, n - 1))
+        return f.copy() if name.startswith('APP:') else grade(f.copy())
+
     f0, n0 = first = load(0)
-    name0 = spec['shots'][0][0]
-    firsts = [grade((f0[i] if f0 is not None else photo_frame(name0, i / max(1, n0 - 1))).copy())
-              for i in range(0, n0, 6)]
+    firsts = [frame(0, f0, i, n0) for i in range(0, n0, 6)]
     top, _, report = hook_shade(hook, firsts)
     print(f'{rid}: {report}')
 
-    length = sum(s[1] for s in spec['shots']) + END_SECS
+    length = sum(s[1] for s in shots) + END_SECS
     wav = WORK / f'{rid}-bed.f32'
     sound_track(spec, length).astype('<f4').tofile(wav)
     proc = subprocess.Popen([FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
@@ -463,21 +647,37 @@ def render(rid):
     def emit(f):
         proc.stdin.write((np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
 
-    total = 0.0
-    for k, (name, secs, sub, start) in enumerate(spec['shots']):
-        frames, n = first if k == 0 else load(k)
-        sub_layer = layer(f'<div class="a sub">{sub}</div>') if sub else None
+    total, app_pre = 0.0, None
+    for k, (name, secs, sub, start, o) in enumerate(shots):
+        frames, n = first if k == 0 else (app_pre if k == app_k else load(k))
+        is_app = name.startswith('APP:')
+        sub_layer = layer(f'<div class="a sub{" ink" if is_app else ""}">{sub}</div>') if sub else None
+        nxt = app_k is not None and k + 1 == app_k
+        if nxt:
+            app_pre = load(app_k)
+        d_n = round(DISSOLVE * FPS)
         for i in range(n):
             t = i / FPS
-            f = frames[i] if frames is not None else photo_frame(name, i / max(1, n - 1))
-            f = grade(f.copy())
+            f = frame(k, frames, i, n)
             if k == 0:
                 f = f * (1 - top)
                 f = over(f, hook)
-                f = rule(f, t, rule_y)
-            if sub_layer is not None:
+                if line_k is None:
+                    f = rule(f, t, rule_y)
+            if k == line_k:
+                at, dr = o.get('at', 0.3), o.get('draw', 1.2)
+                if at <= t <= at + dr + 0.5:
+                    pts = o['line'] if frames is not None else [push_point(x, y, i / max(1, n - 1)) for x, y in o['line']]
+                    g = road_line(f.copy(), pts, ease((t - at) / dr))
+                    fade_out = 1 - ease((t - at - dr) / 0.5) if t > at + dr else 1.0
+                    f = f * (1 - fade_out) + g * fade_out
+            if sub_layer is not None and not is_app:
                 f = f * (1 - bottom)
+            if sub_layer is not None:
                 f = over(f, sub_layer, ease(t / 0.25) if k else ease((t - 0.8) / 0.3))
+            if nxt and i >= n - d_n:
+                j = i - (n - d_n)
+                f = mist(f, app_pre[0][j], (j + 1) / (d_n + 1))
             emit(f)
         total += secs
     for f in end_card():
@@ -488,6 +688,53 @@ def render(rid):
     print(f'{rid}.mp4: {total + END_SECS:.1f} s, sound: {", ".join(spec.get("bed") or ["none"])}; strip {strip(rid).name}')
 
 
+# ---------- the repeat check (content-audit §12 step 6) ----------
+
+QUEUE = ROOT / 'marketing' / 'trends' / 'queue.md'
+
+
+def gate_rows():
+    """The gate table in queue.md: piece, score, lines, places, shots, song, TikTok, Instagram."""
+    rows, on = [], False
+    for line in QUEUE.read_text(encoding='utf-8').splitlines():
+        if line.startswith('## Gate'):
+            on = True
+            continue
+        if on and line.startswith('## '):
+            break
+        if on and line.startswith('| `'):
+            c = [x.strip() for x in line.strip('|').split('|')]
+            rows.append(dict(piece=c[0].strip('`'), places=[p.strip() for p in c[3].split(',') if p.strip()],
+                             shots=[p.strip() for p in c[4].split(',') if p.strip()], song=c[5],
+                             tiktok=c[6], instagram=c[7]))
+    return rows
+
+
+def repeats(rid, platform, day):
+    """What `rid` shares with anything on `platform` (tiktok or instagram) near `day` (YYYY-MM-DD):
+    places within 7 days, shots and songs within 30 (content-audit §5, fresh)."""
+    import datetime as dt
+    me = next((r for r in gate_rows() if r['piece'] == rid), None)
+    if me is None:
+        raise SystemExit(f'{rid}: no row in the gate table of {QUEUE.name}')
+    d0 = dt.date.fromisoformat(day)
+    found = []
+    for r in gate_rows():
+        if r['piece'] == rid:
+            continue
+        for when in re.findall(r'\d{4}-\d{2}-\d{2}', r[platform]):
+            gap = abs((dt.date.fromisoformat(when) - d0).days)
+            for p in set(me['places']) & set(r['places']):
+                if gap < 7:
+                    found.append(f'place {p}: {r["piece"]} on {when} ({gap} days)')
+            for s_ in set(me['shots']) & set(r['shots']):
+                if gap < 30:
+                    found.append(f'shot {s_}: {r["piece"]} on {when} ({gap} days)')
+            if me['song'] and me['song'] not in ('', 'the lead picks') and me['song'] == r['song'] and gap < 30:
+                found.append(f'song {me["song"]}: {r["piece"]} on {when} ({gap} days)')
+    return found
+
+
 if __name__ == '__main__':
     WORK.mkdir(parents=True, exist_ok=True)
     args = sys.argv[1:]
@@ -495,6 +742,9 @@ if __name__ == '__main__':
         print(strip(args[1], args[2] if len(args) > 2 else ''))
     elif args[:1] == ['--sheet']:
         print(sheet(args[1:]))
+    elif args[:1] == ['--repeats']:
+        hits = repeats(args[1], args[2], args[3])
+        print('\n'.join(hits) if hits else f'{args[1]}: nothing repeated on {args[2]} around {args[3]}')
     else:
         for rid in (args or REELS):
             render(rid)

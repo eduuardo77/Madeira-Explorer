@@ -162,3 +162,28 @@ stands in, or the Reel runs with three clips.
 
 The slot stays empty, or a Reel whose footage is in moves up. A weak post is worse than none
 (`BRAND.md` §9). The Saturday TikToks and Thursday photos are the first to drop.
+
+## Added 8 Dec 2026: what Phase 1 of the content fix is missing
+
+From `content-audit-2026-12-08.md` §12. The renderer can now put the real sound of a place under
+the music, the orange line over a road, and the app after a mist dissolve. What it lacks is
+material. These come first, before anything above, because each one lifts pieces that are
+already cut.
+
+**Sound, 30 s each, phone still, nobody talking** (only four of your clips have clean sound:
+Levada do Rei water, the Paul do Mar waterfall, the sea below Caniço, the Caniço shore):
+
+1. Wind on the ridge at Pico do Areeiro (for `acima-das-nuvens`, silent now).
+2. Fanal in fog: wind in the til trees, cowbells if there are any (for `fanal-em-dois-dias`, silent now).
+3. Water in the Levada do Alecrim itself, at Rabaçal (its bed is borrowed from the Levada do Rei).
+4. Waves on the stones at São Jorge or Seixal (the north coast pieces borrow Caniço's sea).
+5. A car on cobbles, from a passenger seat, windows down.
+
+**Moving shots, 8 to 10 s, one move each:**
+
+6. **Curral das Freiras, one unbroken walk** to the viewpoint over the valley: the first
+   *Onde fica?* (`BRAND.md` §9). The name is held back to the end, so the walk has to reveal it.
+   `onde-e-isto-curral` waits for this; made from the two stills it would not be the series.
+7. The Areeiro ridge path, walking forward, golden hour (`acima-das-nuvens` is four stills).
+8. The road along the sea at São Vicente from a passenger seat (`costa-norte-de-carro` is all stills).
+9. Fanal in fog, a slow pan across the trees.

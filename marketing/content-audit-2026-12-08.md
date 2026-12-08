@@ -199,7 +199,7 @@ What is certain to fail 0.3: `red-flags-2`, `joias-escondidas`, `porto-santo-vs-
 posts, and every boxed or split Reel (two languages, boxes, emoji). **Expect the queue to drop to
 a handful of days.** That is the honest cost of the bar.
 
-### Phase 1: fix the tools (days 2 to 4)
+### Phase 1: fix the tools (days 2 to 4); the detailed brief is §12
 
 Fix the renderer once, so every piece after it is right by construction.
 
@@ -350,6 +350,70 @@ The first reading, from the numbers in §2:
 
 Already true from that table: **moving footage beats stills, a real moment beats a list, and a
 question in the hook gets no answers.** Every week's first two new pieces follow the top row.
+
+## 12. Phase 1: start here (handoff, 8 Dec 2026, evening)
+
+A new session picks the work up from this section. Phase 0 is done (§10). State on 8 Dec:
+
+- **Scheduled:** 5 on TikTok (9, 11, 13, 16, 17 Dec at 21:00), 6 on Instagram (21, 25, 26, 28,
+  29, 31 Dec at 13:00), listed in §10. Every other day on both platforms is empty, so **the
+  phase's output is what fills them.** Nothing goes on a schedule without a gate score of 15+.
+- **Still open from Phase 0:** the held voice video is public on TikTok (the lead decides);
+  following 1,077 to 621 on Instagram (the lead); install numbers since launch (the lead).
+- **The Sunday task** (`bruma-weekly-videos`) still runs its old prompt: it prepares, never
+  posts, and may not open TikTok or Instagram. Updating it was blocked by the permission check;
+  `trends/weekly.md` already carries the new steps. The weekly read of what worked (§11) is done
+  in a session until the lead allows it.
+
+### The work, in order
+
+1. **Hook legibility** in `tools/render-brand-reels.py`. `top_shade()` darkens the top 42% by at
+   most 38%, and the hook still faded into pale haze on `quando-a-bruma-desce`. Make the shade
+   adapt: measure the brightness behind the hook in the first shot and darken until white text
+   holds (aim for contrast you can read at 360 px wide), keeping BRAND.md's soft look (no box, no
+   outline). Check: render `quando-a-bruma-desce` and `esta-praia-tem-teleferico`, look at the
+   first frame at 360 px wide.
+2. **A 360 px check and a contact sheet, one command.** After each render, write a strip of
+   frames at 360 px wide (hook frame, each shot, the end card) to `tools/out/brand/`, so a piece
+   can be scored from it. The feed gate (§5) needs a weekly sheet of all of a week's covers.
+3. **Real sound under the music, about 20%** (BRAND.md §8). The clean copies in
+   `tools/out/photos/` have no sound on purpose (`prep-photos.py` strips it: voices and privacy).
+   Find where the lead's original clips live (`marketing/photos/`, see `trends/weekly.md`), and
+   take only ambient sound (wind, water, waves, gravel) from clips with **no voices**; listen
+   before using. Stock clips are silent: give those shots a bed from our own recordings. If there
+   is not enough clean sound, list what to record on the next outing (30 s of each place) rather
+   than invent it. Never AI generated sound of a place.
+4. **The orange line over the road** in the shot (BRAND.md §7, the preferred way): 4 px,
+   `#FF9A3C`, at most 2 s, drawn along a path given per shot in `REELS`. Keep the rule under the
+   hook for shots with no road.
+5. **The mist dissolve into a clean app screen** (BRAND.md §8, *App on screen*): demo data only,
+   a thin phone outline on Paper, once per video at most. App screens: `app-screens/` (see
+   BRAND.md §7 on the two oranges: never the map's `#B33A0A` and our `#FF9A3C` in one frame).
+6. **A repeat check:** before a piece is scored, list the places, shots and songs it shares with
+   anything on that platform in the last 7 (places) or 30 days (shots, songs), from `queue.md`.
+7. **Re-render the six that passed** (§10) with fixes 1 and 3 (sound helps TikTok and Instagram
+   only if the platform's song does not replace it: check how each platform mixes an added song
+   with the video's own sound before relying on it). Replace the scheduled files only if the
+   lead agrees: replacing a scheduled post means deleting and re-scheduling it.
+8. **Re-cut into the brand look**, each through the gate, in this order: `quando-a-bruma-desce`
+   (fix 1 should be enough), the six serif Reels of 5 and 6 Dec (`render-quiet-reels.py` made
+   them; rebuild them in `render-brand-reels.py`: Portuguese only, the brand end card), then
+   `onde-e-isto-curral` as the first *Onde fica?*, `acima-das-nuvens`, `fanal-nevoeiro-ou-sol`
+   (one Fanal piece, no split badge), `faja-dos-padres`, `costa-norte-de-carro`,
+   `canico-a-qualquer-hora`, `comida-da-madeira`. Merge the Porto da Cruz pair and the Cabo
+   Girão pair. Retire anything that cannot reach 15.
+9. **Expand what worked (§11):** the landing and the island in 15 seconds were real moving
+   footage. Plan the first two new pieces that way, and the honest comparison (*Parece a
+   Irlanda. É São Vicente.*). If our own moving footage is short, write the shot list for the
+   lead's next outing.
+
+### Done means
+
+- Every new or re-cut piece has a gate score of 15+ written in `trends/queue.md`, with its
+  line scores, judged from the 360 px strip.
+- The lead has seen the strips and said yes before anything is scheduled. **Scheduling and any
+  deletion on TikTok or Instagram need the lead's yes in that session.**
+- §10's table and the score table at the end of this file are updated; commit and push.
 
 ---
 

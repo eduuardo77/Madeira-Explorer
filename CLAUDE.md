@@ -28,7 +28,8 @@ grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the wa
   the rest on demand.
 
 **Marketing content of any kind** (posts, Reels, captions, the site, the listing): read
-`marketing/BRAND.md` first and follow it. It wins over any older marketing file.
+`marketing/BRAND.md` first and follow it. It wins over any older marketing file. Then `marketing/content-audit-2026-12-08.md`:
+the quality gate every post must pass (15/20) and, in §12, the work in progress.
 
 **Mode: EXECUTION.** Do not open research threads or propose decisions unless genuinely blocked.
 

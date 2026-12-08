@@ -224,6 +224,11 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 
 | Item | Who |
 | --- | --- |
+| **Phase 1 of the content fix**: renderer (legible hook, real sound, the line over the road, app dissolve, 360 px strips), then re-cuts through the gate. Brief: `content-audit-2026-12-08.md` §12 | Claude |
+| Delete the held voice video, public on TikTok since 6 Dec | lead |
+| Instagram following 1,077 to 621: stop following, unfollow slowly | lead |
+| Install numbers since launch, from Play Console | lead |
+| Allow the Sunday task to read TikTok and Instagram (update of `bruma-weekly-videos` was blocked by the permission check) | lead |
 | Play Console: paste the listing text, upload screenshot 3, developer name "Bruma", trader status | lead |
 | Five honest reviews from people who actually use it | lead |
 | ~~Instagram day 1~~ done 2 Dec (posts 1 to 3); then the calendar in `feed-plan.md` | lead |

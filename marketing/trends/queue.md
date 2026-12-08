@@ -22,7 +22,7 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 
 **One time task `bruma-schedule-14-dec`** (14 Dec 10:00, the lead's yes of 8 Dec): schedules Caniço (TikTok 20 Dec) and `dia-1-e-dia-7` (TikTok 23 Dec) and Costa norte (Instagram 11 Jan), then updates this table. Moved from 13 Dec to 14 Dec: on the 13th, 23 Dec 21:00 is more than 10 days out. Costa norte on TikTok opens 31 Dec, by hand.
 
-**One time task `bruma-schedule-22-dec`** (22 Dec 10:00): schedules `casas-de-santana`, `nove-quilometros-de-areia`, `funchal-a-meia-noite`, `o-carimbo-do-areeiro` and `o-fim-da-ilha` on TikTok (25, 26, 30, 31 Dec, 1 Jan). **No task yet for 19, 21, 22 and 24 Dec** (`almoco-em-porto-moniz`, `uma-tarde-no-funchal`, `parece-uma-cratera`, `onde-a-madeira-comecou`): the permission check refused a second task on 8 Dec; schedule them by hand once each opens (9, 11, 12, 14 Dec), or the lead allows the task. Still empty on TikTok: 27, 28, 29 Dec and 2, 3 Jan.
+**One time task `bruma-schedule-22-dec`** (22 Dec 10:00): schedules `casas-de-santana`, `nove-quilometros-de-areia`, `funchal-a-meia-noite`, `o-carimbo-do-areeiro` and `o-fim-da-ilha` on TikTok (25, 26, 30, 31 Dec, 1 Jan). **One time task `bruma-schedule-14-dec-volume`** (14 Dec 10:30, allowed by the lead 8 Dec): schedules `almoco-em-porto-moniz`, `uma-tarde-no-funchal`, `parece-uma-cratera` and `onde-a-madeira-comecou` on TikTok (19, 21, 22, 24 Dec). Still empty on TikTok: 27, 28, 29 Dec and 2, 3 Jan.
 
 | Piece | Score | Lines | Places | Shots | Song | TikTok | Instagram |
 | --- | --- | --- | --- | --- | --- | --- | --- |

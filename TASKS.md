@@ -531,9 +531,10 @@ permission, L3 privacy contact.
 - [ ] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
       map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),
       with a stats page for the lead. Pure payload `souvenir/tripTotals.ts`, sender
-      `souvenir/sendTotals.ts`, card `ui/TotalsAsk.tsx`. Privacy policy rewritten. **Left, the
-      lead's:** deploy the Worker (`server/stats-inbox/README.md`), put its URL in
-      `src/statsInbox.ts`, update Play's Data safety form, then a store build.
+      `souvenir/sendTotals.ts`, card `ui/TotalsAsk.tsx`. Privacy policy rewritten. Worker deployed 8 Dec at
+      `bruma-stats-inbox.slimiedu.workers.dev` (password in `server/stats-inbox/.stats-key`,
+      not in git), tested: report 204, extra key 400, page 401 without password. **Left:**
+      Play's Data safety form (the lead), a store build, and seeing the card on the P30.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
       T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as

@@ -2,9 +2,10 @@
 name = "bruma-stats-inbox"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+preview_urls = false
 
 [[d1_databases]]
 binding = "DB"
 database_name = "bruma-stats"
-# Filled in by the lead after `npx wrangler d1 create bruma-stats`.
-database_id = "REPLACE_WITH_DATABASE_ID"
+# Created 2026-12-08 with `npx wrangler d1 create bruma-stats`.
+database_id = "5f0fbbd1-e220-442b-990b-42ab82682e4b"

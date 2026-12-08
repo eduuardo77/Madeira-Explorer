@@ -1210,7 +1210,9 @@ Out west, where the sun goes down: Calheta, Jardim do Mar and the Paul do Mar wa
 
 ## Phase 1 re-cuts, 8 Dec night: `render-brand-reels.py`, through the gate
 
-Scores and dates: the Gate table in `queue.md`. Scheduled 8 Dec, the lead's yes: the first three on both platforms; Caniço and Costa norte wait for the platforms' windows. Each caption gives one fact the video does not
+Scores and dates: the Gate table in `queue.md`. Scheduled 8 Dec, the lead's yes: the first three on both platforms; Caniço on Instagram too (it had saved; the planner was slow to show it); Caniço on TikTok and Costa norte wait for the platforms' windows.
+
+**Swapped on Instagram only, 8 Dec, the lead's yes:** the old cuts of `porto-da-cruz-dia-de-mar` (25 Dec), `por-baixo-do-cabo-girao` (26 Dec) and `a-oeste-onde-o-sol-se-poe` (29 Dec) deleted and the re-renders with the sound bed scheduled in the same slots, same captions and songs. Upload copies at crf 22 in `tools/out/tiktok-upload/` (two were over Business Suite's 10 MB). The TikTok posts of those three stay as they were: the lead wants volume there. Each caption gives one fact the video does not
 say and a call to action different from the one before it on that platform. Songs are original
 studio recordings from each platform's library, none used on that platform in the last 30 days.
 
@@ -1219,7 +1221,7 @@ studio recordings from each platform's library, none used on that platform in th
 | `levada-do-alecrim.mp4` | 17 | Gymnopédie No. 1, Erik Satie | Thu 10 Dec 21:00 | Fri 11 Dec |
 | `fanal-em-dois-dias.mp4` | 16 | Clair de Lune, Claude Debussy | Sat 12 Dec 21:00 | Sun 13 Dec |
 | `quando-a-bruma-desce.mp4` | 15 | Near Light, Ólafur Arnalds | Tue 15 Dec 21:00 | Tue 15 Dec |
-| `canico-a-qualquer-hora.mp4` | 16 | La Mer, Charles Trenet | Sun 20 Dec 21:00 (from 10 Dec: Studio's 10 day limit) | Sat 19 Dec, did not save on 8 Dec, redo |
+| `canico-a-qualquer-hora.mp4` | 16 | La Mer, Charles Trenet | Sun 20 Dec 21:00 (from 10 Dec: Studio's 10 day limit) | Sat 19 Dec |
 | `costa-norte-de-carro.mp4` | 17 | Holocene, Bon Iver | Sun 10 Jan (from 31 Dec) | Mon 11 Jan (from 13 Dec: Business Suite's 29 days) |
 
 When the song added in the app has its own volume slider, keep the video's own sound up: the

@@ -31,7 +31,7 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 | `levada-do-alecrim` | 17 | 2 2 3 3 2 2 2 1 | Rabaçal, Levada do Alecrim | IMG_1635, IMG_1612, IMG_1639, APP:film | the lead picks | scheduled 2026-12-10 21:00 | scheduled 2026-12-11 13:00 |
 | `fanal-em-dois-dias` | 16 | 2 3 3 3 1 2 1 1 | Fanal | IMG_2639, IMG_2597, IMG_3270 | the lead picks | scheduled 2026-12-12 21:00 | scheduled 2026-12-13 13:00 |
 | `quando-a-bruma-desce` | 15 | 2 1 3 3 2 2 1 1 | São Jorge | STK-sao-jorge, IMG_6892, IMG_6890 | the lead picks | scheduled 2026-12-15 21:00 | scheduled 2026-12-15 13:00 |
-| `canico-a-qualquer-hora` | 16 | 2 2 3 3 2 2 1 1 | Caniço | IMG_1038, IMG_1011, IMG_2563, IMG_8779 | the lead picks | yes, TikTok opens 10 Dec: 2026-12-20 21:00 | yes, not saved 8 Dec, redo: 2026-12-19 13:00 |
+| `canico-a-qualquer-hora` | 16 | 2 2 3 3 2 2 1 1 | Caniço | IMG_1038, IMG_1011, IMG_2563, IMG_8779 | the lead picks | yes, TikTok opens 10 Dec: 2026-12-20 21:00 | scheduled 2026-12-19 13:00 |
 | `costa-norte-de-carro` | 17 | 2 2 3 3 2 2 2 1 | Seixal, São Vicente, Santana | IMG_2455, IMG_3119, IMG_6763, APP:film | the lead picks | yes, TikTok opens 31 Dec: 2027-01-10 21:00 | yes, Instagram opens ~13 Dec: 2027-01-11 13:00 |
 | `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
@@ -118,11 +118,11 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 | `trends/nove-sitios.mp4` | ready 6 Dec, NEW look (grid), the lead posts it on TikTok with a sound; Instagram 21:00 Fri 15 Jan, to schedule from 19 Dec |
 | `trends/bora-a-levada.mp4` | ready 6 Dec, NEW look (chat), the lead posts it on TikTok with a sound; Instagram 21:00 Sat 16 Jan, to schedule from 19 Dec |
 | `trends/domingo-lento.mp4` | ready 6 Dec, NEW look (film), the lead posts it on TikTok with a sound; Instagram 21:00 Sun 17 Jan, to schedule from 19 Dec |
-| `trends/porto-da-cruz-dia-de-mar.mp4` | ready 8 Dec; Instagram scheduled Fri 25 Dec 13:00; TikTok scheduled Fri 11 Dec 21:00 |
-| `trends/por-baixo-do-cabo-girao.mp4` | ready 8 Dec; Instagram scheduled Sat 26 Dec 13:00; TikTok scheduled Wed 9 Dec 21:00 |
+| `trends/porto-da-cruz-dia-de-mar.mp4` | ready 8 Dec; Instagram scheduled Fri 25 Dec 13:00 (the re-render with the sound bed since 8 Dec night; the old cut deleted); TikTok scheduled Fri 11 Dec 21:00 |
+| `trends/por-baixo-do-cabo-girao.mp4` | ready 8 Dec; Instagram scheduled Sat 26 Dec 13:00 (the re-render with the sound bed since 8 Dec night; the old cut deleted); TikTok scheduled Wed 9 Dec 21:00 |
 | `trends/quando-a-bruma-desce.mp4` | ready 8 Dec; Instagram scheduled Sun 27 Dec 13:00; TikTok scheduled Tue 15 Dec 21:00 |
 | `trends/esta-praia-tem-teleferico.mp4` | ready 8 Dec; Instagram scheduled Mon 28 Dec 13:00; TikTok scheduled Sun 13 Dec 21:00 |
-| `trends/a-oeste-onde-o-sol-se-poe.mp4` | ready 8 Dec; Instagram scheduled Tue 29 Dec 13:00; TikTok scheduled Thu 17 Dec 21:00 |
+| `trends/a-oeste-onde-o-sol-se-poe.mp4` | ready 8 Dec; Instagram scheduled Tue 29 Dec 13:00 (the re-render with the sound bed since 8 Dec night; the old cut deleted); TikTok scheduled Thu 17 Dec 21:00 |
 
 Statuses: *queued*, *ready week of D Mon* (put in a week sheet by the task), *posted D Mon*
 (the lead, or the task when the lead says so), *dropped* (with a reason).

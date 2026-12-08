@@ -452,7 +452,7 @@ default. Both have a slider for each. Keep the original sound up when adding the
 The three scheduled Reels of 8 Dec (`porto-da-cruz-dia-de-mar`, `por-baixo-do-cabo-girao`,
 `a-oeste-onde-o-sol-se-poe`) are re-rendered with sound and the measured shade. Their scores do
 not change (craft stays 2: still mostly stills). Swapping them on the platforms means deleting and
-re-scheduling, so it waits for the lead's yes. **Nothing new is scheduled yet.**
+re-scheduling. **Done on Instagram on 8 Dec** (the lead's yes); TikTok keeps the old cuts, the lead's call. **Nothing new is scheduled yet.**
 
 **Honest limit:** every pass above stands on structure, words and the brand look. Only Caniço
 has more than one moving shot's worth of motion. None reaches 18 until the shot list's sound and

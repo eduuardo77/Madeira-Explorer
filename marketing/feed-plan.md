@@ -1,5 +1,7 @@
 # Instagram feed plan, December 2026 to February 2027
 
+**8 Dec 2026, the gate applied (the calendar below is mostly withdrawn).** `BRAND.md` applies from today and every scheduled post was scored with the gate in `content-audit-2026-12-08.md` §5. 82 of 92 were pulled from TikTok and Instagram; what is still scheduled is listed in §10 there, and the dates below are history, not the plan. Nothing goes on a schedule again without a score of 15 or more written next to it.
+
 Prepared 2 December 2026. Four kinds of post take turns so the grid never reads as an advert:
 
 | Kind | Where it lives | What it does |

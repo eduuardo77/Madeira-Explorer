@@ -296,6 +296,61 @@ size.
 3. Who is following accounts, and can it stop?
 4. The install numbers since launch, from Play Console.
 
+## 10. Applied, 8 Dec 2026 (the lead: "Yes, apply now")
+
+`BRAND.md` applies from today. Every scheduled post was scored with the gate in §5, from the
+rendered files at phone size; the pulled ones were deleted from the platforms (Business Suite's
+*Move to Drafts* fails for Reels with music). The files and captions all stay in the repo.
+
+**What passed** (line scores in §5 order: stop, reason, real, brand, craft, sound, Bruma, fresh):
+
+| Piece | Score | Lines | TikTok | Instagram |
+| --- | --- | --- | --- | --- |
+| `esta-praia-tem-teleferico` | 17 | 3 2 3 3 2 2 1 1 | Sun 13 Dec 21:00 | Mon 28 Dec 13:00 |
+| `mapa-3-dias` | 17 | 2 3 3 2 2 2 2 1 | Wed 16 Dec 21:00 | Mon 21 Dec 13:00 |
+| `mapa-2-dias` | 17 | 2 3 3 2 2 2 2 1 | | Thu 31 Dec 13:00 (moved from 24 Dec: three days after `mapa-3-dias` it scored 0 on fresh) |
+| `porto-da-cruz-dia-de-mar` | 16 | 2 2 3 3 2 2 1 1 | Fri 11 Dec 21:00 | Fri 25 Dec 13:00 |
+| `por-baixo-do-cabo-girao` | 16 | 2 2 3 3 2 2 1 1 | Wed 9 Dec 21:00 | Sat 26 Dec 13:00 |
+| `a-oeste-onde-o-sol-se-poe` | 16 | 2 2 3 3 2 2 1 1 | Thu 17 Dec 21:00 | Tue 29 Dec 13:00 |
+
+None reaches 18: none has real sound under the music (craft 2), and only the map Reels show
+Bruma working. Those are the two lines Phase 1 and Phase 4 exist to lift.
+
+**What failed, and why:**
+
+| Pieces | Score | Why |
+| --- | --- | --- |
+| `quando-a-bruma-desce` | 14 | the hook fades into pale haze (stop 1); three grey shots and no payoff (reason 1). Re-render with the top gradient |
+| The serif Reels of 5 and 6 Dec: `levada-do-alecrim`, `inverno-na-madeira`, `um-dia-no-norte`, `ver-o-mar`, `2026-mes-a-mes`, `domingo-em-porto-santo` | 11 to 12 | the old green end card (a retired colour, Inter bold, the yellow button), English on screen, stills only. First in line for a re-cut |
+| Every boxed, split and green card Reel (the rest of both queues) | fails | 0 on brand: boxes, emoji, two languages; several also break §6 (red flags, hidden gems, hot takes, "não devia partilhar") |
+| Grid posts in flat colour (app posts, Reels 1 to 3, the stamp cards) | fails | 0 on brand: the retired flat backgrounds |
+| Grid photo and stamp posts (Rabaçal, Ponta do Rosto, Pico do Areeiro, Funchal lights, the stamps of the week) | about 11 | good photos; Inter labels, two languages, the flag logo. Re-make as brand covers |
+| The `vilas-a-beira-mar` carousel | fails | orange flat cover, two languages |
+
+**Pulled:** 25 of 30 on TikTok, 57 of 62 on Instagram (one of them, `mapa-3-dias`, by mistake and
+put back the same hour). **Left:** 5 on TikTok to 17 Dec, 6 on Instagram to 31 Dec. Most days
+until then have nothing scheduled. That is the cost of the bar, accepted by the lead.
+
+**Stopped:** the one time tasks that would have scheduled the old Reels of 4 to 10 Jan and the
+seven of 11 to 17 Jan are disabled. The carousel task of 19 Jan (brand look) stays; it must score
+them first. Still published and failing: the held voice video on TikTok (the lead's call).
+
+## 11. What worked, and how to do more of it
+
+The lead, 8 Dec: *look at both platforms, see which content was more successful, and expand on
+the ideas that worked.* From now this is the first step of every Sunday run (`trends/weekly.md`).
+The first reading, from the numbers in §2:
+
+| Worked | Numbers | Why | Do more of it like this, in the brand look |
+| --- | --- | --- | --- |
+| *A aterragem* | IG 943 reach, the best by double; TikTok 996 | real moving footage, a moment everyone has felt, a place famous on its own | more real moments with motion and sound: the ferry into Porto Santo, the cable car over Funchal, the drive through a tunnel onto the north coast, waves over the Seixal pools |
+| *Madeira em 15 segundos* | TikTok 1,487, the best | fast and real, many places, a feeling of scale | one *island in 20 seconds* per season, from our own clips, cut on the beat |
+| *Não é a Irlanda* | IG 419, TikTok 610, 13 likes | surprise about a real place | the same surprise without the list: *Parece a Irlanda. É São Vicente.* One place, one honest comparison, then the stamp |
+| *Red flags*, *Levada ou vereda*, *Dá nota*, *Qual escolhes* | IG 97 to 357, TikTok 117 to 496 | templates and questions; nobody answered | stop |
+
+Already true from that table: **moving footage beats stills, a real moment beats a list, and a
+question in the hook gets no answers.** Every week's first two new pieces follow the top row.
+
 ---
 
 *Written 8 Dec 2026 by Claude. Re-score both accounts against §3 every Sunday and add a line
@@ -304,3 +359,4 @@ here:*
 | Date | Instagram | TikTok | Note |
 | --- | --- | --- | --- |
 | 8 Dec 2026 | 9 | 8 | the starting point |
+| 8 Dec 2026, evening | | | gate applied: 82 of 92 pulled, 11 remain, all 16 or 17 (§10) |

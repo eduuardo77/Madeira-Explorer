@@ -235,7 +235,7 @@ do not.
 
 ### Rhythm
 
-**Two Reels a day on each platform** (8 Dec 2026): Instagram at 13:00 and 21:00, off the grid;
+**At most two Reels a day on each platform** (8 Dec 2026), and only pieces that pass the gate in `content-audit-2026-12-08.md`: Instagram at 13:00 and 21:00, off the grid;
 TikTok the same videos at 13:00 and 19:00. On top of that, the Instagram grid keeps a carousel and
 a photo a week at 19:00, and Stories daily. The lead asked for three a day, or two if three could
 not be held to the check in §11; three a day is 21 finished videos a week and the footage for that
@@ -293,9 +293,10 @@ Every item, every time. One "no" means it is not ready.
 The lead decides. A change is made here first, dated, with one line on why, and the content
 follows it; never the other way round.
 
-**Known exception:** the Reels already made and scheduled up to Sun 17 Jan 2027 (including the
-seven new-look Reels of 11 to 17 Jan) predate this file and go out as made, by the lead's
-decision of 7 Dec. Everything from Mon 18 Jan follows it.
+**No exceptions since 8 Dec 2026.** The lead's decision of 7 Dec let the old Reels run to
+17 Jan; on 8 Dec, after the audit (`content-audit-2026-12-08.md`, 9/20), the lead brought this
+file forward to apply at once. Every piece, made before or after, goes out only if it passes the
+gate in that file's §5 (15/20, no line at 0).
 
 | Date | Change |
 | --- | --- |
@@ -303,3 +304,5 @@ decision of 7 Dec. Everything from Mon 18 Jan follows it.
 | 7 Dec 2026 | The orange is `#FF9A3C`, not the map's `#B33A0A`; the two never share a frame |
 | 8 Dec 2026 | Rhythm from about six posts a week to two Reels a day on each platform (the lead wanted more; three a day could not be held to §11) |
 | 8 Dec 2026 | The lead films one outing a week; licensed online footage from Pexels and Pixabay allowed, at most half of a video's shots (§8) |
+| 8 Dec 2026 | Applies from today, not 18 Jan (the lead, after the 9/20 audit). Every scheduled post scored with the gate in `content-audit-2026-12-08.md` (§10 there); 82 of 92 pulled, 11 remain. |
+| 8 Dec 2026 | §9 rhythm: two a day per platform is a ceiling, not a target; only pieces scoring 15 or more go out. |

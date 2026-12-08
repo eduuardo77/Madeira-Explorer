@@ -27,6 +27,13 @@ has to convert before paid reach is worth anything.
 
 ## Progress
 
+**8 December, evening: the gate applied.** After the self-audit (`content-audit-2026-12-08.md`,
+9/20) the lead said "apply now": `BRAND.md` rules from today, not 18 Jan. Every scheduled post
+was scored; 82 of 92 pulled, 11 remain (5 on TikTok to 17 Dec, 6 on Instagram to 31 Dec, all 16
+or 17). The one time tasks for the old Reels of 4 to 17 Jan are disabled. The lead also asked for
+a weekly read of what worked on both platforms, built on in the next pieces (audit §11,
+`trends/weekly.md`).
+
 **2 December 2026, day 1 on Instagram.** Started two days ahead of the plan.
 
 - **@bruma.madeira is set up:**

@@ -6,11 +6,24 @@ prepares; **it never publishes**. (Since 3 Dec: a scheduled TikTok cannot be edi
 (tiktok.com/tiktokstudio, *Carregar*, *Agendar*). Instagram Reels are scheduled by Claude in Meta
 Business Suite, one a day at 21:00 (`feed-plan.md`); the lead only removes each from the grid once live. Change the procedure here, not in the task.
 
-## From the run of Sun 17 Jan 2027: the brand look, and nothing else
+## From 8 Dec 2026: the brand look and the gate, and nothing else
 
 **Read `marketing/BRAND.md` first, every run.** It wins over anything below that disagrees. Every
-post for a day from Mon 18 Jan follows it; the videos and carousels made before (old looks: boxed,
-split, serif, map, the seven new looks of 11 to 17 Jan) are not used for those days.
+post follows it **from 8 Dec 2026** (the lead brought it forward from 18 Jan). The videos and
+carousels made before (old looks: boxed, split, serif, the seven new looks of 11 to 17 Jan) are
+not used unless re-cut in the brand look and passed through the gate.
+
+**Every run starts with what worked (the lead, 8 Dec 2026).** Open TikTok Studio
+(*Publicações*) and Meta Business Suite (*Content*, *Published*) read only, and copy each post of
+the last 7 days into the week sheet: views, reach, likes, shares, saves, follows, watch time
+where shown. Name the top two on each platform and say why they worked (the footage, the hook,
+the place, the sound), and the bottom two and why not. **Then make more in the direction of what
+worked**, in the brand look: same kind of footage, a new place or a new angle, never a copy. Add
+the line to the score table at the end of `content-audit-2026-12-08.md`.
+
+**Every piece goes through the gate** in `content-audit-2026-12-08.md` §5 (20 points, 15 or more
+and no line at 0) before it goes in the sheet. Write its score in `queue.md`. A piece under 15 is
+not posted.
 
 - **Rhythm (BRAND.md §9):** four videos a week, Monday, Wednesday, Friday and Sunday at 19:00, and
   one carousel on Tuesday at 13:00. Saturday is the lead's own phone in hand video: the sheet only
@@ -33,7 +46,7 @@ split, serif, map, the seven new looks of 11 to 17 Jan) are not used for those d
 
 1. `git pull` on `main`. If the working tree has changes in `marketing/trends/` that are not
    this task's, stop and say so in the week sheet's place (the summary): never overwrite.
-2. Read `marketing/trends/queue.md`. Take the next rows that are *queued*, in order: **two a day (13:00 and 19:00) on the run of Sun 6 Dec, so fourteen; one a day from the run of Sun 13 Dec, so seven.** The lead asked for volume while the account is new (3 Dec 2026); it was three a week, Monday, Wednesday and Friday.
+2. Read `marketing/trends/queue.md`. Take the next rows that are *queued* **and scored 15 or more**, in order (the rest of this step is the old rhythm; BRAND.md §9 and the gate win): **two a day (13:00 and 19:00) on the run of Sun 6 Dec, so fourteen; one a day from the run of Sun 13 Dec, so seven.** The lead asked for volume while the account is new (3 Dec 2026); it was three a week, Monday, Wednesday and Friday.
    **Shuffle the formats (the lead, 6 Dec 2026): never a week of only one format.** Every week
    also gets **one TikTok photo carousel**, posted by hand on Wednesday at 13:00: the next one in
    `marketing/carousels/README.md` whose TikTok date falls in that week (Wed 9 Dec 2026 to

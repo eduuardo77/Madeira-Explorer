@@ -1,5 +1,7 @@
 # TikTok queue: one video a day
 
+**8 Dec 2026, the gate applied (scores go in this file from now).** `BRAND.md` applies from today and every scheduled post was scored with the gate in `content-audit-2026-12-08.md` §5. 82 of 92 were pulled from TikTok and Instagram; what is still scheduled is listed in §10 there, and the dates below are history, not the plan. Nothing goes on a schedule again without a score of 15 or more written next to it.
+
 Read and updated by the weekly task (`weekly.md`) every Sunday at 18:00. The lead can reorder
 lines, add or remove rows: the task takes whatever is next and not yet *ready* or *posted*.
 

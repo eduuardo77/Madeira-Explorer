@@ -24,7 +24,7 @@
  */
 
 import type { MatchedChain } from './mapMatch.ts';
-import { edgeSlice, isFaded } from './roadGraph.ts';
+import { edgeSlice, isFaded, metresBetween, pointAt } from './roadGraph.ts';
 import type { RoadGraph } from './roadGraph.ts';
 import type { EdgePiece } from './roadRouting.ts';
 
@@ -310,4 +310,35 @@ function appendPoints(points: [number, number][], more: [number, number][]): voi
     }
     points.push(more[i]);
   }
+}
+
+/**
+ * The matcher's hops (`HOP_MAX_M`), drawn: where a chain steps from one road
+ * to another the network does not join to it, a short straight line between
+ * the two (T-356). Nearly every hop on the lead's trip links a footway or a
+ * path, a square or steps OpenStreetMap leaves unjoined, and drawn as roads
+ * only, the piece beyond it touched nothing: 11 of the 15 lit lines touching
+ * no other in Funchal's old town (the lead, 7 Dec: "impossible, I didn't jump
+ * there"). Ends within a metre of a junction are the junction, as in
+ * `visitedLines`, so the link meets the line exactly. Drawn only: the lengths
+ * count roads.
+ */
+export function hopLines(graph: RoadGraph, chains: readonly MatchedChain[]): VisitedLine[] {
+  const at = (piece: EdgePiece, offset: number): [number, number] => {
+    const length = graph.edgeLength[piece.edge];
+    const snapped = offset <= JOIN_GAP_M ? 0 : offset >= length - JOIN_GAP_M ? length : offset;
+    return pointAt(graph, piece.edge, snapped);
+  };
+  const lines: VisitedLine[] = [];
+  for (const chain of chains) {
+    const pieces = trimSpurs(graph, chain.pieces);
+    for (let i = 1; i < pieces.length; i += 1) {
+      const a = at(pieces[i - 1], pieces[i - 1].to);
+      const b = at(pieces[i], pieces[i].from);
+      if (metresBetween(a[0], a[1], b[0], b[1]) > JOIN_GAP_M) {
+        lines.push({ points: [a, b], faded: false });
+      }
+    }
+  }
+  return lines;
 }

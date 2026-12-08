@@ -548,6 +548,25 @@ permission, L3 privacy contact.
       zoom, not the other stalls: 1 to 2 hitches of ~66 ms remain with a fixed width too, i.e. the
       line itself. Not worth a fixed width (too heavy at island view); no app change. P30 back on
       the field build of 18c731d (DEBUGGABLE, recording on, no crash, integrity ok).
+- [ ] **T-356** **Lit pieces touching nothing: the matcher's hops drawn (8 Dec, the lead: "Yes,
+      go ahead").** From T-355's finding: 19 of 1,110 lit lines touched no other (2.7 km). Re-matching
+      trip 31 off the device (it reproduces the app's 19) showed two causes. **(a) Hops:** 11 of the
+      15 left after (b) end at a hop (`HOP_MAX_M`), a chain stepping 25 to 50 m between roads the
+      network does not join, nearly always a footway or path (a square, steps). Drawn as roads only,
+      the piece beyond touched nothing. Now `hopLines` (`visitedRoads.ts`) draws each hop as a
+      short straight link, ends snapped like `visitedLines`'s; `roadLinesFor` adds them to the
+      drawn lines only, lengths unchanged; no matcher change, nothing rematched. Lone lines 19 to
+      **5** (0.89 km). On all 21 iPhone days precision and recall at 30 m are **identical**
+      (`tools/compare-sensorlogger.mjs` now draws the links too). **(b) Rejected: joining a slow
+      walk's breaks** (5 to 15 min, road at most 400 m, every fix in a corridor). Recall rose on
+      three days (22 Nov 96.0 to 96.7%) but precision fell on four, 24 Nov 99.3 to 98.5%: about
+      480 m lit on the street beside the one walked. A tighter corridor did not help: at 60 m the
+      wrong join stays, at 40 m nothing joins. The fixes cannot tell neighbouring streets apart, so
+      the 5 left (e.g. 478 m on the Avenida do Mar, 31 Oct, next stretch 6.6 min and 291 m on) stay
+      as recorded. Tests: a link drawn between unjoined roads, meeting both lines exactly; none
+      along joined roads. 1,397 tests. **On the P30 8 Dec** as a field build (backup
+      `p30-2026-12-08-before-t356`, integrity ok, recording on, no crash). ⚠ Not in Play. To see:
+      the old town by hand.
 - [ ] **T-355** **Lit roads as map tiles painted on the phone (7 Dec, the lead: "continue
       researching other ways to draw the roads", then "build it").** The expo-maps patch takes
       `tiled`, `edgeColor` and `edgeScale` on a polyline: every tiled line goes to one painter

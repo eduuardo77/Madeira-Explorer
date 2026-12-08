@@ -31,7 +31,7 @@ if ((OUT + path.sep).toLowerCase().startsWith((path.resolve(root) + path.sep).to
 const imp = (p) => import(pathToFileURL(`${root}/${p}`).href);
 const { decodeRoadGraph, edgeSlice } = await imp('app/src/matching/roadGraph.ts');
 const { matchTrace } = await imp('app/src/matching/mapMatch.ts');
-const { visitedEdges, visitedLines, visitedLengthM } = await imp('app/src/matching/visitedRoads.ts');
+const { visitedEdges, visitedLines, visitedLengthM, hopLines } = await imp('app/src/matching/visitedRoads.ts');
 const { activitiesAt } = await imp('app/src/recording/activityTimeline.ts');
 const { parseSensorLoggerExport, summariseFixes } = await imp('tools/lib/sensorLogger.mjs');
 const { distanceM } = await imp('app/src/recording/distance.ts');
@@ -80,7 +80,8 @@ const android = THIN === undefined || THIN === null ? labelled : (() => {
 })();
 const { chains } = matchTrace(graph, android);
 const visited = visitedEdges(graph, chains);
-const lines = visitedLines(graph, visited);
+// The hops drawn as links, as the app draws them (T-356).
+const lines = [...visitedLines(graph, visited), ...(hopLines ? hopLines(graph, chains) : [])];
 console.log('android fixes', android.length, 'chains', chains.length, 'lit', Math.round(visitedLengthM(visited)), 'm');
 
 // --- geometry helpers, local metres

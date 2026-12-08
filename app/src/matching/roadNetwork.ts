@@ -37,7 +37,7 @@ import {
   litSinceM,
 } from './roadTrace';
 import type { TimedPoint, TimedRun } from './roadTrace';
-import { visitedEdges, visitedLengthM, visitedLines } from './visitedRoads';
+import { visitedEdges, visitedLengthM, hopLines, visitedLines } from './visitedRoads';
 import type { VisitedLine } from './visitedRoads';
 import { simplifyLine } from '../map/simplifyLine';
 
@@ -206,7 +206,12 @@ export async function roadLinesFor(
   const visited = visitedEdges(network, chains);
   const value: RoadLines = {
     // Drawn only: fewer points for the map; the lengths above are untouched.
-    lines: visitedLines(network, visited).map((line) => ({ ...line, points: simplifyLine(line.points) })),
+    // T-356: with the matcher's hops drawn as short links, so a walk across a
+    // square OpenStreetMap leaves unjoined does not light a piece touching nothing.
+    lines: [...visitedLines(network, visited), ...hopLines(network, chains)].map((line) => ({
+      ...line,
+      points: simplifyLine(line.points),
+    })),
     lengthM: visitedLengthM(visited),
     todayM: litSinceM(network, chains, startOfToday()),
     latestTs: latestMatchedTs(chains),

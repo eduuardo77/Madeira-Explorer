@@ -8,6 +8,9 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **8 Dec morning: T-356 on the P30 as a field build** (the matcher's hops drawn as short links;
+  lit pieces touching nothing 19 to 5, iPhone days unchanged; a walking join was tried and
+  rejected for lighting the street beside the one walked). Not in Play.
 - **7 Dec night: T-355 on the P30 as a field build** (lit roads painted into map tiles on the
   phone, with a white edge and dashed tunnels; zoom 52 to 56 fps, about one stall in three runs,
   against T-354's ~49 with 2 per run). Not in Play. Second build the same night after the lead's

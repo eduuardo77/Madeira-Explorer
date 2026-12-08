@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 
 import type { MatchedChain } from './mapMatch.ts';
 import { grid, network } from './testNetwork.ts';
-import { trimSpurs, visitedEdges, visitedLengthM, visitedLines } from './visitedRoads.ts';
+import { hopLines, trimSpurs, visitedEdges, visitedLengthM, visitedLines } from './visitedRoads.ts';
 
 function chain(pieces: MatchedChain['pieces']): MatchedChain {
   return { pieces, anchors: [{ ts: 0, atM: 0 }], confidence: 1 };
@@ -150,4 +150,42 @@ test('a tunnel is its own line, marked, even where it meets the road end to end'
   const lines = visitedLines(net.graph, visited);
   assert.equal(lines.length, 3);
   assert.deepEqual(lines.map((l) => l.faded).sort(), [false, false, true]);
+});
+
+test('a hop between two roads the network does not join is drawn as one short link', () => {
+  // Two footways 30 m apart, unjoined: the chain walks a to b, hops, walks c to d.
+  const net = network(
+    { a: [0, 0], b: [100, 0], c: [100, 30], d: [200, 30] },
+    [
+      { from: 'a', to: 'b' },
+      { from: 'c', to: 'd' },
+    ]
+  );
+  const walked = chain([
+    { edge: net.edge('a', 'b'), from: 0, to: 100 },
+    { edge: net.edge('c', 'd'), from: 0, to: 100 },
+  ]);
+  const links = hopLines(net.graph, [walked]);
+  assert.equal(links.length, 1);
+  // The link meets both roads' drawn lines exactly, at b and at c.
+  const drawn = visitedLines(net.graph, visitedEdges(net.graph, [walked])).flatMap((line) => line.points);
+  for (const end of links[0].points) {
+    assert.ok(drawn.some((point) => point[0] === end[0] && point[1] === end[1]));
+  }
+  assert.equal(links[0].faded, false);
+});
+
+test('a chain along joined roads draws no link', () => {
+  const net = network(
+    { a: [0, 0], b: [100, 0], c: [200, 0] },
+    [
+      { from: 'a', to: 'b' },
+      { from: 'b', to: 'c' },
+    ]
+  );
+  const walked = chain([
+    { edge: net.edge('a', 'b'), from: 0, to: 100 },
+    { edge: net.edge('b', 'c'), from: 0, to: 60 },
+  ]);
+  assert.deepEqual(hopLines(net.graph, [walked]), []);
 });

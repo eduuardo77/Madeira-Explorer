@@ -13,11 +13,20 @@ Every Reel here is the same machine, so they cannot drift apart:
 - Hard cuts. No zooms, shakes, stickers or emoji. One grade for every frame.
 - The end card, 2.5 s, identical on every Reel: Paper, the coast in Ink, the orange trace
   drawing across it, then *Bruma*, the line and *Grátis no Google Play*.
-- No sound: the lead adds a premium, original song in the app (BRAND.md §8).
+- Real sound of the place, quiet (BRAND.md §8, about 20% under a song): a bed cut from the lead's
+  own clips, only the stretches in CLEAN_SOUND (no voices). The song is added in the app on top.
+- The hook stays readable on bright sky: the top shade is measured per Reel (hook_shade).
 
-A Reel is an entry in REELS: a hook, shots of (file, seconds, subtitle, start) and nothing else.
-Add one there; never restyle one Reel by hand. The text layers are drawn by headless Chrome (the
-web fonts render as designed), the motion is composed here with numpy and piped to ffmpeg.
+A Reel is an entry in REELS: a hook, shots of (file, seconds, subtitle, start), a sound bed, and
+nothing else. Add one there; never restyle one Reel by hand. The text layers are drawn by headless
+Chrome (the web fonts render as designed), the motion is composed here with numpy and piped to
+ffmpeg.
+
+    python tools/render-brand-reels.py --strip <id> [tag]   # the 360 px strip of the rendered file
+    python tools/render-brand-reels.py --sheet <id> ...     # the covers side by side, as a feed
+
+Every render also writes its strip: tools/out/brand/<id>-strip.png, the file the gate is scored
+from (content-audit-2026-12-08.md §5).
 """
 
 import hashlib
@@ -33,6 +42,8 @@ from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PHOTOS = ROOT / 'tools' / 'out' / 'photos'
+ORIGINALS = ROOT / 'marketing' / 'photos'   # the lead's own clips, with their sound (not in git)
+SR = 48000
 WORK = ROOT / 'tools' / 'out' / 'brand'
 OUT = ROOT / 'marketing' / 'trends'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
@@ -45,7 +56,22 @@ PAL = GEO['palette']
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 TRACE, PAPER = hexrgb(PAL['trace']), hexrgb(PAL['paper'])
 
-# id -> hook (Portuguese, one language on screen), shots: (file, seconds, subtitle or None, start s)
+# The sound we may put under a Reel: stretches of the lead's own clips (marketing/photos/*.MOV) with
+# no voices, read from their spectrograms on 8 Dec 2026 (speech shows as stacked harmonics that bend
+# with syllables; these show none). Not listened to by ear: the lead confirms by ear before posting.
+# name -> (from s, to s, what it is). Clips left out, and why: 1460 parade and 7290 fireworks
+# (crowd, music); 3176 Penha d'Águia (talk throughout); 1447, 7509, 7514 (voices); 7857 Seixal
+# (children at 6 to 7 s); 9813 Pico do Facho (an event at 2 s); 3477, 7166, 7687, 8142 (aircraft).
+CLEAN_SOUND = {
+    'IMG_2280': (0.0, 7.9, 'water running into a tank, Levada do Rei'),
+    'IMG_9908': (0.0, 6.5, 'the waterfall at Paul do Mar'),
+    'IMG_2563': (0.0, 6.6, 'the sea below the cliffs between Reis Magos and Garajau, evening'),
+    'IMG_8281': (0.0, 7.5, 'the shore at Caniço'),
+}
+
+# id -> hook (Portuguese, one language on screen), shots: (file, seconds, subtitle or None, start s),
+# bed: the CLEAN_SOUND clips under it, in order, crossfaded and looped to length. A shot cut from a
+# clip in CLEAN_SOUND plays its own sound, in sync, instead of the bed.
 REELS = {
     # The first one, 7 Dec 2026: the name's own weather. Seixal's light through the mist (a clip,
     # the two far-off children of the map's note stay silhouettes; later in it one comes closer, so
@@ -80,6 +106,7 @@ REELS = {
         shots=[('STK-sao-jorge', 3.5, None, 4.0),
                ('IMG_6892', 3.2, 'São Jorge, a praia de calhau.', 0),
                ('IMG_6890', 3.0, 'E o vale, por trás.', 0)],
+        bed=['IMG_8281', 'IMG_2563'],   # a stony shore, then the sea from above
     ),
     'esta-praia-tem-teleferico': dict(
         hook='Esta praia tem teleférico.',
@@ -87,6 +114,7 @@ REELS = {
                ('IMG_7711', 2.8, 'O teleférico do Garajau.', 0),
                ('IMG_6044', 2.8, 'Lá em baixo, a praia.', 0),
                ('IMG_7704', 2.8, 'Ao lado, a Ponta do Garajau.', 0)],
+        bed=['IMG_2563', 'IMG_8281'],   # recorded on this coast, between Reis Magos and Garajau
     ),
     'a-oeste-onde-o-sol-se-poe': dict(
         hook='A oeste, onde o sol se põe.',
@@ -185,9 +213,162 @@ def photo_frame(name, p, zoom=1.08):
 
 # ---------- the shared parts ----------
 
+def lin(f):
+    """sRGB values to linear light, for contrast."""
+    return np.where(f <= 0.04045, f / 12.92, ((f + 0.055) / 1.055) ** 2.4)
+
+
+def rel_lum(f):
+    l = lin(f)
+    return l[..., 0] * 0.2126 + l[..., 1] * 0.7152 + l[..., 2] * 0.0722
+
+
+def contrast(bg):
+    """WCAG contrast of white text over a background of relative luminance bg."""
+    return 1.05 / (bg + 0.05)
+
+
+# What the hook must hold over its own background, at the 360 px a feed shows it at: 4.5:1 on the
+# average under the letters, 3:1 on the brightest tenth (thin serif strokes vanish first there).
+HOOK_MEAN, HOOK_P90 = 4.5, 3.0
+SHADE_MIN, SHADE_MAX = 0.18, 0.62   # always a touch; never so dark it reads as a box
+
+
+def hook_shade(hook, firsts):
+    """The top shade for this Reel: measured, not fixed (8 Dec: a fixed 38% still lost the hook in
+    the haze of quando-a-bruma-desce). Darkens evenly down to just under the hook, then fades to
+    nothing by mid frame: a soft gradient, no box. Returns (shade map, strength, report)."""
+    rows = np.where(hook[..., 3].max(axis=1) > 0.2)[0]
+    cols = np.where(hook[..., 3].max(axis=0) > 0.2)[0]
+    y0, y1 = int(rows.min()) - 20, int(rows.max()) + 20
+    x0, x1 = int(cols.min()) - 20, int(cols.max()) + 20
+    means, p90s = [], []
+    for f in firsts:                       # the box around the words, as the eye reads them
+        L = rel_lum(f[y0:y1, x0:x1])
+        means.append(float(L.mean()))
+        p90s.append(float(np.percentile(L, 90)))
+    m, p = max(means), max(p90s)     # the worst moment of the first shot
+    need = lambda L, c: 0.0 if L <= 1.05 / c - 0.05 else 1 - ((1.05 / c - 0.05) / L) ** (1 / 2.4)
+    s = min(max(need(m, HOOK_MEAN), need(p, HOOK_P90), SHADE_MIN), SHADE_MAX)
+    y = np.arange(H, dtype=np.float32)
+    full, gone = y1 + 40, y1 + 520
+    ramp = np.clip((gone - y) / (gone - full), 0, 1)
+    ramp = ramp * ramp * (3 - 2 * ramp)               # smoothstep: no visible edge
+    k = (1 - s) ** 2.4                               # what the shade does to linear light
+    report = (f'hook background L {m:.2f} (p90 {p:.2f}): contrast {contrast(m):.1f}:1 before, '
+              f'{contrast(m * k):.1f}:1 (p90 {contrast(p * k):.1f}:1) after a {s:.0%} shade')
+    return (ramp * s)[:, None, None], s, report
+
+
 def top_shade():
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     return np.clip(1 - y / 0.42, 0, 1) * 0.38
+
+
+# ---------- sound ----------
+
+BED_RMS_DB = -30.0   # about 14 dB under a song at -16 dB RMS: the "about 20%" of BRAND.md §8
+
+
+def clip_sound(name, start, secs):
+    """Mono float audio of a CLEAN_SOUND clip, from `start` for `secs`, high-passed (phone wind
+    rumble), no metadata (it never leaves this process)."""
+    a, b, _ = CLEAN_SOUND[name]
+    if start < a or start + secs > b + 0.05:
+        raise SystemExit(f'{name}: {start}..{start + secs:.1f} s is outside its clean stretch {a}..{b} s')
+    src = next(ORIGINALS.glob(name + '.*'))
+    raw = subprocess.run([FFMPEG, '-loglevel', 'error', '-ss', f'{start}', '-t', f'{secs}', '-i', str(src),
+                          '-map', '0:a:0', '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=90,lowpass=f=14000',
+                          '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).copy()
+    rms = float(np.sqrt(np.mean(x ** 2))) or 1e-6
+    return x * (10 ** (BED_RMS_DB / 20) / rms)
+
+
+def fade(x, a, b):
+    n_a, n_b = int(a * SR), int(b * SR)
+    if n_a:
+        x[:n_a] *= np.linspace(0, 1, n_a)
+    if n_b:
+        x[-n_b:] *= np.linspace(1, 0, n_b)
+    return x
+
+
+def sound_track(spec, total):
+    """The bed under the whole Reel: the bed clips in turn, 0.6 s crossfades, looped to length;
+    a shot from a CLEAN_SOUND clip plays its own sound in sync; out over the end card's first 1.2 s."""
+    n = int(round(total * SR))
+    out = np.zeros(n, np.float32)
+    bed = spec.get('bed') or []
+    if bed:
+        X = 0.6
+        pieces = [fade(clip_sound(b, CLEAN_SOUND[b][0], CLEAN_SOUND[b][1] - CLEAN_SOUND[b][0]), X, X) for b in bed]
+        pos, i = 0, 0
+        while pos < n:
+            p = pieces[i % len(pieces)]
+            m = min(len(p), n - pos)
+            out[pos:pos + m] += p[:m]
+            pos += len(p) - int(X * SR)
+            i += 1
+    t = 0.0
+    for name, secs, _, start in spec['shots']:
+        if name in CLEAN_SOUND:
+            a, b = int(t * SR), int((t + secs) * SR)
+            own = fade(clip_sound(name, start, secs), 0.03, 0.03)[:b - a]
+            ramp = fade(np.ones(b - a, np.float32), 0.03, 0.03)
+            out[a:a + len(own)] = out[a:a + len(own)] * (1 - ramp[:len(own)]) + own
+        t += secs
+    shots_end = int(t * SR)
+    out[:int(0.25 * SR)] *= np.linspace(0, 1, int(0.25 * SR))
+    tail = n - shots_end
+    out[shots_end:] *= np.clip(1 - np.arange(tail) / (1.2 * SR), 0, 1)
+    return out
+
+
+# ---------- the strip: what the gate is scored from ----------
+
+STRIP_W = 360
+
+
+def strip(rid, tag='', src=None):
+    """Frames of the rendered file at the width a phone feed shows them: the first frame, the hook
+    at 1 s, the middle of each shot, the end card. Read back from the mp4, never from memory."""
+    from PIL import ImageFont
+    spec = REELS[rid]
+    src = src or OUT / f'{rid}.mp4'
+    marks, t = [(0.05, 'first frame'), (1.0, 'hook, 1 s')], 0.0
+    for k, (name, secs, _, _) in enumerate(spec['shots']):
+        if k:
+            marks.append((t + secs / 2, f'shot {k + 1}'))
+        t += secs
+    marks.append((t + END_SECS - 0.1, 'end card'))
+    h = STRIP_W * H // W
+    sheet = Image.new('RGB', (len(marks) * (STRIP_W + 8) + 8, h + 40), (24, 24, 24))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('arial.ttf', 15)
+    for i, (at, label) in enumerate(marks):
+        raw = subprocess.run([FFMPEG, '-loglevel', 'error', '-ss', f'{at}', '-i', str(src), '-frames:v', '1',
+                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        im = Image.frombytes('RGB', (W, H), raw).resize((STRIP_W, h), Image.LANCZOS)
+        sheet.paste(im, (8 + i * (STRIP_W + 8), 8))
+        draw.text((8 + i * (STRIP_W + 8), h + 14), f'{label}  {at:.1f} s', fill=(220, 220, 220), font=font)
+    path = WORK / f'{rid}-strip{tag}.png'
+    sheet.save(path)
+    return path
+
+
+def sheet(rids, name='sheet'):
+    """The first frames of several Reels side by side, at feed size: the weekly feed gate."""
+    h = STRIP_W * H // W
+    out = Image.new('RGB', (len(rids) * (STRIP_W + 8) + 8, h + 16), (24, 24, 24))
+    for i, rid in enumerate(rids):
+        raw = subprocess.run([FFMPEG, '-loglevel', 'error', '-ss', '1.0', '-i', str(OUT / f'{rid}.mp4'),
+                              '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             capture_output=True, check=True).stdout
+        out.paste(Image.frombytes('RGB', (W, H), raw).resize((STRIP_W, h), Image.LANCZOS), (8 + i * (STRIP_W + 8), 8))
+    path = WORK / f'{name}.png'
+    out.save(path)
+    return path
 
 
 def bottom_shade():
@@ -255,10 +436,28 @@ def render(rid):
     # The rule sits 34 px under the hook's last line: find where Chrome put the text.
     rows = np.where(hook[..., 3].max(axis=1) > 0.3)[0]
     rule_y = int(rows.max()) + 40 if len(rows) else 560
-    top, bottom = top_shade(), bottom_shade()
+    bottom = bottom_shade()
+    def load(k):
+        name, secs, _, start = spec['shots'][k]
+        n = round(secs * FPS)
+        return (clip_frames(name, start, secs) if (PHOTOS / f'{name}.mp4').exists() else None), n
+
+    f0, n0 = first = load(0)
+    name0 = spec['shots'][0][0]
+    firsts = [grade((f0[i] if f0 is not None else photo_frame(name0, i / max(1, n0 - 1))).copy())
+              for i in range(0, n0, 6)]
+    top, _, report = hook_shade(hook, firsts)
+    print(f'{rid}: {report}')
+
+    length = sum(s[1] for s in spec['shots']) + END_SECS
+    wav = WORK / f'{rid}-bed.f32'
+    sound_track(spec, length).astype('<f4').tofile(wav)
     proc = subprocess.Popen([FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
-                             '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19',
-                             '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+                             '-r', str(FPS), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', str(wav),
+                             '-map', '0:v', '-map', '1:a', '-map_metadata', '-1',
+                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '19',
+                             '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p',
+                             '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-shortest', '-movflags', '+faststart',
                              str(OUT / f'{rid}.mp4')], stdin=subprocess.PIPE)
 
     def emit(f):
@@ -266,9 +465,8 @@ def render(rid):
 
     total = 0.0
     for k, (name, secs, sub, start) in enumerate(spec['shots']):
-        frames = clip_frames(name, start, secs) if (PHOTOS / f'{name}.mp4').exists() else None
+        frames, n = first if k == 0 else load(k)
         sub_layer = layer(f'<div class="a sub">{sub}</div>') if sub else None
-        n = round(secs * FPS)
         for i in range(n):
             t = i / FPS
             f = frames[i] if frames is not None else photo_frame(name, i / max(1, n - 1))
@@ -286,10 +484,17 @@ def render(rid):
         emit(f)
     proc.stdin.close()
     proc.wait()
-    print(f'{rid}.mp4: {total + END_SECS:.1f} s')
+    wav.unlink()
+    print(f'{rid}.mp4: {total + END_SECS:.1f} s, sound: {", ".join(spec.get("bed") or ["none"])}; strip {strip(rid).name}')
 
 
 if __name__ == '__main__':
     WORK.mkdir(parents=True, exist_ok=True)
-    for rid in (sys.argv[1:] or REELS):
-        render(rid)
+    args = sys.argv[1:]
+    if args[:1] == ['--strip']:
+        print(strip(args[1], args[2] if len(args) > 2 else ''))
+    elif args[:1] == ['--sheet']:
+        print(sheet(args[1:]))
+    else:
+        for rid in (args or REELS):
+            render(rid)

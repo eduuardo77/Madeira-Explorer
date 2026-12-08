@@ -14,6 +14,7 @@ never where the lead lives.
 
 | Date | Test | Device | Tier | Result |
 |---|---|---|---|---|
+| 2026-12-08 | **Car to a shopping centre west of Funchal and back, automatic recording**, 10:33 to 12:56, about 1 h 25 indoors, iPhone alongside | P30 | one mode (D-108), automatic | ✅ **90.2% of the route within 10 m** (the lit line 96.5%), by car 93.3%, 97.0% within 30 m; ✅ driving raised within a minute of the car moving, both ways; ✅ the centre slept twice and woke twice to walking; ⚠ about 850 m of the car park exit unlit; no crash |
 | 2026-11-24 | **Evening out, automatic recording, first trip with T-315 and T-321**: three drives and two walks with stops, 16:24 to 20:14 (end of the trip set aside: phone left in the car, iPhone closed), 38 km measured | P30 | one mode (D-108), automatic | ✅ **94.1% of the route within 10 m**, 98.4% within 30 m, by car 97.4%, on foot 63.1%; ✅ every stop slept (four), false *in vehicle* labels indoors never raised one; ✅ no departure dropped to walking; ✅ a quiet night, no fix from 20:52 to 09:17; battery not measured (held 100% for 3 h from full) |
 | 2026-11-22 | **Day west, automatic recording, first trip of T-312, T-313 and T-314**: Câmara de Lobos, Ponta do Sol, Caminho Velho dos Reis Magos on foot, 8 h, 106 km measured, iPhone 11:08 to 19:14 | P30 | one mode (D-108), automatic | ✅ **89.5% of the route within 10 m**, 96.0% within 30 m, by car 91.5%, on foot 69.3% (51.5% the day before); ✅ T-312: no stop woken by its own fixes, both single-label raises real departures; battery 94 to 77% in 8 h 12 (about 2.1 an hour); ❌ **T-315: a still check slept the phone as the car left** (14:19, about 1.2 km dark); ❌ 1.2 km of expressway lit beside the old road at Ponta do Sol (T-313's second half); the road join did not fire |
 | 2026-11-21 to 22 | **Cinema at Forum Madeira and the night after, automatic recording**, car each way (19 km), 4 h in the shopping centre, iPhone alongside | P30 | one mode (D-108), automatic | ✅ **90.4% there and 91.6% back within 10 m**, 97.5 and 99.1% within 30 m; ✅ **the film slept** (20:50 to 00:09, motion wakes never raised it); ✅ **a quiet night**: 2 fixes from 01:07 to 09:57; battery 97 to 85% in 14 h 31, trip included; ❌ T-312 twice more: a false *in vehicle* in the centre (20 min), home raised to walking (30 min) |
@@ -52,6 +53,29 @@ never where the lead lives.
 | 2026-08-16 | PR18 Levada do Rei, on foot | none | n/a | observations only, no app |
 
 ## Entries
+
+### 2026-12-08: car to a shopping centre and back, the T-356 field build's first trip
+
+- **Setup:** field build with T-355 and T-356 (lit roads painted into tiles, hops as links;
+  installed 09:09), automatic. iPhone SensorLogger 10:33 to 12:56
+  (`Madeira-fieldwork/iphone-2026-12-08`, compare page beside it). Database pulled 13:05,
+  `backups/p30-2026-12-08-after-mall`.
+- **Route, 10:33 to 12:56 (39.5 km measured): 90.2% of the walked track within 10 m**, the lit
+  line 96.5% (median 3.0 m). By car 37.8 km, **93.3% within 10 m, 97.0% within 30 m**. On foot
+  1.7 km, 20.1%: all inside the centre and its car park, where the iPhone itself read 15 to 20 m
+  and is no reference.
+- ✅ **Start and departures on time:** the motion wake at 10:31, driving at 10:36:29 as the car
+  moved (16 km/h that minute); back, the car left the car park at 12:31 and driving was raised at
+  12:31:48 (*moved 566 m, in a vehicle*). No departure lag this time.
+- ✅ **The stops:** arrived about 11:00; the still check on driving stayed while the lead walked
+  (twice, *the motion sensors said moving*), and the stop slept at 11:25:43 (*no position,
+  indoors*). Woken to walking at 11:56, slept again 12:16:40, woken to walking 12:26:21. Home slept
+  at 12:55:20.
+- ⚠ **About 850 m of the car park exit unlit** (12:30 to 12:32): the first fixes on driving were
+  55 m and 17 m, then 52 s and 400 m to the next; the iPhone's own track was rough until 12:31.
+  The drive's only real loss.
+- ✅ No crash, ANR or native fault in the dropbox. **Battery: not measured** (on the cable when
+  pulled).
 
 ### 2026-12-05, afternoon: a walk through town and a short drive, R8 and T-335's first trip
 

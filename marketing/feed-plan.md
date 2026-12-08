@@ -193,6 +193,11 @@ publish*; the lead deletes them to be sure.
 | Tue 22 Dec | `trends/conduzir-na-madeira.mp4` (redone 5 Dec evening in the boxed format: the lead found the serif cut too serious; cover: the title) | Riptide, Vance Joy |
 | Wed 23 Dec | `trends/inverno-na-madeira.mp4` (quiet serif format, 5 Dec: January photos, each with its own date; cover: the title over the Monte cable car) | It's Beginning to Look a Lot Like Christmas, Michael Bublé |
 | Thu 24 Dec | `trends/mapa-2-dias.mp4` (the map Reel, 5 Dec; cover: Ponta de São Lourenço) | On Top of the World, Imagine Dragons |
+| Fri 25 Dec | `trends/porto-da-cruz-dia-de-mar.mp4` (brand look, part stock footage, 8 Dec) | Divenire, Ludovico Einaudi |
+| Sat 26 Dec | `trends/por-baixo-do-cabo-girao.mp4` (brand look, part stock, 8 Dec) | La valse d'Amélie, Yann Tiersen |
+| Sun 27 Dec | `trends/quando-a-bruma-desce.mp4` (brand look, part stock, 8 Dec) | Near Light, Ólafur Arnalds |
+| Mon 28 Dec | `trends/esta-praia-tem-teleferico.mp4` (brand look, part stock, 8 Dec) | Dream a Little Dream of Me, Ella Fitzgerald and Louis Armstrong |
+| Tue 29 Dec | `trends/a-oeste-onde-o-sol-se-poe.mp4` (brand look, part stock, 8 Dec) | Harvest Moon, Neil Young |
 
 The two map Reels are kept apart on purpose (the lead, 5 Dec: shuffled with other formats): between
 them run the photo post (Mon 21), the colour Reel "Numa levada, sem rede?" (Wed 23), the two quiet Reels (Tue 22 and Wed 23 at

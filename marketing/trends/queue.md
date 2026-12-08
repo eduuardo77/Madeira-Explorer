@@ -89,11 +89,11 @@ Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead
 | `trends/nove-sitios.mp4` | ready 6 Dec, NEW look (grid), the lead posts it on TikTok with a sound; Instagram 21:00 Fri 15 Jan, to schedule from 19 Dec |
 | `trends/bora-a-levada.mp4` | ready 6 Dec, NEW look (chat), the lead posts it on TikTok with a sound; Instagram 21:00 Sat 16 Jan, to schedule from 19 Dec |
 | `trends/domingo-lento.mp4` | ready 6 Dec, NEW look (film), the lead posts it on TikTok with a sound; Instagram 21:00 Sun 17 Jan, to schedule from 19 Dec |
-| `trends/porto-da-cruz-dia-de-mar.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
-| `trends/por-baixo-do-cabo-girao.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
-| `trends/quando-a-bruma-desce.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
-| `trends/esta-praia-tem-teleferico.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
-| `trends/a-oeste-onde-o-sol-se-poe.mp4` | ready 8 Dec, brand look with online footage (README, last section); for the open slots, Instagram 13:00 from 25 Dec and TikTok from 18 Dec |
+| `trends/porto-da-cruz-dia-de-mar.mp4` | ready 8 Dec; Instagram scheduled Fri 25 Dec 13:00; TikTok scheduled Fri 11 Dec 21:00 |
+| `trends/por-baixo-do-cabo-girao.mp4` | ready 8 Dec; Instagram scheduled Sat 26 Dec 13:00; TikTok scheduled Wed 9 Dec 21:00 |
+| `trends/quando-a-bruma-desce.mp4` | ready 8 Dec; Instagram scheduled Sun 27 Dec 13:00; TikTok scheduled Tue 15 Dec 21:00 |
+| `trends/esta-praia-tem-teleferico.mp4` | ready 8 Dec; Instagram scheduled Mon 28 Dec 13:00; TikTok scheduled Sun 13 Dec 21:00 |
+| `trends/a-oeste-onde-o-sol-se-poe.mp4` | ready 8 Dec; Instagram scheduled Tue 29 Dec 13:00; TikTok scheduled Thu 17 Dec 21:00 |
 
 Statuses: *queued*, *ready week of D Mon* (put in a week sheet by the task), *posted D Mon*
 (the lead, or the task when the lead says so), *dropped* (with a reason).

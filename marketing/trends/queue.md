@@ -20,6 +20,8 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 (7 days), shots and songs (30 days) a piece shares with anything in this table on that platform.
 *Song* is what the lead adds in the app; fill it in when posting, or the song check cannot run.
 
+**8 Dec, the lead: "we agreed it should be 15 or higher. 10 out of 20 is too low."** From now the score that decides is the honest outside read (look at the strip at phone size as a stranger scrolling would), not the rule count; the self-gate ran about 5 points generous on still slideshows (`content-audit-2026-12-08.md`, 8 Dec outside read). Rows scored before this are not re-scored here; what is already scheduled is the lead's call.
+
 **One time task `bruma-schedule-14-dec`** (14 Dec 10:00, the lead's yes of 8 Dec): schedules Caniço (TikTok 20 Dec) and `dia-1-e-dia-7` (TikTok 23 Dec) and Costa norte (Instagram 11 Jan), then updates this table. Moved from 13 Dec to 14 Dec: on the 13th, 23 Dec 21:00 is more than 10 days out. Costa norte on TikTok opens 31 Dec, by hand.
 
 **One time task `bruma-schedule-22-dec`** (22 Dec 10:00): schedules `casas-de-santana`, `nove-quilometros-de-areia`, `funchal-a-meia-noite`, `o-carimbo-do-areeiro` and `o-fim-da-ilha` on TikTok (25, 26, 30, 31 Dec, 1 Jan). **One time task `bruma-schedule-14-dec-volume`** (14 Dec 10:30, allowed by the lead 8 Dec): schedules `almoco-em-porto-moniz`, `uma-tarde-no-funchal`, `parece-uma-cratera` and `onde-a-madeira-comecou` on TikTok (19, 21, 22, 24 Dec). Still empty on TikTok: 27, 28, 29 Dec and 2, 3 Jan.
@@ -49,11 +51,11 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 | `funchal-a-meia-noite` | 16 | 3 2 3 2 2 1 1 2 | Funchal | IMG_7290, IMG_4086 | the lead picks | yes, TikTok opens 20 Dec: 2026-12-30 21:00 | |
 | `o-carimbo-do-areeiro` | 16 | 2 2 3 3 1 2 2 1 | Pico do Areeiro | IMG_0764, IMG_2627, APP:stamp | the lead picks | yes, TikTok opens 21 Dec: 2026-12-31 21:00 | |
 | `o-fim-da-ilha` | 15 | 2 2 3 3 1 2 1 1 | Ponta de São Lourenço | IMG_4032, IMG_3306, IMG_4036 | the lead picks | yes, TikTok opens 22 Dec: 2027-01-01 21:00 | |
-| `la-em-baixo-ha-uma-praia` | 15 | 3 2 3 3 1 1 1 1 | Fajã dos Padres | IMG_1315, IMG_1405, IMG_2760, IMG_1503 | the lead picks | for 2026-12-27 21:00, awaits the lead (outside read ~11) | |
+| `la-em-baixo-ha-uma-praia` | 15 | 3 2 3 3 1 1 1 1 | Fajã dos Padres | IMG_1315, IMG_1405, IMG_2760, IMG_1503 | the lead picks | **not going out**: outside read ~11, under 15 (the lead, 8 Dec) | |
 | `segue-a-agua` | 14 | 1 2 3 3 1 2 1 1 | Levada do Rei | IMG_7585, IMG_7608, IMG_7637, IMG_7668 | own sound (levada water) | **fails**: vague hook, four green frames alike (outside read ~8) | |
-| `no-monte-desce-se-assim` | 15 | 2 2 3 3 1 2 1 1 | Monte | IMG_7548, IMG_2842, IMG_7514 | the lead picks | for 2026-12-29 21:00, awaits the lead (outside read ~10; toboggan only 1.6 s) | |
-| `tres-miradouros-norte` | 16 | 2 2 3 3 1 1 2 2 | Pico do Guindaste, Rocha do Navio, Ribeira da Janela | IMG_3190, IMG_2174, IMG_7960, APP:passport | the lead picks | for 2027-01-02 21:00, awaits the lead (outside read ~11) | |
-| `a-rocha-da-aguia` | 15 | 2 2 3 3 1 2 1 1 | Penha d'Águia | IMG_6119, IMG_6128, IMG_6207 | the lead picks | for 2027-01-03 21:00, awaits the lead (outside read ~9) | |
+| `no-monte-desce-se-assim` | 15 | 2 2 3 3 1 2 1 1 | Monte | IMG_7548, IMG_2842, IMG_7514 | the lead picks | **not going out**: outside read ~10; toboggan only 1.6 s, under 15 (the lead, 8 Dec) | |
+| `tres-miradouros-norte` | 16 | 2 2 3 3 1 1 2 2 | Pico do Guindaste, Rocha do Navio, Ribeira da Janela | IMG_3190, IMG_2174, IMG_7960, APP:passport | the lead picks | **not going out**: outside read ~11, under 15 (the lead, 8 Dec) | |
+| `a-rocha-da-aguia` | 15 | 2 2 3 3 1 2 1 1 | Penha d'Águia | IMG_6119, IMG_6128, IMG_6207 | the lead picks | **not going out**: outside read ~9, under 15 (the lead, 8 Dec) | |
 | `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
 ## History (before the gate; the dates are not the plan)

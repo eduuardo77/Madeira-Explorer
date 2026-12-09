@@ -137,7 +137,9 @@ REELS = {
     # Caniço at four hours, from four days: the light is the story, the clip is the moving heart.
     'canico-a-qualquer-hora': dict(
         hook='Caniço, a qualquer hora.',
-        shots=[('IMG_1038', 2.6, '11h45.', 0),
+        # 9 Dec: opens on the waves (the numbers: a still loses people in the first second).
+        shots=[('IMG_8281', 2.2, None, 0.5),
+               ('IMG_1038', 2.6, '11h45.', 0),
                ('IMG_1011', 2.4, '19h15.', 0),
                ('IMG_2563', 3.4, '20h10. Do alto da falésia.', 1.5),
                ('IMG_8779', 2.8, '20h26.', 0)],
@@ -172,7 +174,9 @@ REELS = {
     # read as a road marking), then the map.
     'costa-norte-de-carro': dict(
         hook='A costa norte, de carro.',
-        shots=[('IMG_2455', 2.8, 'O Véu da Noiva, junto ao Seixal.', 0),
+        # 9 Dec: opens on the waves at Seixal's black sand (a still loses people in the first second).
+        shots=[('IMG_7857', 2.2, None, 1.0),
+               ('IMG_2455', 2.8, 'O Véu da Noiva, junto ao Seixal.', 0),
                ('IMG_3119', 2.8, 'São Vicente, à beira-mar.', 0,
                 dict(line=[(1075, 1590), (1030, 1480), (965, 1370), (895, 1285), (830, 1225), (795, 1200)], at=0.2, draw=1.2)),
                ('IMG_6763', 2.8, 'A Rocha do Navio, em Santana.', 0),
@@ -186,7 +190,10 @@ REELS = {
     'dia-1-e-dia-7': dict(
         week=True,
         hook='Uma semana na Madeira, num mapa.',
-        shots=[('WEEK:1+7', 3.2, None, 0),
+        # 9 Dec: the week starts where it really starts, a plane coming in over the sea at Santa
+        # Cruz; the still map lost people in the first second.
+        shots=[('IMG_7687', 1.8, None, 0),
+               ('WEEK:1+7', 3.0, None, 0),
                ('WEEK:2', 1.0, None, 0),
                ('IMG_2387', 0.9, 'Cabo Girão.', 0),
                ('WEEK:3', 1.0, None, 0),
@@ -281,7 +288,9 @@ REELS = {
     # São Tiago (17 Feb 2026), each by its GPS.
     'uma-tarde-no-funchal': dict(
         hook='Uma tarde no Funchal.',
-        shots=[('IMG_3026', 2.6, None, 0),
+        # 9 Dec: opens on the Santa Maria crossing the bay (a still loses people in the first second).
+        shots=[('IMG_1447', 2.2, None, 1.0),
+               ('IMG_3026', 2.6, 'O mercado dos Lavradores.', 0),
                ('IMG_8196', 2.6, 'O Teatro Baltazar Dias, por dentro.', 0),
                ('IMG_8584', 2.6, 'A Fortaleza de São Tiago, junto ao mar.', 0),
                ('IMG_0050', 2.8, 'E o mar, a oeste da cidade.', 0)],

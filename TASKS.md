@@ -525,7 +525,10 @@ permission, L3 privacy contact.
       samples count these names as whole. `validate-content.mjs` warns when one is still cut or not
       needed (both seen firing on a scratch copy). 1,408 tests. `tools/preview-band-names.mjs`
       draws the 11 before and after by what ships: all print whole (*PORTO MONIZ*, *SÃO VICENTE*
-      take the band's smaller second line). Not on the P30 yet, not in Play.
+      take the band's smaller second line). **On the P30 9 Dec 15:26** as a field build of c175703
+      (backup `p30-2026-12-09-before-t331`, integrity ok): the Tornos trophy's Funchal medal reads
+      *MONTE PALACE* and *JARDIM BOTÂNICO*, both cut that morning
+      (`tools/out/t331-band-names-trophy-p30.png`). Not in Play. **Left:** a store build.
 - [x] **T-332** **Polish from the walk of 1 Dec, items 1 to 8 (the lead: "I want everything done").**
       858c709 and the commit after it. (1) a locked stamp's card frosted with the padlock, its link
       gold on both tones (`colors.buyInk`, 5.05:1); (2) Settings' unlock row gold, a `buy` row tone;

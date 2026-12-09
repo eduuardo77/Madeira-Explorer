@@ -1580,7 +1580,13 @@ permission, L3 privacy contact.
       one before), and a car on the old road still lights it. The 22 iPhone days on the real code
       match the prototype exactly (by car 89.57% within 10 m, was 89.20%). ⚠ The synthetic drives
       lose a little at any cost over 1 (town recall 97.4 to 97.0%, automatic 95.0 to 94.3%): their
-      routes take minor streets more than real ones. 1,414 tests. Not on the P30, not in Play.
+      routes take minor streets more than real ones. 1,414 tests. Not in Play.
+      **On the P30 9 Dec 17:34** (the lead: "Yes, install it"): field build of 5285da1 (also
+      carries T-314/D-117), `install -r`, debuggable; backup `p30-2026-12-09-before-t313`
+      (integrity ok, 139 chains on version 6). All 140 chains rematched to version 7 within a
+      minute of opening (17:35:46). Road lit once, all trips: 393.3 km before, 389.0 km after
+      (4.3 km less: road lit beside the road driven, by the iPhone days' precision). Left: see
+      it on a drive.
 - [ ] **T-314** **When should a trip end?** (`docs/trip-ending-question.md`). Trip 31 ended by
       three quiet days on 21 Nov and the lead read it as data lost; folded back by hand the same
       evening. **B done 2026-11-22** (the lead: "Yes, do that too"): `INACTIVITY_END_MS` null,

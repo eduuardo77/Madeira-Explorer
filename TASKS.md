@@ -5353,7 +5353,7 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       — ✅ **Verified by regenerating `android/` from scratch** (`expo prebuild --clean`): both this
       plugin and `withoutDevPermissions` reapplied, the build succeeded, the warning fired, and the
       APK still measures 35.9 MB with no MapLibre and no dev permissions.
-- [ ] **T-117c** ⚠⚠ **The release APK carries FCM and the Play install referrer, and neither is
+- [x] **T-117c** ✅ **Settled by T-194, checked 9 Dec.** ⚠⚠ **The release APK carries FCM and the Play install referrer, and neither is
       ours** — found the same day, and this is the sharper half of what T-117a went looking for.
       — `com.google.android.c2dm.permission.RECEIVE` comes from
       **`com.google.firebase:firebase-messaging:25.0.1`**, pulled in by **`expo-notifications`** —
@@ -5365,6 +5365,13 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       receive push messages**, and that is what a reviewer and a careful user actually see.
       — **What to decide:** whether local notifications are worth carrying FCM for, or whether they
       should move to a smaller library. ⚠ Feeds T-117b, T-127, and the Data Safety answers.
+      **9 Dec, checked on the field build of 5285da1:** the headline is out of date. T-194
+      (`plugins/withoutUnusedPermissions.js`) strips `c2dm RECEIVE` and the install referrer
+      permission: `aapt2 dump permissions` lists neither. The FCM service and receiver are still
+      declared but cannot start: no `google-services.json`, no `FirebaseInitProvider`, and the
+      only Firebase lines in the P30's log come from Google Play services, not Bruma's process.
+      Left: what a packet capture would prove (T-117b). Moving off `expo-notifications` would
+      only save size; not worth it.
 - [x] **T-117d** ✅ **The release APK is 36 MB. Was 128.**
       — ⚠ **CORRECTION, same day.** The first note here called *"128 MB"* the problem. **It is not,
       or not mostly.** That was a **universal** APK carrying four ABIs, two of them (`x86`,

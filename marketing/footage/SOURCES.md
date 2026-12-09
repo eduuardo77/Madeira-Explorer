@@ -12,6 +12,16 @@ themselves live in `footage/online/` and stay out of git (size).
 | `pexels-19951366-sao-jorge.mp4` | North coast cliffs at São Jorge in haze, drone | https://www.pexels.com/video/sao-jorge-madeira-19951366/ | Nick Hawkes | Pexels | 8 Dec 2026 |
 | `pexels-39452114-calheta.mp4` | Calheta: terraced village over red cliffs, then the beach with its two breakwaters, drone (named by the lead) | https://www.pexels.com/video/aerial-view-of-madeira-s-dramatic-coastal-landscape-39452114/ | utopia 36 | Pexels | 8 Dec 2026 |
 | `pexels-30100487-garajau-vertical.mp4` | Praia do Garajau: pebble beach under the basalt cliff, Funchal across the bay, vertical drone (named by the lead) | https://www.pexels.com/video/scenic-aerial-view-of-madeira-s-rocky-coastline-30100487/ | Nirjhar Basak | Pexels | 8 Dec 2026 |
+| `pexels-33050416-ponta-de-sao-lourenco-vertical.mp4` | Ponta de São Lourenço: red cliffs and a sea stack, vertical drone drifting along the coast | https://www.pexels.com/video/scenic-madeira-island-coastal-cliffs-33050416/ | ed1toR | Pexels | 9 Dec 2026 |
+| `pixabay-344377-porto-santo-vertical.mp4` | Porto Santo: Ponta da Calheta and the long beach up to the peaks, vertical drone | https://pixabay.com/videos/aerial-view-beach-blue-water-344377/ | tonydias7 | Pixabay | 9 Dec 2026 |
+
+## Rejected on 9 Dec, and why
+
+Looked for openers for six Reels that began on a still (`../instagram-insights-2026-12-09.md`).
+Pexels 32707287 (a path in fog at sunrise, "Madeira's misty mountains"): downloaded and deleted;
+nothing in it names the Pico do Areeiro, and it barely moves. Porto Moniz (Pexels 3554213,
+3554220): named, but 1080p landscape only, so the upright crop would be enlarged almost twice.
+Nothing on Pexels or Pixabay names Santana or Curral das Freiras ("Serra do Curral" is in Brazil).
 
 ## Rejected on 8 Dec, and why
 

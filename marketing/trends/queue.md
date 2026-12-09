@@ -32,9 +32,10 @@ open on one of the lead's clips: `canico-a-qualquer-hora` (the waves below the c
 `costa-norte-de-carro` (the waves at Seixal), `uma-tarde-no-funchal` (the Santa Maria crossing the
 bay) and `dia-1-e-dia-7` (a plane coming in at Santa Cruz, before the map). Scores not re-done;
 the *stop* line is the one that should rise. The Instagram copies already booked are the old cuts;
-the TikTok slots booked by the 14 Dec and 22 Dec tasks take these files. Still opening on a
-still, no clip of the place: `almoco-em-porto-moniz`, `parece-uma-cratera`, `casas-de-santana`,
-`nove-quilometros-de-areia`, `o-carimbo-do-areeiro`, `o-fim-da-ilha`.
+the TikTok slots booked by the 14 Dec and 22 Dec tasks take these files. Two more the same evening, each opening on a named stock clip (`../footage/SOURCES.md`):
+`nove-quilometros-de-areia` (Porto Santo from above) and `o-fim-da-ilha` (São Lourenço's cliffs).
+Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
+`parece-uma-cratera`, `casas-de-santana`, `o-carimbo-do-areeiro`.
 
 | Piece | Score | Lines | Places | Shots | Song | TikTok | Instagram |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +58,10 @@ still, no clip of the place: `almoco-em-porto-moniz`, `parece-uma-cratera`, `cas
 | `parece-uma-cratera` | 16 | 2 3 3 2 1 2 1 2 | Curral das Freiras | IMG_0974, IMG_0985, IMG_0971 | the lead picks | yes, TikTok opens 12 Dec: 2026-12-22 21:00 | |
 | `onde-a-madeira-comecou` | 16 | 2 2 3 3 2 2 1 1 | Machico | IMG_9813, IMG_5883, IMG_0073 | own sound (wind) | yes, TikTok opens 14 Dec: 2026-12-24 21:00 | |
 | `casas-de-santana` | 15 | 2 2 3 3 1 2 1 1 | Santana | IMG_1207, IMG_3195, IMG_6229 | the lead picks | yes, TikTok opens 15 Dec: 2026-12-25 21:00 | |
-| `nove-quilometros-de-areia` | 16 | 2 2 3 3 1 2 2 1 | Porto Santo | IMG_0137, IMG_0121, IMG_0145 | the lead picks | yes, TikTok opens 16 Dec: 2026-12-26 21:00 | |
+| `nove-quilometros-de-areia` | 16 | 2 2 3 3 1 2 2 1 | Porto Santo | STK-porto-santo, IMG_0137, IMG_0121, IMG_0145 | the lead picks | yes, TikTok opens 16 Dec: 2026-12-26 21:00 | |
 | `funchal-a-meia-noite` | 16 | 3 2 3 2 2 1 1 2 | Funchal | IMG_7290, IMG_4086 | the lead picks | yes, TikTok opens 20 Dec: 2026-12-30 21:00 | |
 | `o-carimbo-do-areeiro` | 16 | 2 2 3 3 1 2 2 1 | Pico do Areeiro | IMG_0764, IMG_2627, APP:stamp | the lead picks | yes, TikTok opens 21 Dec: 2026-12-31 21:00 | |
-| `o-fim-da-ilha` | 15 | 2 2 3 3 1 2 1 1 | Ponta de São Lourenço | IMG_4032, IMG_3306, IMG_4036 | the lead picks | yes, TikTok opens 22 Dec: 2027-01-01 21:00 | |
+| `o-fim-da-ilha` | 15 | 2 2 3 3 1 2 1 1 | Ponta de São Lourenço | STK-ponta-de-sao-lourenco, IMG_4032, IMG_3306, IMG_4036 | the lead picks | yes, TikTok opens 22 Dec: 2027-01-01 21:00 | |
 | `la-em-baixo-ha-uma-praia` | 15 | 3 2 3 3 1 1 1 1 | Fajã dos Padres | IMG_1315, IMG_1405, IMG_2760, IMG_1503 | the lead picks | **not going out**: outside read ~11, under 15 (the lead, 8 Dec) | |
 | `segue-a-agua` | 14 | 1 2 3 3 1 2 1 1 | Levada do Rei | IMG_7585, IMG_7608, IMG_7637, IMG_7668 | own sound (levada water) | **fails**: vague hook, four green frames alike (outside read ~8) | |
 | `no-monte-desce-se-assim` | 15 | 2 2 3 3 1 2 1 1 | Monte | IMG_7548, IMG_2842, IMG_7514 | the lead picks | **not going out**: outside read ~10; toboggan only 1.6 s, under 15 (the lead, 8 Dec) | |

@@ -26,6 +26,8 @@ STOCK = {
     'sao-jorge': ('4k/19951366.mp4', 0.35),                  # the cliffs going into the haze
     'calheta': ('4k/39452114.mp4', 0.60),                    # the beach and its breakwaters
     'garajau': ('pexels-30100487-garajau-vertical.mp4', None),
+    'ponta-de-sao-lourenco': ('pexels-33050416-ponta-de-sao-lourenco-vertical.mp4', None),  # 9 Dec
+    'porto-santo': ('pixabay-344377-porto-santo-vertical.mp4', None),                      # 9 Dec
 }
 
 
@@ -42,5 +44,7 @@ def prep(name, src, x):
 
 
 if __name__ == '__main__':
+    import sys
     for name, (src, x) in STOCK.items():
-        prep(name, src, x)
+        if len(sys.argv) < 2 or name in sys.argv[1:]:
+            prep(name, src, x)

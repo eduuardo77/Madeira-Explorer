@@ -246,7 +246,10 @@ REELS = {
     # Porto Santo, 11 Apr 2026. Ferry Funchal to Porto Santo: about 2 h 15.
     'nove-quilometros-de-areia': dict(
         hook='Nove quilómetros de areia.',
-        shots=[('IMG_0137', 2.8, None, 0),
+        # 9 Dec: opens on a drone over Ponta da Calheta and the long beach (stock, Pixabay 344377):
+        # a still loses people in the first second.
+        shots=[('STK-porto-santo', 2.6, None, 0.5),
+               ('IMG_0137', 2.8, None, 0),
                ('IMG_0121', 3.0, 'Porto Santo, a pouco mais de duas horas de barco.', 0),
                ('IMG_0145', 2.8, 'No Bruma, tem passaporte próprio.', 0)],
         bed=['IMG_8281', 'IMG_2563'],
@@ -254,7 +257,9 @@ REELS = {
     # Ponta do Rosto over São Lourenço, 18 Oct 2026.
     'o-fim-da-ilha': dict(
         hook='O fim da ilha, a leste.',
-        shots=[('IMG_4032', 2.8, None, 0),
+        # 9 Dec: opens on a drone along the red cliffs (stock, Pexels 33050416).
+        shots=[('STK-ponta-de-sao-lourenco', 2.6, None, 0.5),
+               ('IMG_4032', 2.8, None, 0),
                ('IMG_3306', 2.8, 'A Ponta de São Lourenço.', 0),
                ('IMG_4036', 2.8, 'E para trás, a ilha inteira.', 0)],
         bed=['IMG_2563', 'IMG_8281'],

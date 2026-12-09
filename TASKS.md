@@ -5369,7 +5369,7 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       (`plugins/withoutUnusedPermissions.js`) strips `c2dm RECEIVE` and the install referrer
       permission: `aapt2 dump permissions` lists neither. The FCM service and receiver are still
       declared but cannot start: no `google-services.json`, no `FirebaseInitProvider`, and the
-      only Firebase lines in the P30's log come from Google Play services, not Bruma's process.
+      only Firebase lines in the P30's log come from the Google app (googlequicksearchbox), not Bruma.
       Left: what a packet capture would prove (T-117b). Moving off `expo-notifications` would
       only save size; not worth it.
 - [x] **T-117d** ✅ **The release APK is 36 MB. Was 128.**

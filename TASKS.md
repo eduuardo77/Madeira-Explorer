@@ -1359,6 +1359,10 @@ permission, L3 privacy contact.
       still to see the narrow rule fire.
       **9 Dec:** the rule keeps driving, and an unchanged profile is not written to the diary,
       so the diary cannot show it firing; only a replay of a departure's fixes can.
+      **9 Dec replay** (today's rule at every logged batch on driving since 23 Nov 17:09, backup
+      `p30-2026-12-09-before-t362`): 68 batches on driving, the rule fired at none; the replay's
+      two drops to walking match the two the phone logged (24 Nov 17:08, 5 Dec 17:53). No
+      departure since has carried a stale still, so still to see it fire on a trip.
 - [ ] **T-320** **A first-run tutorial with a selling point (idea, 23 Nov).** The lead's idea:
       three or four picture steps before the permission cards, the last one the founder stamp and
       the launch price. Written up with its constraints (Play's disclosure order, no gate, D-110)

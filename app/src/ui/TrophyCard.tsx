@@ -8,7 +8,8 @@
  * what the stamp means (`places/trophy.ts`): the medal of its municipality,
  * with that set's stamps lighting in turn, and the nearest stamp not yet
  * collected. *Partilhar* sends a picture of the trophy through the phone's
- * own share sheet; ⚠ hidden since 24 Nov 2026 (`SHOW_SHARE`, T-327).
+ * own share sheet, with a caption and the site's link (T-359); hidden from
+ * 24 Nov to 9 Dec 2026 (`SHOW_SHARE`, T-327, T-361).
  *
  * With the phone's "remove animations" on, it all appears at once, still.
  */
@@ -30,12 +31,12 @@ import { fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
 import { useReduceMotion } from './useReduceMotion';
 
 /**
- * T-327: the trophy's Partilhar is hidden, not removed (the lead, 24 Nov 2026:
- * "let's hide it for now, I don't really see the purpose of sharing that").
- * It worked, unlike the trip viewer's and the passport's, so the code stays;
- * `true` brings the button back as it was.
+ * T-327 hid the trophy's Partilhar (the lead, 24 Nov 2026: "I don't really see
+ * the purpose of sharing that"). T-361 brought it back (the lead, 9 Dec): since
+ * T-359 a shared picture carries a caption with the app's site, so a friend
+ * who sees it can get the app. `false` hides it again.
  */
-const SHOW_SHARE = false;
+const SHOW_SHARE = true;
 
 const STAMP_SIZE = 176;
 const MINI = 46;

@@ -111,3 +111,28 @@ someone made it private after posting. Worth the lead knowing it is there.
 **So, for both:** the first second is the lever, and the gate now tests it. The scheduled
 brand Reels should be checked against it before they go out, frame one at full size: those that
 open on a still photo with text are the pattern that lost.
+
+## The scheduled Reels against the first second (checked 9 Dec)
+
+Frames at 0, 0.5 and 1 s of each file in `marketing/trends/`, and what its first shot is
+(`tools/out/first-second/sheet.jpg`). A slow zoom on a photo is still a still.
+
+**Open on real motion (pass):** `em-santa-cruz-os-avioes` (a plane crossing, the pattern that
+won), `a-oeste-onde-o-sol-se-poe`, `esta-praia-tem-teleferico` (waves), `onde-a-madeira-comecou`,
+`funchal-a-meia-noite` (fireworks), `mapa-2-dias` and `mapa-3-dias`.
+
+**Open on a clip that barely moves (weak):** `por-baixo-do-cabo-girao`, `porto-da-cruz-dia-de-mar`,
+`quando-a-bruma-desce` (almost still haze, the weakest of these).
+
+**Open on a still photo with a title (the losing pattern):** `levada-do-alecrim`,
+`fanal-em-dois-dias`, `canico-a-qualquer-hora`, `costa-norte-de-carro`, `isto-nao-e-o-japao`,
+`almoco-em-porto-moniz`, `uma-tarde-no-funchal`, `parece-uma-cratera`, `casas-de-santana`,
+`nove-quilometros-de-areia`, `o-carimbo-do-areeiro` (also a question), `o-fim-da-ilha`. And
+`dia-1-e-dia-7`, which opens on a map that does not move at all for the first second.
+
+**Fixable without new footage:** `canico-a-qualquer-hora` has a clip (IMG_2563) that can go first.
+Others need one of the lead's clips of the same place, or stay as they are.
+
+**What is fixable before it is scheduled:** the TikTok slots the 14 Dec and 22 Dec tasks fill are
+not booked yet, so a re-cut costs nothing there. Already booked: Alecrim, Fanal, Bruma desce and
+Japão on TikTok; on Instagram all eleven (changing one means deleting it and booking it again).

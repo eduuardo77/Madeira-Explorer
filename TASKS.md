@@ -1527,7 +1527,7 @@ permission, L3 privacy contact.
       silence never ends a trip; tests rewritten to keep the rule's shape for when a silence
       comes back. On the P30 since 10:49 (backup `p30-2026-11-22-before-t314`). Still open: C,
       everything adding up across trips.
-- [ ] **T-312** **Stops woken back to driving (21 Nov sightseeing day, field log).** Not fixed:
+- [x] **T-312** ✅ **Closed 9 Dec, seen on trips; the no position branch kept by the lead.** **Stops woken back to driving (21 Nov sightseeing day, field log).** Not fixed:
       the lead asked for no app changes. (1) Three times (Prainha 11:35:52, Santana 12:36:17,
       home 17:43:53) a still check settled stationary and the same second's batch, every fix
       within 60 m of the stop, raised driving with *moved 1214 to 3845 m*: the distance reaches
@@ -1560,8 +1560,8 @@ permission, L3 privacy contact.
       24 Nov 20:30, a stop 1 km from home, one *driving* label raised it, the recheck answered
       *stay, no position to compare* (indoors), and driving held 21 min until a still check slept
       it at 20:51; the replay had predicted about 10. That branch is deliberate: letting *no
-      position* sleep would also sleep a drive out of an underground car park. **The lead's
-      call** whether 21 min of searching GPS indoors is worth that risk.
+      position* sleep would also sleep a drive out of an underground car park. **The lead, 9 Dec:
+      "Keep as is."** No position keeps driving.
 - [ ] **T-311** **Play rejected version 13 for production: "Declaração em destaque inadequada".**
       **Fixed 2026-11-21, version 14.** Play's User Data policy wants *every* runtime permission
       request "immediately preceded" by the disclosure; the first-run card before Android's first

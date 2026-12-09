@@ -16,12 +16,11 @@
 import { getContentPack } from '../content/poiCatalogue';
 import type { Category } from '../content/contentPack';
 import { isUnlocked } from '../entitlement/entitlementStore';
-import { offerWithStamp, visibleStamps } from '../entitlement/freeTier';
+import { offerWithStamp, type EarnedStamp } from '../entitlement/freeTier';
 import { t } from '../i18n';
 import { sendStampNotification } from '../notify/sendTripNotification';
 import * as appStateDao from '../storage/dao/appStateDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
-import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import * as tripDao from '../storage/dao/tripDao';
 import { runAwardPass } from './stampAwards';
 import { celebrationOnIsland, type Celebration } from './stampCelebration';
@@ -29,6 +28,7 @@ import { getMedals } from '../content/medalCatalogue';
 import { medalTitleFor, setMedalWordsFor } from '../passport/medalView';
 import type { SetMedalWords } from '../passport/medalArt';
 import { getLockedRegionIds } from './currentProgress';
+import { everyTripStamps } from './everyTrip';
 import { getIslandByPlace } from './islandGateStore';
 import { medalProgress, medalsCompletedBy } from './medals';
 import { parseTold, stampNews } from './stampNews';
@@ -76,29 +76,24 @@ export type CompletedMedal = {
 type Earned = { placeId: string; name: string; category: Category; awardedTs: number };
 
 /**
- * The stamps of the trip on show, and which the free tier withholds. Also
+ * The stamps of every trip (T-314 C), and which the free tier withholds. Also
  * what Settings counts for the unlock sheet (T-156e). Null with no trip.
+ * `fresh` is the latest trip's own new places, which its offers count.
  */
-export async function earnedStamps(): Promise<{ earned: Earned[]; locked: Set<string> } | null> {
+export async function earnedStamps(): Promise<{ earned: Earned[]; locked: Set<string>; fresh: EarnedStamp[] } | null> {
   const trip = await tripDao.getTripOnShow();
   if (trip === null) {
     return null;
   }
   const places = new Map(getContentPack().places.map((place) => [place.id, place]));
-  const earned: Earned[] = [];
-  for (const award of await stampAwardDao.getAwards(trip.id)) {
-    const place = places.get(award.place_id);
-    if (place !== undefined) {
-      earned.push({
-        placeId: place.id,
-        name: place.name,
-        category: place.category,
-        awardedTs: award.awarded_ts,
-      });
-    }
-  }
-  const { locked } = visibleStamps(earned, await isUnlocked(), getIslandByPlace());
-  return { earned, locked: new Set(locked) };
+  const every = await everyTripStamps();
+  const earned: Earned[] = every.earned.flatMap((stamp) => {
+    const place = places.get(stamp.placeId);
+    return place === undefined
+      ? []
+      : [{ placeId: place.id, name: place.name, category: place.category, awardedTs: stamp.awardedTs }];
+  });
+  return { earned, locked: every.locked, fresh: every.lastFresh };
 }
 
 /**
@@ -187,7 +182,7 @@ export async function pendingStampPopups(): Promise<StampPopup[]> {
               celebration: celebrationOnIsland(placeId, stamps.earned, places, getIslandByPlace()),
               othersWaiting: stamps.locked.size - (locked ? 1 : 0),
               medals: completedBy(placeId),
-              freeLeft: locked ? null : offerWithStamp(placeId, stamps.earned, unlocked, getIslandByPlace()),
+              freeLeft: locked ? null : offerWithStamp(placeId, stamps.fresh, unlocked, getIslandByPlace()),
             },
           ];
     });

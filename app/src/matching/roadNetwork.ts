@@ -23,6 +23,7 @@
 import type { TraceSegment } from '../map/traceGeoJson';
 import * as activityEventDao from '../storage/dao/activityEventDao';
 import * as matchedChainDao from '../storage/dao/matchedChainDao';
+import * as rawFixDao from '../storage/dao/rawFixDao';
 import { activitiesAt } from '../recording/activityTimeline';
 import { chainVersion, fromStored, keptBefore, resumeFrom, toStored } from './chainStore';
 import { matchTraceInSteps, MOTION_CONTEXT_MS } from './mapMatch';
@@ -172,10 +173,17 @@ function keyOf(network: RoadGraph, fixes: readonly MatchFix[]): string {
  */
 export async function roadLinesFor(
   tripId: number,
-  fixes: readonly MatchFix[]
+  fixes: readonly MatchFix[],
+  /**
+   * T-314 C: the other trips, lit with this one (the map shows every trip).
+   * Only `lines` and `lengthM` take them in; today, the latest fix and the
+   * timed runs stay this trip's. Empty for one trip alone (the trip viewer).
+   */
+  earlierTripIds: readonly number[] = []
 ): Promise<RoadLines> {
   const network = await loadRoadGraph();
-  const key = `${tripId}:${keyOf(network, fixes)}`;
+  const earlier = earlierTripIds.length === 0 ? [] : await earlierChains(network, earlierTripIds);
+  const key = `${tripId}:${earlierTripIds.join(',')}:${keyOf(network, fixes)}`;
   if (cached !== null && cached.key === key) {
     // ⚠ The day can change with no new fix: "today" is recounted, not cached.
     const todayM =
@@ -203,12 +211,15 @@ export async function roadLinesFor(
   );
 
   const chains = [...kept.map(fromStored), ...fresh];
-  const visited = visitedEdges(network, chains);
+  // T-314 C: a road driven on two trips is one road, so the trips are merged
+  // edge by edge before anything is drawn; lines never stack.
+  const lit = earlier.length === 0 ? chains : [...earlier, ...chains];
+  const visited = visitedEdges(network, lit);
   const value: RoadLines = {
     // Drawn only: fewer points for the map; the lengths above are untouched.
     // T-356: with the matcher's hops drawn as short links, so a walk across a
     // square OpenStreetMap leaves unjoined does not light a piece touching nothing.
-    lines: [...visitedLines(network, visited), ...hopLines(network, chains)].map((line) => ({
+    lines: [...visitedLines(network, visited), ...hopLines(network, lit)].map((line) => ({
       ...line,
       points: simplifyLine(line.points),
     })),
@@ -223,6 +234,37 @@ export async function roadLinesFor(
   };
   cached = { key, value, chains, day: startOfToday() };
   return value;
+}
+
+let earlierCached: { key: string; chains: MatchedChain[] } | null = null;
+
+/**
+ * The other trips' matched chains (T-314 C). They are over, so what matching
+ * stored for them stands, and is read once per network version. A trip never
+ * matched in this version (never opened since a matcher change) is matched
+ * here once and stored, as the map would have done for it.
+ */
+async function earlierChains(network: RoadGraph, tripIds: readonly number[]): Promise<MatchedChain[]> {
+  const version = chainVersion(network.version);
+  const key = `${version}:${tripIds.join(',')}`;
+  if (earlierCached !== null && earlierCached.key === key) {
+    return earlierCached.chains;
+  }
+  const chains: MatchedChain[] = [];
+  for (const tripId of tripIds) {
+    const fromTs = resumeFrom(await matchedChainDao.getProgress(tripId), version);
+    if (fromTs !== Number.NEGATIVE_INFINITY) {
+      chains.push(...(await matchedChainDao.getChains(tripId, version)).map(fromStored));
+      continue;
+    }
+    const fixes = await rawFixDao.getTraceFixes(tripId);
+    if (fixes.length === 0) continue;
+    const run = await runInSlices(matchTraceInSteps(network, await withActivities(fixes), { fromTs }));
+    await matchedChainDao.saveFrom(tripId, version, fromTs, run.value.chains.map(toStored), run.value.resumeTs ?? fromTs);
+    chains.push(...run.value.chains);
+  }
+  earlierCached = { key, chains };
+  return chains;
 }
 
 /**

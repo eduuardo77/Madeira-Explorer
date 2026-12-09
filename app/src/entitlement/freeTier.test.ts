@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 import type { Category } from '../content/contentPack.ts';
 import {
+  acrossTrips,
   FREE_STAMP_ALLOWANCE,
   freeLeftIn,
   freeStampsLeft,
@@ -225,4 +226,44 @@ test('the third and fifth stamps offer the unlock, by earned order, and nothing 
   // Order is by when it was earned, not by the list it arrives in.
   assert.equal(offerWithStamp('viewpoint-2', [...five].reverse(), false), 2);
   assert.equal(offerWithStamp('missing', five, false), null);
+});
+
+test('T-314 C: one trip across trips is the same as the trip alone', () => {
+  const trip = [...earned(7), ...earned(1, 'levada', 20)];
+  for (const unlocked of [false, true]) {
+    const alone = visibleStamps(trip, unlocked);
+    const across = acrossTrips([trip], unlocked);
+    assert.deepEqual(across.visibility, alone);
+    assert.equal(across.lastFresh.length, trip.length);
+  }
+});
+
+test('T-314 C: each trip brings its own free five, spent on places new in it', () => {
+  const first = earned(7, 'viewpoint', 0);
+  const second = earned(7, 'viewpoint', 100).map((stamp) => ({ ...stamp, awardedTs: stamp.awardedTs + 1000 * HOUR }));
+  const across = acrossTrips([first, second], false);
+  assert.equal(across.visibility.earnedCount, 14);
+  assert.deepEqual(across.visibility.visible, [
+    ...first.slice(0, FREE_STAMP_ALLOWANCE).map((s) => s.placeId),
+    ...second.slice(0, FREE_STAMP_ALLOWANCE).map((s) => s.placeId),
+  ]);
+  assert.equal(freeLeftIn(across.lastFresh, new Map(), null), 0);
+});
+
+test('T-314 C: a place earned again is counted once, as first earned, and stays as it was', () => {
+  const first = earned(6, 'viewpoint', 0); // the sixth is locked
+  const again = [first[5], first[0]].map((stamp) => ({ ...stamp, awardedTs: stamp.awardedTs + 1000 * HOUR }));
+  const across = acrossTrips([first, [...again, ...earned(1, 'beach', 50).map((s) => ({ ...s, awardedTs: 2000 * HOUR }))]], false);
+  assert.equal(across.earned.length, 7);
+  assert.equal(across.earned.find((s) => s.placeId === first[5].placeId)?.awardedTs, first[5].awardedTs);
+  // Not unlocked by being earned again on a trip with free stamps to spare.
+  assert.ok(across.visibility.locked.includes(first[5].placeId));
+  assert.deepEqual(across.lastFresh.map((s) => s.placeId), ['beach-50']);
+  assert.equal(freeLeftIn(across.lastFresh, new Map(), null), FREE_STAMP_ALLOWANCE - 1);
+});
+
+test('T-314 C: unlocked, every trip shows everything', () => {
+  const across = acrossTrips([earned(9), earned(9, 'beach', 0)], true);
+  assert.equal(across.visibility.locked.length, 0);
+  assert.equal(across.visibility.visible.length, 18);
 });

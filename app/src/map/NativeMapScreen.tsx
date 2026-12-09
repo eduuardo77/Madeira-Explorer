@@ -64,7 +64,7 @@ import { runAwardPass } from '../progress/stampAwards';
 import type { StampPopup } from '../progress/stampAnnouncer';
 import { markStampShown, pendingStampPopups } from '../progress/stampAnnouncer';
 import StampNewsCard from '../ui/StampNewsCard';
-import { BETA_BUILD, isUnlocked } from '../entitlement/entitlementStore';
+import { BETA_BUILD } from '../entitlement/entitlementStore';
 import { earnedStamps } from '../progress/stampAnnouncer';
 import type { PassportStamp } from '../ui/PassportView';
 import UnlockSheet from '../ui/UnlockSheet';
@@ -92,7 +92,6 @@ import {
 } from '../recording/recorderControls';
 import * as appStateDao from '../storage/dao/appStateDao';
 import * as rawFixDao from '../storage/dao/rawFixDao';
-import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import * as tripDao from '../storage/dao/tripDao';
 import ChoiceDialog from '../ui/ChoiceDialog';
@@ -539,21 +538,24 @@ export default function NativeMapScreen({
             return;
           }
 
+          // The same earned-and-locked reading the passport and Settings use:
+          // every trip (T-314 C), each trip with its own free stamps.
+          const stamps = await earnedStamps();
           // ⚠ Through the free tier, like the passport: the button must never
-          // show a stamp the passport is withholding (passportButton.ts).
-          const awards = await stampAwardDao.getAwards(trip.id);
+          // show a stamp the passport is withholding (passportButton.ts). The
+          // withheld ones are left out here, so it is told nothing is locked.
           const nextStamp = buttonStamp(
-            awards.map((award) => ({ placeId: award.place_id, awardedTs: award.awarded_ts })),
+            (stamps?.earned ?? [])
+              .filter((stamp) => stamps?.locked.has(stamp.placeId) !== true)
+              .map((stamp) => ({ placeId: stamp.placeId, awardedTs: stamp.awardedTs })),
             pack.places,
-            await isUnlocked(),
+            true,
             t('passport.title'),
             getIslandByPlace()
           );
           if (!cancelled) {
             setPassportStamp(nextStamp);
           }
-          // The same earned-and-locked reading the passport and Settings use.
-          const stamps = await earnedStamps();
           stampSets.current = {
             collected: new Set((stamps?.earned ?? []).map((stamp) => stamp.placeId)),
             locked: stamps?.locked ?? new Set(),
@@ -610,7 +612,10 @@ export default function NativeMapScreen({
             // ⚠ T-167's lesson still applies: this is the call that decides
             // what the user sees, and a preview tool drawing something else
             // proves nothing about it.
-            const roads = await roadLinesFor(trip.id, fixes);
+            // T-314 C: every trip's roads, the trip on show matched as before
+            // and the others as stored; a trip ending empties nothing.
+            const others = (await tripDao.getTripIds()).filter((id) => id !== trip.id);
+            const roads = await roadLinesFor(trip.id, fixes, others);
             if (roads.fresh) {
               // The on-device record of what matching costs: the network's
               // decode the first time, then what each visit matched (D-093).

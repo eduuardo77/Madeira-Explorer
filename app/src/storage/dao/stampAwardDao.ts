@@ -63,3 +63,26 @@ export async function getAwardedPlaceIds(tripId: number): Promise<Set<string>> {
   );
   return new Set(rows.map((row) => row.place_id));
 }
+
+/**
+ * Every trip's awards, oldest trip first and each trip in earned order
+ * (T-314 C): what the passport, the map and the medals read since they show
+ * every trip together. A place earned on two trips is here twice; the screens
+ * keep the first (`everyTrip.ts`).
+ */
+export async function getAllAwards(): Promise<StampAward[]> {
+  const db = await getDatabase();
+  return db.getAllAsync<StampAward>(
+    `SELECT s.* FROM stamp_award s JOIN trip t ON t.id = s.trip_id
+     ORDER BY t.started_ts, t.id, s.awarded_ts;`
+  );
+}
+
+/** Every place any trip has earned (T-314 C). */
+export async function getAllAwardedPlaceIds(): Promise<Set<string>> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<{ place_id: string }>(
+    'SELECT DISTINCT place_id FROM stamp_award;'
+  );
+  return new Set(rows.map((row) => row.place_id));
+}

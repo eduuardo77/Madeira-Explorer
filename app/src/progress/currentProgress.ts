@@ -8,7 +8,6 @@
 
 import { getContentPack } from '../content/poiCatalogue';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
-import * as tripDao from '../storage/dao/tripDao';
 import type { TripProgress } from './tripProgress';
 import { computeTripProgress } from './tripProgress';
 import { getIslandByRegion, getLockedRegionIds as lockedFromGate } from './islandGateStore';
@@ -38,15 +37,10 @@ const EMPTY: TripProgress = {
 
 export async function getCurrentProgress(): Promise<TripProgress> {
   const pack = getContentPack();
-  // T-204: after a trip ends, keep showing it (tripDao.getTripOnShow).
-  const trip = await tripDao.getTripOnShow();
-
+  // T-314 C: every trip's stamps together; a trip ending empties nothing.
   // No trip yet: still report the shape of what is collectable, so the
   // primary screen can show `0 / 180` on day one rather than nothing at all.
-  const awarded =
-    trip === null
-      ? new Set<string>()
-      : await stampAwardDao.getAwardedPlaceIds(trip.id);
+  const awarded = await stampAwardDao.getAllAwardedPlaceIds();
 
   if (pack.places.length === 0) {
     return EMPTY;
@@ -63,9 +57,7 @@ export async function getCurrentProgress(): Promise<TripProgress> {
 /** One island passport's progress (D-109): its places only, its own count. */
 export async function getIslandProgress(islandId: string): Promise<TripProgress> {
   const pack = getContentPack();
-  const trip = await tripDao.getTripOnShow();
-  const awarded =
-    trip === null ? new Set<string>() : await stampAwardDao.getAwardedPlaceIds(trip.id);
+  const awarded = await stampAwardDao.getAllAwardedPlaceIds();
   return computeTripProgress(
     { ...pack, places: placesIn(pack.places, getIslandByRegion(), islandId) },
     awarded,

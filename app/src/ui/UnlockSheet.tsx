@@ -30,7 +30,7 @@ import { getRegions } from '../content/regionCatalogue';
 import { islandMap, type IslandMap } from '../passport/islandMapArt';
 import { medalSetName, setMedalWordsFor } from '../passport/medalView';
 import type { FounderWords } from '../passport/medalArt';
-import * as stampAwardDao from '../storage/dao/stampAwardDao';
+import { everyTripStamps } from '../progress/everyTrip';
 import * as tripDao from '../storage/dao/tripDao';
 import { t } from '../i18n';
 import { founderWindowEndMs, founderWindowOpen, founderYear, launchPriceEndMs } from '../entitlement/founder';
@@ -223,14 +223,15 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Every place on the trip on show the user has been to, and the category
+ * Every place on any trip the user has been to, and the category
  * medals' progress, read as the passport reads them (T-235, D-109: the main
  * island's places only). Null with no trip.
  */
 async function readProgress(): Promise<{ visited: Set<string>; medals: UnlockMedal[] } | null> {
   const trip = await tripDao.getTripOnShow();
   if (trip === null) return null;
-  const awards = await stampAwardDao.getAwards(trip.id);
+  // T-314 C: every trip's stamps, each place once, as the passport reads them.
+  const { awards } = await everyTripStamps();
   const byRegion = getIslandByRegion();
   const progress = medalProgress(
     getMedals(),

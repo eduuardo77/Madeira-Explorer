@@ -1,5 +1,7 @@
 # When should a trip end? (open, the lead is not sure)
 
+**2026-12-09: C is decided (D-117)**, the lead: "All as recommended" on the draft below.
+
 **2026-11-22: choice B is in** (the lead: "Yes, do that too"): silence no longer ends a trip,
 on the P30 since 10:49 (D-088 amended). The rest of this page (C, the questions) is still open.
 

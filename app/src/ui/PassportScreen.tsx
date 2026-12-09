@@ -22,7 +22,7 @@ import { buildPlaceCard } from '../places/placeCard';
 import { cardPosition } from '../places/cardPosition';
 import { BETA_BUILD, isUnlocked, purchaseTimeMs } from '../entitlement/entitlementStore';
 import { founderYear, isFounder } from '../entitlement/founder';
-import { freeLeftIn, visibleStamps, type EarnedStamp } from '../entitlement/freeTier';
+import { freeLeftIn } from '../entitlement/freeTier';
 import { getCurrentProgress } from '../progress/currentProgress';
 import { runAwardPass, type AwardPassResult } from '../progress/stampAwards';
 import {
@@ -37,6 +37,7 @@ import * as appStateDao from '../storage/dao/appStateDao';
 import * as rawFixDao from '../storage/dao/rawFixDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
+import { everyTripStamps } from '../progress/everyTrip';
 import * as tripDao from '../storage/dao/tripDao';
 import type { StampAward } from '../storage/types';
 import { getSouvenirComposition } from '../souvenir/souvenirPlan';
@@ -318,9 +319,11 @@ export default function PassportScreen({
         tripDao.getTripOnShow(),
         tripDao.getActiveTrip(),
       ]);
-      const nextAwards = trip === null ? [] : await stampAwardDao.getAwards(trip.id);
-      const awardedIds =
-        trip === null ? new Set<string>() : await stampAwardDao.getAwardedPlaceIds(trip.id);
+      // T-314 C: every trip's stamps, each place once; a trip is a chapter
+      // (the trip list below), not a fresh passport.
+      const every = trip === null ? null : await everyTripStamps();
+      const nextAwards = every?.awards ?? [];
+      const awardedIds = every?.awardedIds ?? new Set<string>();
       const prompt = awaiting === null ? undefined : await resolvePrompt(awaiting, awardedIds);
       const unlocked = await isUnlocked();
 
@@ -331,9 +334,11 @@ export default function PassportScreen({
       // `freeTier.test.ts` fails the build if the recorder ever learns
       // otherwise.
       // D-109: an island with its own passport has its own free stamps.
+      // T-314 C: each trip has its own free stamps, spent on the places new
+      // in it, so the countdown is the latest trip's (`acrossTrips`).
       const islands = getIslandByPlace();
-      const earnedNow = earnedStamps(nextAwards);
-      const locked = new Set(visibleStamps(earnedNow, unlocked, islands).locked);
+      const earnedNow = every?.lastFresh ?? [];
+      const locked = every?.locked ?? new Set<string>();
       const nextFreeLeft = unlocked ? null : freeLeftIn(earnedNow, islands, null);
 
       const nextFounder = founderCard(await purchaseTimeMs(), deviceLanguage());
@@ -627,17 +632,14 @@ export default function PassportScreen({
           confidence: CONFIRMED_CONFIDENCE,
           reason: confirmationReason(confirmationEvidence),
         });
-        const awardedIds = await stampAwardDao.getAwardedPlaceIds(trip.id);
-        const nextAwards = await stampAwardDao.getAwards(trip.id);
         // Recomputed rather than patched: a confirmed walk is a levada, so it
         // can be the stamp that claims D-072's guaranteed exemption and
         // un-locks nothing else. Patching the previous set would miss that.
-        const locked = new Set(
-          visibleStamps(earnedStamps(nextAwards), await isUnlocked(), getIslandByPlace()).locked
-        );
+        // T-314 C: every trip, as the page reads them.
+        const every = await everyTripStamps();
         setConfirmation(null);
-        setAwards(nextAwards);
-        setStamps(resolveStamps(awardedIds, locked));
+        setAwards(every.awards);
+        setStamps(resolveStamps(every.awardedIds, every.locked));
         setProgress(await getCurrentProgress());
       } catch (error) {
         await recordingEventDao.logError('confirm walk', error);
@@ -999,28 +1001,6 @@ function resolveStamps(
     collected: awarded.has(place.id),
     locked: locked.has(place.id),
   }));
-}
-
-/**
- * The awards, in the shape the free-tier arithmetic needs.
- *
- * The category comes from the content pack rather than the award row, because
- * `stamp_award` deliberately stores no copy of it — the pack is the one place a
- * place's category is written (D-017), and a stamp for a place that has since
- * left the pack is a stamp the app cannot categorise, so it is dropped from the
- * ordering rather than guessed at.
- */
-function earnedStamps(awards: StampAward[]): EarnedStamp[] {
-  const categories = new Map(
-    getContentPack().places.map((place) => [place.id, place.category])
-  );
-
-  return awards.flatMap((entry) => {
-    const category = categories.get(entry.place_id);
-    return category === undefined
-      ? []
-      : [{ placeId: entry.place_id, category, awardedTs: entry.awarded_ts }];
-  });
 }
 
 /** Everything a trophy shows, worked out when it is opened (T-251). */

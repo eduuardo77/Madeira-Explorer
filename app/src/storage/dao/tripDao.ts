@@ -96,6 +96,13 @@ export async function getMostRecentTrip(): Promise<Trip | null> {
   return row ?? null;
 }
 
+/** Every trip's id, oldest first (T-314 C: the map lights them all). */
+export async function getTripIds(): Promise<number[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<{ id: number }>('SELECT id FROM trip ORDER BY started_ts, id;');
+  return rows.map((row) => row.id);
+}
+
 /** One trip by its id, or null when there is no such trip (T-261). */
 export async function getTrip(tripId: number): Promise<Trip | null> {
   const db = await getDatabase();

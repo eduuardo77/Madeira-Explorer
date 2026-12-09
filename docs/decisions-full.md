@@ -6219,3 +6219,32 @@ offline is kept and retried at the next opening, once, then dropped.
 
 **Reading the numbers.** Only people who say yes are counted, and they lean keen, so averages run
 high. The stats page shows the count of reports beside every average.
+
+## D-117 — Every trip adds up; a trip is a chapter
+
+**Status: Accepted 2026-12-09** (the project lead, on the draft in
+`docs/trip-ending-question.md`: "All as recommended"). Amends D-088's consequence that the map
+and passport show the current trip only; how a trip ends is unchanged.
+
+**The decision.** The map's lit roads and km, the passport (both islands), the medals, the
+progress counts and the unlock sheet read **every trip**, each place once, dated by the first
+trip that earned it. The trip list, the trip viewer, the film, sharing and the totals sent
+(D-116) still read **one trip**: those are the chapters. Ending a trip closes a chapter and offers
+its film; nothing on screen empties.
+
+1. **Show everything, always.** It is what "where you have been" means, and the only answer
+   under which nothing looks lost (the lead's trip 31, 21 Nov).
+2. **A place earned on an earlier trip is not celebrated again.** The new trip still writes its
+   row, so its chapter and film show the stop; no pop-up, no notification, no walk question.
+3. **A returning visitor keeps their stamps.** A fresh start can come later as a per-trip view.
+4. **Each trip keeps its own free five** (`acrossTrips` in `freeTier.ts`), spent on the places
+   new in it. *Five ever* was rejected: a new trip used to start a fresh passport with five free
+   stamps, so it would lower the allowance for a returning non-payer, which D-089 rule 9 forbids.
+   A place earned and locked on an earlier trip stays locked when earned again.
+5. **The end-trip button stays**: it is how a resident gets a film of one holiday.
+
+**Not stored differently.** `stamp_award` is unique per trip and place and every fix carries its
+trip, so no migration. The other trips' roads come from `matched_chain` as stored, merged with
+the trip on show edge by edge so a road driven twice is one line; a trip never matched in the
+current matcher version is matched once when the map first needs it.
+

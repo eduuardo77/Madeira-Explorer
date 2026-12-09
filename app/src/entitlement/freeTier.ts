@@ -175,6 +175,55 @@ export function visibleStamps(
   };
 }
 
+export type AcrossTrips = {
+  /** Each place once, as first earned, earliest first. */
+  earned: EarnedStamp[];
+  visibility: StampVisibility;
+  /**
+   * The last trip's places that no earlier trip earned: what its own free
+   * allowance is spent on, so what its countdown and offers count.
+   */
+  lastFresh: EarnedStamp[];
+};
+
+/**
+ * Every trip together (T-314 C, the lead, 9 Dec: "All as recommended").
+ *
+ * The passport shows a place once, however many trips earned it. **Each trip
+ * keeps its own free allowance** (question 4), spent on the places new in it:
+ * that is what a visitor had before, when a new trip started a fresh passport,
+ * and D-089 rule 9 says the allowance may only go up. A place earned and locked
+ * on an earlier trip stays locked when a later trip earns it again; a later
+ * trip's free stamps go to places it brings for the first time.
+ *
+ * `trips` oldest first, each the stamps that trip earned.
+ */
+export function acrossTrips(
+  trips: readonly (readonly EarnedStamp[])[],
+  unlocked: boolean,
+  islands: ReadonlyMap<string, string> = NONE
+): AcrossTrips {
+  const first = new Map<string, EarnedStamp>();
+  const shown = new Set<string>();
+  let lastFresh: EarnedStamp[] = [];
+  for (const trip of trips) {
+    const fresh = inEarnedOrder(trip).filter((stamp) => !first.has(stamp.placeId));
+    for (const stamp of fresh) first.set(stamp.placeId, stamp);
+    for (const placeId of visibleStamps(fresh, unlocked, islands).visible) shown.add(placeId);
+    lastFresh = fresh;
+  }
+  const earned = inEarnedOrder([...first.values()]);
+  return {
+    earned,
+    visibility: {
+      visible: earned.filter((stamp) => shown.has(stamp.placeId)).map((stamp) => stamp.placeId),
+      locked: earned.filter((stamp) => !shown.has(stamp.placeId)).map((stamp) => stamp.placeId),
+      earnedCount: earned.length,
+    },
+    lastFresh,
+  };
+}
+
 /**
  * How many of the free five are still to come: the passport card's countdown
  * (D-105). Not counting the levada guarantee, which is a bonus beyond the five

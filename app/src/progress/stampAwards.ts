@@ -175,11 +175,26 @@ export async function runAwardPass(
       }
     }
 
+    // T-314 C, the lead's question 2: a place an earlier trip already earned
+    // is written to this trip (its chapter and film show the stop) but not
+    // celebrated again, and a walk is not asked about for a levada the
+    // passport already has.
+    const earlier = await earlierTripsPlaceIds(trip.id);
+    if (earlier.size > 0) {
+      result.newlyAwarded = result.newlyAwarded.filter((placeId) => !earlier.has(placeId));
+      result.awaitingConfirmation = result.awaitingConfirmation.filter((ask) => !earlier.has(ask.placeId));
+    }
     return result;
   } catch (error) {
     await recordingEventDao.logError('stamp award pass', error);
     return EMPTY;
   }
+}
+
+/** Places stamped on any trip but this one (T-314 C). */
+async function earlierTripsPlaceIds(tripId: number): Promise<Set<string>> {
+  const all = await stampAwardDao.getAllAwards();
+  return new Set(all.filter((award) => award.trip_id !== tripId).map((award) => award.place_id));
 }
 
 /**

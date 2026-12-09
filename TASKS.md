@@ -566,6 +566,17 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
+- [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back
+      on").** `SHOW_SHARE = true` in `TrophyCard.tsx`; T-327 had hidden it 24 Nov, code kept. Since
+      T-359 the picture goes with *Feito com o Bruma: https://bruma.lol*. 1,406 tests, tsc clean.
+      **On the P30 9 Dec 11:30** as a field build of 8768a9b (backup `p30-2026-12-09-before-t361`,
+      integrity ok): the Levada dos Tornos trophy shows Partilhar, the share sheet holds the picture
+      and the caption (`tools/out/t361-trophy-share-caption-p30.png`), and Gmail's compose received
+      `Bruma-2026-12-09.png` (489 KB) with the caption as its body (draft discarded, nothing sent).
+      ⚠ The picture itself names no app (the caption is the only branding), and the privacy
+      policy's *When you share your trip* still speaks of a map picture: both untouched. ⚠ The
+      install cut the T-360 session's memory measurement (T-197); tell that session before the
+      next P30 install. Not in Play: version 19 was uploaded without it. **Left:** a store build.
 - [ ] **T-359** **A shared trip carries a link to get the app (9 Dec, item 12 of
       `marketing/downloads-plan-2026-12-09.md`).** The share intent now holds a caption beside the
       file, in the phone's language: *Feito com o Bruma: https://bruma.lol* (EN *Made with*, DE

@@ -236,6 +236,10 @@ permission, L3 privacy contact.
       at home logged *driving -> stationary: restart with no recent fix (last fix 20 min ago)*, and
       the `install -r` of T-292 a minute later kept stationary; in the background no fine GPS for
       Bruma, recorder service in the foreground. ⚠ **Open:** a night at home off the cable.
+      **9 Dec, from the data:** nights at home 5 to 8 Dec with automatic on: 0 or 1 fix, no wake,
+      and the next morning's departure caught (5 Dec 10:24, 8 Dec 10:36), so the service lived
+      through them. Whether the phone was off the cable is not in the database; the battery half
+      stays the field log's *one night at home off the cable*.
 - [x] **T-289** **N16 and N26: large text.** **Done 2026-10-27, emulator (360 dp), EN, PT, DE at 130% and
       160%.** The unlock card puts *Ver* under its words from 115% text (`ui/textScale.ts`, tested);
       the map's status line shrinks to fit (`adjustsFontSizeToFit`); the passport's row headers wrap
@@ -250,7 +254,7 @@ permission, L3 privacy contact.
       `tools/out/n25-film-closing-before-after.png`. ⚠ **The lead's call:** the top half is still sea,
       since a wide trip at full width leaves that height somewhere; resting it on the card is T-253's
       choice. The island's own west tip is outside the trip and the app holds no outline (D-017).
-- [ ] **T-309** **Indoor Wi-Fi positions 110 m apart wake the stationary profile at home** (field
+- [x] **T-309** ✅ **Closed 9 Dec on the P30's data.** **Indoor Wi-Fi positions 110 m apart wake the stationary profile at home** (field
       log, 2 Nov). 1 Nov 21:15 to 23:25, the phone still on the desk: the fused provider swung
       between home (19 to 22 m) and a point 110 m south (31 to 40 m), every fix labelled *still*,
       speed 0, no transition. `decideProfile` read *moved 110 m* (over `MOVING_THRESHOLD_M`, 100)
@@ -264,6 +268,15 @@ permission, L3 privacy contact.
       225 m, still clear. On the P30 since 12:33 (field build, `install -r`, backup
       `p30-2026-11-02-before-t309`), stationary, no background GPS. Open: a night at home with
       no wake, and a walk from home that starts on time.
+      **Checked 9 Dec** (backup `p30-2026-12-09-after-vc19-install`): 46 raises out of stationary
+      since 2 Nov 12:33, 40 of them real departures. **Departures from home on time:** raised
+      113 to 259 m out (23 Nov, 24 Nov, 5 Dec, 8 Dec). **Quiet nights:** 5 to 8 Dec, automatic on,
+      at home, 0 or 1 fix and no wake each night; the two busy nights (22 Nov, 4 Dec) were
+      T-335's bursts. The false wakes at home: three 113 to 151 m Wi-Fi jumps on 1 and 4 Dec, all
+      inside T-335's six second bursts (5 to 8 min each), none since its fix (5 Dec 12:36); two
+      single wild fixes, 446 m (22 Nov 00:37, 29 min on walking) and 1,214 m at 110 to 133 m
+      accuracy (21 Nov 17:43, 10 min on driving); two the motion sensors' honest *walking* in
+      the house (24 Nov). Left as is: a lone wild fix twice in five weeks, 10 to 29 min of GPS.
 - [x] **T-308** **A still check at home stays on driving by seconds** (field log, 1 Nov). **Seen
       working 2 Nov:** after the ride, checks at 11:41:59 and 11:52:11 both reached stationary
       with positions (*within 15 m*, *within 30 m*), and the P30 stayed stationary at home. The

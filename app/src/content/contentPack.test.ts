@@ -503,3 +503,18 @@ test('D-110: launchPriceUntil is a real date or nothing, and a typo is reported'
   assert.equal(typo.pack.launchPriceUntil, null);
   assert.ok(typo.problems.some((p) => p.where === 'launchPriceUntil'));
 });
+
+test('a band name is kept trimmed, and a bad one is reported and dropped with its place kept (T-331)', () => {
+  const good = parseContentPack(pack([placeRow({ bandName: '  Short  ' })]));
+  assert.equal(good.pack.places[0].bandName, 'Short');
+
+  const absent = parseContentPack(pack([placeRow()]));
+  assert.equal('bandName' in absent.pack.places[0], false);
+
+  for (const bad of ['', '   ', 7]) {
+    const result = parseContentPack(pack([placeRow({ bandName: bad })]));
+    assert.equal(result.pack.places.length, 1);
+    assert.equal(result.pack.places[0].bandName, undefined);
+    assert.ok(result.problems.some((p) => p.problem.startsWith('`bandName`')));
+  }
+});

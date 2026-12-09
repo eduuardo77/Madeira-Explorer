@@ -724,3 +724,17 @@ test('a name that prints whole on its band is told apart from one that is cut (N
   assert.equal(labelFitsBand('Fanal', 'viewpoint'), true);
   assert.equal(labelFitsBand('Pico do Arieiro', 'viewpoint'), true);
 });
+
+test('a content band name replaces the band rules on the stamp only (T-331)', () => {
+  // Synthetic names: the band measure, not any real place, is under test.
+  const full = 'Jardim Botânico da Madeira';
+  assert.equal(labelFitsBand(full, 'landmark', 'Jardim Botânico'), true);
+
+  const bandText = (elements: ReturnType<typeof stampElements>) =>
+    elements.filter((e) => e.kind === 'text').map((e) => (e as { text: string }).text).join(' ');
+  const plain = bandText(stampElements(designFor('x', 'landmark'), full, true));
+  const short = bandText(stampElements(designFor('x', 'landmark', undefined, 'Jardim Botânico'), full, true));
+  assert.match(plain, /…/);
+  assert.ok(short.includes('JARDIM BOTÂNICO') && !short.includes('…'), short);
+  assert.equal(designFor('x', 'landmark').bandName, undefined);
+});

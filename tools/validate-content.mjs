@@ -41,6 +41,9 @@ const { distanceM } = await import('../app/src/recording/distance.ts');
 // The medal sets' own parser and checks, for the same reason: the validator and
 // the phone must agree on what a medal is (T-234).
 const { medalContentProblems, medalTitleGaps, parseMedalPack } = await import('../app/src/content/medalPack.ts');
+// The stamp's own measure, so a short band name is checked against what the
+// phone draws (T-331).
+const { labelFitsBand } = await import('../app/src/passport/stampArt.ts');
 
 const repositoryRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -183,7 +186,7 @@ async function main() {
   for (const problem of parsed.problems) {
     // A bad `why` line or `walk` is dropped and its place kept (T-201, review
     // H), so it is a warning: the error list means "this place will not reach the app".
-    if (problem.problem.startsWith('`why') || problem.problem.startsWith('`walk')) {
+    if (problem.problem.startsWith('`why') || problem.problem.startsWith('`walk') || problem.problem.startsWith('`bandName')) {
       warn(problem.where, problem.problem);
     } else {
       error(problem.where, problem.problem);
@@ -193,6 +196,17 @@ async function main() {
   const places = parsed.pack.places;
 
   // --- checks the app does not make, because only a curator can act on them ---
+
+  // A short band name exists only to print whole (T-331); one that is still
+  // cut, or that the full name never needed, is a curation mistake.
+  for (const place of places) {
+    if (place.bandName === undefined) continue;
+    if (!labelFitsBand(place.name, place.category, place.bandName)) {
+      warn(place.id, `bandName "${place.bandName}" is still cut on the stamp's band`);
+    } else if (labelFitsBand(place.name, place.category)) {
+      warn(place.id, `bandName "${place.bandName}" is not needed: the full name already fits`);
+    }
+  }
 
   const allGeofences = [];
   for (const place of places) {

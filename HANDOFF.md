@@ -10,8 +10,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 - **9 Dec: T-359, a shared video carries a link to get the app** (*Feito com o Bruma:
   https://bruma.lol*, plain at the lead's request since ed8303b; through our own native share
-  since expo-sharing sends no text). ⚠ Version 19 (T-360) was cut with the older tagged link:
-  rebuild before upload. Caption seen in the P30's share sheet (11:07, an APK mixed by two sessions building in
+  since expo-sharing sends no text). In version 19 (rebuilt from 19c64b0), uploaded by the lead 9 Dec, awaiting review. Caption seen in the P30's share sheet (11:07, an APK mixed by two sessions building in
   `app/android` at once: never do that).
   The picture share is wired too but hidden since T-327. Not in Play.
 - **9 Dec: version 19 (1.0.2) built** (T-360) from 19c64b0, `bruma-1.0.2-vc19.aab`, SHA-256

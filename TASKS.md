@@ -589,7 +589,8 @@ permission, L3 privacy contact.
       user can reach is the video. The trophy picture is hidden since T-327 (`SHOW_SHARE = false`,
       the lead), so its caption is wired but dormant and unseen; that picture carries no app name
       either (the old card that printed it went in T-327). The trip totals (T-358) go to our
-      inbox, not to friends, so they get no link. Not in Play. **Left:** a store build.
+      inbox, not to friends, so they get no link. **In version 19 (1.0.2, T-360), uploaded by the lead
+      9 Dec, awaiting Google's review.** Left: see the caption in WhatsApp on a phone that has it.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
       T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as

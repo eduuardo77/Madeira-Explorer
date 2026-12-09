@@ -535,7 +535,15 @@ permission, L3 privacy contact.
       `bruma-stats-inbox.slimiedu.workers.dev` (password in `server/stats-inbox/.stats-key`,
       not in git), tested: report 204, extra key 400, page 401 without password. Data safety
       updated 8 Dec (App activity, Other actions: collected, optional, analytics, not shared),
-      sent for review on its own. **Left:** a store build, and seeing the card on the P30.
+      sent for review on its own. **Seen 9 Dec on the emulator** (field build of 13ba0ac, its test
+      trip ended an hour back with `sqlite3`): the card over the map reads *Estradas acesas: 155 km.
+      Carimbos: 37. Dias: 6.*, the test data's figures; *Agora não* closed it, stored
+      `askedTripIds: [2]`, and a cold start did not ask again (`tools/out/t358-totals-card-emulator.png`).
+      *Partilhar* not tapped there, so the emulator's test totals stay out of the real inbox.
+      **On the P30 9 Dec 10:32** as a field build of 13ba0ac (backup `p30-2026-12-09-before-t358`,
+      integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
+      November (the lead lives here), and the card asks only about an ended trip. The first real
+      ask comes from a visitor's phone. **Left:** a store build.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
       T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as

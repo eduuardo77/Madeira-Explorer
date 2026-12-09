@@ -1573,7 +1573,8 @@ permission, L3 privacy contact.
       evening. **B done 2026-11-22** (the lead: "Yes, do that too"): `INACTIVITY_END_MS` null,
       silence never ends a trip; tests rewritten to keep the rule's shape for when a silence
       comes back. On the P30 since 10:49 (backup `p30-2026-11-22-before-t314`). Still open: C,
-      everything adding up across trips.
+      everything adding up across trips. **9 Dec: C drafted for the lead to veto** (the lead: "Yes,
+      draft it"), five questions with recommendations in `docs/trip-ending-question.md`. No code.
 - [x] **T-312** ✅ **Closed 9 Dec, seen on trips; the no position branch kept by the lead.** **Stops woken back to driving (21 Nov sightseeing day, field log).** Not fixed:
       the lead asked for no app changes. (1) Three times (Prainha 11:35:52, Santana 12:36:17,
       home 17:43:53) a still check settled stationary and the same second's batch, every fix

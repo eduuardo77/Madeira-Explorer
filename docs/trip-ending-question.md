@@ -58,3 +58,52 @@ needs the lead's word (tier 3, CONTEXT §9).
 1. Should a quiet spell ever end a trip on its own?
 2. Should your map and stamps always show everything you have ever done, whatever the trips?
 3. For a visitor who comes back a year later: their old stamps, or a fresh passport?
+
+## C, drafted for the lead to veto (9 Dec)
+
+**The idea in one line:** the map, the km and the passport show **everything you have ever
+done**; a trip stops being a reset and becomes a **chapter** (its own film, its own entry in the
+trip list). Ending a trip closes a chapter; it never empties a screen.
+
+**What each screen would show**
+
+| Screen | Today | With C |
+|---|---|---|
+| Map, lit roads | the trip on show (T-204) | every trip's roads together |
+| Km on the map | the trip on show | all trips added up |
+| Passport, both islands | stamps of the trip on show | a place is stamped if any trip earned it; the date is the first time |
+| Medals, unlock sheet's progress | the trip on show | all trips |
+| Trip list, trip viewer, film, sharing, the totals you send (D-116) | per trip | **unchanged**, per trip: these are the chapters |
+| *Terminar viagem*, the airport | ends the trip, the map starts over | closes the chapter and offers its film; nothing disappears |
+
+**Nothing in the database changes.** Every stamp and fix already carries its trip
+(`stamp_award` is unique per trip and place), so C is a change in what the screens read, not in
+what is stored: no migration, and the lead's trips 31 and 33 (folded by hand) need nothing. The
+work is one new pure module (the union of all trips: places stamped, first date, roads) and the
+readers that today ask for `getTripOnShow`: about ten call sites (map, passport, progress,
+announcer, unlock sheet, free tier input). The trip viewer and the film keep asking for one trip.
+
+**The risk to measure first:** the map drawing every trip's roads. Lit roads are performance
+first; the tiles painted on the phone (T-355) should not care how many trips there are, but a
+second visit drives the same roads again, so overlapping lines must merge, not stack. Measure
+island and street zoom on the P30 with all its trips before anything ships.
+
+**Questions, each with a recommendation**
+
+1. **Should the map and passport show everything, always?** Recommended **yes**: that is what
+   "where you have been" means, and it is the only answer under which nothing ever looks lost.
+2. **A place stamped on an earlier trip, visited again on a new one: celebrate again?**
+   Recommended **no celebration**, since the passport already has it; the visit is noted
+   quietly in the new trip's chapter, so its film still shows the stop.
+3. **A visitor back a year later: old stamps or a fresh passport?** Recommended **old stamps
+   kept**, the same answer as 1. A fresh start can come later as a per trip view, if anyone asks.
+4. **The free five (D-089): five ever, or five per trip?** Today a new trip shows five new free
+   stamps, so per trip is what users have now. ⚠ Five ever would be stricter for a returning
+   visitor who never paid, and D-089 rule 9 says the allowance may only go up. Recommended
+   **keep per trip**: a returning non-payer sees everything they saw before, plus up to five
+   free ones from the new trip. Generous, and rare.
+5. **Is the trip still worth ending by hand?** Recommended **keep the button**: it is how a
+   resident gets a film of one holiday or one summer, and it now costs nothing.
+
+**Not in C:** a film of everything ever (a different film, a later idea); a switch on the map to
+see one trip only (the trip viewer already does that).

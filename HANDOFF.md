@@ -9,7 +9,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
 - **9 Dec: T-361, the trophy's Partilhar is back** (the lead), with the T-359 caption. Seen on the
-  P30 as a field build of 8768a9b: picture and caption reach Gmail. Not in version 19; next store build.
+  P30 as a field build of 8768a9b: picture and caption reach Gmail. **T-362:** the picture now ends in
+  BRUMA (field build of dc9e4e5 on the P30). Neither is in version 19; next store build.
 - **9 Dec: T-359, a shared video carries a link to get the app** (*Feito com o Bruma:
   https://bruma.lol*, plain at the lead's request since ed8303b; through our own native share
   since expo-sharing sends no text). In version 19 (rebuilt from 19c64b0), uploaded by the lead 9 Dec, awaiting review. Caption seen in the P30's share sheet (11:07, an APK mixed by two sessions building in

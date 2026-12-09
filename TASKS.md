@@ -566,6 +566,15 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
+- [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*
+      closes the captured view in `TrophyCard.tsx`, from `APP_NAME`, set like the video's mark
+      (capitals, spaced 3, 14 px, muted text at 70%), so a repost without the caption still says
+      where it came from. ⚠ It shows on screen too, under the medal: view-shot photographs what is
+      drawn, and showing it only while capturing would flash. ⚠ The 70% is in the colour, not
+      `opacity`, which the entrance animation owns. 1,406 tests, tsc clean. **On the P30 9 Dec
+      11:52** as a field build of dc9e4e5 (backup `p30-2026-12-09-before-t362`, integrity ok): the
+      PNG that Partilhar sends, pulled from the cache, ends in BRUMA under the medal
+      (`tools/out/t362-trophy-picture-shared-p30.png`). Not in Play. **Left:** a store build.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back
       on").** `SHOW_SHARE = true` in `TrophyCard.tsx`; T-327 had hidden it 24 Nov, code kept. Since
       T-359 the picture goes with *Feito com o Bruma: https://bruma.lol*. 1,406 tests, tsc clean.

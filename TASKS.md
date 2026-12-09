@@ -1352,6 +1352,8 @@ permission, L3 privacy contact.
       — **24 Nov trip: 17:28 and 20:04 left a stop out of a *still* label and raised driving;
       nothing dropped to walking.** Not the exact case (those were raises, not a drive held), so
       still to see the narrow rule fire.
+      **9 Dec:** the rule keeps driving, and an unchanged profile is not written to the diary,
+      so the diary cannot show it firing; only a replay of a departure's fixes can.
 - [ ] **T-320** **A first-run tutorial with a selling point (idea, 23 Nov).** The lead's idea:
       three or four picture steps before the permission cards, the last one the founder stamp and
       the launch price. Written up with its constraints (Play's disclosure order, no gate, D-110)
@@ -1478,7 +1480,7 @@ permission, L3 privacy contact.
       seen (locked). Pan speed on LEGACY not measured. Also open: new store screenshots, split block style 1
       with five panels (the privacy panel held back by the lead); sketches in
       `tools/out/screenshot-styles/`.
-- [ ] **T-315** **A still check slept the phone as the car left (22 Nov, 14:19, about 1.2 km
+- [x] **T-315** ✅ **Closed 9 Dec, seen on the trips of 24 Nov, 5 and 8 Dec.** **A still check slept the phone as the car left (22 Nov, 14:19, about 1.2 km
       dark).** Its look found no position, so it decided on labels alone, and it counts only
       the motion wake's labels (`lastMovingSignalMs` in `recorderCore.ts`): *walking* at 14:16:51
       and *driving* at 14:19:34 came through the transitions batch and were never seen; the 4
@@ -1499,6 +1501,8 @@ permission, L3 privacy contact.
       `p30-2026-11-22-before-t315`). To see on a trip: a departure from a stop that does not sleep.
       — **24 Nov trip: no departure slept.** Four stops slept, none as the car left; the case
       itself (a check due as a drive starts) did not recur, so seen not regressing, not seen firing.
+      **5 and 8 Dec trips: no departure slept either**; 5 Dec 17:36 the still check answered
+      *stay after 5 min, moved 152 m while it waited*, this rule keeping a departure awake.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).** The lead: treat it seriously. Research in
       `docs/research-broken-line-2026-11-21.md`: a join along the road when every fix between two
@@ -1546,6 +1550,13 @@ permission, L3 privacy contact.
       fails on the old code. 1,285 tests. **On the P30 since 22 Nov 10:14** (field build,
       `install -r`, backup `p30-2026-11-22-before-t312`): relaunched, stationary, no Bruma GPS
       request. To see on a trip: a stop that stays asleep, and a recheck line in the diary.
+      **Seen on trips (diary, backup `p30-2026-12-09-after-vc19-install`):** 8 Dec 10:36 a departure raised on the label, the
+      recheck kept it (*stay, the motion sensors said driving twice since*), 11.5 km driven.
+      24 Nov 20:30, a stop 1 km from home, one *driving* label raised it, the recheck answered
+      *stay, no position to compare* (indoors), and driving held 21 min until a still check slept
+      it at 20:51; the replay had predicted about 10. That branch is deliberate: letting *no
+      position* sleep would also sleep a drive out of an underground car park. **The lead's
+      call** whether 21 min of searching GPS indoors is worth that risk.
 - [ ] **T-311** **Play rejected version 13 for production: "Declaração em destaque inadequada".**
       **Fixed 2026-11-21, version 14.** Play's User Data policy wants *every* runtime permission
       request "immediately preceded" by the disclosure; the first-run card before Android's first
@@ -1587,7 +1598,7 @@ permission, L3 privacy contact.
       fixed 32 dp from the top, so a tap at its centre went to Android. Fixed in the same commit the
       passport's way (`StatusBar.currentHeight`); version 11 has the fault. The all-refused first
       run seen (T-297). **Open:** the lead uploads it to the closed track (B4); then close this.
-- [ ] **T-296** **One *in vehicle* guess no longer raises a walk** (field log, 31 Oct: at 10:33 the
+- [x] **T-296** ✅ **Closed 9 Dec, seen on the trips of 24 Nov and 5 Dec.** **One *in vehicle* guess no longer raises a walk** (field log, 31 Oct: at 10:33 the
       lead was on foot on floor -1; the lead: *fix it*). Built 2026-10-31: on *walking*, a
       *driving* label from the motion task raises to driving only when the label before it was
       driving too, within `DRIVING_CONFIRM_WINDOW_MS` (9 min; the native side passes one label per
@@ -1595,7 +1606,10 @@ permission, L3 privacy contact.
       for a second*. Real drives still rise at once by speed (25 km/h) and by Google's transitions
       on the fixes; a slow drive in town now rises about 4 min later. 1,228 tests.
       Open until seen on the P30: a drive that starts on walking rises, and a lone label stays.
-- [ ] **T-295** **The motion wake's waits on an Android alarm** (field log, 31 Oct; the lead: *build
+      **Seen on trips (diary, backup `p30-2026-12-09-after-vc19-install`):** a lone label stayed (24 Nov 11:36 at home,
+      *driving once, waiting for a second*, then slept); drives that began on walking rose (24 Nov
+      16:31, 17:28, 20:04; 5 Dec 10:29, 11:12, 17:40).
+- [x] **T-295** ✅ **Closed 9 Dec, seen on the trips of 24 Nov, 5 and 8 Dec.** **The motion wake's waits on an Android alarm** (field log, 31 Oct; the lead: *build
       it*). React Native runs timers in the background only during a headless JS task, and Expo's
       tasks are not one, so the still check's 5 min wait and the wake's 90 s looks never ran with
       the app closed. Built 2026-10-31: `FollowUpAlarm.kt` books an exact alarm (inexact on
@@ -1611,6 +1625,9 @@ permission, L3 privacy contact.
       ⚠ Open until seen on the P30: *still check: stay after 5 min* or a sleep about 5 minutes
       after *started*, and *motion wake: look 2* lines, all with the app closed. Not fixed: one
       *in vehicle* label still raises walking to driving (10:33 on 31 Oct, on foot on floor -1, the lead).
+      **Seen on trips (diary, backup `p30-2026-12-09-after-vc19-install`):** with the app closed, still checks answered 5 to
+      6 min after they began, over 20 times on 24 Nov, 5 Dec and 8 Dec, and slept stops (e.g.
+      5 Dec 12:08 to 12:13), so the Android alarm fires in the background.
 - [ ] **T-294** **A leftover batch and a frozen still check** (field log, 30 Oct). Built 2026-10-30
       at the desk, 1,217 tests. (1) Out of stationary, `decideProfile` keeps the profile when the
       newest fix is over 5 min old by the wall clock (`LEFTOVER_FIX_MS`): the moving profile's last
@@ -1621,6 +1638,7 @@ permission, L3 privacy contact.
       frozen with the process ended 91 min later and slept a walk. ⚠ Open until seen on the P30:
       after a drive home, a relaunch stays stationary (diary: *a leftover batch*).
       **31 Oct:** (2) never ran: the frozen timer did not fire at all without a relaunch (T-286).
+      **9 Dec:** no *leftover batch* line in the diary since it was built; not seen yet.
 - [x] **T-293** **Porto Santo's card at the foot of the passport, and N22's line** (D-109 amended,
       the lead, 2026-10-27). **Done, seen on the P30** (field build, `install -r`, database backed up):
       the card under *Medalhas*, above *Mais recente*; the top goes from the unlock banner straight to
@@ -1642,7 +1660,7 @@ permission, L3 privacy contact.
       - N28: refusing location skips step 5 and the recent-apps line (`locationGranted`, tested); emulator, clean install, all refused.
       - N20: the paywall picks sample stamps whose names print whole (`labelFitsBand`, tested); three openings on the emulator. ⚠ 12 of 90 names are cut on their own stamps everywhere (Monte Palace, Teatro Baltazar Dias, Jardim Botânico and nine more): a band design question for the lead.
       - N18: the background-location card's replica goes dense when the words overflow (`replicaOverflows`, tested); all four options seen on the emulator at 360 × 780.
-- [ ] **T-286** **A stop that begins on *driving* never sleeps.** Found 2026-10-26 (field log):
+- [x] **T-286** ✅ **Closed 9 Dec, seen on the trips of 24 Nov and 5 Dec.** **A stop that begins on *driving* never sleeps.** Found 2026-10-26 (field log):
       a 29 minute sit-down in a shopping centre stayed on *driving*, GPS on high accuracy, because
       the 50 m distance filter lets no fix through while still and `movementPolicy` runs only when
       a fix arrives. **Built 2026-10-26 at the desk (D-106 amended, Provisional):** Google's *still*
@@ -1653,6 +1671,8 @@ permission, L3 privacy contact.
       **31 Oct, failed on the P30** (field log): Google's still came (09:00:10, *started on driving*),
       but the 5 min `setTimeout` never fired in 2 h 40 with the app closed, and the stuck
       `stillCheckRunning` blocked every later check. The wait cannot be a JavaScript timer.
+      **Seen on trips (diary, backup `p30-2026-12-09-after-vc19-install`):** a still check begun on driving slept the stop
+      4 times, 24 Nov 17:51 to 17:56 and 20:46 to 20:51, 5 Dec 10:39 to 10:45 and 12:08 to 12:13.
 - [x] **T-285** An outing stays awake only at its start (D-108 amended). **Done 2026-10-25 at the
       desk.** `effectiveProfile` forces the moving profile for the first `OUTING_AWAKE_MS`
       (10 min) of an outing, no longer for all of it; an unreadable start time counts as asleep.

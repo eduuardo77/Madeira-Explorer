@@ -528,6 +528,19 @@ permission, L3 privacy contact.
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
       **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
+- [ ] **T-360** **Version 19 (1.0.2) for the Play Store (9 Dec, the lead: "yes, build 19").** Carries
+      T-354 to T-356 (lit roads as painted tiles with a white edge and dashed tunnels; the hops),
+      T-358 (trip totals), T-359 (a link in shared trips), the rating ask from the second stamp
+      (T-326); T-351 stays unwired. **`bruma-1.0.2-vc19.aab`** (`Madeira-fieldwork/apks/`) from
+      7afb166, SHA-256 `43701ffa…49207ba`, 64.2 MB, upload key `87:5F:7F…47:61`, four ABIs, R8 on
+      (DEX 11.3 MiB), both keep rules hold; mapping `bruma-1.0.2-vc19-mapping.txt`; permissions as
+      18 (17). Notes `store/release-notes/vc19.txt` (331, 274, 303 characters). 1,407 tests.
+      ⚠ **Found while building:** `gradlew clean` fails in the native clean (react-native-view-shot's
+      codegen folder is deleted before CMake reads it) and leaves the JS bundle task wrongly
+      up to date; build without `clean`, or rerun `:app:createBundleReleaseJsAndAssets --rerun`.
+      An idle Gradle daemon from an earlier build held `classes.dex` locked; `gradlew --stop` freed it.
+      SMOKE_PLACEHOLDER
+      Left: the lead uploads it.
 - [ ] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
       map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),
       with a stats page for the lead. Pure payload `souvenir/tripTotals.ts`, sender
@@ -558,7 +571,9 @@ permission, L3 privacy contact.
       ed8303b or later before uploading. On the P30 9 Dec as field builds (backup
       `p30-2026-12-09-before-t359`, integrity ok). Tagged link (a7523c4): share sheet and Gmail's
       compose got the MP4 and the caption (draft discarded, nothing sent). **Plain link (ed8303b),
-      11:07:** the video's share sheet reads *Feito com o Bruma: https://bruma.lol*
+      11:07:** ⚠ installed 11:05 as 1.0.2 (19) *not debuggable*: my gradle run overlapped T-360's
+      in the same `app/android`, so the APK was a mix (its bundle has no `m=app`). Two sessions
+      must not build there at once. The video's share sheet reads *Feito com o Bruma: https://bruma.lol*
       (`tools/out/t359-share-sheet-caption-p30.png`). WhatsApp is not on the
       P30, so it is unseen there; it reads EXTRA_TEXT as the caption the same way. The first test
       saved this trip's video to the P30's gallery (Movies/Bruma). ⚠ **Found:** the only share a

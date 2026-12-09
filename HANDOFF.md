@@ -11,7 +11,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **9 Dec: T-359, a shared video carries a link to get the app** (*Feito com o Bruma:
   https://bruma.lol*, plain at the lead's request since ed8303b; through our own native share
   since expo-sharing sends no text). ⚠ Version 19 (T-360) was cut with the older tagged link:
-  rebuild before upload. On the P30 as a field build of ed8303b, caption seen in the share sheet.
+  rebuild before upload. Caption seen in the P30's share sheet (11:07, an APK mixed by two sessions building in
+  `app/android` at once: never do that).
   The picture share is wired too but hidden since T-327. Not in Play.
 - **8 Dec: T-358, trip totals in one tap (D-116).** Over the map once per ended trip: km lit,
   stamps by kind, days, month, app version, never the route. Inbox `server/stats-inbox/` (Cloudflare

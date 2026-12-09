@@ -2629,13 +2629,23 @@ but eight (below). N9 is T-197's; N11 is T-222.
       its name in bold, as WalkNYC names its tiers (*"if not you don't know the difference"*);
       *Equilibrado*'s line now says what it does. The invitation (*"Estes são os lugares..."*) is
       gone: the project lead could not find it and, found, saw no purpose in it.
-- [ ] **T-229** **Still indoors, GPS drift is drawn as short spikes** (found 2026-09-25 from the
+- [x] **T-229** ✅ **Closed 9 Dec, nothing to build.** **Still indoors, GPS drift is drawn as short spikes** (found 2026-09-25 from the
       P30's own data, `docs/field-notes.md`). Trip #30 drew 3 lines whose points reached 109 m from a
       phone that never moved: the project lead's *"random blue lines, not on the street"*. They drift
       out slowly, so `rejectSpikes`' 2.5 m/s test passes them. Candidate: while stationary (the
       collapse's own test), drop an excursion that leaves and returns within minutes without
       crossing a walking pace. ⚠ Test it on a synthetic fixture shaped like these, never on the
       real data (D-016), and check it does not eat a real short walk. Affects drawing, not stamps.
+      **Checked 9 Dec on the P30's data** (backup `p30-2026-12-09-after-vc19-install`, trip 31,
+      current matching). Since 2 Nov the chains made at home all come from one cause: on 1 Dec,
+      12:51 to 15:55, Wi-Fi positions flipping between two spots ~100 m apart every 6 s drew back
+      and forth over **~280 m of streets within 120 m of home** (chain 1738: 20.8 km of pieces,
+      283 m of distinct road). **Only 2 m of it was not already lit by real drives**, so nothing
+      stray shows, and *km lit* counts each road once (`visitedEdges`, `litOnce`), so no total
+      grew. The 6 s fixes were **T-335** (an availability message stored as a fix while Google's
+      map in Bruma ran the GPS): 229 bursts of 10+ fixes under 10 s apart at home from 1 Oct to
+      4 Dec, **none since the fix** (5 Dec 12:36; 212 home fixes since, all at the slow pace).
+      Matching to roads (since September) took the lines onto streets; T-335 took away the fixes.
 - [x] **T-228** **Settings after WalkNYC, looked at on the P30; privacy summary first; Centrar lower**
       (2026-09-25). The project lead: T-227's list of modes was *"too simple, only text; bring back
       the toggle"*, and look at WalkNYC on the phone. Looked (screenshots only): its *Passive

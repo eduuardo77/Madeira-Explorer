@@ -17,6 +17,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Alert, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, Ellipse, LinearGradient, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { APP_NAME } from '../brand';
 import { t } from '../i18n';
 import type { Category } from '../content/contentPack';
 import { designFor } from '../passport/stampArt';
@@ -219,6 +220,13 @@ export default function TrophyCard({
                 </View>
               </Animated.View>
             )}
+
+            {/* T-362: the app's name, so a shared picture says where it came
+                from even without its caption (a repost, a saved image). Set
+                like the video's mark: capitals, spaced, quiet. */}
+            <Animated.Text style={[styles.mark, { opacity: anim.text }]} accessibilityElementsHidden importantForAccessibility="no">
+              {APP_NAME.toUpperCase()}
+            </Animated.Text>
           </View>
 
           {next === null ? null : (
@@ -388,6 +396,15 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
     borderRadius: radius.sheet,
     overflow: 'hidden',
+  },
+  mark: {
+    // textMuted at 70%: the entrance animates opacity, which would replace a
+    // style opacity here.
+    color: `${reward.textMuted}B3`,
+    fontSize: fontSize.small,
+    fontWeight: '700',
+    letterSpacing: 3,
+    marginTop: spacing.md,
   },
   top: {
     alignSelf: 'stretch',

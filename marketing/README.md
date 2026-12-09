@@ -229,7 +229,7 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 
 | Item | Who |
 | --- | --- |
-| **Once version 19 is approved on Play:** put the new short descriptions (EN, PT, DE) from `downloads-plan-2026-12-09.md` §7 into the Play listing. The lead said yes on 9 Dec, conditional on approval | Claude, when the lead says 19 is approved |
+| **Once version 19 is approved on Play:** put the new short descriptions (EN, PT, DE) from `downloads-plan-2026-12-09.md` §7 into the Play listing. The lead said yes on 9 Dec, conditional on approval. Also ready (§7.1, needs the lead's yes): the corrected privacy paragraph in EN, PT and DE ("no server" is no longer true), and new listings in French, Spanish, Dutch and Polish from `store/listing/` | Claude, when the lead says 19 is approved |
 | Press email: phone number, a quote and a photo of the lead, then Claude finishes the release and the four emails (§5.5, §5.6 of the plan) | lead, then Claude |
 | **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
 | Send the Visit Madeira and Startup Madeira emails, and the hosts snippet to hosts you know (plan §8) | lead |

@@ -169,7 +169,7 @@ into `trends/queue.md`. The lead can veto anything.
 
 | Line | Points |
 | --- | --- |
-| Stops a thumb in the first second, sound off | 0 to 3 |
+| Stops a thumb in the first second, sound off. **9 Dec, from the numbers** (`instagram-insights-2026-12-09.md`): the first frame moves, or states something arguable; a question or an explanation over a still scores 1 at most | 0 to 3 |
 | A reason to watch to the end (a reveal, an answer, the line arriving) | 0 to 3 |
 | Real and specific: real footage, a named place, a fact instead of an adjective | 0 to 3 |
 | On brand: two typefaces, the palette, one language, no emoji or boxes, the line once, the end card | 0 to 3 |

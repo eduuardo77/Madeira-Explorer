@@ -233,6 +233,7 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 | Press email: phone number, a quote and a photo of the lead, then Claude finishes the release and the four emails (§5.5, §5.6 of the plan) | lead, then Claude |
 | **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
 | Send the Visit Madeira and Startup Madeira emails, and the hosts snippet to hosts you know (plan §8) | lead |
+| Read again on 16 Dec: Instagram insights for a second week, brand Reels included (`instagram-insights-2026-12-09.md`); the lead reads one retention curve in the app | Claude, the lead |
 | Google Search Console for bruma.lol, submit `sitemap.xml` (needs a DNS record) | lead |
 | **Phase 1 of the content fix**: renderer (legible hook, real sound, the line over the road, app dissolve, 360 px strips), then re-cuts through the gate. Brief: `content-audit-2026-12-08.md` §12 | Claude |
 | Delete the held voice video, public on TikTok since 6 Dec | lead |

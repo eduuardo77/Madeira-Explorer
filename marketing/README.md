@@ -233,6 +233,7 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 | Press email: phone number, a quote and a photo of the lead, then Claude finishes the release and the four emails (§5.5, §5.6 of the plan) | lead, then Claude |
 | **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
 | Send the Visit Madeira and Startup Madeira emails, and the hosts snippet to hosts you know (plan §8) | lead |
+| **Schedule `a-pista-da-madeira` on TikTok for Sat 2 Jan 21:00** (the lead's yes, 9 Dec): TikTok Studio takes it from about 23 Dec; caption ends with the Google Play line | Claude, 23 Dec |
 | Read again on 16 Dec: Instagram insights for a second week, brand Reels included (`instagram-insights-2026-12-09.md`); the lead reads one retention curve in the app | Claude, the lead |
 | **Play: declare trader status by February 2027**, or Google removes the developer profile and its apps (Play Console home, "Declare seu status de comerciante") | lead |
 | Google Search Console for bruma.lol, submit `sitemap.xml` (needs a DNS record) | lead |

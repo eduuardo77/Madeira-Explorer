@@ -21,6 +21,21 @@ no counts, no battery, *download* never alone).
 | Install clicks from those visitors | 5, so **24%** convert | same |
 | Installs from Play's own Explore | +2 in 90 days | same |
 
+**bruma.lol, read in Vercel Analytics on 9 Dec (last 30 days):** 198 visitors, 136 of them on
+the home page, bounce 75%. Referrers: Instagram 39, Facebook 14 (someone shared it), Google
+Play's own reviewers 2, search 2. Countries: USA 63% (mostly crawlers and Play review: Linux
+is 26% of devices), Portugal 23%. **Phones split evenly: iOS 22%, Android 22%.** So about half
+of the real people who come from Instagram are on an iPhone and cannot install at all. That is
+the biggest cap on installs and no post fixes it; what posts can do is say *Android* plainly so
+iPhone users are not sent on a trip that ends at "not available".
+
+**The captions never say where to get it.** The brand Reels' captions ask for the install
+(*Instala o Bruma antes de voares*, *Começa a tua linha*) but none says *Google Play*,
+*Android* or *link na bio*. Someone persuaded by a Reel has to work out the rest alone.
+Fix: every caption ends with one line, *Grátis no Google Play, para Android. Link na bio.* /
+*Free on Google Play, Android. Link in bio.* Instagram's scheduled posts can be edited in
+Business Suite (with the lead's yes); TikTok's scheduled ones cannot.
+
 ## 2. Where the installs are lost
 
 **The store is not the problem.** 24% of the people who open the Play page install. That is a

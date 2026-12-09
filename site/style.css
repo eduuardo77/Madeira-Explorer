@@ -83,6 +83,7 @@ h1 {
 }
 
 a.store:hover, a.store:focus-visible { border-color: #b9c1cc; }
+.platform { margin-top: 10px; font-size: 14px; color: #5c6470; max-width: 34em; }
 .store svg { width: 20px; height: 20px; flex: none; }
 
 /* The strip of screens: scrolls sideways on its own, never the page. */

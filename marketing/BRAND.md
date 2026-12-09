@@ -261,6 +261,11 @@ Rotate; never the same one twice in a row:
 
 The profile does the selling. The bio link goes straight to Google Play, tagged.
 
+**Every caption ends with where to get it (9 Dec):** *Grátis no Google Play, para Android. Link na
+bio.* / *Free on Google Play, Android. Link in bio.* The site's numbers show half the phones that
+arrive from Instagram are iPhones; saying *Android* first saves them the trip, and saying *Google
+Play* tells the rest where to go.
+
 ## 10. The tools that draw it
 
 The brand is built into the generators, so following it is the default, not an effort:

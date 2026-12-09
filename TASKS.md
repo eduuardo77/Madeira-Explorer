@@ -1343,7 +1343,9 @@ permission, L3 privacy contact.
       label for it, which this file has learnt not to trust, and Overpass was overloaded);
       `build-levadas` and `check-names` not re-run, Overpass again (no levada changed). ⚠ A user
       who earned Abra or Cais since launch keeps the row in `stamp_award`: the passport ignores it
-      (it walks the pack), but the trip list's `stamp_count` is raw SQL and will count it. Ships
+      (it walks the pack), and since a17e393 (9 Dec) the trip list's `stamp_count` counts only places still in the pack;
+      checked 9 Dec that every other reader of `stamp_award` (trip viewer, totals, film, days,
+      medals, announcer) skips them too. Ships
       with the next store build; not on the P30. The close pairs above are not reviewed.
       **9 Dec:** the cut is live in version 19. The trip list now counts only stamps of places in
       the pack (`getTripSummaries(placeIds)`); the query run on the P30's backup gives trip 31 its

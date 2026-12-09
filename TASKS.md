@@ -2866,6 +2866,21 @@ options as language rows; it did not search plural labels). Fixed in the script.
       no map), structural rather than a bug. Bundled JSON is ~400 KB in all. The passport builds
       1,505 native views from 80 SVG stamps, without raising the total. ⚠ Still unmeasured: after
       sharing, which needs a stamp (the P30 has none).
+      📏 **Measured again 9 Dec on the P30** (field build of 8768a9b, version 19's code; PSS MB;
+      `smoke-release.mjs --meminfo`, new `tools/probe-memory-loop.mjs`). **Cold start 275 to 308**
+      (native 100 to 125), as in September. Three screen walks in a row end at **409, 425, 439**
+      (native 174, 183, 187): it rises with use and levels off. **The unlock sheet** is the biggest
+      step: native +12 per open, in a sawtooth that falls back every 5 to 7 opens (25 opens: 480 to
+      535, bounded); Settings alone is flat (+1 a round). Billing is not it: no failed call in the
+      diary, the connection is reused. In the background a minute after Home: **462**, nothing let
+      go. A forced Java collection (`kill -10` through `run-as`) freed 6 MB of Java and no native,
+      so the ~90 MB held after use is most likely JavaScript (Hermes) memory, whose collector
+      makes the drops; not proven. **No leak found**: every loop is bounded. The 5 Dec review's
+      487 to 555 is this plateau after heavy browsing. The 30 Oct worry stands only for low-RAM
+      phones, where 450 to 500 MB in the background is heavy; the P30 has never lost the recorder
+      to it. To go further: a native heap profile (Perfetto heapprofd, Android 10 allows it on a
+      debuggable build) to say what the 90 MB is. Debuggable build, so Java may run heavier than
+      in Play's.
 
 ### Stage 3 — Product clarity (after the decisions it depends on)
 

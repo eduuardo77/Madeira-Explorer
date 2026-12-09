@@ -76,6 +76,8 @@ if (founderStartMissing(founderWindow) && !internal) {
   );
   process.exit(1);
 }
+/** `--meminfo`: print the app's memory after each screen (T-197), read from `dumpsys meminfo`. */
+const meminfo = process.argv.includes('--meminfo');
 const serialAt = process.argv.indexOf('--serial');
 const serial = serialAt === -1 ? null : process.argv[serialAt + 1];
 const { adb, shell, screen, reach, tap, fingerprint, readable } = device(serial);
@@ -255,6 +257,7 @@ for (const [name, step] of STEPS) {
       throw new Error(`crashed: ${crashes.join(' | ')}`);
     }
     console.log(`  ✔ ${name}${note ? `: ${note}` : ''}`);
+    if (meminfo) console.log(`      ${memorySummary(shell(`dumpsys meminfo ${PKG}`))}`);
   } catch (error) {
     failed = true;
     console.log(`  ✖ ${name}: ${error.message}`);
@@ -264,3 +267,15 @@ for (const [name, step] of STEPS) {
 
 console.log(failed ? '\nFAILED. Do not hand this build to anyone.' : '\nEvery screen opened, nothing crashed.');
 process.exit(failed ? 1 : 0);
+
+/**
+ * The App Summary of `dumpsys meminfo`, in MB of PSS: total, then the parts
+ * that moved in T-197's readings. `?` where a line is missing.
+ */
+function memorySummary(text) {
+  const kb = (name) => {
+    const match = new RegExp(String.raw`^\s*${name}:\s+(\d+)`, 'm').exec(text);
+    return match === null ? '?' : String(Math.round(Number(match[1]) / 1024));
+  };
+  return `PSS ${kb('TOTAL')} MB (Java ${kb('Java Heap')}, native ${kb('Native Heap')}, graphics ${kb('Graphics')}, code ${kb('Code')})`;
+}

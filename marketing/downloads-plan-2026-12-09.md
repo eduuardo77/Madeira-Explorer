@@ -133,6 +133,75 @@ description has no *map*, *walk* or *hiking*, which are what people type:
 | PT | (see `store/listing/pt.txt`) | A tua viagem na Madeira num mapa: cada levada e estrada, desenhada onde vais. |
 | DE | (see `store/listing/de.txt`) | Ihre Madeira Reise auf einer Karte: jede Levada und Straße, die Sie gehen. |
 
+## 8. Multipliers: one yes that reaches many visitors (9 Dec)
+
+Free, and each reply is worth more than a hundred posts, because these people already talk to
+visitors every day. Nothing here is sent; the lead sends from their own email.
+
+| Who | Address | Why |
+| --- | --- | --- |
+| Visit Madeira (Direção Regional de Turismo) | info.srtac@madeira.gov.pt | the official tourism site and account; a mention, a blog line or a reshare reaches every planner |
+| Startup Madeira | info@startupmadeira.eu | the island's incubator; they promote local startups in their news and network |
+| Property managers of Alojamento Local (for example GuestReady, which manages in Madeira) | the lead to find | one manager sends welcome messages to the guests of dozens of houses |
+| Hosts the lead knows | WhatsApp | §8.3 is the snippet for their welcome message |
+
+### 8.1 Visit Madeira (Portuguese)
+
+Subject: **Bruma, uma app feita na Madeira para quem visita a ilha**
+
+```
+Bom dia,
+
+Chamo-me [nome] e sou madeirense. Lancei em novembro o Bruma, uma app gratuita para Android
+que grava sozinha cada estrada e levada que o visitante percorre e desenha-as no seu mapa,
+com um carimbo para cada miradouro, levada, vila e praia que vale a pena, e um passaporte
+próprio para o Porto Santo. Não pede conta nem tem publicidade, e a viagem nunca nos é enviada.
+
+Escrevo para perguntar se faria sentido o Visit Madeira dar a conhecer a app aos visitantes,
+numa publicação, numa Story ou no blog. Terei todo o gosto em mostrá-la a funcionar.
+
+https://bruma.lol
+Com os melhores cumprimentos,
+[nome]
+```
+
+### 8.2 Startup Madeira (Portuguese)
+
+Subject: **Bruma: app madeirense para visitantes, lançada no Google Play**
+
+```
+Olá,
+
+Sou [nome], madeirense, e lancei sozinho o Bruma, uma app para Android que desenha no mapa
+de cada visitante as estradas e levadas por onde passa, com um passaporte de carimbos da
+Madeira e do Porto Santo. Está no Google Play desde 23 de novembro.
+
+Gostava de saber se a Startup Madeira dá a conhecer projetos locais como este, nas notícias
+ou nas redes, e se há algum programa ou contacto que me recomendem nesta fase.
+
+https://bruma.lol
+Obrigado,
+[nome]
+```
+
+### 8.3 For hosts: a paragraph for their welcome message or house guide
+
+The host pastes it; the link is plain, as the lead prefers.
+
+```
+PT: Dica para a estadia: o Bruma é uma app gratuita para Android, feita na Madeira, que
+desenha no teu mapa cada estrada e levada por onde passas e dá um carimbo em cada sítio que
+vale a pena. No fim levas a viagem toda num mapa. https://bruma.lol
+
+EN: A tip for your stay: Bruma is a free Android app made here in Madeira. It draws every road
+and levada you take onto your own map, with a stamp for each place worth going to, so you
+leave with the whole trip on one map. https://bruma.lol
+
+DE: Ein Tipp für Ihren Aufenthalt: Bruma ist eine kostenlose Android App aus Madeira. Sie
+zeichnet jede Straße und Levada, die Sie fahren oder gehen, auf Ihre eigene Karte, mit einem
+Stempel für jeden sehenswerten Ort. https://bruma.lol
+```
+
 ## 4. How we will know
 
 Every Monday, in `trends/weekly.md`'s read: Play listing visitors, installs, and installs by

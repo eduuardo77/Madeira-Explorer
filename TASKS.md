@@ -1573,6 +1573,14 @@ permission, L3 privacy contact.
       down over 0.1 point, but **does not fix Ribeiro Frio**: the car stood there two minutes on
       fixes nearer the old road, and a cost per metre has no say over a stopped car. Not built;
       the lead's call (a matcher change rematches every trip and ships as a Play update).
+      **Built 9 Dec (the lead: "Yes, build it").** `MODE_COSTS.driving` gives `r` 1.5; the
+      emission penalty now needs a cost of 2 (`MODE_EMISSION_MIN_COST`), so footways and levadas
+      keep it and minor roads do not. `MATCHER_VERSION` 7: every trip rematches once. Two tests: a
+      car between a main road and an old road 30 m beside it lights the main road (lit the old
+      one before), and a car on the old road still lights it. The 22 iPhone days on the real code
+      match the prototype exactly (by car 89.57% within 10 m, was 89.20%). ⚠ The synthetic drives
+      lose a little at any cost over 1 (town recall 97.4 to 97.0%, automatic 95.0 to 94.3%): their
+      routes take minor streets more than real ones. 1,414 tests. Not on the P30, not in Play.
 - [ ] **T-314** **When should a trip end?** (`docs/trip-ending-question.md`). Trip 31 ended by
       three quiet days on 21 Nov and the lead read it as data lost; folded back by hand the same
       evening. **B done 2026-11-22** (the lead: "Yes, do that too"): `INACTIVITY_END_MS` null,

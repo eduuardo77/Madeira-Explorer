@@ -75,7 +75,7 @@ import type { Activity } from '../recording/activityTimeline.ts';
  * fixes differently. Chains kept by `chainStore.ts` under another version are
  * dropped and the trip rematched.
  */
-export const MATCHER_VERSION = 6;
+export const MATCHER_VERSION = 7; // 7: minor roads dearer when driving (T-313, 9 Dec 2026)
 
 /** What the matcher needs of a fix: a subset of the `raw_fix` row. */
 export type MatchFix = GateFix & {
@@ -312,9 +312,21 @@ export const OUTLIER_PASSES = 3;
  *
  * ⚠ **Aerial lifts cost a metre for everyone.** A cable car ride reads as
  * *in a vehicle*, or as *still* on a smooth one, and must still match the cable.
+ *
+ * ⚠ **T-313: a minor road (`r`) costs a car 1.5.** On 21 Nov 2026 near Ribeiro
+ * Frio the line took the old road running 14 to 90 m beside the ER103. Over 22
+ * iPhone days (945 km by car) 1.5 lifts driving within 10 m from 89.20 to
+ * 89.57%, no day down over 0.1 point; 1.8 gained a little more but cost one day
+ * 0.4. It is a routing cost only (below `MODE_EMISSION_MIN_COST`), so a town
+ * drive on residential streets, with no main road beside it, routes as before.
+ * It did not fix Ribeiro Frio itself: the car stood there two minutes on fixes
+ * nearer the old road, and a cost per metre has no say over a stopped car.
+ * ⚠ The synthetic drives (`eval-matching.mjs`) lose a little at any cost over
+ * 1: town recall 97.4 to 97.0%, automatic 95.0 to 94.3%. Their routes take
+ * minor streets more than real drives do; the real ones are the evidence.
  */
 export const MODE_COSTS: Partial<Record<Activity, Float64Array>> = {
-  driving: costs({ f: 6, l: 6 }),
+  driving: costs({ f: 6, l: 6, r: 1.5 }),
   walking: costs({ m: 6 }),
   running: costs({ m: 6 }),
   cycling: costs({ m: 6 }),
@@ -344,6 +356,13 @@ export function effectiveActivity(
 
 /** A candidate on a way its mode makes dear starts this much less likely. */
 export const MODE_EMISSION_PENALTY = 1.5;
+
+/**
+ * Only a way this dear or dearer gets `MODE_EMISSION_PENALTY`: a footway or a
+ * levada for a car, a motorway on foot. A minor road for a car (1.5, T-313) is
+ * dearer to route along but no less likely as a place to be.
+ */
+export const MODE_EMISSION_MIN_COST = 2;
 
 function costs(dear: Partial<Record<keyof typeof KIND_INDEX, number>>): Float64Array {
   const table = new Float64Array(KIND_COUNT).fill(1);
@@ -820,7 +839,7 @@ function* matchPass(
     const emission = candidates.map(
       (c) =>
         emissionLog(c.distance, sigma) -
-        (own !== undefined && own[graph.kindIndex[c.edge]] > 1 ? MODE_EMISSION_PENALTY : 0)
+        (own !== undefined && own[graph.kindIndex[c.edge]] >= MODE_EMISSION_MIN_COST ? MODE_EMISSION_PENALTY : 0)
     );
 
     const previous = layers.length > 0 ? layers[layers.length - 1] : null;

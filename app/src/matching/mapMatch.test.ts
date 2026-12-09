@@ -388,6 +388,47 @@ test('a wrong driving label on a walk along the footway still lights the footway
   assert.ok(litOn(visited, [net.edge('c', 'd')]) > 300, 'the footway, despite the label');
 });
 
+/**
+ * T-313: a main road with an old road 30 m beside it, joined at both ends, the
+ * shape of the ER103 near Ribeiro Frio.
+ */
+function oldRoadBeside() {
+  return network(
+    { e: [-200, 0], a: [0, 0], b: [1000, 0], f: [1200, 0], c: [0, 30], d: [1000, 30] },
+    [
+      { from: 'e', to: 'a', kind: 'p' },
+      { from: 'a', to: 'b', kind: 'p' },
+      { from: 'b', to: 'f', kind: 'p' },
+      { from: 'a', to: 'c' },
+      { from: 'c', to: 'd' },
+      { from: 'd', to: 'b' },
+    ]
+  );
+}
+
+test('in a car, fixes between a main road and an old road beside it light the main road', () => {
+  const net = oldRoadBeside();
+  // 13 m from the old road, 17 m from the main one: by position alone, the old
+  // road, and the old road is what lit before T-313.
+  const fixes = Array.from({ length: 26 }, (_, i) => ({
+    ...fixAt(i * 5, -150 + i * 52, i < 4 || i > 21 ? 2 : 17, 10.4 + i * 1e-3, 15),
+    activity: 'driving' as const,
+  }));
+  const visited = visitedEdges(net.graph, matchTrace(net.graph, fixes).chains);
+  assert.ok(litOn(visited, [net.edge('a', 'b')]) > 900, 'the main road');
+  assert.ok(litOn(visited, [net.edge('c', 'd')]) < 50, 'not the old road');
+});
+
+test('a car on the old road itself still lights the old road', () => {
+  const net = oldRoadBeside();
+  const fixes = Array.from({ length: 26 }, (_, i) => ({
+    ...fixAt(i * 5, -150 + i * 52, i < 4 || i > 21 ? 2 : 30, 10.4 + i * 1e-3, 8),
+    activity: 'driving' as const,
+  }));
+  const visited = visitedEdges(net.graph, matchTrace(net.graph, fixes).chains);
+  assert.ok(litOn(visited, [net.edge('c', 'd')]) > 900, 'the old road, where the fixes are');
+});
+
 test('a walking label at driving speed is not trusted', () => {
   assert.equal(effectiveActivity('walking', 20), 'unknown');
   assert.equal(effectiveActivity('walking', 1.5), 'walking');

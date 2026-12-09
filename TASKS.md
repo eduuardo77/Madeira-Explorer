@@ -2891,6 +2891,20 @@ options as language rows; it did not search plural labels). Fixed in the script.
       to it. To go further: a native heap profile (Perfetto heapprofd, Android 10 allows it on a
       debuggable build) to say what the 90 MB is. Debuggable build, so Java may run heavier than
       in Play's.
+      🔬 **Profiled 9 Dec (the lead: "Profile it")**: Perfetto heapprofd on the P30 (Android 10
+      needs `persist.traced.enable` and `persist.heapprofd.enable` set to 1; both set back to 0
+      after), attached after a cold start (native 101 MB), then three screen walks (native 199),
+      sampled every 4 KB, read with `trace_processor_shell` v59.1 (Google's prebuilt, SHA-256
+      checked). **Held at the end: 69.5 MB.** About 30 MB is Android's own drawing: display lists
+      of React Native views, glyph caches, the Mali GPU driver, a RenderScript context; normal for
+      an app that has drawn many screens. **38 MB is one site the profiler cannot name**: 204,000
+      allocations (1.23 GB) and 196,000 frees, 8,358 blocks of ~4.7 KB held, whose stack stops at
+      one frame inside `classes.dex` in the APK, i.e. the unwinder could not walk through Java run
+      by the interpreter (a debuggable build is interpreted more). Too small a block for a bitmap
+      (a stamp is ~83 KB). ⚠ **Found: churn.** 8.8 GB allocated and freed in about 6 minutes of
+      walking the screens; costs CPU while the app is open, not while it records with the screen
+      off. **Not answered:** what the 38 MB is. Next, if wanted: a plain (non-debuggable) build
+      profiled the same way, which would also need the P30 off the field build for a while.
 
 ### Stage 3 — Product clarity (after the decisions it depends on)
 

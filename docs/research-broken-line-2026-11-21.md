@@ -76,3 +76,26 @@ cinema trip of 21 Nov: the same numbers as the prototype.
    test. Needs the lead's yes: it reverses T-279's "only a tunnel" rule.
 2. **Then look at the parallel roads** with the 13:03 case as the fixture.
 3. Check it on the next drive with the iPhone alongside.
+
+## 9 Dec: the parallel roads, measured (point 2)
+
+Prototype outside the repo: when driving, a metre of a minor road (`r`: residential,
+unclassified, service) costs more than a metre of a main one in `MODE_COSTS.driving`; the
+emission penalty stays for costs of 2 and up only, so this touches routing alone. Measured
+with `compare-sensorlogger.mjs` over every iPhone day with a car part (22 days, 945 km driven),
+against today's matcher:
+
+| minor road cost | by car within 10 m | within 30 m | worst single day |
+|---|---|---|---|
+| 1 (today) | 89.20% | 93.82% | |
+| 1.2 | 89.42% | 93.96% | 31 Oct, 0.1 point down |
+| 1.5 | 89.57% | 94.04% | 31 Oct and 1 Nov, 0.1 down (1 Nov precision 0.7 down) |
+| 1.8 | 89.68% | 94.10% | 2 Nov, 0.4 down |
+
+Gains are small and spread out (17 Oct, 16 Oct, 5 Dec, 21 Nov the most). **The Ribeiro Frio
+case is not fixed by any of them.** The car stopped there from 13:05 to 13:07, and those fixes
+sit 1 to 24 m from the old road against 11 to 37 m from the ER103; a cost per metre travelled
+has no say over a car standing still, where only distance to the road counts. Fixing that one
+would mean trusting a main road more at any distance (an emission bias), which also pulls a
+car parked off a side street onto the main road: not tried.
+

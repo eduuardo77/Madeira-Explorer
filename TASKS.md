@@ -1568,6 +1568,11 @@ permission, L3 privacy contact.
       reach break a chain only after `OFF_NETWORK_BREAK_S` (90 s). 17 iPhone drives unchanged
       but 21 Nov (recall 94.8 to 96.6% within 30 m). 1,287 tests. Next: the parallel-road
       choice at Ribeiro Frio (13:03).
+      **9 Dec, the parallel roads measured** (research doc, last section): minor roads 1.5 times
+      dearer when driving lifts 945 km of iPhone drives from 89.20 to 89.57% within 10 m, no day
+      down over 0.1 point, but **does not fix Ribeiro Frio**: the car stood there two minutes on
+      fixes nearer the old road, and a cost per metre has no say over a stopped car. Not built;
+      the lead's call (a matcher change rematches every trip and ships as a Play update).
 - [ ] **T-314** **When should a trip end?** (`docs/trip-ending-question.md`). Trip 31 ended by
       three quiet days on 21 Nov and the lead read it as data lost; folded back by hand the same
       evening. **B done 2026-11-22** (the lead: "Yes, do that too"): `INACTIVITY_END_MS` null,

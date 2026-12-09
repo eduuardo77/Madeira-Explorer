@@ -50,7 +50,8 @@
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Category } from '../content/contentPack';
-import { designFor, TILT_FIT } from '../passport/stampArt';
+import { TILT_FIT } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import type { PlaceCard } from '../places/placeCard';
 import StampArt from './StampArt';
 import Padlock from './Padlock';
@@ -159,7 +160,7 @@ export default function PlaceCardView({
           <View>
             <StampArt
               placeId={stamp.placeId}
-              design={designFor(stamp.placeId, stamp.category)}
+              design={placeDesign(stamp.placeId, stamp.category)}
               name={stamp.name}
               collected={stamp.locked === true ? true : stamp.collected}
               blur={stamp.locked === true ? LOCKED_BLUR : undefined}

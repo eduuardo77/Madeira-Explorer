@@ -40,8 +40,8 @@ import type { PassportStamp } from './PassportView';
 import { labelFitsBand } from '../passport/stampArt';
 
 /** N20: samples whose names print whole on the band, unless too few do. */
-function wholeNames<T extends { name: string; category: PassportStamp['category'] }>(places: readonly T[]): readonly T[] {
-  const whole = places.filter((place) => labelFitsBand(place.name, place.category));
+function wholeNames<T extends { name: string; category: PassportStamp['category']; bandName?: string }>(places: readonly T[]): readonly T[] {
+  const whole = places.filter((place) => labelFitsBand(place.name, place.category, place.bandName));
   return whole.length >= SHOWCASE_COUNT ? whole : places;
 }
 import { colors, spacing } from './theme';

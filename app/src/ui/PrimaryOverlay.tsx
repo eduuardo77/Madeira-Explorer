@@ -69,7 +69,8 @@ import WarningMark from './WarningMark';
 import Svg, { Path, Rect } from 'react-native-svg';
 import StampArt from './StampArt';
 import { passportButtonLabel, STAMP_BUTTON_SIZE, type ButtonStamp } from '../passport/passportButton';
-import { designFor, TILT_FIT } from '../passport/stampArt';
+import { TILT_FIT } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import { rimFor } from '../passport/stampRim';
 import { tierFor } from '../passport/stampTier';
 import { homeProgress } from '../progress/homeProgress';
@@ -415,7 +416,7 @@ export default function PrimaryOverlay({
                 hides itself from screen readers, so it is said once. */}
             <StampArt
               placeId={`button-${passportStamp.placeId}`}
-              design={designFor(passportStamp.placeId, passportStamp.category)}
+              design={placeDesign(passportStamp.placeId, passportStamp.category)}
               name={passportStamp.name}
               collected={passportStamp.collected}
               rim={rimFor(tier, mapStyle)}

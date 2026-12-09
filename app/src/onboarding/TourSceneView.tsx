@@ -25,7 +25,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from '../ui/placeDesign';
 import type { Category } from '../content/contentPack';
 import type { Postmark } from '../passport/stampArt';
 import { TRACE_PAINT } from '../map/traceStyle';
@@ -193,7 +193,7 @@ export default function TourSceneView({
       >
         <StampArt
           placeId={`tour-${stamp.id}`}
-          design={designFor(stamp.id, stamp.category)}
+          design={placeDesign(stamp.id, stamp.category)}
           name={stamp.name}
           collected
           postmark={postmark}
@@ -275,7 +275,7 @@ export default function TourSceneView({
                 top: slot.y - card.y - scene.slotStamp / 2,
               }}
             >
-              <StampArt placeId={`tour-wait-${stamp.id}`} design={designFor(stamp.id, stamp.category)} name={stamp.name} collected={false} size={scene.slotStamp} />
+              <StampArt placeId={`tour-wait-${stamp.id}`} design={placeDesign(stamp.id, stamp.category)} name={stamp.name} collected={false} size={scene.slotStamp} />
             </View>
           );
         })}

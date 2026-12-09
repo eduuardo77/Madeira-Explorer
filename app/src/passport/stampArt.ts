@@ -80,6 +80,11 @@ export type Colourway = {
 
 export type StampDesign = {
   category: Category;
+  /**
+   * The content's own short name for the band (T-331), used in place of
+   * `bandLabel`'s rules. Absent for almost every place.
+   */
+  bandName?: string;
   /** The sticker silhouette, before the cut edge is applied. */
   outline: Point[];
   /** The silhouette with its edge cut — what actually gets drawn. */
@@ -440,7 +445,9 @@ export function designFor(
    * category's emblem rather than throwing. Content is edited by hand and a
    * typo must not be able to blank a sticker.
    */
-  motif?: string
+  motif?: string,
+  /** `Place.bandName`, for the stamp's band only (T-331). */
+  bandName?: string
 ): StampDesign {
   const hash = hashId(placeId);
   const shapeName = SHAPE_NAMES[hash % SHAPE_NAMES.length];
@@ -453,6 +460,7 @@ export function designFor(
 
   return {
     category,
+    ...(bandName === undefined ? {} : { bandName }),
     outline,
     cutOutline: cutEdge(outline, edge),
     innerOutline: cutEdge(inset(outline, 4), edge),
@@ -771,8 +779,8 @@ export function bandLabel(name: string, category: Category): string {
  * *JARDIM BOTÂNICO DA…* to sell the passport; it now picks among names
  * that fit. The user's own stamps are drawn as they are, cut or not.
  */
-export function labelFitsBand(name: string, category: Category): boolean {
-  return !wrapLabel(bandLabel(name, category)).some((line) => line.endsWith('…'));
+export function labelFitsBand(name: string, category: Category, bandName?: string): boolean {
+  return !wrapLabel(bandName ?? bandLabel(name, category)).some((line) => line.endsWith('…'));
 }
 
 export function wrapLabel(name: string, maxChars = MAX_LINE_CHARS): string[] {
@@ -1094,7 +1102,7 @@ export function stampElements(
   const colours = collected ? design.colourway : uncollectedFor(design.colourway);
   // The sticker drops the word its section heading already carries; the full
   // name is what every other surface shows.
-  const lines = wrapLabel(bandLabel(name, design.category));
+  const lines = wrapLabel(design.bandName ?? bandLabel(name, design.category));
   // ⚠ Tuned against the measured emblem scale, not by eye. At 11.5 a two-line
   // band took 28 of the 100 units and squeezed the emblem to 0.21 scale — on a
   // 62 dp sticker that is a 13 dp emblem, which is decoration rather than a

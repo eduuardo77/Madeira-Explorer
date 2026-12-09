@@ -24,7 +24,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import type { Category } from '../content/contentPack';
-import { designFor, TILT_FIT } from '../passport/stampArt';
+import { TILT_FIT } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import type { PlaceCard } from '../places/placeCard';
 import StampArt from './StampArt';
 import { fontSize, MIN_TAP_TARGET, reward, spacing } from './theme';
@@ -64,7 +65,7 @@ export default function MapPlaceCard({ card, category, inColour, onClose }: MapP
         {/* The name and state are in the words beside it (StampArt). */}
         <StampArt
           placeId={`map-card-${card.placeId}`}
-          design={designFor(card.placeId, category)}
+          design={placeDesign(card.placeId, category)}
           name={card.name}
           collected={inColour}
           size={Math.floor(STAMP_SIZE * TILT_FIT)}

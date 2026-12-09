@@ -43,7 +43,7 @@ import {
   type IslandDot,
   type IslandViewBox,
 } from '../passport/islandView';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import type { StampAward } from '../storage/types';
 import { deviceLanguage, n, t } from '../i18n';
 import { DATE_LOCALES } from '../i18n/languages';
@@ -479,7 +479,7 @@ function MiniStamp({ stamp, size }: { stamp: PassportStamp | undefined; size: nu
     <View style={{ width: size, height: size }}>
       <StampArt
         placeId={stamp.placeId}
-        design={designFor(stamp.placeId, stamp.category)}
+        design={placeDesign(stamp.placeId, stamp.category)}
         name={stamp.name}
         collected={locked ? true : stamp.collected}
         blur={locked ? 1.6 : undefined}

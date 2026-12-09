@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { n, t } from '../i18n';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import type { PassportStamp } from './PassportView';
 import StampArt from './StampArt';
 import { stacksNudgeButton } from './textScale';
@@ -90,7 +90,7 @@ export default function UnlockNudge({
           >
             <StampArt
               placeId={`nudge-${stamp.placeId}`}
-              design={designFor(stamp.placeId, stamp.category)}
+              design={placeDesign(stamp.placeId, stamp.category)}
               name={stamp.name}
               collected
               postmark={null}

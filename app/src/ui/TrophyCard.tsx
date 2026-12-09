@@ -20,7 +20,7 @@ import Svg, { Defs, Ellipse, LinearGradient, Polygon, RadialGradient, Rect, Stop
 import { APP_NAME } from '../brand';
 import { t } from '../i18n';
 import type { Category } from '../content/contentPack';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import { REFUSAL_KEYS, shareCardImage } from '../souvenir/shareTrip';
 import StampSheen from './StampSheen';
 import StampArt from './StampArt';
@@ -86,7 +86,7 @@ export default function TrophyCard({
   onClose: () => void;
 }) {
   const reduceMotion = useReduceMotion();
-  const design = designFor(stamp.placeId, stamp.category);
+  const design = placeDesign(stamp.placeId, stamp.category);
   const anim = useEntrance(reduceMotion, medal?.stamps.length ?? 0);
   const shareRef = useRef<View>(null);
 
@@ -202,7 +202,7 @@ export default function TrophyCard({
                       >
                         <StampArt
                           placeId={`trophy-set-${each.placeId}`}
-                          design={designFor(each.placeId, each.category)}
+                          design={placeDesign(each.placeId, each.category)}
                           name={each.name}
                           collected={each.collected}
                           blur={each.locked ? LOCKED_BLUR : undefined}
@@ -240,7 +240,7 @@ export default function TrophyCard({
                 <View style={styles.nextStamp}>
                   <StampArt
                     placeId={`trophy-next-${next.placeId}`}
-                    design={designFor(next.placeId, next.category)}
+                    design={placeDesign(next.placeId, next.category)}
                     name={next.name}
                     collected={false}
                     postmark={null}

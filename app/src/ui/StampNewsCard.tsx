@@ -31,7 +31,7 @@ import {
 import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop, Text as SvgText } from 'react-native-svg';
 import { n, t } from '../i18n';
 import type { StringKey } from '../i18n/strings';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import type { StampPopup } from '../progress/stampAnnouncer';
 import MedalArt from './MedalArt';
 import Padlock from './Padlock';
@@ -118,7 +118,7 @@ export default function StampNewsCard({
             >
               <StampArt
                 placeId={`news-${stamp.placeId}`}
-                design={designFor(stamp.placeId, stamp.category)}
+                design={placeDesign(stamp.placeId, stamp.category)}
                 name={stamp.name}
                 collected
                 postmark={null}

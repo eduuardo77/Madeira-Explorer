@@ -39,7 +39,7 @@ import { getRegions } from '../content/regionCatalogue';
 import Svg, { G, Path } from 'react-native-svg';
 import { silhouettePaths } from './islandSilhouette';
 import type { Place } from '../content/contentPack';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from '../ui/placeDesign';
 import type { PermissionLevel } from '../recording/LocationProvider';
 import StampArt from '../ui/StampArt';
 import { useReduceMotion } from '../ui/useReduceMotion';
@@ -289,7 +289,7 @@ function StampFan() {
         >
           <StampArt
             placeId={`welcome-${place.id}`}
-            design={designFor(place.id, place.category)}
+            design={placeDesign(place.id, place.category)}
             name={place.name}
             collected
             postmark={null}

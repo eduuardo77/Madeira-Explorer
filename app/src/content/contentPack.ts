@@ -109,6 +109,14 @@ export type Place = {
    * with no official route has none either (only published figures).
    */
   walk?: PlaceWalk;
+  /**
+   * A shorter name for the stamp's band only, where the full one would print
+   * cut (T-331, the lead's veto of a drafted list, 9 Dec 2026). The card, the
+   * passport's lists and the screen reader keep `name`. Decoration like `why`:
+   * a bad one is reported and dropped. Whether it fits the band is checked by
+   * `validate-content.mjs`, which can reach the stamp's measure.
+   */
+  bandName?: string;
 };
 
 /**
@@ -557,6 +565,7 @@ function parsePlace(
   const why = parseWhy(row.why, named, problems);
   const whyPlain = parseWhyPlain(row.whyPlain, named, problems);
   const walk = parseWalk(row.walk, named, problems);
+  const bandName = parseBandName(row.bandName, named, problems);
   return {
     id,
     name,
@@ -566,7 +575,20 @@ function parsePlace(
     ...(why === undefined ? {} : { why }),
     ...(whyPlain ? { whyPlain: true as const } : {}),
     ...(walk === undefined ? {} : { walk }),
+    ...(bandName === undefined ? {} : { bandName }),
   };
+}
+
+/** The optional stamp band name (T-331): a non-empty string, or reported and dropped. */
+function parseBandName(raw: unknown, where: string, problems: ContentProblem[]): string | undefined {
+  if (raw === undefined) {
+    return undefined;
+  }
+  if (typeof raw !== 'string' || raw.trim() === '') {
+    problems.push({ where, problem: '`bandName` must be a non-empty string' });
+    return undefined;
+  }
+  return raw.trim();
 }
 
 /**

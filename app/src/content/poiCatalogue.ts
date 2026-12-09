@@ -79,6 +79,22 @@ export function getContentPack(): ContentPack {
   return load().pack;
 }
 
+let bandNames: Map<string, string> | null = null;
+
+/**
+ * A place's short name for its stamp's band, where the content gives one
+ * (T-331); undefined for almost every place, and for an id that is no place.
+ */
+export function getBandName(placeId: string): string | undefined {
+  if (bandNames === null) {
+    bandNames = new Map();
+    for (const place of load().pack.places) {
+      if (place.bandName !== undefined) bandNames.set(place.id, place.bandName);
+    }
+  }
+  return bandNames.get(placeId);
+}
+
 export type ContentPackSummary = {
   placeCount: number;
   geofenceCount: number;

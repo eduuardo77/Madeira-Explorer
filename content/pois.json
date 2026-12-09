@@ -186,6 +186,7 @@
     {
       "id": "jardim-tropical-monte-palace",
       "name": "Jardim Tropical Monte Palace",
+      "bandName": "Monte Palace",
       "category": "landmark",
       "regionId": "funchal",
       "why": {
@@ -320,6 +321,7 @@
     {
       "id": "forte-de-sao-joao-baptista",
       "name": "Forte de São João Baptista",
+      "bandName": "São João Baptista",
       "category": "landmark",
       "regionId": "porto-moniz",
       "why": {
@@ -339,6 +341,7 @@
     {
       "id": "teatro-municipal-baltazar-dias",
       "name": "Teatro Municipal Baltazar Dias",
+      "bandName": "Baltazar Dias",
       "category": "landmark",
       "regionId": "funchal",
       "why": {
@@ -377,6 +380,7 @@
     {
       "id": "parque-tematico-da-madeira",
       "name": "Parque Temático da Madeira",
+      "bandName": "Parque Temático",
       "category": "landmark",
       "regionId": "santana",
       "why": {
@@ -737,6 +741,7 @@
     {
       "id": "complexo-balnear-do-lido",
       "name": "Complexo Balnear do Lido",
+      "bandName": "Complexo do Lido",
       "category": "beach",
       "regionId": "funchal",
       "why": {
@@ -1452,6 +1457,7 @@
     {
       "id": "piscinas-naturais-do-porto-moniz",
       "name": "Piscinas Naturais do Porto Moniz",
+      "bandName": "Piscinas do Porto Moniz",
       "category": "landmark",
       "regionId": "porto-moniz",
       "why": {
@@ -1567,6 +1573,7 @@
     {
       "id": "ilheus-da-ribeira-da-janela",
       "name": "Ilhéus da Ribeira da Janela",
+      "bandName": "Ilhéus da Janela",
       "category": "viewpoint",
       "regionId": "porto-moniz",
       "why": {
@@ -1682,6 +1689,7 @@
     {
       "id": "grutas-e-centro-do-vulcanismo",
       "name": "Grutas e Centro do Vulcanismo",
+      "bandName": "Grutas de São Vicente",
       "category": "landmark",
       "regionId": "sao-vicente",
       "why": {
@@ -1701,6 +1709,7 @@
     {
       "id": "jardim-botanico-da-madeira",
       "name": "Jardim Botânico da Madeira",
+      "bandName": "Jardim Botânico",
       "category": "landmark",
       "regionId": "funchal",
       "why": {
@@ -1758,6 +1767,7 @@
     {
       "id": "farol-da-ponta-do-pargo",
       "name": "Farol da Ponta do Pargo",
+      "bandName": "Farol Ponta do Pargo",
       "category": "landmark",
       "regionId": "calheta",
       "why": {
@@ -1796,6 +1806,7 @@
     {
       "id": "teleferico-das-achadas-da-cruz",
       "name": "Teleférico das Achadas da Cruz",
+      "bandName": "Achadas da Cruz",
       "category": "landmark",
       "regionId": "porto-moniz",
       "why": {

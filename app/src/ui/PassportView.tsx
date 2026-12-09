@@ -60,7 +60,8 @@ import {
 } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import type { Category } from '../content/contentPack';
-import { designFor, TILT_FIT } from '../passport/stampArt';
+import { TILT_FIT } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import {
   drawnWindow,
   MEDAL_TILE_SIZES,
@@ -621,7 +622,7 @@ export function CategoryRow({
         {draws ? (
           <StampArt
             placeId={stamp.placeId}
-            design={designFor(stamp.placeId, stamp.category)}
+            design={placeDesign(stamp.placeId, stamp.category)}
             name={stamp.name}
             collected={locked ? true : stamp.collected}
             blur={locked ? LOCKED_BLUR : undefined}

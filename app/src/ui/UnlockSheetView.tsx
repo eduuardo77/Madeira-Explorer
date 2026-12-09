@@ -36,7 +36,7 @@ import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { UnlockPage, UnlockSheetModel } from '../entitlement/unlockSheet';
 import type { FounderWords, SetMedalWords } from '../passport/medalArt';
 import type { IslandMap as IslandMapData } from '../passport/islandMapArt';
-import { designFor } from '../passport/stampArt';
+import { placeDesign } from './placeDesign';
 import IslandMap from './IslandMap';
 import MedalArt from './MedalArt';
 import type { PassportStamp } from './PassportView';
@@ -291,7 +291,7 @@ function stampArt(stamp: PassportStamp, size: number, blur?: number, key?: strin
     <StampArt
       key={key}
       placeId={`unlock-${key ?? ''}-${stamp.placeId}`}
-      design={designFor(stamp.placeId, stamp.category)}
+      design={placeDesign(stamp.placeId, stamp.category)}
       name={stamp.name}
       collected
       postmark={null}

@@ -91,14 +91,14 @@ export async function shareCardImage(
       return { ok: false, refusal: 'unavailable', reason: 'this device cannot share files' };
     }
 
-    // T-359: on Android the picture goes with a caption and the get link.
+    // T-359: on Android the picture goes with a caption and the site's link.
     // expo-sharing cannot send text beside a file, so our own module does it;
     // elsewhere (no module) the picture goes alone, as before.
     const sentWithText = await shareFileWithText(
       uri,
       'image/png',
       t('passport.share.dialogTitle'),
-      shareMessage('share', deviceLanguage())
+      shareMessage(deviceLanguage())
     );
     if (sentWithText) return { ok: true };
 

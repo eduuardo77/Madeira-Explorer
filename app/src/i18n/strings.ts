@@ -684,7 +684,7 @@ export const STRINGS = {
   // T-190: the title of the phone's own share sheet. It was English on every phone.
   'passport.share.dialogTitle': s('Share your trip', 'Partilhar a tua viagem', 'Ihre Reise teilen'),
   // T-359: the caption beside a shared picture or video, so a friend who sees
-  // the trip can get the app. {url} is the site's get page (souvenir/shareLink.ts).
+  // the trip can get the app. {url} is the site, plain (souvenir/shareLink.ts).
   'share.message': s('Made with {app}: {url}', 'Feito com o {app}: {url}', 'Erstellt mit {app}: {url}'),
   // The card's heading when the content pack names no destination.
   'share.fallbackTitle': s('Your trip', 'A tua viagem', 'Ihre Reise'),

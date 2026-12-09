@@ -153,7 +153,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         <Text style={styles.sub}>{result.saved ? t('video.saved.where', { app: APP_NAME }) : t('video.notSaved.hint')}</Text>
         {result.replaced ? <Text style={styles.note}>{t('video.saved.replaced')}</Text> : null}
         <View style={styles.stack}>
-          <PrimaryButton label={t('video.share')} onPress={() => void shareVideo(result.uri, t('video.share'), shareMessage('share-video', deviceLanguage()))} />
+          <PrimaryButton label={t('video.share')} onPress={() => void shareVideo(result.uri, t('video.share'), shareMessage(deviceLanguage()))} />
           {result.saved ? <SecondaryButton label={t('video.open')} onPress={() => void openVideo(result.uri)} /> : null}
           <TextButton label={t('video.done')} onPress={onClose} />
         </View>

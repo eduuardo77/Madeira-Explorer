@@ -2,7 +2,7 @@
 Bruma: Madeira Levadas & Wege
 
 === SHORT DESCRIPTION (80) ===
-Jede Levada und Straße auf Madeira, markiert. Sehen Sie, wo Sie waren.
+Ihre Madeira-Reise auf einer Karte: jede Levada und Straße, die Sie gehen.
 
 === FULL DESCRIPTION (4000) ===
 Bruma markiert jede Levada und jede Straße, die Sie auf Madeira zurücklegen, damit Sie immer wissen, wo Sie schon waren. Eine Levada durch den Lorbeerwald zu Fuß oder eine Bergstraße mit dem Auto: beides erscheint.

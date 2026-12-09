@@ -2,7 +2,7 @@
 Bruma: Levadas e Estradas
 
 === SHORT DESCRIPTION (80) ===
-Cada levada e estrada que fazes na Madeira, destacada. Vê por onde andaste.
+A tua viagem na Madeira num mapa: cada levada e estrada, desenhada onde vais.
 
 === FULL DESCRIPTION (4000) ===
 O Bruma destaca cada levada e estrada que percorres na Madeira, para saberes sempre por onde já passaste. Faz uma levada pela Laurissilva ou sobe uma estrada de montanha de carro: tudo aparece.

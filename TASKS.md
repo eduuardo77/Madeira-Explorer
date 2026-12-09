@@ -544,6 +544,24 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
+- [ ] **T-359** **A shared trip carries a link to get the app (9 Dec, item 12 of
+      `marketing/downloads-plan-2026-12-09.md`).** The share intent now holds a caption beside the
+      file, in the phone's language: *Feito com o Bruma: https://bruma.lol/get?p=share&m=app* (EN
+      *Made with*, DE *Erstellt mit*; the video says `p=share-video`), so Play Console can count
+      installs from shares. Caption and link in the pure `souvenir/shareLink.ts` (string
+      `share.message`, 3 tests). ⚠ **expo-sharing cannot send text beside a file on Android**, so
+      our own `modules/video-export` share became `shareFile(uri, mime, title, text)` (EXTRA_TEXT,
+      cache files through expo-sharing's FileProvider); without the module the picture goes alone.
+      1,407 tests, tsc clean. **On the P30 9 Dec 10:50** as a field build of a7523c4 (backup
+      `p30-2026-12-09-before-t359`, integrity ok): the video's share sheet shows the caption
+      (`tools/out/t359-share-sheet-caption-p30.png`), and Gmail's compose got the MP4 and the
+      caption as its body (draft discarded, nothing sent). WhatsApp is not on the P30, so it is
+      unseen there; it reads EXTRA_TEXT as the caption the same way. Making the test saved this
+      trip's video to the P30's gallery (Movies/Bruma). ⚠ **Found:** the only share a user can
+      reach is the video. The trophy picture is hidden since T-327 (`SHOW_SHARE = false`, the
+      lead), so its caption is wired but dormant and unseen; that picture carries no app name
+      either (the old card that printed it went in T-327). The trip totals (T-358) go to our
+      inbox, not to friends, so they get no link. Not in Play. **Left:** a store build.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
       T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as

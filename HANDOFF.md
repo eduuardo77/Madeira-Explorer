@@ -8,6 +8,10 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-18: START HERE, after the second carried day
 
+- **9 Dec: T-359, a shared video carries a link to get the app** (*Feito com o Bruma:
+  bruma.lol/get?p=share-video&m=app*, through our own native share since expo-sharing sends no
+  text). On the P30 as a field build of a7523c4, caption seen in the share sheet and in Gmail.
+  The picture share is wired too but hidden since T-327. Not in Play.
 - **8 Dec: T-358, trip totals in one tap (D-116).** Over the map once per ended trip: km lit,
   stamps by kind, days, month, app version, never the route. Inbox `server/stats-inbox/` (Cloudflare
   Worker + D1). Deployed 8 Dec and switched on in `app/src/statsInbox.ts`; Data safety updated and sent 8 Dec; left:

@@ -1,6 +1,6 @@
 # Bruma Privacy Policy
 
-**Last changed:** 2026-12-08
+**Last changed:** 2026-12-09
 
 <!--
   GENERATED FILE — DO NOT EDIT.
@@ -45,13 +45,13 @@ You can also save a copy of your trip to a file, in Settings, and restore it lat
 
 ## When you share your trip
 
-At the end of your holiday the app can make a picture of your map, for you to share if you want to.
+You can share two things from the app: the video of your trip, and the picture of a stamp you collected. Nothing is shared unless you choose to.
 
-Sharing is how your trip leaves your phone, and it goes wherever you send it, not to us. Anyone who sees it can see roughly where you went.
+Sharing is how your trip leaves your phone, and it goes wherever you send it, not to us. Anyone who sees the video can see roughly where you went. Anyone who sees a stamp can see that you were at that place, on which day, and how many places you have collected.
 
-Before making it, the app finds where you slept and removes that part of your map. It does this every time, and there is no setting to switch it off. If it cannot work out where you were staying, it will not make the picture at all rather than risk showing your address.
+Before making the video, the app finds where you slept and removes that part of your map. It does this every time, and there is no setting to switch it off. If it cannot work out where you were staying, it will not make the video at all rather than risk showing your address.
 
-Everything else on the map is yours to share or not.
+Both come with a short line saying they were made with Bruma, and a link to our website. You can delete that line before you send.
 
 Settings can also prepare one recording for you to send, to help improve how the app recognises places. It tells you what is in it first, and where you slept is removed. If you choose to send it to us, that recording is the only route we ever receive.
 

@@ -1246,7 +1246,12 @@ permission, L3 privacy contact.
       channels is 2% off for colour. Still not seen: the close camera's lowered centre.
       ⚠ MapLibre adds a native library to Bruma's
       download, and the tiles (19 MB) have to ship again; neither weighed yet.
-- [ ] **T-328** **The privacy policy's sharing section is out of date (held by the lead, 24 Nov:
+- [x] **T-328** **Done 9 Dec (the lead: "Yes, commit it"):** *When you share your trip* now names
+      the two shares, the trip video (where you slept removed, as before) and a stamp's picture (the
+      place, the day, how many collected), and the caption line with the link, which the user can
+      delete. EN and PT, `POLICY_VERSION` 2026-12-09 (only the dateline changes, no notice),
+      `docs/privacy-policy.md` regenerated, `site/privacy.html`. 1,406 tests. Reaches the app with
+      version 20; the site at once. **Was:** The privacy policy's sharing section is out of date (held by the lead, 24 Nov:
       "leave it for now").** Since T-327 no picture of the map leaves the phone: the trip viewer's
       and the passport's Partilhar are gone, and the trophy card's share (a stamp, no map) is hidden.
       *When you share your trip* / *Quando partilhas a tua viagem* still says the app can make a

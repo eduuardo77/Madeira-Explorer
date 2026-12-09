@@ -546,20 +546,24 @@ permission, L3 privacy contact.
       ask comes from a visitor's phone. **Left:** a store build.
 - [ ] **T-359** **A shared trip carries a link to get the app (9 Dec, item 12 of
       `marketing/downloads-plan-2026-12-09.md`).** The share intent now holds a caption beside the
-      file, in the phone's language: *Feito com o Bruma: https://bruma.lol/get?p=share&m=app* (EN
-      *Made with*, DE *Erstellt mit*; the video says `p=share-video`), so Play Console can count
-      installs from shares. Caption and link in the pure `souvenir/shareLink.ts` (string
-      `share.message`, 3 tests). ⚠ **expo-sharing cannot send text beside a file on Android**, so
-      our own `modules/video-export` share became `shareFile(uri, mime, title, text)` (EXTRA_TEXT,
-      cache files through expo-sharing's FileProvider); without the module the picture goes alone.
-      1,407 tests, tsc clean. **On the P30 9 Dec 10:50** as a field build of a7523c4 (backup
-      `p30-2026-12-09-before-t359`, integrity ok): the video's share sheet shows the caption
-      (`tools/out/t359-share-sheet-caption-p30.png`), and Gmail's compose got the MP4 and the
-      caption as its body (draft discarded, nothing sent). WhatsApp is not on the P30, so it is
-      unseen there; it reads EXTRA_TEXT as the caption the same way. Making the test saved this
-      trip's video to the P30's gallery (Movies/Bruma). ⚠ **Found:** the only share a user can
-      reach is the video. The trophy picture is hidden since T-327 (`SHOW_SHARE = false`, the
-      lead), so its caption is wired but dormant and unseen; that picture carries no app name
+      file, in the phone's language: *Feito com o Bruma: https://bruma.lol* (EN *Made with*, DE
+      *Erstellt mit*), the same for the picture and the video. ⚠ **The plain site, not the tagged
+      `bruma.lol/get?p=share&m=app`** that a7523c4 first shipped: the lead tried it 9 Dec and
+      disliked it (long, and a near blank page before Play), so ed8303b dropped the tags; shares
+      are no longer counted apart in Play Console. Caption in the pure `souvenir/shareLink.ts`
+      (string `share.message`, 2 tests). ⚠ **expo-sharing cannot send text beside a file on
+      Android**, so our own `modules/video-export` share became `shareFile(uri, mime, title, text)`
+      (EXTRA_TEXT, cache files through expo-sharing's FileProvider); without the module the picture
+      goes alone. ⚠ **Version 19 (T-360, 7afb166) was cut with the tagged link**: rebuild from
+      ed8303b or later before uploading. On the P30 9 Dec as field builds (backup
+      `p30-2026-12-09-before-t359`, integrity ok). Tagged link (a7523c4): share sheet and Gmail's
+      compose got the MP4 and the caption (draft discarded, nothing sent). **Plain link (ed8303b),
+      11:07:** the video's share sheet reads *Feito com o Bruma: https://bruma.lol*
+      (`tools/out/t359-share-sheet-caption-p30.png`). WhatsApp is not on the
+      P30, so it is unseen there; it reads EXTRA_TEXT as the caption the same way. The first test
+      saved this trip's video to the P30's gallery (Movies/Bruma). ⚠ **Found:** the only share a
+      user can reach is the video. The trophy picture is hidden since T-327 (`SHOW_SHARE = false`,
+      the lead), so its caption is wired but dormant and unseen; that picture carries no app name
       either (the old card that printed it went in T-327). The trip totals (T-358) go to our
       inbox, not to friends, so they get no link. Not in Play. **Left:** a store build.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From

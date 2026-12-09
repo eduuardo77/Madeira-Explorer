@@ -549,7 +549,7 @@ permission, L3 privacy contact.
       (integrity ok, trip 31 and 33 stamps intact; the last one before is `…-before-t359`, 10:46).
       `smoke-release.mjs`: first run timed out on the trip viewer just after the install (no
       crash in the log), the second passed every screen.
-      Left: the lead uploads it.
+      **Uploaded by the lead 9 Dec**, awaiting Google's review. Left: approval, then production.
 - [ ] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
       map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),
       with a stats page for the lead. Pure payload `souvenir/tripTotals.ts`, sender

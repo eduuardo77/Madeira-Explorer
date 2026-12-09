@@ -1339,8 +1339,10 @@ permission, L3 privacy contact.
       Madeira 81 → 84 places, beaches 8 → 11. Machico and Madalena were moved ~75 m inland: OSM
       centres a beach polygon on the waterline and `build-regions` put both in the sea. Garajau is
       271 m from the Ponta do Garajau viewpoint, so its radius is 120 m and the top does not earn
-      the beach. ⚠ **Still open:** Calhau da Lapa (approved, not added: OSM has only a locality
-      label for it, which this file has learnt not to trust, and Overpass was overloaded);
+      the beach. **Calhau da Lapa skipped (the lead, 9 Dec):** OSM marks the only path down closed by
+      rockfall, guides say shut since 2022, reachable only by summer boat from Ribeira Brava; add
+      it if the path reopens (pier at 32.66165, -17.03751, Cais do Calhau da Lapa).
+     
       `build-levadas` and `check-names` not re-run, Overpass again (no levada changed). ⚠ A user
       who earned Abra or Cais since launch keeps the row in `stamp_award`: the passport ignores it
       (it walks the pack), and since a17e393 (9 Dec) the trip list's `stamp_count` counts only places still in the pack;

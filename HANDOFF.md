@@ -20,6 +20,9 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   `d63fc0c2…3c5981af`, R8, upload key; carries T-354 to T-356, T-358, T-359 (plain bruma.lol
   caption), the rating ask from the second stamp. Notes `store/release-notes/vc19.txt`. Smoke
   passes on the P30 (field build). **Live on Google Play 9 Dec** (approved, the lead).
+- **Next: version 20, after the lead's next drive** (the lead, 9 Dec: "Yes, after the drive").
+  Carries T-313 (minor roads dearer by car), T-314/D-117, T-322 (fort cut), T-328, T-331, T-361,
+  T-362. Before building: compare that drive's P30 against the iPhone (`compare-sensorlogger.mjs`).
 - **8 Dec: T-358, trip totals in one tap (D-116).** Over the map once per ended trip: km lit,
   stamps by kind, days, month, app version, never the route. Inbox `server/stats-inbox/` (Cloudflare
   Worker + D1). Deployed 8 Dec and switched on in `app/src/statsInbox.ts`; Data safety updated and sent 8 Dec; left:

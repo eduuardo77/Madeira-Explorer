@@ -154,6 +154,21 @@ description has no *map*, *walk* or *hiking*, which are what people type:
 | PT | (see `store/listing/pt.txt`) | A tua viagem na Madeira num mapa: cada levada e estrada, desenhada onde vais. |
 | DE | (see `store/listing/de.txt`) | Ihre Madeira Reise auf einer Karte: jede Levada und Straße, die Sie gehen. |
 
+### 7.1 Four more store languages, and a claim that stopped being true (9 Dec)
+
+`store/listing/` had English, Portuguese and German. France, Poland, the Netherlands and Spain
+send many of Madeira's visitors, and Play search matches a listing in the searcher's own
+language, so `fr.txt`, `es.txt`, `nl.txt` and `pl.txt` are drafted from the English one. Each
+says plainly that **the app itself is in English, Portuguese and German**, and names the button
+as the user will see it (*Share*). All within Play's limits (30, 80, 4000).
+
+Found on the way: all three live listings said **"no server behind Bruma"**, which stopped being
+true with the trip totals a user may choose to send (T-358, the privacy policy's sharing
+section). Rewritten in EN, PT and DE to match the policy: the route stays on the phone; at the
+end of a trip Bruma may ask to send a few numbers, never the route, only on *Share*.
+
+Goes into Play with the short descriptions, once version 19 is approved.
+
 ## 8. Multipliers: one yes that reaches many visitors (9 Dec)
 
 Free, and each reply is worth more than a hundred posts, because these people already talk to

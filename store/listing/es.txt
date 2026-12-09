@@ -1,0 +1,40 @@
+=== APP NAME (30) ===
+Bruma: Madeira Levadas y Rutas
+
+=== SHORT DESCRIPTION (80) ===
+Cada levada y carretera de tu viaje a Madeira, dibujada en tu mapa mientras vas.
+
+=== FULL DESCRIPTION (4000) ===
+Bruma dibuja cada levada y cada carretera que recorres en Madeira, para que siempre sepas por dónde has pasado. Una levada a pie por el bosque de laurisilva o una carretera de montaña en coche: las dos aparecen.
+
+TUS LEVADAS Y CARRETERAS, DIBUJADAS
+Cada levada, carretera y sendero que recorres se dibuja en el mapa sobre la marcha. A los pocos días ves de un vistazo qué rincones de la isla conoces y cuáles todavía no.
+
+LEVADAS RECORRIDAS DE VERDAD
+Bruma conoce el trazado de cada levada de su pasaporte, así que sabe cuánto has caminado de ella. Recórrela y su sello es tuyo. Si tu recorrido solo cubre una parte, Bruma te pregunta si la hiciste. Muchas muestran su distancia y dificultad oficiales, con un aviso para comprobar que el sendero está abierto antes de salir.
+
+GRABA EN TU BOLSILLO
+Activa una vez la grabación automática y Bruma sigue grabando con la app cerrada. ¿Prefieres controlarlo tú? Un botón empieza y termina un paseo. También funciona si solo permites la ubicación mientras usas la app. El GPS solo se usa mientras graba.
+
+SIN COBERTURA, SIGUE GRABANDO
+Grabar no necesita datos móviles. Sigue bajo la laurisilva y en el fondo de los valles, y tu recorrido aparece en el mapa en cuanto vuelves a tener conexión. El mapa en sí necesita conexión para cargarse.
+
+TU RUTA NUNCA NOS LLEGA
+No hay cuenta ni registro, y tu ruta se queda en tu teléfono, así que no tenemos nada tuyo que ver, vender o perder. Al terminar un viaje, Bruma puede preguntarte si quieres enviarnos algunas de sus cifras, nunca tu ruta; no sale nada si no tocas «Share». Sin anuncios, y nada vigila cómo usas la app. La copia de seguridad de tu teléfono puede incluir tus viajes, en tu propia cuenta, para que un teléfono perdido no se lleve tus vacaciones. El mapa es de Google, que ve qué parte de la isla está en tu pantalla y cómo mueves el mapa, nunca tu viaje.
+
+LUGARES QUE MERECEN LA PENA
+Miradores, levadas, pueblos, playas y monumentos, elegidos uno a uno. Llega a uno y consigues su sello. Tu pasaporte muestra lo que has encontrado y lo que aún te espera. Porto Santo tiene su propio pasaporte.
+
+TU VIAJE, DÍA A DÍA
+Abre cualquier viaje para ver las carreteras y sellos de cada día, reproducir el viaje entero a cámara rápida y compartir una imagen. El lugar donde dormiste se detecta y se quita siempre, para que tu dirección nunca vaya con ella.
+
+GRATIS PARA EMPEZAR
+Las carreteras dibujadas y la grabación son gratis para siempre, sin límite. Tus cinco primeros sellos son gratis, y tu primera levada lo es siempre. En Porto Santo tu primer sello es gratis. Un único pago desbloquea las dos islas para siempre: todos los sellos y una medalla por cada serie completa. Sin suscripción.
+
+GUÁRDALO O BÓRRALO
+Guarda una copia de tu viaje en un archivo desde Ajustes y llévala a un teléfono nuevo. Un solo botón en Ajustes borra todo de tu teléfono de una vez. Una copia en la copia de seguridad del teléfono se quita en los ajustes del teléfono.
+
+LO QUE BRUMA NO ES
+Bruma no da indicaciones ni planifica rutas. Registra por dónde has ido y te lo muestra. Para indicaciones paso a paso en los senderos, usa además una app de senderismo.
+
+La app está en inglés, portugués y alemán. Hecha en Madeira.

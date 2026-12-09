@@ -19,8 +19,8 @@ Turn on automatic recording once and Bruma keeps recording while the app is clos
 NO SIGNAL, STILL RECORDING
 Recording needs no mobile data. It carries on under the laurel forest and deep in the valleys, and your trip appears on the map once you are back online. The map itself needs a connection to load.
 
-YOUR TRIPS ARE NEVER SENT TO US
-There is no account, no sign-up and no server behind Bruma, so there is nothing of yours for us to see, sell or lose. No ads, and no analytics of our own. Your phone's own backup can include your trips, under your own account, so a lost phone does not take your holiday with it. The map underneath comes from Google, which sees which part of the island is on your screen and how you move the map, never your trip.
+YOUR ROUTE IS NEVER SENT TO US
+There is no account and no sign-up, and your route stays on your phone, so there is nothing of yours for us to see, sell or lose. At the end of a trip Bruma may ask whether you want to send us a few of its numbers, never your route; nothing goes unless you tap Share. No ads, and nothing watches how you use the app. Your phone's own backup can include your trips, under your own account, so a lost phone does not take your holiday with it. The map underneath comes from Google, which sees which part of the island is on your screen and how you move the map, never your trip.
 
 PLACES WORTH GOING TO
 Viewpoints, levadas, villages, beaches and landmarks, chosen one at a time. Reach one and you collect its stamp. Your passport shows what you have found and what is still out there. Porto Santo has a passport of its own.

@@ -1,0 +1,40 @@
+=== APP NAME (30) ===
+Bruma: Madera Lewady i Drogi
+
+=== SHORT DESCRIPTION (80) ===
+Każda lewada i droga z Twojej podróży po Maderze, narysowana na Twojej mapie.
+
+=== FULL DESCRIPTION (4000) ===
+Bruma rysuje każdą lewadę i każdą drogę, którą przemierzasz na Maderze, więc zawsze wiesz, gdzie już byłeś. Lewada pieszo przez las wawrzynowy czy górska droga samochodem: pojawi się jedno i drugie.
+
+TWOJE LEWADY I DROGI, NARYSOWANE
+Każda lewada, droga i ścieżka, którą przejdziesz lub przejedziesz, rysuje się na mapie na bieżąco. Po kilku dniach widzisz od razu, które zakątki wyspy znasz, a których jeszcze nie.
+
+LEWADY PRZEBYTE NAPRAWDĘ
+Bruma zna przebieg każdej lewady ze swojego paszportu, więc wie, ile jej przeszedłeś. Przejdź ją, a jej pieczątka jest Twoja. Jeśli Twój ślad obejmuje tylko część, Bruma zapyta, czy ją przeszedłeś. Wiele z nich pokazuje oficjalną długość i trudność, z przypomnieniem, by przed wyjściem sprawdzić, czy szlak jest otwarty.
+
+NAGRYWA W KIESZENI
+Włącz raz automatyczne nagrywanie, a Bruma nagrywa dalej, nawet gdy aplikacja jest zamknięta. Wolisz sam decydować? Przyciskiem zaczynasz i kończysz spacer. Działa też, jeśli zezwolisz na lokalizację tylko podczas używania aplikacji. GPS działa tylko w czasie nagrywania.
+
+BEZ ZASIĘGU TEŻ NAGRYWA
+Nagrywanie nie potrzebuje danych mobilnych. Działa pod lasem wawrzynowym i głęboko w dolinach, a trasa pojawia się na mapie, gdy wrócisz do zasięgu. Sama mapa potrzebuje połączenia, żeby się wczytać.
+
+TWOJA TRASA NIGDY DO NAS NIE TRAFIA
+Bez konta i bez rejestracji, a Twoja trasa zostaje w telefonie, więc nie mamy nic Twojego do oglądania, sprzedania ani zgubienia. Na koniec podróży Bruma może zapytać, czy chcesz wysłać nam kilka jej liczb, nigdy trasy; nic nie wychodzi, dopóki nie dotkniesz „Share”. Bez reklam i nic nie śledzi, jak używasz aplikacji. Kopia zapasowa telefonu może zawierać Twoje podróże, na Twoim własnym koncie, więc zgubiony telefon nie zabierze Ci wakacji. Mapa pochodzi od Google, który widzi, jaka część wyspy jest na ekranie i jak przesuwasz mapę, nigdy Twojej podróży.
+
+MIEJSCA WARTE DROGI
+Punkty widokowe, lewady, wioski, plaże i zabytki, wybrane jeden po drugim. Dotrzyj do jednego, a dostaniesz jego pieczątkę. Paszport pokazuje, co już znalazłeś i co jeszcze czeka. Porto Santo ma własny paszport.
+
+TWOJA PODRÓŻ, DZIEŃ PO DNIU
+Otwórz dowolną podróż, by zobaczyć drogi i pieczątki z każdego dnia, obejrzeć całą podróż w przyspieszeniu i udostępnić jej obrazek. Miejsce, w którym spałeś, jest za każdym razem wykrywane i usuwane, więc Twój adres nigdy z nim nie wychodzi.
+
+ZA DARMO NA START
+Narysowane drogi i nagrywanie są darmowe na zawsze, bez limitu. Pierwsze pięć pieczątek jest za darmo, a pierwsza lewada zawsze. Na Porto Santo pierwsza pieczątka jest za darmo. Jedna płatność odblokowuje obie wyspy na zawsze: każdą pieczątkę i medal za każdą ukończoną serię. Bez subskrypcji.
+
+ZACHOWAJ ALBO USUŃ
+W Ustawieniach zapisz kopię podróży do pliku i przenieś ją na nowy telefon. Jeden przycisk w Ustawieniach usuwa wszystko z telefonu naraz. Kopię w kopii zapasowej telefonu usuniesz w ustawieniach telefonu.
+
+CZYM BRUMA NIE JEST
+Bruma nie prowadzi do celu i nie planuje tras. Zapisuje, gdzie byłeś, i Ci to pokazuje. Do nawigacji krok po kroku na szlakach używaj obok aplikacji turystycznej.
+
+Aplikacja jest po angielsku, portugalsku i niemiecku. Zrobiona na Maderze.

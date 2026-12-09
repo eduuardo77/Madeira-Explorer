@@ -19,8 +19,8 @@ Schalten Sie die automatische Aufzeichnung einmal ein, und Bruma zeichnet weiter
 KEIN EMPFANG, TROTZDEM AUFZEICHNUNG
 Die Aufzeichnung braucht keine mobilen Daten. Sie läuft im Lorbeerwald und tief in den Tälern weiter, und Ihre Reise erscheint auf der Karte, sobald Sie wieder online sind. Die Karte selbst braucht zum Laden eine Verbindung.
 
-IHRE REISEN WERDEN NIE AN UNS GESENDET
-Kein Konto, keine Anmeldung und kein Server hinter Bruma, also gibt es nichts von Ihnen, das wir sehen, verkaufen oder verlieren könnten. Keine Werbung und keine eigene Nutzungsanalyse. Die Sicherung Ihres Telefons kann Ihre Reisen enthalten, in Ihrem eigenen Konto, damit ein verlorenes Telefon nicht Ihren Urlaub mitnimmt. Die Karte darunter stammt von Google. Google sieht, welcher Teil der Insel auf Ihrem Bildschirm ist und wie Sie die Karte bewegen, aber nie Ihre Reise.
+IHRE ROUTE WIRD NIE AN UNS GESENDET
+Kein Konto, keine Anmeldung, und Ihre Route bleibt auf Ihrem Telefon, also gibt es nichts von Ihnen, das wir sehen, verkaufen oder verlieren könnten. Am Ende einer Reise fragt Bruma vielleicht, ob Sie uns ein paar ihrer Zahlen senden möchten, nie Ihre Route; nichts geht hinaus, bevor Sie auf Teilen tippen. Keine Werbung, und nichts beobachtet, wie Sie die App nutzen. Die Sicherung Ihres Telefons kann Ihre Reisen enthalten, in Ihrem eigenen Konto, damit ein verlorenes Telefon nicht Ihren Urlaub mitnimmt. Die Karte darunter stammt von Google. Google sieht, welcher Teil der Insel auf Ihrem Bildschirm ist und wie Sie die Karte bewegen, aber nie Ihre Reise.
 
 ORTE, DIE SICH LOHNEN
 Aussichtspunkte, Levadas, Dörfer, Strände und Sehenswürdigkeiten, einzeln ausgewählt. Erreichen Sie einen Ort, erhalten Sie seinen Stempel. Ihr Reisepass zeigt, was Sie gefunden haben und was noch auf Sie wartet. Porto Santo hat einen eigenen Reisepass.

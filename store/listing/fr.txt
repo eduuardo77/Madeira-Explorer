@@ -1,0 +1,40 @@
+=== APP NAME (30) ===
+Bruma: Madère Levadas & Routes
+
+=== SHORT DESCRIPTION (80) ===
+Chaque levada et route de votre voyage à Madère, dessinée sur votre carte.
+
+=== FULL DESCRIPTION (4000) ===
+Bruma dessine chaque levada et chaque route que vous parcourez à Madère, pour que vous sachiez toujours où vous êtes passé. Une levada à pied dans la forêt de lauriers ou une route de montagne en voiture : les deux apparaissent.
+
+VOS LEVADAS ET VOS ROUTES, DESSINÉES
+Chaque levada, route et sentier que vous parcourez s'affiche sur la carte au fil du chemin. Après quelques jours, vous voyez d'un coup d'œil les coins de l'île que vous connaissez, et ceux qu'il vous reste à voir.
+
+DES LEVADAS VRAIMENT PARCOURUES
+Bruma connaît le tracé de chaque levada de son passeport et sait donc quelle part vous en avez marché. Parcourez-la et son tampon est à vous. Si votre trace n'en couvre qu'une partie, Bruma vous demande si vous l'avez faite. Beaucoup affichent leur distance et leur difficulté officielles, avec un rappel de vérifier que le sentier est ouvert avant de partir.
+
+ÇA ENREGISTRE DANS VOTRE POCHE
+Activez une fois l'enregistrement automatique et Bruma continue d'enregistrer même l'application fermée. Vous préférez garder la main ? Un bouton lance et arrête une balade. Tout fonctionne aussi si vous n'autorisez la position que pendant l'utilisation. Le GPS ne sert que pendant l'enregistrement.
+
+SANS RÉSEAU, ÇA ENREGISTRE QUAND MÊME
+L'enregistrement n'a pas besoin de données mobiles. Il continue sous la forêt de lauriers et au fond des vallées, et votre parcours apparaît sur la carte dès que vous retrouvez le réseau. La carte elle-même a besoin d'une connexion pour se charger.
+
+VOTRE ITINÉRAIRE NE NOUS EST JAMAIS ENVOYÉ
+Pas de compte, pas d'inscription, et votre itinéraire reste sur votre téléphone : nous n'avons rien de vous à voir, vendre ou perdre. À la fin d'un voyage, Bruma peut vous demander si vous voulez nous envoyer quelques-uns de ses chiffres, jamais votre itinéraire ; rien ne part sans que vous touchiez « Share ». Pas de publicité, et rien n'observe votre usage de l'application. La sauvegarde de votre téléphone peut inclure vos voyages, sur votre propre compte, pour qu'un téléphone perdu n'emporte pas vos vacances. La carte vient de Google, qui voit quelle partie de l'île est à l'écran et comment vous déplacez la carte, jamais votre voyage.
+
+DES LIEUX QUI VALENT LE DÉTOUR
+Belvédères, levadas, villages, plages et monuments, choisis un par un. Atteignez-en un et vous gagnez son tampon. Votre passeport montre ce que vous avez trouvé et ce qui vous attend encore. Porto Santo a son propre passeport.
+
+VOTRE VOYAGE, JOUR APRÈS JOUR
+Ouvrez un voyage pour voir les routes et les tampons de chaque jour, revoir tout le voyage en accéléré et en partager une image. L'endroit où vous avez dormi est retrouvé et retiré à chaque fois, pour que votre adresse ne parte jamais avec.
+
+GRATUIT POUR COMMENCER
+Les routes dessinées et l'enregistrement sont gratuits pour toujours, sans limite. Vos cinq premiers tampons sont gratuits, et votre première levada l'est toujours. À Porto Santo, votre premier tampon est gratuit. Un seul paiement débloque les deux îles pour toujours : tous les tampons, et une médaille pour chaque série complétée. Pas d'abonnement.
+
+GARDEZ TOUT, OU EFFACEZ TOUT
+Enregistrez une copie de votre voyage dans un fichier depuis les Réglages et emportez-la sur un nouveau téléphone. Un seul bouton dans les Réglages efface tout sur votre téléphone, d'un coup. Une copie dans la sauvegarde de votre téléphone se supprime dans les réglages du téléphone.
+
+CE QUE BRUMA N'EST PAS
+Bruma ne donne pas d'itinéraire et ne planifie pas de parcours. Il enregistre où vous êtes allé et vous le montre. Pour être guidé pas à pas sur les sentiers, utilisez en plus une application de randonnée.
+
+L'application est en anglais, portugais et allemand. Faite à Madère.

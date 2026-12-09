@@ -1350,6 +1350,23 @@ permission, L3 privacy contact.
       **9 Dec:** the cut is live in version 19. The trip list now counts only stamps of places in
       the pack (`getTripSummaries(placeIds)`); the query run on the P30's backup gives trip 31 its
       33, as before (it never earned Abra or Cais). 1,408 tests. Not in a build yet.
+      **9 Dec: the close pairs, a draft for the lead to veto (D-064).** Every pair of geofence
+      centres under 600 m, measured from `content/pois.json`. The test is the beach half's: is each
+      worth going to for its own sake? Closeness alone is fine (the Funchal landmarks).
+      - **Cut Forte de São João Baptista** (128 m from Porto Moniz, 511 m from the pools). Porto
+        Moniz's 600 m circle holds both, so one stop there gives three stamps. People go for the
+        pools; the fort is the aquarium's building. ⚠ Unsure: kept, it could be renamed for the
+        aquarium, which some do visit.
+      - **Keep Calheta and Praia da Calheta** (165 m). One visit gives both, but the beach is a
+        destination and the town has the marina and the cane mill. ⚠ Unsure: the town's own line
+        leans on the beach.
+      - **Keep Santana and the Parque Temático** (505 m). ⚠ Unsure: the park is the weakest
+        landmark of the 16; a family day out, little else.
+      - **Keep, each earns its stamp:** Monte and Monte Palace (252 m; the garden is a trip of
+        its own), Porto da Cruz and Praia da Alagoa (273 m), Seixal and its beach (537 m).
+      - **Keep, no double stamp:** the levadas sharing a start (Risco, Alecrim and 25 Fontes at
+        Rabaçal; Nova da Calheta and Rocha Vermelha, 259 m; Fanal and Cedros, 357 m) each need
+        their own end. Garajau already done (radius 120 m).
 - [ ] **T-321** **A slow departure on a stale *still* drops driving to walking (23 Nov trip).**
       After a 36 min stop on driving, the first batch of the drive home (16:21:31) carried the
       stop's own *driving exit, still enter* label from 15:44, 37 min late. The policy's moving

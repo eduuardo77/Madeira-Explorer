@@ -518,6 +518,14 @@ permission, L3 privacy contact.
       fixed in code (`bandLabel` drops *Miradouro da* only when the name would be cut, tested).
       The other 11 need a chosen name: drafted in `docs/stamp-band-names-draft.md`, each checked with
       `labelFitsBand`; awaits the lead's veto, then a `bandName` content field.
+      **9 Dec, the lead: "All as drafted".** `bandName` on the 11 in `content/pois.json`, parsed
+      as decoration by `contentPack`, carried by `designFor`'s fourth argument into the design and
+      printed by `stampElements` before `bandLabel`. The app reaches it through `ui/placeDesign.ts`
+      (`getBandName` in `poiCatalogue`), so `designFor` stays content free (D-017); the paywall's
+      samples count these names as whole. `validate-content.mjs` warns when one is still cut or not
+      needed (both seen firing on a scratch copy). 1,408 tests. `tools/preview-band-names.mjs`
+      draws the 11 before and after by what ships: all print whole (*PORTO MONIZ*, *SÃO VICENTE*
+      take the band's smaller second line). Not on the P30 yet, not in Play.
 - [x] **T-332** **Polish from the walk of 1 Dec, items 1 to 8 (the lead: "I want everything done").**
       858c709 and the commit after it. (1) a locked stamp's card frosted with the padlock, its link
       gold on both tones (`colors.buyInk`, 5.05:1); (2) Settings' unlock row gold, a `buy` row tone;
@@ -623,8 +631,7 @@ permission, L3 privacy contact.
       user can reach is the video. The trophy picture is hidden since T-327 (`SHOW_SHARE = false`,
       the lead), so its caption is wired but dormant and unseen; that picture carries no app name
       either (the old card that printed it went in T-327). The trip totals (T-358) go to our
-      inbox, not to friends, so they get no link. **In version 19 (1.0.2, T-360), uploaded by the lead
-      9 Dec, awaiting Google's review.** Left: see the caption in WhatsApp on a phone that has it.
+      inbox, not to friends, so they get no link. **In version 19 (1.0.2, T-360), live on Play 9 Dec.** Left: see the caption in WhatsApp on a phone that has it.
 - [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
       T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
       none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as

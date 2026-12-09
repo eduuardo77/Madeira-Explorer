@@ -97,14 +97,8 @@ Each line: who, how long, why it is in this place.
    placeholders and send §5.5 to the Madeira outlets (Diário de Notícias da Madeira, JM Madeira,
    Funchal Notícias, RTP Madeira). *An app made in Madeira that draws your island* is a local
    story; one article reaches more Android owners in Madeira than a month of Reels.
-10. **A paid test, small and measured** (the lead decides the money). An app campaign on Google
-    Ads (linked from Play Console) serves only Android for an Android app, which removes the iPhone
-    waste. Proposal: €5 a day for 14 days (€70), locations Portugal, UK, Germany, Netherlands,
-    Poland, plus *people interested in Madeira*; English, Portuguese, German. Stop rule decided
-    now, not after: after 7 days, if the cost per install is over €2, stop and keep the money for
-    partners. Meta's app install ads are the second choice (they can target Android and *interest
-    in Madeira*, but cost more per install for unknown apps). **No figure for what it will cost per
-    install is promised here; seven days will measure it.**
+10. ~~A paid test~~ **No money on ads or marketing at all** (the lead, 9 Dec). Every channel in
+    this plan is free; keep it that way unless the lead says otherwise.
 11. **Content changes** (Claude, a `BRAND.md` change the lead approves). Keep the beauty, but
     every Reel's last three seconds show the app on a phone and one action (*Comenta MAPA*, or the
     link). Conversion pieces from 10% to 25% while the account is this young, the *install before

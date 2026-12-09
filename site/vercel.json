@@ -1,3 +1,22 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/get",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": ".*Android.*" },
+        { "type": "query", "key": "p", "value": "(?<p>[a-z0-9-]{1,40})" }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.proa.madeira&referrer=utm_source%3D:p%26utm_medium%3Dcard%26utm_campaign%3Dpartners",
+      "permanent": false
+    },
+    {
+      "source": "/get",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": ".*Android.*" }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.proa.madeira&referrer=utm_source%3Dcard%26utm_medium%3Dcard%26utm_campaign%3Dpartners",
+      "permanent": false
+    }
+  ]
 }

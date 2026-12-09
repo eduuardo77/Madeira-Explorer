@@ -1,4 +1,4 @@
-# What Instagram's numbers say, 2 to 8 Dec 2026
+# What the numbers say, Instagram and TikTok, 2 to 8 Dec 2026
 
 Read on 9 Dec from Meta Business Suite, Insights (Content and Results, last 30 days, data up to
 8 Dec). The web shows views, reach, interactions, watch time and **average watch time** per Reel;
@@ -71,3 +71,43 @@ Photos: *Vereda do Areeiro* 657 views, 35 interactions (the most of any post); *
 - **Check again on 16 Dec** with a second week of data, the brand Reels included, and read one
   retention curve in the app (the lead, *View insights* on *A aterragem*) to see the exact second
   people leave.
+
+## TikTok, the same week (read 9 Dec in TikTok Studio)
+
+Eight videos went out (the rest were pulled on 8 Dec). TikTok shows, per video, average watch
+time, the share who watched to the end, the second most viewers stopped, and where views came
+from. The curve itself is drawn as an image and could not be read reliably; the printed figures are below.
+
+| Video | Posted | Views | Likes | Avg watch | Length | Watched to end | Most stopped at | New followers |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A Madeira em 15 segundos | 2 Dec | 1,683 | 42 | 3.6 s | 18 s | 2.6% | 0:02 | 9 |
+| A aterragem | 4 Dec | 1,116 | 18 | **6.0 s** | 19 s | **6.0%** | 0:01 | 1 |
+| Isto não é a Irlanda | 3 Dec | 612 | 13 | 3.4 s | 15 s | 2.8% | 0:01 | 0 |
+| Madeira ou Açores? | 3 Dec | 570 | 6 | 2.9 s | 15 s | 2.7% | 0:01 | 2 |
+| Levada ou vereda? | 3 Dec | 497 | 1 | **2.0 s** | 14 s | **0.6%** | 0:01 | 0 |
+| A app que a Madeira não sabia que precisava | 6 Dec | 166 | 2 | 4.4 s | 37 s | 0.6% | 0:01 | 0 |
+| Red flags numa viagem | 5 Dec | 120 | 1 | 4.8 s | 17 s | 2.4% | 0:02 | 0 |
+| Dia 1 de tentar chegar às primeiras... | 5 Dec | 86 | 1 | | 28 s | | | 0 |
+
+*Dia 1* is set to **Only me** (Apenas eu) in TikTok Studio: it had 86 views before that, so
+someone made it private after posting. Worth the lead knowing it is there.
+
+**What TikTok adds:**
+
+1. **97 to 99.6% of every video's views came from For You**, almost none from followers or search.
+   TikTok shows each video to strangers whatever the follower count; ten followers are not what
+   holds it back. **What holds it back is that most people swipe away at second 1.** TikTok
+   gives a new video a first small audience, and only pushes on what that audience watches; at
+   2 to 6% watched to the end, nothing gets pushed past the first batch.
+2. **The two platforms agree exactly.** The plane landing is the best held on both (6 s and 8 s);
+   *Levada ou vereda?* is the worst on both (2 s and 3 s). A question over a still loses people
+   at once; motion holds them.
+3. **The app video, 37 seconds, is held no better than a 15 second one**: 4.4 s on average, 0.6%
+   to the end. An app screen in the first second does not stop a stranger; the app belongs at
+   the end, after a place has done the stopping.
+4. **TikTok brought 12 followers in the week, 9 of them from the very first video** (a new
+   account's first post gets a larger test audience). None came from the later ones.
+
+**So, for both:** the first second is the lever, and the gate now tests it. The scheduled
+brand Reels should be checked against it before they go out, frame one at full size: those that
+open on a still photo with text are the pattern that lost.

@@ -59,7 +59,7 @@ Each line: who, how long, why it is in this place.
 
 ### This week (9 to 15 Dec)
 
-1. **Fix the profile** (Claude, with the lead's yes; 15 min). Bio and link from §5.1 on Instagram
+1. **Fix the profile.** **Done 9 Dec by Claude, at the lead's yes:** the Instagram bio and link (set in Business Suite, since Instagram's web locks the link field) and the TikTok bio, all live and checked. TikTok has no website field below 1,000 followers on a personal account, so its bio names Google Play instead of an arrow. The TikTok name can change again from today (to *Bruma: Madeira Levadas & Roads*); not done, the lead's call. Original wording: Bio and link from §5.1 on Instagram
    and TikTok. The link becomes `bruma.lol/get?p=ig-bio&m=social&c=organic`: Android goes straight
    to Play, and every install from it is counted by source (the page now carries the source,
    medium and campaign; `site/get.html`).
@@ -149,7 +149,7 @@ Link: `https://bruma.lol/get?p=ig-bio&m=social&c=organic`, link title *Bruma no 
 Cada caminho que fazes, no teu mapa. App Android grátis ↓
 ```
 
-Link (if the account offers the website field): `https://bruma.lol/get?p=tiktok&m=social&c=organic`
+As set on 9 Dec, with no link field: `Cada caminho que fazes, no teu mapa. App grátis no Google Play (Android).` Link once the field appears: `https://bruma.lol/get?p=tiktok&m=social&c=organic`
 
 **Story link sticker text:** *Bruma no Google Play*.
 

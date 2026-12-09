@@ -34,7 +34,7 @@ const DAYS = [
   { date: '2026-10-24', via: ['forte-de-sao-tiago', 'mercado-dos-lavradores', 'se-do-funchal', 'teatro-municipal-baltazar-dias', 'quinta-da-boa-vista'] },
   { date: '2026-10-26', via: ['se-do-funchal', 'camara-de-lobos', 'cabo-girao', 'ribeira-brava', 'ponta-do-sol', 'calheta', 'praia-da-calheta', 'jardim-do-mar', 'paul-do-mar'] },
   { date: '2026-10-28', via: ['quinta-da-boa-vista', 'jardim-botanico-da-madeira', 'monte', 'jardim-tropical-monte-palace', 'camacha'] },
-  { date: '2026-10-31', via: ['ribeira-brava', 'boca-da-encumeada', 'sao-vicente', 'grutas-e-centro-do-vulcanismo', 'seixal', 'praia-do-porto-do-seixal', 'porto-moniz', 'piscinas-naturais-do-porto-moniz', 'forte-de-sao-joao-baptista'] },
+  { date: '2026-10-31', via: ['ribeira-brava', 'boca-da-encumeada', 'sao-vicente', 'grutas-e-centro-do-vulcanismo', 'seixal', 'praia-do-porto-do-seixal', 'porto-moniz', 'piscinas-naturais-do-porto-moniz'] },
   { date: '2026-11-03', via: ['ponta-do-garajau', 'santa-cruz', 'machico', 'pico-do-facho', 'canical', 'prainha', 'ponta-de-sao-lourenco'] },
   { date: '2026-11-07', via: ['camacha', 'miradouro-da-portela', 'porto-da-cruz', 'santana', 'parque-tematico-da-madeira'] },
   { date: '2026-11-10', via: ['pico-dos-barcelos', 'eira-do-serrado', 'curral-das-freiras'] },

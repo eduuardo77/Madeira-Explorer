@@ -319,26 +319,6 @@
       ]
     },
     {
-      "id": "forte-de-sao-joao-baptista",
-      "name": "Forte de São João Baptista",
-      "bandName": "São João Baptista",
-      "category": "landmark",
-      "regionId": "porto-moniz",
-      "why": {
-        "en": "A fort beside the Porto Moniz pools; today the Madeira Aquarium.",
-        "pt": "Forte junto às piscinas do Porto Moniz; hoje é o Aquário da Madeira.",
-        "de": "Eine Festung bei den Becken von Porto Moniz; heute das Aquarium von Madeira."
-      },
-      "geofences": [
-        {
-          "id": "forte-de-sao-joao-baptista",
-          "lat": 32.86731,
-          "lon": -17.16542,
-          "radiusM": 200
-        }
-      ]
-    },
-    {
       "id": "teatro-municipal-baltazar-dias",
       "name": "Teatro Municipal Baltazar Dias",
       "bandName": "Baltazar Dias",

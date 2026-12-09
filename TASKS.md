@@ -1367,6 +1367,11 @@ permission, L3 privacy contact.
       - **Keep, no double stamp:** the levadas sharing a start (Risco, Alecrim and 25 Fontes at
         Rabaçal; Nova da Calheta and Rocha Vermelha, 259 m; Fanal and Cedros, 357 m) each need
         their own end. Garajau already done (radius 120 m).
+      **The lead, 9 Dec: "Cut the fort".** Done: Forte de São João Baptista out of
+      `content/pois.json` (Madeira 84 → 83, landmarks 16 → 15), and out of the demo month's route.
+      `validate-content` and `build-regions --assign` clean (no region changed), 1,408 tests. Its
+      `stamp_award` rows stay and are ignored like Abra's. The rest kept as drafted. Not in a build
+      yet; the next store notes should not quote a count (D-114).
 - [ ] **T-321** **A slow departure on a stale *still* drops driving to walking (23 Nov trip).**
       After a 36 min stop on driving, the first batch of the drive home (16:21:31) carried the
       stop's own *driving exit, still enter* label from 15:44, 37 min late. The policy's moving

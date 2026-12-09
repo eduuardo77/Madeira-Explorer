@@ -8,7 +8,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 
 /**
  * The video you keep (T-329, D-112): a view that previews and makes it, and the
- * two things done with it afterwards. JavaScript side: `app/src/souvenir/videoExport.ts`.
+ * two things done with it afterwards; `shareFile` also sends the trip picture (T-359). JavaScript side: `app/src/souvenir/videoExport.ts`.
  */
 class VideoExportModule : Module() {
   override fun definition() = ModuleDefinition {
@@ -31,9 +31,10 @@ class VideoExportModule : Module() {
       OnViewDestroys { view: BrumaVideoView -> view.destroy() }
     }
 
-    AsyncFunction("shareVideo") { uri: String, title: String ->
+    // T-359: any file with a caption, the video and the trip picture alike.
+    AsyncFunction("shareFile") { uri: String, mimeType: String, title: String, text: String? ->
       val activity = appContext.currentActivity ?: throw IllegalStateException("no activity")
-      Gallery.share(activity, Uri.parse(uri), title)
+      Gallery.share(activity, Uri.parse(uri), mimeType, title, text)
     }.runOnQueue(Queues.MAIN)
 
     AsyncFunction("openVideo") { uri: String ->

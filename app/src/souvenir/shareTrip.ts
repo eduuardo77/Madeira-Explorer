@@ -23,9 +23,11 @@ import type { View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
-import { t } from '../i18n';
+import { deviceLanguage, t } from '../i18n';
 import type { ExportRefusal } from './exportTrace';
 import { shareImageFilename } from './shareCard';
+import { shareMessage } from './shareLink';
+import { shareFileWithText } from './videoExport';
 
 /**
  * Why a share did not happen, for the screen to translate (T-190).
@@ -88,6 +90,17 @@ export async function shareCardImage(
       // A device with no share sheet at all. Rare, and not worth a crash.
       return { ok: false, refusal: 'unavailable', reason: 'this device cannot share files' };
     }
+
+    // T-359: on Android the picture goes with a caption and the get link.
+    // expo-sharing cannot send text beside a file, so our own module does it;
+    // elsewhere (no module) the picture goes alone, as before.
+    const sentWithText = await shareFileWithText(
+      uri,
+      'image/png',
+      t('passport.share.dialogTitle'),
+      shareMessage('share', deviceLanguage())
+    );
+    if (sentWithText) return { ok: true };
 
     await Sharing.shareAsync(uri, {
       mimeType: 'image/png',

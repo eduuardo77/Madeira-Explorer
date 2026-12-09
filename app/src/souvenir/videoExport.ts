@@ -2,7 +2,8 @@
  * The native side of the video you keep (T-329, D-112), `modules/video-export`.
  *
  * `BrumaVideoView` plays the job as a preview and makes the MP4 from it;
- * `shareVideo` and `openVideo` hand a saved video to Android. Android only: on
+ * `shareVideo` and `openVideo` hand a saved video to Android; `shareFile` also
+ * sends the trip picture, with a caption (T-359). Android only: on
  * any other platform the view is null and the screen does not offer a video.
  */
 
@@ -47,7 +48,7 @@ export type BrumaVideoViewProps = ViewProps & {
 };
 
 type NativeModule = {
-  shareVideo(uri: string, title: string): Promise<void>;
+  shareFile(uri: string, mimeType: string, title: string, text: string | null): Promise<void>;
   openVideo(uri: string): Promise<void>;
 };
 
@@ -56,8 +57,19 @@ const native = Platform.OS === 'android' ? requireOptionalNativeModule<NativeMod
 export const BrumaVideoView: ComponentType<BrumaVideoViewProps> | null =
   native === null ? null : requireNativeView<BrumaVideoViewProps>('BrumaVideo');
 
-export async function shareVideo(uri: string, title: string): Promise<void> {
-  await native?.shareVideo(uri, title);
+/** The video, with the caption that says where to get the app (T-359). */
+export async function shareVideo(uri: string, title: string, text: string): Promise<void> {
+  await native?.shareFile(uri, 'video/mp4', title, text);
+}
+
+/**
+ * Any file through Android's share sheet with a caption, or false where this
+ * module is missing (any other platform), for the caller to fall back.
+ */
+export async function shareFileWithText(uri: string, mimeType: string, title: string, text: string): Promise<boolean> {
+  if (native === null) return false;
+  await native.shareFile(uri, mimeType, title, text);
+  return true;
 }
 
 export async function openVideo(uri: string): Promise<void> {

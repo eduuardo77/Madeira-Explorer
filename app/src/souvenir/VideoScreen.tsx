@@ -25,6 +25,7 @@ import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import UnlockSheet from '../ui/UnlockSheet';
 import { colors, fontSize, MIN_TAP_TARGET, radius, spacing } from '../ui/theme';
 import { formatDateRange } from './shareCard';
+import { shareMessage } from './shareLink';
 import { REFUSAL_KEYS } from './shareTrip';
 import { BrumaVideoView, openVideo, shareVideo, type BrumaVideoHandle, type ExportResult } from './videoExport';
 import { buildVideoJob, type CameraChoice, type VideoChoices } from './videoJob';
@@ -152,7 +153,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         <Text style={styles.sub}>{result.saved ? t('video.saved.where', { app: APP_NAME }) : t('video.notSaved.hint')}</Text>
         {result.replaced ? <Text style={styles.note}>{t('video.saved.replaced')}</Text> : null}
         <View style={styles.stack}>
-          <PrimaryButton label={t('video.share')} onPress={() => void shareVideo(result.uri, t('video.share'))} />
+          <PrimaryButton label={t('video.share')} onPress={() => void shareVideo(result.uri, t('video.share'), shareMessage('share-video', deviceLanguage()))} />
           {result.saved ? <SecondaryButton label={t('video.open')} onPress={() => void openVideo(result.uri)} /> : null}
           <TextButton label={t('video.done')} onPress={onClose} />
         </View>

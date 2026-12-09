@@ -1,12 +1,14 @@
 package expo.modules.videoexport
 
 import android.app.Activity
+import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import androidx.core.content.FileProvider
 import java.io.File
 
 /**
@@ -60,11 +62,25 @@ object Gallery {
     return Pair(uri, false)
   }
 
-  /** Android's share sheet with the video. */
-  fun share(activity: Activity, uri: Uri, title: String) {
+  /**
+   * Android's share sheet with a file and a caption (T-359): the video from the
+   * gallery, or the trip picture from the app's cache. `text` rides as
+   * EXTRA_TEXT, which WhatsApp and most messengers show beside the file.
+   *
+   * A `file://` address is handed out through expo-sharing's FileProvider
+   * (`<package>.SharingFileProvider`, which already serves the cache): another
+   * app cannot read a raw file path. ClipData carries the read grant through
+   * the chooser to whichever app is picked.
+   */
+  fun share(activity: Activity, address: Uri, mimeType: String, title: String, text: String?) {
+    val uri = if (address.scheme == "file") {
+      FileProvider.getUriForFile(activity, activity.packageName + ".SharingFileProvider", File(address.path!!))
+    } else address
     val send = Intent(Intent.ACTION_SEND).apply {
-      type = "video/mp4"
+      type = mimeType
       putExtra(Intent.EXTRA_STREAM, uri)
+      if (!text.isNullOrEmpty()) putExtra(Intent.EXTRA_TEXT, text)
+      clipData = ClipData.newRawUri(null, uri)
       addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     activity.startActivity(Intent.createChooser(send, title))

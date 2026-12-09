@@ -74,12 +74,14 @@ Each line: who, how long, why it is in this place.
 5. **"Comenta MAPA" answered by hand** (lead; 5 min a day). Every Reel caption ends with it; the
    lead sends the link by DM within the hour. At this size no tool is needed, and a DM link is the
    shortest path there is. (ManyChat can automate it later; it needs an account, the lead's call.)
-6. **Post in the places people plan the trip** (lead posts, Claude drafted; 1 hour once).
-   §5.2 to §5.4: r/madeira, two or three Facebook groups (search *Madeira levadas*, *Madeira
-   travel tips*, *Madeira expats*, *Madeira walks*; read each group's rules, pick the ones with
-   posts this week and no ban on apps). One post each, as the maker, asking for feedback. Then
-   answer questions there for real, every few days.
-7. **Your own people** (lead; 20 min). §5.5 to WhatsApp contacts with an Android: install it,
+6. **Instagram DMs, not Facebook or Reddit** (lead; 30 min, then 10 a day). The lead has
+   neither Facebook nor Reddit (9 Dec), so the trip planners are reached on Instagram itself:
+   a DM to the Madeira accounts that visitors already follow, asking them to try the app and, if
+   they like it, share it in a Story or make a Collab post. §5.2 has the message and
+   `partners/targets.md` the accounts. Ten a day, each written to that person (one line about
+   something they posted), never pasted in bulk: Instagram limits accounts that send the same DM
+   to strangers.
+7. **Your own people** (lead; 20 min). §5.3 to WhatsApp contacts with an Android: install it,
    leave an honest review if they use it, and pass it to one person visiting Madeira. Reviews also
    lift the Play page, which has none.
 
@@ -90,9 +92,9 @@ Each line: who, how long, why it is in this place.
    jeep tour operators, surf and outdoor shops, cafés at trailheads (Ribeiro Frio, Rabaçal,
    Pico do Arieiro road). The A6 cards with a QR (`partners/`) exist; they need real names. The
    lead names ten in `partners/partners.json` (one tag each), Claude renders, the lead prints and
-   walks in with §5.6. Each partner's installs show separately in Play Console.
+   walks in with §5.4. Each partner's installs show separately in Play Console.
 9. **Local press** (lead sends; Claude drafted). The release is written; fill its three
-   placeholders and send §5.7 to the Madeira outlets (Diário de Notícias da Madeira, JM Madeira,
+   placeholders and send §5.5 to the Madeira outlets (Diário de Notícias da Madeira, JM Madeira,
    Funchal Notícias, RTP Madeira). *An app made in Madeira that draws your island* is a local
    story; one article reaches more Android owners in Madeira than a month of Reels.
 10. **A paid test, small and measured** (the lead decides the money). An app campaign on Google
@@ -119,8 +121,7 @@ Each line: who, how long, why it is in this place.
 ## 4. How we will know
 
 Every Monday, in `trends/weekly.md`'s read: Play listing visitors, installs, and installs by
-source (Play Console, *Acquisition*, by UTM source: `ig-bio`, `ig-story`, `tiktok`, `reddit`,
-`fb-<group>`, each partner's tag, `share`). Instagram link clicks and Story sticker taps from
+source (Play Console, *Acquisition*, by UTM source: each partner's tag from `bruma.lol/get?p=`). Instagram link clicks and Story sticker taps from
 Business Suite. Followers last.
 
 Baseline: 21 visitors and 5 installs in 28 days. The measure is that each week beats the one
@@ -153,70 +154,30 @@ As set on 9 Dec, with no link field: `Cada caminho que fazes, no teu mapa. App g
 
 **Story link sticker text:** *Bruma no Google Play*.
 
-### 5.2 r/madeira (English; flair *Discussion* or whatever the sub uses for this)
+### 5.2 Instagram DM to a Madeira account (Portuguese or English to match theirs)
 
-Title: **I live in Madeira and made an app that draws every road and levada you take onto your own map**
-
-```
-Hi all. I'm from Madeira and I've spent this year building Bruma, a small Android app.
-
-You leave it running (or press record), and every road you drive and every levada you walk
-gets drawn onto your own map. After a week you can see at a glance which corners of the
-island you know and which you've never been to. Reach one of the places in its passport
-(viewpoints, levadas, villages, beaches) and you get a stamp for it.
-
-A few honest notes, because this sub knows the island better than I do:
-- It does not give directions or plan hikes. It only remembers where you've been.
-- Recording keeps working with no signal, so the laurel forest is fine. The map itself
-  needs a connection to load.
-- No account and no ads. Your trips are never sent to me.
-- The map and recording are free with no limit. Your first levada stamp is free; one
-  payment unlocks the rest of the stamps.
-- Android only for now. I'd rather say that than pretend.
-
-I'd love feedback from people who walk here, especially which places you think deserve a
-stamp and aren't in it.
-
-https://bruma.lol/get?p=reddit&m=social&c=organic
-```
-
-### 5.3 Facebook group, English
+Start with one line about a post of theirs, written by hand. Then:
 
 ```
-Hi everyone. I'm Madeiran and I made a small Android app for walking and driving here, and I'd
-value this group's opinion.
+Olá! Sou madeirense e lancei há pouco o Bruma, uma app para Android que desenha no teu mapa
+cada estrada e levada por onde passas, e dá um carimbo em cada sítio que vale a pena. Sem
+conta, sem anúncios.
 
-It's called Bruma. Every road you drive and every levada you walk gets drawn onto your own map,
-and you collect a stamp at each viewpoint, levada and village worth going to. At the end of a
-holiday you have the whole trip on one map.
-
-It doesn't navigate or plan routes, it just remembers where you went. Recording works with no
-signal. No account, no ads. Free to start, Android only for now.
-
-If you're coming over this winter, install it before you fly and tell me what you think:
-https://bruma.lol/get?p=fb-GROUPNAME&m=social&c=organic
+Achei que tinha a ver com o que publicas. Se quiseres experimentar numa próxima saída, diz-me
+o que achas, sinceramente. Se gostares, uma Story ou uma publicação Collab ajudava imenso uma
+app feita cá. https://bruma.lol
 ```
 
-Replace `GROUPNAME` with a short tag per group (`fb-levadas`, `fb-expats`...), so each group's
-installs show apart.
-
-### 5.4 Grupo de Facebook, português
-
 ```
-Olá a todos. Sou madeirense e fiz uma app para Android para quem anda pela ilha, e gostava da
-opinião deste grupo.
+Hi! I'm from Madeira and just launched Bruma, an Android app that draws every road and levada
+you take onto your own map, with a stamp for each place worth going to. No account, no ads.
 
-Chama-se Bruma. Cada estrada que fazes de carro e cada levada que percorres fica desenhada no
-teu mapa, e ganhas um carimbo em cada miradouro, levada e freguesia que vale a pena. Ao fim de
-umas semanas vês de uma vez que cantos da ilha conheces e quais nunca viste.
-
-Não dá direções nem planeia percursos, só se lembra por onde andaste. Grava sem rede. Sem
-conta, sem anúncios. Grátis para começar, só Android por agora.
-
-Quanto da tua própria ilha é que já viste? https://bruma.lol/get?p=fb-GROUPNAME&m=social&c=organic
+It felt close to what you post. If you'd like to try it on your next walk, I'd value your honest
+opinion. And if you like it, a Story or a Collab post would mean a lot to an app made here.
+https://bruma.lol
 ```
 
-### 5.5 WhatsApp, to people the lead knows
+### 5.3 WhatsApp, to people the lead knows
 
 ```
 Olá! Lancei a app que andei a fazer este ano: o Bruma. Desenha no teu mapa cada estrada e
@@ -227,7 +188,7 @@ Três favores, se puderes: experimenta numa voltinha, deixa uma avaliação sinc
 e passa a quem vem visitar a Madeira. Obrigado!
 ```
 
-### 5.6 Partners, walking in (Portuguese; the card does the rest)
+### 5.4 Partners, walking in (Portuguese; the card does the rest)
 
 ```
 Bom dia. Sou de cá e fiz uma app para quem visita a ilha: desenha no mapa cada estrada e levada
@@ -238,7 +199,7 @@ Trouxe uns cartões com o código. Posso deixar alguns no balcão? Os vossos cli
 mapa da viagem para casa, e no cartão aparece o nome da casa. Não custa nada nem pede nada.
 ```
 
-### 5.7 Press email (Portuguese; attach the release from the Claude Doc and the lead's photo)
+### 5.5 Press email (Portuguese; attach the release from the Claude Doc and the lead's photo)
 
 Subject: **Madeirense lança app que desenha no mapa cada levada e estrada da ilha**
 
@@ -258,6 +219,18 @@ Com os melhores cumprimentos,
 [telefone]
 https://bruma.lol
 ```
+
+### 5.6 Where to send the press email (found 9 Dec)
+
+| Outlet | Address | Notes |
+| --- | --- | --- |
+| Diário de Notícias da Madeira | secretariado@dnoticias.pt | the newsroom's own address is hidden on their page; phone 291 202 300 |
+| JM Madeira | secjm@jm-madeira.pt | from the site's footer |
+| Funchal Notícias | redacao@funchalnoticias.net | also funchalnoticias@gmail.com |
+| RTP Madeira (TV, radio, site) | agenda.informacao@rtp.pt | RTP's news desk, national; say *RTP Madeira* in the subject. Funchal line 291 709 100 |
+| Times of Madeira (English, expats and visitors) | a DM on Instagram | its page gives no address, only social |
+
+One email each, not one with everyone in copy. Send on a weekday morning.
 
 ## 6. What this plan does not do
 

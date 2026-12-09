@@ -19,7 +19,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **9 Dec: version 19 (1.0.2) built** (T-360) from 19c64b0, `bruma-1.0.2-vc19.aab`, SHA-256
   `d63fc0c2…3c5981af`, R8, upload key; carries T-354 to T-356, T-358, T-359 (plain bruma.lol
   caption), the rating ask from the second stamp. Notes `store/release-notes/vc19.txt`. Smoke
-  passes on the P30 (field build). **Uploaded by the lead 9 Dec, awaiting Google's review.**
+  passes on the P30 (field build). **Live on Google Play 9 Dec** (approved, the lead).
 - **8 Dec: T-358, trip totals in one tap (D-116).** Over the map once per ended trip: km lit,
   stamps by kind, days, month, app version, never the route. Inbox `server/stats-inbox/` (Cloudflare
   Worker + D1). Deployed 8 Dec and switched on in `app/src/statsInbox.ts`; Data safety updated and sent 8 Dec; left:

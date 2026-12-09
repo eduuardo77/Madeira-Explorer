@@ -541,7 +541,7 @@ permission, L3 privacy contact.
       failing test since T-349 (a literal `fontSize: 12` in `PassportView`), now `fontSize.small - 2`,
       same size. ⚠ The first smoke run "failed" on a sleeping screen; wake the phone first.
       **Uploaded by the lead 7 Dec.** Left: Google's rating sheet is still unseen from a Play install.
-- [ ] **T-360** **Version 19 (1.0.2) for the Play Store (9 Dec, the lead: "yes, build 19").** Carries
+- [x] **T-360** ✅ **Live 9 Dec.** **Version 19 (1.0.2) for the Play Store (9 Dec, the lead: "yes, build 19").** Carries
       T-354 to T-356 (lit roads as painted tiles with a white edge and dashed tunnels; the hops),
       T-358 (trip totals), T-359 (a link in shared trips), the rating ask from the second stamp
       (T-326); T-351 stays unwired. The share caption is the plain `https://bruma.lol` (ed8303b). **`bruma-1.0.2-vc19.aab`** (`Madeira-fieldwork/apks/`) from
@@ -562,7 +562,7 @@ permission, L3 privacy contact.
       (integrity ok, trip 31 and 33 stamps intact; the last one before is `…-before-t359`, 10:46).
       `smoke-release.mjs`: first run timed out on the trip viewer just after the install (no
       crash in the log), the second passed every screen.
-      **Uploaded by the lead 9 Dec**, awaiting Google's review. Left: approval, then production.
+      **Uploaded by the lead 9 Dec; approved and live on Play 9 Dec (the lead).**
 - [ ] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
       map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),
       with a stats page for the lead. Pure payload `souvenir/tripTotals.ts`, sender
@@ -1648,6 +1648,11 @@ permission, L3 privacy contact.
       after a drive home, a relaunch stays stationary (diary: *a leftover batch*).
       **31 Oct:** (2) never ran: the frozen timer did not fire at all without a relaunch (T-286).
       **9 Dec:** no *leftover batch* line in the diary since it was built; not seen yet.
+      **9 Dec replay** (backup `p30-2026-12-09-before-t362`): 10 stationary batches since 30 Oct had
+      a newest fix over 5 min old. Only 31 Oct 19:50 and 21:26 (both right after a relaunch) would
+      have raised without the rule, and the phone raised to walking on both a second later anyway,
+      by the motion label at launch. The 8 since 21 Nov stay stationary with or without the rule
+      (too little history). So still not seen doing its job; (2) is moot since the alarms (T-295).
 - [x] **T-293** **Porto Santo's card at the foot of the passport, and N22's line** (D-109 amended,
       the lead, 2026-10-27). **Done, seen on the P30** (field build, `install -r`, database backed up):
       the card under *Medalhas*, above *Mais recente*; the top goes from the unlock banner straight to

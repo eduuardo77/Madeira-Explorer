@@ -156,6 +156,8 @@ description has no *map*, *walk* or *hiking*, which are what people type:
 
 ### 7.1 Four more store languages, and a claim that stopped being true (9 Dec)
 
+**Sent 9 Dec, with the lead's yes.** All of it went into Play the same day, as one review with the short descriptions (Play restarted that review to fold them together). The new listings use the phone screenshots of the default language.
+
 `store/listing/` had English, Portuguese and German. France, Poland, the Netherlands and Spain
 send many of Madeira's visitors, and Play search matches a listing in the searcher's own
 language, so `fr.txt`, `es.txt`, `nl.txt` and `pl.txt` are drafted from the English one. Each

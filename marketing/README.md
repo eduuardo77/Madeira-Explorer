@@ -229,7 +229,7 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 
 | Item | Who |
 | --- | --- |
-| **Version 19 is live (9 Dec).** The new short descriptions (EN, PT, DE) were sent for review on 9 Dec. Still waiting on the lead's yes (plan §7.1): the corrected privacy paragraph in EN, PT and DE ("no server" stopped being true when 19 went live) and new listings in French, Spanish, Dutch and Polish from `store/listing/` | the lead, then Claude |
+| **Listing in Play review since 9 Dec, as one review of ten changes:** the new short descriptions (EN, PT, DE), the corrected privacy paragraph (EN, PT, DE) and new listings in French, Spanish, Dutch and Polish, pasted from `store/listing/`. Once live, check one of the new languages on the store page | Claude |
 | Press email: phone number, a quote and a photo of the lead, then Claude finishes the release and the four emails (§5.5, §5.6 of the plan) | lead, then Claude |
 | **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
 | Send the Visit Madeira and Startup Madeira emails, and the hosts snippet to hosts you know (plan §8) | lead |

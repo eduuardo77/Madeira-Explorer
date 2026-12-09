@@ -112,6 +112,27 @@ Each line: who, how long, why it is in this place.
     carried `bruma.lol/get?p=share&m=app`, each share would
     become a link. That is app work, a Play release, offered as its own task.
 
+## 7. Free search traffic (built 9 Dec)
+
+**The levada pages.** `bruma.lol/levadas`, `/levadas-pt`, `/levadas-de`: every levada in the
+passport with its route number, distance, time and difficulty, an island map with them drawn in
+the brand orange, and the Play button twice. Generated from `content/` by
+`tools/build-site-levadas.mjs` (run by `build-site.mjs`), so they change when the passport does
+and never claim a levada it lacks; no counts. Plus `sitemap.xml` and `robots.txt`. Search
+engines take weeks to rank a new page; this is the one channel that keeps working with nobody
+posting. **To speed it up (lead, 10 min, free):** add bruma.lol to Google Search Console and
+submit the sitemap; it needs a DNS record at the registrar.
+
+**Play listing, for search inside the store** (lead pastes in Play Console, or Claude with a yes).
+Play search weighs the title and short description most. The title is right. The short
+description has no *map*, *walk* or *hiking*, which are what people type:
+
+| | Now | Proposed (80 max) |
+| --- | --- | --- |
+| EN | Every levada and road you travel in Madeira, highlighted. See where you've been. | Your Madeira trip on one map: every levada walk and road drive, drawn as you go. |
+| PT | (see `store/listing/pt.txt`) | A tua viagem na Madeira num mapa: cada levada e estrada, desenhada onde vais. |
+| DE | (see `store/listing/de.txt`) | Ihre Madeira Reise auf einer Karte: jede Levada und Straße, die Sie gehen. |
+
 ## 4. How we will know
 
 Every Monday, in `trends/weekly.md`'s read: Play listing visitors, installs, and installs by

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /get
+Sitemap: https://bruma.lol/sitemap.xml

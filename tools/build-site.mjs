@@ -66,6 +66,9 @@ ${body}
 writeFileSync(path.join(site, 'privacy.html'), html, 'utf8');
 console.log(`site/privacy.html: ${policySections().length} sections`);
 
+// The levada pages and the sitemap, from content/ (marketing/downloads-plan-2026-12-09.md).
+await import('./build-site-levadas.mjs');
+
 // The dash guard, over every page, visible text only (comments stripped).
 let failed = false;
 for (const file of readdirSync(site).filter((f) => f.endsWith('.html'))) {

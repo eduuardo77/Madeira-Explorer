@@ -1514,6 +1514,8 @@ permission, L3 privacy contact.
       RGB, no alpha); the October set (four raw captures, *1 / 80*) removed. The live listing
       still showed that October set. Its description and *What's new* still say the trip stays
       on the phone, the phrase the site dropped (the phone's own backup can copy it).
+      **9 Dec:** `store/listing/*.txt` rewritten (b3e149d): *your route is never sent to us*, the
+      totals ask named, no counts. Left: the lead pastes them and the screenshots into Play.
 - [x] **T-316** **Lit roads drawn black where Google's map ignores spans (found 22 Nov, store
       screenshots).** T-278's expo-maps patch moved the line colour into `spans` (so gaps can be
       clear) and dropped upstream's `color = Color(polyline.color)`: maps-compose's spans overload

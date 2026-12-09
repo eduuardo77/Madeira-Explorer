@@ -231,6 +231,7 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 | --- | --- |
 | **Once version 19 is approved on Play:** put the new short descriptions (EN, PT, DE) from `downloads-plan-2026-12-09.md` §7 into the Play listing. The lead said yes on 9 Dec, conditional on approval | Claude, when the lead says 19 is approved |
 | Press email: phone number, a quote and a photo of the lead, then Claude finishes the release and the four emails (§5.5, §5.6 of the plan) | lead, then Claude |
+| **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
 | Google Search Console for bruma.lol, submit `sitemap.xml` (needs a DNS record) | lead |
 | **Phase 1 of the content fix**: renderer (legible hook, real sound, the line over the road, app dissolve, 360 px strips), then re-cuts through the gate. Brief: `content-audit-2026-12-08.md` §12 | Claude |
 | Delete the held voice video, public on TikTok since 6 Dec | lead |

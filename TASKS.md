@@ -1345,6 +1345,9 @@ permission, L3 privacy contact.
       who earned Abra or Cais since launch keeps the row in `stamp_award`: the passport ignores it
       (it walks the pack), but the trip list's `stamp_count` is raw SQL and will count it. Ships
       with the next store build; not on the P30. The close pairs above are not reviewed.
+      **9 Dec:** the cut is live in version 19. The trip list now counts only stamps of places in
+      the pack (`getTripSummaries(placeIds)`); the query run on the P30's backup gives trip 31 its
+      33, as before (it never earned Abra or Cais). 1,408 tests. Not in a build yet.
 - [ ] **T-321** **A slow departure on a stale *still* drops driving to walking (23 Nov trip).**
       After a 36 min stop on driving, the first batch of the drive home (16:21:31) carried the
       stop's own *driving exit, still enter* label from 15:44, 37 min late. The policy's moving

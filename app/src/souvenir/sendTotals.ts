@@ -45,7 +45,7 @@ export async function pendingTotalsQuestion(nowMs: number = Date.now()): Promise
   if (STATS_INBOX_URL === null) return null;
   try {
     const state = await readState();
-    const tripId = tripToAsk(await tripDao.getTripSummaries(), state.askedTripIds, nowMs);
+    const tripId = tripToAsk(await tripDao.getTripSummaries(getContentPack().places.map((place) => place.id)), state.askedTripIds, nowMs);
     if (tripId === null) return null;
 
     const trip = await tripDao.getTrip(tripId);

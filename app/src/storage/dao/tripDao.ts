@@ -107,14 +107,19 @@ export async function getTrip(tripId: number): Promise<Trip | null> {
  * Every trip with its counts, newest first (T-261). Its days are not here: the
  * list says the viewer's days, which come from the lit roads (T-262).
  */
-export async function getTripSummaries(): Promise<TripSummary[]> {
+export async function getTripSummaries(placeIds: readonly string[]): Promise<TripSummary[]> {
   const db = await getDatabase();
+  // ⚠ T-322: only stamps of places still in the pack. Abra and Cais do Sardinha
+  // were cut on 23 Nov; a phone that earned one keeps its stamp_award row, and
+  // the passport (which walks the pack) ignores it, so the trip list must too.
+  const inPack = placeIds.map(() => '?').join(', ');
   return db.getAllAsync<TripSummary>(
     `SELECT t.id, t.started_ts, t.ended_ts,
        (SELECT COUNT(*) FROM raw_fix f WHERE f.trip_id = t.id) AS fix_count,
-       (SELECT COUNT(*) FROM stamp_award s WHERE s.trip_id = t.id) AS stamp_count
+       (SELECT COUNT(*) FROM stamp_award s WHERE s.trip_id = t.id AND s.place_id IN (${inPack})) AS stamp_count
      FROM trip t
-     ORDER BY t.started_ts DESC;`
+     ORDER BY t.started_ts DESC;`,
+    ...placeIds
   );
 }
 

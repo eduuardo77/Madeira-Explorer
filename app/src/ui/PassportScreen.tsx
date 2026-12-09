@@ -435,7 +435,7 @@ export default function PassportScreen({
         // once; the days once the stored roads are read, which waits on the
         // road network if the map has not decoded it yet.
         const nowMs = Date.now();
-        const summaries = await tripDao.getTripSummaries();
+        const summaries = await tripDao.getTripSummaries(getContentPack().places.map((place) => place.id));
         const listed = listedTrips(summaries);
         const row = (trip: (typeof listed)[number], days: number | null): PassportTripRow => ({
           id: trip.id,

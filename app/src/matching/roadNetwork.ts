@@ -252,11 +252,15 @@ async function earlierChains(network: RoadGraph, tripIds: readonly number[]): Pr
   }
   const chains: MatchedChain[] = [];
   for (const tripId of tripIds) {
-    const fromTs = resumeFrom(await matchedChainDao.getProgress(tripId), version);
-    if (fromTs !== Number.NEGATIVE_INFINITY) {
+    // ⚠ By the version, not the resume point: a trip matched to nothing keeps
+    // a resume point of minus infinity, and was matched again on every launch
+    // (the P30's 29 August test trips, seen 9 Dec).
+    const progress = await matchedChainDao.getProgress(tripId);
+    if (progress !== null && progress.version === version) {
       chains.push(...(await matchedChainDao.getChains(tripId, version)).map(fromStored));
       continue;
     }
+    const fromTs = resumeFrom(progress, version);
     const fixes = await rawFixDao.getTraceFixes(tripId);
     if (fixes.length === 0) continue;
     const run = await runInSlices(matchTraceInSteps(network, await withActivities(fixes), { fromTs }));

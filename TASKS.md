@@ -1600,6 +1600,14 @@ permission, L3 privacy contact.
       `roadLinesFor(trip, fixes, others)` lights every trip, merged by edge, the others read from
       `matched_chain` (matched once if never matched in this version). Trip list, viewer, film and
       totals unchanged. 1,414 tests.
+      **On the P30 since 17:34** (the Ongoing work session's build of 5285da1, with T-313). Found
+      there: trips 1 to 29 (August tests, no road) keep a resume point of minus infinity, so the
+      other trips' reader took them as never matched and rematched them each launch; now judged by
+      the matcher version. **Measured** (zoom, three cold starts, debuggable build): 46.9, 51.0,
+      52.6 fps, one stall over 50 ms; T-355's plain build gave 52.3 to 56.1. ⚠ Not a test of more
+      trips: on the P30 the other trips add one short stretch (trip 30), and the map drew 1,090
+      lines against 1,142 before (T-313 rematched trip 31), so the gap is the build and T-313, not
+      C. A phone with two real trips is still to see.
 - [x] **T-312** ✅ **Closed 9 Dec, seen on trips; the no position branch kept by the lead.** **Stops woken back to driving (21 Nov sightseeing day, field log).** Not fixed:
       the lead asked for no app changes. (1) Three times (Prainha 11:35:52, Santana 12:36:17,
       home 17:43:53) a still check settled stationary and the same second's batch, every fix

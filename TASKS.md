@@ -570,7 +570,8 @@ permission, L3 privacy contact.
       closes the captured view in `TrophyCard.tsx`, from `APP_NAME`, set like the video's mark
       (capitals, spaced 3, 14 px, muted text at 70%), so a repost without the caption still says
       where it came from. ⚠ It shows on screen too, under the medal: view-shot photographs what is
-      drawn, and showing it only while capturing would flash. ⚠ The 70% is in the colour, not
+      drawn, and showing it only while capturing would flash; **the lead kept it on screen, 9 Dec.**
+      ⚠ The 70% is in the colour, not
       `opacity`, which the entrance animation owns. 1,406 tests, tsc clean. **On the P30 9 Dec
       11:52** as a field build of dc9e4e5 (backup `p30-2026-12-09-before-t362`, integrity ok): the
       PNG that Partilhar sends, pulled from the cache, ends in BRUMA under the medal

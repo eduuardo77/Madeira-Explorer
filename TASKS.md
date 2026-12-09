@@ -311,7 +311,7 @@ permission, L3 privacy contact.
       end: fixed the same day (the lead). The model carries a `stacked` form, title and price; the
       button draws the one-line label and, when `onTextLayout` says it took two lines, the title
       over the price without the dot. Seen on the P30.
-- [ ] **T-306** **A10 of the fix plan: levada length and difficulty were already on the card.** Found
+- [x] **T-306** ✅ **Closed 9 Dec: the lead chose to leave PR28 blank (31 Oct); nothing left.** **A10 of the fix plan: levada length and difficulty were already on the card.** Found
       2026-10-31, nothing built: 11 of 18 levadas carry `walk` (route, km, return km, minutes,
       difficulty, desk E of 19 Oct) and both the map's card and the passport's draw it, e.g.
       *PR6 · 4.3 km (8.6 km return) · 3 h · Moderate*, seen on the emulator
@@ -323,7 +323,7 @@ permission, L3 privacy contact.
       municipal page grades it *Experienced* (18.8 km there and back, 5 to 6 h). The schema allows
       only `easy` and `moderate`, so *Experienced* needs a third level. **The lead: leave it blank** (31 Oct);
       the card ends at the time.
-- [ ] **T-305** **A9 of the fix plan: a locked stamp looks locked, not unvisited** (D-075 amended,
+- [x] **T-305** ✅ **Closed 9 Dec: kept by the lead and seen on the P30 (31 Oct), live since.** **A9 of the fix plan: a locked stamp looks locked, not unvisited** (D-075 amended,
       Provisional). `PassportView` draws it in colour under frost (`blur` 3.4) with the drawn
       padlock in its middle at the pop-up's proportion (56 on 196), as the new-stamp pop-up,
       the medals and the unlock sheet already did; the 12 dp corner badge is gone. The *See all*
@@ -332,7 +332,7 @@ permission, L3 privacy contact.
       so the emulator is the renderer here. The frost hides the stamp's name; **the lead kept
       it, 31 Oct.** **On the P30 31 Oct:** `tools/out/a9-locked-p30.png`, three clear states (open,
       frosted and padlocked, grey).
-- [ ] **T-304** **A11 of the fix plan: the map opens on the whole island, centred above the
+- [x] **T-304** ✅ **Closed 9 Dec: seen on the P30 31 Oct, live since.** **A11 of the fix plan: the map opens on the whole island, centred above the
       controls.** The 30 Oct review on the P30: *the island opens in the bottom quarter, west end
       cut, 60% empty sea*. Cause: on a phone with a trip the opening view is the T-272 snapshot,
       which framed the trip's roads alone, aligned to the bottom; Ponta do Pargo and Paul do Mar
@@ -346,7 +346,7 @@ permission, L3 privacy contact.
       -16.965, zoom 9.44; was -16.938, 9.89), and the cold start at 15:45 opened on the whole
       island, Ponta do Pargo to the eastern tip, between the controls:
       `tools/out/a11-opening-p30-before-after.png` (14:12 before, 15:45 after).
-- [ ] **T-303** **A6 of the fix plan: a faint pin for every place, once zoomed in to a town** (the
+- [x] **T-303** ✅ **Closed 9 Dec: zoom 13 kept by the lead (31 Oct), live since. TalkBack on the pins stays unverified.** **A6 of the fix plan: a faint pin for every place, once zoomed in to a town** (the
       lead's Q1 c, D-070 amended). `map/placePins.ts` decides (shown from zoom 13, hidden below
       12.5 so a pinch at the edge does not flicker; one pin per place the passport shows, at the
       point its card frames; none under the gold pin); `faintPinSvg` in `placePin.ts`, its PNG
@@ -467,7 +467,7 @@ permission, L3 privacy contact.
       use the app*; its tap opened Android's while-using question; refused a second time, the tap
       opened the app's settings page. `tools/out/vc12-refused-map.png`. Not seen on the P30, which
       has location granted.
-- [ ] **T-324** **Version 15 for the Play Store, the first update after going live.** (Commit
+- [x] **T-324** ✅ **Closed 9 Dec: superseded, version 19 is live and carries it.** **Version 15 for the Play Store, the first update after going live.** (Commit
       8f1987a, which set versionCode 15, says T-322 by mistake: the number was already the
       stamps review's.) **Built 2026-11-23** from 8d10129:
       `Madeira-fieldwork/apks/bruma-0.1.0-vc15.aab` (SHA-256 `7da323ac…07ab7`), store build, upload
@@ -487,7 +487,7 @@ permission, L3 privacy contact.
       before and after; `smoke-release.mjs` passes on the P30 (field build of the same JavaScript,
       backup `p30-2026-11-23-before-footnote`). The 8d10129 bundle renamed
       `…-vc15-OLD-footnote-do-not-upload.aab`. The notes' fixes line names the footnote.
-- [ ] **T-334** **Version 16 for the Play Store (4 Dec, the lead: "prepare me version 16").**
+- [x] **T-334** ✅ **Closed 9 Dec: superseded, version 19 is live and carries it.** **Version 16 for the Play Store (4 Dec, the lead: "prepare me version 16").**
       Built from e5edce8 (versionCode 16; 730d398 landed during the build but touched only
       `TASKS.md`, and no app, content or `android/` source file changed while Gradle ran):
       `Madeira-fieldwork/apks/bruma-0.1.0-vc16.aab`, SHA-256 `f0de8f0e…2bb3a6`, 71.2 MB (vc15
@@ -541,7 +541,7 @@ permission, L3 privacy contact.
       `p30-2026-12-01-before-polish-walk`): 1 to 6 (`tools/out/polish-after-2026-12-01.png`); 8 on
       the emulator from a fresh install, the disclosure card still next. 7's two viewpoints are
       locked on the P30 and not in `preview-stamps.mjs`'s sample, so seen by test only.
-- [ ] **T-350** **Version 18 (1.0.1) for the Play Store (7 Dec, the lead: "build 18").** Carries
+- [x] **T-350** ✅ **Closed 9 Dec: superseded, version 19 is live and carries it; the rating sheet from a Play install stays under T-326.** **Version 18 (1.0.1) for the Play Store (7 Dec, the lead: "build 18").** Carries
       T-337 to T-349 and D-115; the rating ask (T-326) unchanged. **`bruma-1.0.1-vc18.aab`**
       (`Madeira-fieldwork/apks/`) from afc6c3f, SHA-256 `6e0ed133…4bef40`, 64.7 MB, upload key
       `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.3 MiB in 2 files), `MotionWakeTaskConsumer` and
@@ -1294,6 +1294,8 @@ permission, L3 privacy contact.
       from an internal-test install.
       **7 Dec, the lead: from the second stamp** (`minStamps` 2). At 3 the unlock offer took the
       third stamp, so the first ask fell on the fourth. Not in version 18; ships in 19.
+      **9 Dec:** version 19 is live, so `minStamps` 2 is in Play. Open: Google's rating sheet, which
+      shows only on a Play-signed install, has never been seen.
 - [ ] **T-325** **The passport's front page, and an island you can use (the lead, 23 Nov).** The
       lead found the top of the passport too plain and too tall for what it says. Three rounds of
       sketches (`tools/preview-passport-cover-options.mjs`, rounds 1 to 3; round 2 rejected as

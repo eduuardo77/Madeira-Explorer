@@ -1,0 +1,18 @@
+<pt-PT>
+• O mapa mexe-se com mais suavidade: as estradas acesas são desenhadas de outra forma, com um contorno branco e os túneis a tracejado.
+• Menos pedaços de estrada soltos onde andaste a pé.
+• No fim de uma viagem, podes partilhar connosco os números dela, sem o percurso.
+• As fotos e vídeos que partilhas levam um link para o Bruma.
+</pt-PT>
+<en-US>
+• The map moves more smoothly: lit roads are drawn a new way, with a white edge and dashed tunnels.
+• Fewer loose bits of road where you walked.
+• At the end of a trip you can share its numbers with us, never the route.
+• Pictures and videos you share carry a link to Bruma.
+</en-US>
+<de-DE>
+• Die Karte bewegt sich flüssiger: Befahrene Straßen werden neu gezeichnet, mit weißem Rand und gestrichelten Tunneln.
+• Weniger lose Straßenstücke, wo Sie zu Fuß waren.
+• Am Ende einer Reise können Sie uns ihre Zahlen schicken, nie die Route.
+• Geteilte Bilder und Videos enthalten einen Link zu Bruma.
+</de-DE>

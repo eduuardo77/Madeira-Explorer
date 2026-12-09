@@ -531,15 +531,24 @@ permission, L3 privacy contact.
 - [ ] **T-360** **Version 19 (1.0.2) for the Play Store (9 Dec, the lead: "yes, build 19").** Carries
       T-354 to T-356 (lit roads as painted tiles with a white edge and dashed tunnels; the hops),
       T-358 (trip totals), T-359 (a link in shared trips), the rating ask from the second stamp
-      (T-326); T-351 stays unwired. **`bruma-1.0.2-vc19.aab`** (`Madeira-fieldwork/apks/`) from
-      7afb166, SHA-256 `43701ffa…49207ba`, 64.2 MB, upload key `87:5F:7F…47:61`, four ABIs, R8 on
+      (T-326); T-351 stays unwired. The share caption is the plain `https://bruma.lol` (ed8303b). **`bruma-1.0.2-vc19.aab`** (`Madeira-fieldwork/apks/`) from
+      19c64b0, SHA-256 `d63fc0c2…3c5981af`, 64.2 MB, upload key `87:5F:7F…47:61`, four ABIs, R8 on
       (DEX 11.3 MiB), both keep rules hold; mapping `bruma-1.0.2-vc19-mapping.txt`; permissions as
       18 (17). Notes `store/release-notes/vc19.txt` (331, 274, 303 characters). 1,407 tests.
       ⚠ **Found while building:** `gradlew clean` fails in the native clean (react-native-view-shot's
       codegen folder is deleted before CMake reads it) and leaves the JS bundle task wrongly
       up to date; build without `clean`, or rerun `:app:createBundleReleaseJsAndAssets --rerun`.
       An idle Gradle daemon from an earlier build held `classes.dex` locked; `gradlew --stop` freed it.
-      SMOKE_PLACEHOLDER
+      ⚠ **Rebuilt once:** the first AAB (labelled 7afb166) overlapped a T-359 build in the same
+      `app/android`, and that session's P30 install came out non-debuggable. Its JS bundle turned
+      out to be ed8303b's already (the plain link), byte for byte the rebuild's, but the AAB was
+      rebuilt from 19c64b0 so its label is true; the first is in `apks/superseded/`. One Gradle
+      run at a time in this tree.
+      **On the P30 9 Dec 11:11** as a field build with the same JS bundle (SHA-256 `1b402ecb…`);
+      the plain build before it blocked `run-as`, so the backup is `p30-2026-12-09-after-vc19-install`
+      (integrity ok, trip 31 and 33 stamps intact; the last one before is `…-before-t359`, 10:46).
+      `smoke-release.mjs`: first run timed out on the trip viewer just after the install (no
+      crash in the log), the second passed every screen.
       Left: the lead uploads it.
 - [ ] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
       map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),

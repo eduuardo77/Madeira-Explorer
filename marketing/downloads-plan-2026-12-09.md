@@ -184,6 +184,14 @@ Obrigado,
 [nome]
 ```
 
+### 8.4 For hosts: the guest sheet (made 9 Dec)
+
+`partners/host-sheet.pdf` (A4, for the house guide or the fridge) and `partners/host-sheet.png`
+(1080 x 1350, to send guests on WhatsApp or add to a digital guide), from
+`python tools/render-host-sheet.py`. Three languages, a photo of Pico do Areeiro, and a QR to
+`bruma.lol/get?p=host`, so installs through hosts show apart in Play Console as "host". Free
+to the lead: the host prints it, or sends the picture.
+
 ### 8.3 For hosts: a paragraph for their welcome message or house guide
 
 The host pastes it; the link is plain, as the lead prefers.

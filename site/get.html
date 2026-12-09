@@ -24,7 +24,8 @@
 </head>
 <body>
 <!--
-  The page a partner card's QR code opens: bruma.lol/get?p=<partner tag> (marketing/partners/).
+  The page a partner card's QR code opens: bruma.lol/get?p=<partner tag> (marketing/partners/),
+  and every social link: bruma.lol/get?p=<channel>&m=social (marketing/downloads-plan-2026-12-09.md).
   On Android it goes straight on to Google Play, carrying the tag in Play's install referrer so the
   Play Console can tell which partner an install came from. On an iPhone it says, politely, that
   Bruma is Android only for now. Everywhere else it is a plain page with the store button.
@@ -75,10 +76,16 @@
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.dataset.t]; });
   }
 
-  // The partner's tag, from the QR code. Only letters, digits and hyphens get through.
-  var tag = (new URLSearchParams(location.search).get('p') || 'card').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'card';
+  // Where the visitor came from, carried into Play's install referrer. p is the source (a partner's
+  // tag, or a channel: ig-bio, ig-story, tiktok, reddit, fb-group...), m the medium, c the campaign.
+  // m and c default to the partner cards' values, so printed QR codes keep reporting as before.
+  // Only letters, digits and hyphens get through.
+  var q = new URLSearchParams(location.search);
+  function clean(v, d) { return (v || d).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || d; }
+  var tag = clean(q.get('p'), 'card');
   var play = 'https://play.google.com/store/apps/details?id=com.proa.madeira&referrer=' +
-    encodeURIComponent('utm_source=' + tag + '&utm_medium=card&utm_campaign=partners');
+    encodeURIComponent('utm_source=' + tag + '&utm_medium=' + clean(q.get('m'), 'card') +
+      '&utm_campaign=' + clean(q.get('c'), 'partners'));
   document.getElementById('play').href = play;
 
   var ua = navigator.userAgent;

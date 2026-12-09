@@ -35,6 +35,12 @@ iPhone users are not sent on a trip that ends at "not available".
 Fix: every caption ends with one line, *Grátis no Google Play, para Android. Link na bio.* /
 *Free on Google Play, Android. Link in bio.* Instagram's scheduled posts can be edited in
 Business Suite (with the lead's yes); TikTok's scheduled ones cannot.
+**Tried 9 Dec, the lead's yes:** Business Suite will not save a caption change on a scheduled
+Reel ("We're having trouble processing your reel. Please try again later.", twice, on the
+11 Dec Levada do Alecrim). Nothing changed; all 11 scheduled Reels intact. A published post's
+caption can be edited, so the line goes in right after each one goes out (13:00 on 11, 13, 14,
+15, 19, 21, 25, 26, 28, 29 and 31 Dec); the two map Reels (21 and 31 Dec) already say Google
+Play and need only *para Android. Link na bio.*
 
 ## 2. Where the installs are lost
 

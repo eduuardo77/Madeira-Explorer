@@ -218,6 +218,16 @@ REELS = {
                ('APP:map', 3.4, 'Liga o Bruma quando aterras. Cada estrada fica no mapa.', 0)],
         bed=['IMG_8281'],
     ),
+    # The lead's own two clips from a plane window at Madeira's airport, another plane on the
+    # runway (9 Dec: the landing is the best-held piece on both platforms). Not before 2 Jan on
+    # TikTok: Santa Cruz is in dia-1-e-dia-7 on 23 Dec.
+    'a-pista-da-madeira': dict(
+        hook='Esta pista é famosa entre pilotos.',
+        shots=[('IMG_7166', 4.6, None, 5.0),
+               ('IMG_8142', 4.4, 'Atrás, as casas de Santa Cruz.', 1.5),
+               ('APP:map', 3.4, 'A partir daqui, cada estrada fica no teu mapa.', 0)],
+        bed=['IMG_8281'],
+    ),
     # Monte Palace, 3 Jan 2026 (the oriental garden), and the cable car up from the city.
     'isto-nao-e-o-japao': dict(
         hook='Isto não é o Japão.',

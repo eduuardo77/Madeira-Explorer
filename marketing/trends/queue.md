@@ -60,6 +60,7 @@ Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
 | `casas-de-santana` | 15 | 2 2 3 3 1 2 1 1 | Santana | IMG_1207, IMG_3195, IMG_6229 | the lead picks | yes, TikTok opens 15 Dec: 2026-12-25 21:00 | |
 | `nove-quilometros-de-areia` | 16 | 2 2 3 3 1 2 2 1 | Porto Santo | STK-porto-santo, IMG_0137, IMG_0121, IMG_0145 | the lead picks | yes, TikTok opens 16 Dec: 2026-12-26 21:00 | |
 | `funchal-a-meia-noite` | 16 | 3 2 3 2 2 1 1 2 | Funchal | IMG_7290, IMG_4086 | the lead picks | yes, TikTok opens 20 Dec: 2026-12-30 21:00 | |
+| `a-pista-da-madeira` | 16 | 2 2 3 3 1 2 2 1 | Santa Cruz (the airport) | IMG_7166, IMG_8142, APP:map | the lead picks | proposed 2027-01-02 21:00, awaits the lead | |
 | `o-carimbo-do-areeiro` | 16 | 2 2 3 3 1 2 2 1 | Pico do Areeiro | IMG_0764, IMG_2627, APP:stamp | the lead picks | yes, TikTok opens 21 Dec: 2026-12-31 21:00 | |
 | `o-fim-da-ilha` | 15 | 2 2 3 3 1 2 1 1 | Ponta de São Lourenço | STK-ponta-de-sao-lourenco, IMG_4032, IMG_3306, IMG_4036 | the lead picks | yes, TikTok opens 22 Dec: 2027-01-01 21:00 | |
 | `la-em-baixo-ha-uma-praia` | 15 | 3 2 3 3 1 1 1 1 | Fajã dos Padres | IMG_1315, IMG_1405, IMG_2760, IMG_1503 | the lead picks | **not going out**: outside read ~11, under 15 (the lead, 8 Dec) | |

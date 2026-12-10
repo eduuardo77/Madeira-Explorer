@@ -129,6 +129,26 @@ export const SETS = {
       'Chegas lá, o carimbo é teu. E cada estrada e levada fica desenhada no teu mapa.',
     ], 'Grátis no Google Play. Só Android, por agora.'],
   },
+  // Instagram cut (10 Dec): Business Suite takes at most 10 photos, so eight places and no end card
+  // (the Paper slide already says where to get it). Dropped: Levada do Rei and São Vicente.
+  'quantos-ja-fizeste-ig': {
+    look: 'tips', lang: 'pt', cover: 'IMG_6383', coverPlace: 'Cabo Girão', tiktok: false, noEnd: true,
+    title: 'Oito coisas para fazer na tua ilha. Conta quantas já fizeste.',
+    items: [
+      ['IMG_0802', 'Pico do Areeiro', 'Subir acima das nuvens'],
+      ['IMG_2627', 'Pico Ruivo', 'Lá chegar a pé, desde o Areeiro'],
+      ['IMG_1639', 'Levada do Alecrim', 'Até à cascata'],
+      ['IMG_0974', 'Curral das Freiras', 'O vale visto de cima'],
+      ['IMG_2455', 'Véu da Noiva', 'Uma cascata a cair no mar'],
+      ['IMG_4032', 'Ponta do Rosto', 'Onde a ilha acaba em rocha e mar'],
+      ['IMG_6044', 'Praia do Garajau', 'Um mergulho debaixo da falésia'],
+      ['IMG_0134', 'Porto Santo', 'A praia comprida'],
+    ],
+    hand: ['O Bruma conta por ti.', [
+      'Cada um destes sítios tem um carimbo no Bruma. O Porto Santo tem o seu próprio passaporte.',
+      'Chegas lá, o carimbo é teu. E cada estrada e levada fica desenhada no teu mapa.',
+    ], 'Grátis no Google Play. Só Android, por agora.'],
+  },
 };
 
 const PIN = '<svg width="30" height="38" viewBox="0 0 24 30"><path d="M12 1a10 10 0 0 1 10 10c0 7.5-10 18-10 18S2 18.5 2 11A10 10 0 0 1 12 1z" fill="#fff"/><circle cx="12" cy="11" r="4" fill="#e0452b"/></svg>';
@@ -175,7 +195,7 @@ const tipsSlides = (s) => [
   <div class="bfoot"><div class="bplace">${s.coverPlace}</div><div class="bswipe">${s.lang === 'en' ? 'Swipe' : 'Desliza'}</div></div></div>`,
   ...s.items.map((p, i) => placeB(p, i + 1).replace('<div class="botshade">', '<div class="tipshade">')),
   textB(...s.hand),
-  endB(s.lang),
+  ...(s.noEnd ? [] : [endB(s.lang)]),
 ];
 
 const brandSlides = (s) => [coverB(s), ...s.places.filter((_, i) => i !== (s.cover ?? 0)).map((p, i) => placeB(p, i + 2)), endB()];

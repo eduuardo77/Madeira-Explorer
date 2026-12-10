@@ -31,6 +31,10 @@ for visitors, 10 slides) and `quantos-ja-fizeste` (Portuguese, for locals, 13 sl
 cover, one tip or place per slide over a stronger shade than the brand sets (the words sat on
 bright sky and pale paths), a Paper slide that hands over to Bruma, the end card in the set's
 language. Both on the P30, captions in `legendas-10-dez.txt` (also here).
+**Instagram grid, scheduled 10 Dec with the lead's yes:** `quantos-ja-fizeste` Sat 12 Dec 19:00 and
+`before-you-go` Wed 16 Dec 19:00. Business Suite takes at most 10 photos a post, so the Portuguese
+one goes up as `quantos-ja-fizeste-ig/` (*Oito coisas*: eight places, no end card; Levada do Rei and
+São Vicente left out). Boost declined both times.
 
 ## When
 

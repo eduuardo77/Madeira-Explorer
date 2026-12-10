@@ -43,8 +43,8 @@ dropped: titles and fades swamped it, and the plane landing scored like a quiz o
 ## The weekly review: every Sunday at 16:00
 
 The lead, 10 Dec: *a weekly content performance review so the strategy gets smarter every week.*
-A scheduled task (`bruma-weekly-review`, its prompt in `review-task.md`, **not yet created**: the
-permission check refused it on 10 Dec, so the lead creates it) runs it two hours before the Sunday production run
+A scheduled task (`bruma-weekly-review`, its prompt in `review-task.md`, created 10 Dec, Sundays
+at 16:00) runs it two hours before the Sunday production run
 (`../trends/weekly.md`), which then reads its decisions. The lead reads it on Monday and can veto
 any decision.
 

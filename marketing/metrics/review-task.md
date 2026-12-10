@@ -1,10 +1,11 @@
-# The weekly review task, ready to create
+# The weekly review task
 
-Claude could not create this scheduled task on 10 Dec (the permission check refused a task that
-opens the lead's signed in accounts unattended). To set it up: Claude app, *Scheduled*, *New task*,
-name `bruma-weekly-review`, **Sundays at 16:00**, folder `C:\Users\eduar\Desktop\Madeira`, and
-paste the prompt below. Until then, run the review in a normal session on Sunday or Monday:
-*"run the weekly review"*.
+**Created 10 Dec 2026** at the lead's ask: `bruma-weekly-review`, Sundays at 16:00 (the app adds
+up to about 15 minutes), in Auto mode. Its prompt lives in
+`C:\Users\eduar\.claude\scheduled-tasks\bruma-weekly-review\SKILL.md`; the copy below is the
+same, plus one change made when it was created: it also reads the current 30 day plan and notes how
+each of the week's goals came out. It runs only while the Claude app is open and the computer is
+awake; a missed Sunday runs on the next launch. Edit it in the app, under *Scheduled*.
 
 ---
 

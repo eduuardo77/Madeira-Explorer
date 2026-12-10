@@ -136,3 +136,16 @@ Others need one of the lead's clips of the same place, or stay as they are.
 **What is fixable before it is scheduled:** the TikTok slots the 14 Dec and 22 Dec tasks fill are
 not booked yet, so a re-cut costs nothing there. Already booked: Alecrim, Fanal, Bruma desce and
 Japão on TikTok; on Instagram all eleven (changing one means deleting it and booking it again).
+
+## Read again 10 Dec
+
+**TikTok** (Studio, 10 Dec): 12 followers. Last 7 days 4.9k views, 88 likes, 6 shares, 22 profile
+views, 99.2% from For You; top search terms *madeira landing* and *bruma*. Since 8 Dec: the
+montage 1,683 to 1,729, *A aterragem* 1,116 to 1,143, the rest flat. The first gated piece,
+`por-baixo-do-cabo-girao` (9 Dec 21:00), has 50 views and 1 like. Nothing went out 7 or 8 Dec:
+the four of 4 Dec were never posted by hand. Nine are booked, 10 to 18 Dec.
+
+**Instagram** (Business Suite, data to 9 Dec, the 9th partial): 689 followers. 8 Dec: 1,086
+views, 308 reach, 68 follows. Last post *Flamingos* (8 Dec 13:00, 183 views, 150 reach); the
+planner holds nothing on 9 and 10 Dec, the next is Alecrim on 11 Dec 13:00. Five comments
+unanswered in Business Suite. Link clicks still 1 in 30 days.

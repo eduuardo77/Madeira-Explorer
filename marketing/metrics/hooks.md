@@ -50,7 +50,9 @@ Rendered 10 Dec by `tools/render-brand-reels.py` (new options: `hook=''`, `end=F
 On the P30 in **Movies, Bruma ganchos**, captions in Download, `legendas-ganchos-10-dez.txt`.
 Proposed on TikTok at 13:00, one a day: `pov-window-seat` 13 Dec, `sem-palavras` 14,
 `liga-o-som` 15, `a-madeira-nao-tem-praias` 16, `espera-pelo-ultimo` 17, `580-metros` 18,
-`flying-to-madeira` 19. Two need care: `pov-window-seat` is silent (the cabin sound was never
+`flying-to-madeira` 19. **Scheduled in TikTok Studio 10 Dec (the lead's yes): the five on 14, 16, 17,
+18 and 19 Dec, captions from the file above, each with its own sound.** By hand from the P30:
+`pov-window-seat` 13 Dec and `liga-o-som` 15 Dec. Two need care: `pov-window-seat` is silent (the cabin sound was never
 cleared), so it goes up by hand with a song; `liga-o-som` must go up with **no** song.
 
 Found while making them: four clips of the lead's never used (IMG_1622, 1680, 2110: a vehicle

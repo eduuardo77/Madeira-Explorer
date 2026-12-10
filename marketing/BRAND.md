@@ -9,6 +9,7 @@ Agreed with the lead on 7 Dec 2026. The reasoning behind it is in `brand-audit-2
 running record of what was posted is in `README.md`.
 **`content-audit-2026-12-08.md` scores what was made against this file (9/20 on 8 Dec) and sets
 the gate and the plan to reach 15.**
+**`STRATEGY.md` says what each post is for**, and the weekly review in `metrics/README.md` keeps it current.
 
 ---
 

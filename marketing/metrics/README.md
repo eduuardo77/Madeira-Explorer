@@ -6,6 +6,11 @@ rest test one change at a time, and the week is judged against the weeks before 
 
 ## What is measured, in order
 
+**The week is judged on installs and link clicks** (`weekly.csv`, `../BRAND.md` §3). The post
+numbers below explain the week; they are not its goal. **Each post is judged on its own pillar's
+number** (`../STRATEGY.md` §4): a useful carousel on shares and saves, a Reel of the line on
+follows, discovery on held.
+
 1. **Held**: average watch time over length, both platforms; on TikTok also *watched to the end*.
    This is what the algorithms push on, and the only thing a post controls.
 2. **Shares per 1,000 views**: shares reach people who do not follow us (*Praias*: 21 per 1,000).
@@ -13,23 +18,59 @@ rest test one change at a time, and the week is judged against the weeks before 
 
 Views are not a target. They follow from 1 and 2.
 
-## The file and the report
+## The files
 
-`posts.csv`, one row per post per platform, overwritten with each new reading. Columns:
-`opener` is what the first second shows (`motion`: something moves in the footage; `still`: a
-photo, a map or a title over a frame that does not change), judged by eye from frames at 0.1 s and
-1 s. `hook` is what the words do: `moment`, `place`, `claim`, `surprise`, `useful`, `list`,
-`question`, `pitch`. Report: `python tools/content-scoreboard.py`.
+- `posts.csv`: one row per post per platform, overwritten with each new reading. `opener` is
+  what the first second shows (`motion`: something moves in the footage; `still`: a photo, a map
+  or a title over a frame that does not change), judged by eye from frames at 0.1 s and 1 s.
+  `hook` is what the words do: `moment`, `place`, `claim`, `surprise`, `useful`, `list`,
+  `question`, `pitch`, `line`, `maker`, and the test types in `hooks.md`. Since 10 Dec also
+  `format` (`reel`, `carousel`, `photo`), `lang` (on screen: `pt`, `en`, `de`), `audience`
+  (`visitor`, `local`, `walker`, `collector`, `maps`) and `pillar` (`discovery`, `experience`,
+  `useful`, `emotional`, `conversion`), the words of `../STRATEGY.md`.
+- `weekly.csv`: one row per week (its Monday), the account and the funnel: reach, profile visits,
+  link clicks, Story sticker taps, followers and following, TikTok views and profile views, site
+  visitors, **Play listing visitors and installs**. Blank where not read; never estimated.
+- `learnings.md`: the ledger of what the numbers have proved, each line a hypothesis, supported,
+  confirmed or refuted.
+- `reviews/<Monday>.md`: one review a week.
+
+Report of every post and pattern: `python tools/content-scoreboard.py`.
 
 An automatic motion measure was tried on 10 Dec (frame difference in the first second) and
 dropped: titles and fades swamped it, and the plane landing scored like a quiz over a still.
 
-## The reading: Monday and Thursday
+## The weekly review: every Sunday at 16:00
 
-Posts older than 48 hours only; earlier numbers have not settled. TikTok Studio (*Publicações*,
-then a post's *Análise* for watch time) and Business Suite (*Insights*, *Content*), read only.
-Update `posts.csv`, run the report, write three lines at the end of this file: the best, the worst,
-and what changes in the next unbooked slots.
+The lead, 10 Dec: *a weekly content performance review so the strategy gets smarter every week.*
+A scheduled task (`bruma-weekly-review`, its prompt in `review-task.md`, **not yet created**: the
+permission check refused it on 10 Dec, so the lead creates it) runs it two hours before the Sunday production run
+(`../trends/weekly.md`), which then reads its decisions. The lead reads it on Monday and can veto
+any decision.
+
+1. **Read the week, read only.** TikTok Studio (*Publicações*, then each post's *Análise*: views,
+   average watch time, watched to the end, shares, saves, new followers), Business Suite
+   (*Insights*, *Content*: views, reach, shares, saves, follows, average watch time; *Results*:
+   reach, profile visits, link clicks; Stories: link sticker taps), Play Console (*Statistics*:
+   installs by day, store listing visitors) and Vercel Analytics for bruma.lol (visitors). Update
+   `posts.csv` for every post older than 48 hours, and add the week's row to `weekly.csv`. A number
+   that cannot be read stays blank, with a note.
+2. **Draft:** `python tools/content-scoreboard.py review` writes `reviews/<Monday>.md` with the
+   funnel, every post against its own pillar's number, the patterns, rules 3 and 4, and the pillar
+   mix against the strategy.
+3. **Read it, in this order, and write the open sections:**
+   1. Did anything move towards installs? If not, say so.
+   2. The best two and worst two, and **why** in the strategy's terms (hook source, audience,
+      footage, sound). *It did well* is not a reason.
+   3. The ledger: which lines this week's posts touch. Move them in `learnings.md` by its rules.
+      If one became confirmed or refuted, change `../STRATEGY.md` the same day and date it.
+   4. **At most three decisions** for next week: repeat, stop, test. Each names a ledger line.
+   5. For the lead: only what needs them.
+4. Commit the review, `posts.csv`, `weekly.csv`, `learnings.md` and any strategy change.
+
+**What makes it smarter, not just longer:** every decision names a ledger line, every test is
+labelled so the next review can read it, and a line that has not moved in four weeks is tested on
+purpose or dropped. Thursday stays a quick reading, only while a test is running (`hooks.md`).
 
 ## The rules
 

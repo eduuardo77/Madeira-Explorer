@@ -13,18 +13,15 @@ post follows it **from 8 Dec 2026** (the lead brought it forward from 18 Jan). T
 carousels made before (old looks: boxed, split, serif, the seven new looks of 11 to 17 Jan) are
 not used unless re-cut in the brand look and passed through the gate.
 
-**Every run starts with what worked (the lead, 8 Dec 2026).** Open TikTok Studio
-(*Publicações*) and Meta Business Suite (*Content*, *Published*) read only, and copy each post of
-the last 7 days into the week sheet: views, reach, likes, shares, saves, follows, watch time
-where shown. Name the top two on each platform and say why they worked (the footage, the hook,
-the place, the sound), and the bottom two and why not. **Then make more in the direction of what
-worked**, in the brand look: same kind of footage, a new place or a new angle, never a copy. Add
-the line to the score table at the end of `content-audit-2026-12-08.md`.
-
-**From 10 Dec the reading goes into `marketing/metrics/posts.csv`** and the choice of what to make
-follows the rules in `marketing/metrics/README.md` (seven in ten on the best pattern, three test
-one change, the week judged on median held). Run `python tools/content-scoreboard.py` and copy
-its pattern lines into the week sheet.
+**Every run starts with the weekly review (from 13 Dec 2026).** The review task
+(`bruma-weekly-review`, Sundays at 16:00) reads TikTok, Instagram and Play two hours before this
+run and writes `marketing/metrics/reviews/<Monday>.md`. **This run does not open those sites.**
+Read the newest review's section 5, *Next week*, and `marketing/STRATEGY.md`, then pick and make
+the week's pieces so they carry out those decisions: the repeat gets most slots, the one test gets
+one slot, and nothing the review stopped goes in. Each new piece is made from a hook source in
+`STRATEGY.md` §3, for one audience, and its row in the week sheet names the source, the audience
+and the pillar, so the next review can read it. If no review was written this week, say so in
+the sheet's first line and follow the newest one there is.
 
 **Every piece goes through the gate** in `content-audit-2026-12-08.md` §5 (20 points, 15 or more
 and no line at 0) before it goes in the sheet. Write its score in `queue.md`. A piece under 15 is

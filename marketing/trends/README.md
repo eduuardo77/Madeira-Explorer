@@ -1390,3 +1390,17 @@ Ano novo, mapa novo: liga o Bruma e vê a tua linha crescer.
 The east end of the island: Ponta de São Lourenço, and the whole of Madeira behind it. New year, new map.
 #Madeira #PontaDeSaoLourenco #MadeiraIsland #Portugal
 ```
+
+## `a-pista-da-madeira`, TikTok Sat 19 Dec 21:00 (moved from 2 Jan, the lead, 10 Dec)
+
+The airport is the one theme with numbers behind it (`../metrics/README.md`, 10 Dec). Own sound,
+no song. Same place as `em-santa-cruz-os-avioes` five days earlier: the fresh line drops to 0,
+the score to 15, still through.
+
+```
+Esta pista é famosa entre pilotos: para aterrar na Madeira é preciso treino especial, por causa do vento e da serra ao lado. Atrás, as casas de Santa Cruz.
+A partir daqui, o Bruma desenha no teu mapa cada estrada que fazes. Grátis no Google Play, para Android.
+
+This runway is famous among pilots: landing in Madeira takes special training, for the wind and the mountains beside it. From here, Bruma draws every road you take. Free on Google Play, for Android.
+#Madeira #MadeiraAirport #SantaCruz #AvGeek #MadeiraIsland
+```

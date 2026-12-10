@@ -149,6 +149,96 @@ export const SETS = {
       'Chegas lá, o carimbo é teu. E cada estrada e levada fica desenhada no teu mapa.',
     ], 'Grátis no Google Play. Só Android, por agora.'],
   },
+  // 10 Dec 2026, marketing/plan-30-dias-2026-12-11.md: N2, N5 and N7, each in English for the
+  // Instagram grid (`tiktok: false`) and in Portuguese for a TikTok photo post. Frames from clips:
+  // STK-calheta-sand (Pexels 39452114 at 18.5 s), IMG_7290-fireworks (the lead's, 1 Jan 2026, 4.5 s).
+  // Seixal left out: the only shot of its beach has two children in the middle of the frame.
+  'where-the-sand-is': {
+    look: 'tips', lang: 'en', cover: 'IMG_0134', coverPlace: 'Porto Santo', tiktok: false,
+    title: 'Most beaches in Madeira are stones. Here is where the sand is.',
+    items: [
+      ['STK-calheta-sand', 'Calheta', 'Golden sand, brought in, and calm water inside the breakwater.'],
+      ['IMG_5883', 'Machico', 'Golden sand in the bay where the island\'s story began.'],
+      ['IMG_8485', 'Prainha, Caniçal', 'Black sand, the island\'s own. A small cove, worth the road down.'],
+      ['IMG_0137', 'Porto Santo', 'Nine kilometres of golden sand, a ferry ride away.'],
+      ['IMG_2532', 'The rest are stones.', 'Praia Formosa and most of the coast. Bring water shoes, and swim anyway.'],
+    ],
+    hand: ['Keep every beach.', [
+      'Every beach worth going to has a stamp in Bruma. Reach it and it is yours.',
+      'And every road you take to get there is drawn on your map, by itself.',
+    ], 'Free on Google Play. Android only, for now.'],
+  },
+  'onde-ha-areia': {
+    look: 'tips', lang: 'pt', cover: 'IMG_0134', coverPlace: 'Porto Santo',
+    title: 'A Madeira tem areia. Só não é onde estás à espera.',
+    items: [
+      ['STK-calheta-sand', 'Calheta', 'Areia dourada, trazida de fora, e água calma dentro do molhe.'],
+      ['IMG_5883', 'Machico', 'Areia dourada na baía onde a história da ilha começou.'],
+      ['IMG_8485', 'Prainha, Caniçal', 'Areia preta, da própria ilha. Pequena, e vale a descida.'],
+      ['IMG_0137', 'Porto Santo', 'Nove quilómetros de areia dourada, a uma viagem de barco.'],
+      ['IMG_2532', 'O resto é calhau.', 'A Praia Formosa e quase toda a costa. Leva sapatos de água, e mergulha na mesma.'],
+    ],
+    hand: ['Cada praia, um carimbo.', [
+      'Cada praia que vale a pena tem um carimbo no Bruma. Chegas lá, é teu.',
+      'E cada estrada que fazes até lá fica desenhada no teu mapa, sozinha.',
+    ], 'Grátis no Google Play. Só Android, por agora.'],
+  },
+  'fireworks-where-to-watch': {
+    look: 'tips', lang: 'en', cover: 'IMG_7290-fireworks', coverPlace: 'Funchal, 1 January 2026', tiktok: false,
+    title: 'Where locals watch the Funchal fireworks.',
+    items: [
+      ['IMG_8612', 'On the seafront.', 'Right under the fireworks, and full from early evening.'],
+      ['IMG_3092', 'From above.', 'Funchal climbs the hill like an amphitheatre. A road or a viewpoint up the slope sees the whole bay.'],
+      ['IMG_4086', 'Get there early.', 'Roads close and fill long before midnight. Park early, or walk down. And bring a layer: midnight is mild, not warm.'],
+    ],
+    hand: ['Keep the night.', [
+      'Whatever road you take that night, Bruma draws it on your map.',
+      'And the rest of the trip with it, by itself.',
+    ], 'Free on Google Play. Android only, for now.'],
+  },
+  'fogo-onde-ver': {
+    look: 'tips', lang: 'pt', cover: 'IMG_7290-fireworks', coverPlace: 'Funchal, 1 de janeiro de 2026',
+    title: 'Fogo de fim de ano no Funchal. Onde ver, de quem cá vive.',
+    items: [
+      ['IMG_8612', 'Junto ao mar.', 'Mesmo por baixo do fogo, e cheio desde o início da noite.'],
+      ['IMG_3092', 'Lá de cima.', 'O Funchal sobe a encosta como um anfiteatro. Qualquer estrada ou miradouro na subida vê a baía inteira.'],
+      ['IMG_4086', 'Chega cedo.', 'As estradas fecham e enchem muito antes da meia-noite. Estaciona cedo, ou desce a pé. E leva um casaco.'],
+    ],
+    hand: ['Guarda a noite.', [
+      'Seja qual for a estrada dessa noite, o Bruma desenha-a no teu mapa.',
+      'E todas as outras do ano, sozinho.',
+    ], 'Grátis no Google Play. Só Android, por agora.'],
+  },
+  'levada-what-to-bring': {
+    look: 'tips', lang: 'en', cover: 'IMG_2340', coverPlace: 'Levada do Rei', tiktok: false,
+    title: 'Levadas have tunnels. Bring a torch, not your phone\'s.',
+    items: [
+      ['IMG_7668', 'A real torch.', 'Some tunnels are long, dark and wet. A phone\'s light runs out, and you want your hands free.'],
+      ['IMG_7626', 'A rain layer.', 'The weather in the mountains is not the weather in Funchal. Pack one whatever the sky says.'],
+      ['IMG_1635', 'Shoes with grip.', 'The path is wet stone and roots. Trainers slip.'],
+      ['IMG_7605', 'Water, and an early start.', 'Walks take longer than the map says, and the popular ones fill up later in the day.'],
+      ['IMG_7637', 'Check it is open.', 'Look the trail up on the official recommended walks page before you go. Some close after storms.'],
+    ],
+    hand: ['Keep every levada.', [
+      'Every levada you walk is drawn on your own map, by itself.',
+      'Your first levada is free.',
+    ], 'Free on Google Play. Android only, for now.'],
+  },
+  'levada-o-que-levar': {
+    look: 'tips', lang: 'pt', cover: 'IMG_2340', coverPlace: 'Levada do Rei',
+    title: 'O que levar para uma levada, de quem as faz.',
+    items: [
+      ['IMG_7668', 'Uma lanterna a sério.', 'Há túneis compridos, escuros e molhados. A luz do telemóvel acaba, e queres as mãos livres.'],
+      ['IMG_7626', 'Um casaco para a chuva.', 'O tempo na serra não é o tempo no Funchal. Leva um, seja qual for o céu.'],
+      ['IMG_1635', 'Sapatos que agarrem.', 'O caminho é pedra molhada e raízes. Ténis escorregam.'],
+      ['IMG_7605', 'Água, e sair cedo.', 'Demora mais do que o mapa diz, e as mais conhecidas enchem ao longo do dia.'],
+      ['IMG_7637', 'Ver se está aberta.', 'Antes de ir, procura o percurso na página oficial dos percursos recomendados. Alguns fecham depois de temporais.'],
+    ],
+    hand: ['Cada levada fica no mapa.', [
+      'Cada levada que fazes fica desenhada no teu mapa, sozinha.',
+      'A tua primeira levada é grátis.',
+    ], 'Grátis no Google Play. Só Android, por agora.'],
+  },
 };
 
 const PIN = '<svg width="30" height="38" viewBox="0 0 24 30"><path d="M12 1a10 10 0 0 1 10 10c0 7.5-10 18-10 18S2 18.5 2 11A10 10 0 0 1 12 1z" fill="#fff"/><circle cx="12" cy="11" r="4" fill="#e0452b"/></svg>';

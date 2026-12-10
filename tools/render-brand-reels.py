@@ -370,6 +370,17 @@ REELS = {
                ('IMG_7514', 1.6, 'E para descer, um cesto de vime.', 0)],
         bed=['IMG_2280', 'IMG_8281'],
     ),
+    # 10 Dec 2026, marketing/plan-30-dias-2026-12-11.md N4 (recognition, for locals). Opens on moving
+    # water (a still loses the first second); the car is in the hook only, there is no driving clip.
+    'a-pe-e-outra-ilha': dict(
+        hook='Conheces a Madeira de carro. A pé é outra ilha.',
+        shots=[('IMG_2280', 2.6, None, 0),
+               ('IMG_2340', 2.6, 'Levada do Rei, em São Jorge.', 0),
+               ('IMG_7668', 2.4, 'Água a escorrer da rocha.', 0),
+               ('IMG_7605', 2.4, 'E a Laurissilva lá em baixo.', 0),
+               ('APP:film', 3.2, 'O Bruma desenha as duas.', 3.5, dict(speed=4.5))],
+        bed=['IMG_2280'],
+    ),
     # ---- The hook test, 10 Dec 2026 (marketing/metrics/hooks.md). One hook type per video, all
     # opening on footage that moves, 8 to 11 s, no end card (the video loops; Bruma is in the
     # caption), so the hook is the thing that differs. Where a piece reuses an earlier piece's

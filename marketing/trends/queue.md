@@ -78,6 +78,13 @@ Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
 | `espera-pelo-ultimo` | 16 | 2 2 3 3 2 2 1 1 | Caniço, Garajau, Ponta de São Lourenço | IMG_8281, IMG_2563, STK-ponta-de-sao-lourenco | the lead picks | scheduled 2026-12-17 13:00 (10 Dec, the lead's yes; hook test: open-loop) | |
 | `580-metros` | 15 | 2 2 3 3 2 2 1 0 | Cabo Girão | STK-camara-de-lobos, IMG_6387 | the lead picks | scheduled 2026-12-18 13:00 (10 Dec, the lead's yes; hook test: number; A/B with por-baixo-do-cabo-girao) | |
 | `flying-to-madeira` | 16 | 2 3 3 2 2 1 2 1 | São Jorge, Levada do Rei, Machico | STK-sao-jorge, IMG_2280, IMG_9813, APP:map | the lead picks | scheduled 2026-12-19 13:00 (10 Dec, the lead's yes; hook test: address) | |
+| `where-the-sand-is` (grid carousel, English, N2) | 16 | 2 3 3 3 2 1 1 1 | Calheta, Machico, Prainha, Porto Santo, Praia Formosa | IMG_0134, STK-calheta-sand, IMG_5883, IMG_8485, IMG_0137, IMG_2532 | the lead picks | | proposed grid 2026-12-22 19:00 |
+| `onde-ha-areia` (TikTok photo post, Portuguese, N2) | 16 | 2 3 3 3 2 1 1 1 | the same | the same | the lead picks | proposed 2026-12-24 13:00, by hand (moved from 23 Dec: Calheta and Machico on TikTok 16 Dec) | |
+| `fireworks-where-to-watch` (grid carousel, English, N5) | 15 | 2 2 3 3 2 1 1 1 | Funchal | IMG_7290-fireworks, IMG_8612, IMG_3092, IMG_4086 | the lead picks | | proposed grid 2026-12-28 19:00; facts to confirm |
+| `fogo-onde-ver` (TikTok photo post, Portuguese, N5) | 15 | 2 2 3 3 2 1 1 1 | Funchal | the same | the lead picks | proposed 2026-12-29 13:00, by hand (moved from 28 Dec: Funchal on TikTok 21 Dec) | |
+| `levada-what-to-bring` (grid carousel, English, N7) | 16 | 2 3 3 3 2 1 1 1 | Levada do Rei, Levada do Alecrim | IMG_2340, IMG_7668, IMG_7626, IMG_1635, IMG_7605, IMG_7637 | the lead picks | | proposed grid 2027-01-05 19:00 |
+| `levada-o-que-levar` (TikTok photo post, Portuguese, N7) | 16 | 2 3 3 3 2 1 1 1 | the same | the same | the lead picks | proposed 2027-01-04 13:00, by hand | |
+| `a-pe-e-outra-ilha` (N4) | 16 | 2 2 3 3 2 2 2 0 | Levada do Rei | IMG_2280, IMG_2340, IMG_7668, IMG_7605, APP:film | own sound (levada water) | **held**: fresh 0, IMG_2280 opens liga-o-som 15 Dec; needs a new levada walking clip | |
 | `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
 ## History (before the gate; the dates are not the plan)

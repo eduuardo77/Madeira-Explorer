@@ -234,6 +234,7 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 | **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
 | Send the Visit Madeira and Startup Madeira emails, and the hosts snippet to hosts you know (plan §8) | lead |
 | **Schedule `a-pista-da-madeira` on TikTok for Sat 2 Jan 21:00** (the lead's yes, 9 Dec): TikTok Studio takes it from about 23 Dec; caption ends with the Google Play line | Claude, 23 Dec |
+| **The numbers loop** (`metrics/README.md`, 10 Dec): read Monday and Thursday into `metrics/posts.csv`, run `tools/content-scoreboard.py`, and let its rules choose the next unbooked slots. First test: the 10 to 18 Dec TikTok posts, motion against still openers, read Thu 17 Dec | Claude |
 | Read again on 16 Dec: Instagram insights for a second week, brand Reels included (`instagram-insights-2026-12-09.md`); the lead reads one retention curve in the app | Claude, the lead |
 | **Play: declare trader status by February 2027**, or Google removes the developer profile and its apps (Play Console home, "Declare seu status de comerciante") | lead |
 | Google Search Console for bruma.lol, submit `sitemap.xml` (needs a DNS record) | lead |

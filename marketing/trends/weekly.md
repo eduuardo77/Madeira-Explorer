@@ -21,6 +21,11 @@ the place, the sound), and the bottom two and why not. **Then make more in the d
 worked**, in the brand look: same kind of footage, a new place or a new angle, never a copy. Add
 the line to the score table at the end of `content-audit-2026-12-08.md`.
 
+**From 10 Dec the reading goes into `marketing/metrics/posts.csv`** and the choice of what to make
+follows the rules in `marketing/metrics/README.md` (seven in ten on the best pattern, three test
+one change, the week judged on median held). Run `python tools/content-scoreboard.py` and copy
+its pattern lines into the week sheet.
+
 **Every piece goes through the gate** in `content-audit-2026-12-08.md` §5 (20 points, 15 or more
 and no line at 0) before it goes in the sheet. Write its score in `queue.md`. A piece under 15 is
 not posted.

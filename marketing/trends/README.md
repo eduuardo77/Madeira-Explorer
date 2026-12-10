@@ -571,7 +571,7 @@ end shot.
   Wed 23 Dec 13:00, sound It's Beginning to Look a Lot Like Christmas (Michael Bublé), cover the
   title over the cable car.
 
-Upload copies (crf 22) in tools/out/tiktok-upload; Business Suite refuses files over about 10 MB.
+Upload copies (crf 22) in tools/out/tiktok-upload; Business Suite refuses files over about 10 MB. Business Suite's Reel composer creates its file input only when *Add Video* is clicked (10 Dec): patch `HTMLInputElement.prototype.click` to keep a file input in the page instead of opening the picker, click *Add Video*, then attach the file to that input with the browser's file upload.
 
 ```
 Conduzir na Madeira, o guia descontraído 🚗

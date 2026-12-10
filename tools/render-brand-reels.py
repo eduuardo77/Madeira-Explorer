@@ -258,7 +258,8 @@ REELS = {
         hook='Nove quilómetros de areia.',
         # 9 Dec: opens on a drone over Ponta da Calheta and the long beach (stock, Pixabay 344377):
         # a still loses people in the first second.
-        shots=[('STK-porto-santo', 2.6, None, 0.5),
+        # 10 Dec, the lead's yes: from 6.5 s, where the drone climbs and turns (0.5 s barely moved).
+        shots=[('STK-porto-santo', 2.6, None, 6.5),
                ('IMG_0137', 2.8, None, 0),
                ('IMG_0121', 3.0, 'Porto Santo, a pouco mais de duas horas de barco.', 0),
                ('IMG_0145', 2.8, 'No Bruma, tem passaporte próprio.', 0)],

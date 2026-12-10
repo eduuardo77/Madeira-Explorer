@@ -69,3 +69,4 @@ the still openers booked by the 14 and 22 Dec tasks (`almoco-em-porto-moniz`,
 | Date | Best | Worst | Next slots change |
 | --- | --- | --- | --- |
 | 10 Dec | *A aterragem* (TikTok 32% held, 6% to the end) | *Levada ou vereda?* (14%), the app pitch (12%) | No questions; the airport theme first; the 10 to 18 Dec split read on 17 Dec |
+| 10 Dec | | | Instagram: the empty days filled only where a piece moves in its first second and scores 16+: Santa Cruz planes 17 Dec, Porto Santo 23 Dec, fireworks 30 Dec. Seven days left empty |

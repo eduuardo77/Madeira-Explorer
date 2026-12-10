@@ -1404,3 +1404,46 @@ A partir daqui, o Bruma desenha no teu mapa cada estrada que fazes. Grátis no G
 This runway is famous among pilots: landing in Madeira takes special training, for the wind and the mountains beside it. From here, Bruma draws every road you take. Free on Google Play, for Android.
 #Madeira #MadeiraAirport #SantaCruz #AvGeek #MadeiraIsland
 ```
+
+## Instagram, the empty December days filled with motion (10 Dec)
+
+The lead: *"fill the empty Instagram days with motion pieces. Have high standards."* Ten empty days
+(12, 16, 17, 18, 20, 22, 23, 24, 27, 30 Dec); seven unbooked pieces pass the gate. The bar here:
+16 or more, and the first second really moves (frames at 0.1, 0.6, 1.2 s, then the full strip).
+Three pass. Out: `o-fim-da-ilha` (15, a grey shot in the middle), `a-pista-da-madeira` (15, window
+glare; Santa Cruz again), `onde-a-madeira-comecou` and `uma-tarde-no-funchal` (the first second
+barely moves). Seven days stay empty: an empty slot is better than a weak post. Each keeps its
+own sound. All at 13:00.
+
+Thu 17 Dec, `em-santa-cruz-os-avioes`:
+```
+Em Santa Cruz, os aviões passam assim, mesmo por cima. Parte da pista do aeroporto assenta em 180 colunas, sobre o mar.
+Liga o Bruma quando aterras: cada estrada que fazes fica acesa no teu mapa.
+Grátis no Google Play, para Android. Link na bio.
+
+In Santa Cruz the planes pass this low. Part of Madeira's runway stands on 180 columns over the sea. Switch Bruma on when you land.
+Free on Google Play, Android. Link in bio.
+#Madeira #SantaCruz #MadeiraAirport #MadeiraIsland
+```
+
+Wed 23 Dec, `nove-quilometros-de-areia`:
+```
+Nove quilómetros de areia, no Porto Santo, a ilha ao lado, a pouco mais de duas horas de barco do Funchal.
+No Bruma, o Porto Santo tem passaporte próprio, com os seus carimbos.
+Grátis no Google Play, para Android. Link na bio.
+
+Nine kilometres of sand on Porto Santo, Madeira's neighbour, just over two hours by ferry. In Bruma it has its own passport.
+Free on Google Play, Android. Link in bio.
+#PortoSanto #Madeira #MadeiraIsland #Portugal
+```
+
+Wed 30 Dec, `funchal-a-meia-noite`:
+```
+Funchal, à meia-noite do ano novo. Gravado a 1 de janeiro de 2026, à 00h01. Amanhã é outra vez.
+Onde quer que passes a noite, o Bruma guarda o caminho até lá.
+Grátis no Google Play, para Android. Link na bio.
+
+Funchal at midnight on New Year's, filmed 1 Jan 2026 at 00:01. Tomorrow it happens again.
+Free on Google Play, Android. Link in bio.
+#Madeira #Funchal #NewYear #FogoDeArtificio
+```

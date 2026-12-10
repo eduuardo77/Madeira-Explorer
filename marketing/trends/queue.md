@@ -51,15 +51,15 @@ Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
 | `canico-a-qualquer-hora` | 16 | 2 2 3 3 2 2 1 1 | Caniço | IMG_8281, IMG_1038, IMG_1011, IMG_2563, IMG_8779 | the lead picks | yes, TikTok opens 10 Dec: 2026-12-20 21:00 | scheduled 2026-12-19 13:00 |
 | `costa-norte-de-carro` | 17 | 2 2 3 3 2 2 2 1 | Seixal, São Vicente, Santana | IMG_7857, IMG_2455, IMG_3119, IMG_6763, APP:film | the lead picks | yes, TikTok opens 31 Dec: 2027-01-10 21:00 | yes, Instagram opens ~13 Dec: 2027-01-11 13:00 |
 | `dia-1-e-dia-7` | 15 | 2 2 2 2 2 2 2 1 | Madeira (the map), Cabo Girão, Seixal, Caniçal, Pico do Areeiro | IMG_7687, WEEK demo map, IMG_2387, IMG_7857, IMG_5906, IMG_2665 | Lovely Day, Bill Withers (Instagram) | yes, TikTok opens 13 Dec: 2026-12-23 21:00 | scheduled 2026-12-14 13:00 |
-| `em-santa-cruz-os-avioes` | 17 | 2 2 3 3 2 2 2 1 | Santa Cruz | IMG_3477, IMG_7687, APP:map | own sound (the planes) | scheduled 2026-12-14 21:00 | |
+| `em-santa-cruz-os-avioes` | 17 | 2 2 3 3 2 2 2 1 | Santa Cruz | IMG_3477, IMG_7687, APP:map | own sound (the planes) | scheduled 2026-12-14 21:00 | scheduled 2026-12-17 13:00 |
 | `isto-nao-e-o-japao` | 16 | 3 2 3 3 1 2 1 1 | Monte | IMG_7518, IMG_7522, IMG_7436, IMG_7338 | the lead picks | scheduled 2026-12-18 21:00 | |
 | `almoco-em-porto-moniz` | 15 | 2 2 3 2 1 2 1 2 | Porto Moniz | IMG_2785, IMG_2486, IMG_2496 | the lead picks | yes, moved to 2027-01-02 21:00 (10 Dec), TikTok opens 23 Dec, by hand | |
 | `uma-tarde-no-funchal` | 15 | 2 2 3 3 1 2 1 1 | Funchal | IMG_1447, IMG_3026, IMG_8196, IMG_8584, IMG_0050 | the lead picks | yes, TikTok opens 11 Dec: 2026-12-21 21:00 | |
 | `parece-uma-cratera` | 16 | 2 3 3 2 1 2 1 2 | Curral das Freiras | IMG_0974, IMG_0985, IMG_0971 | the lead picks | yes, TikTok opens 12 Dec: 2026-12-22 21:00 | |
 | `onde-a-madeira-comecou` | 16 | 2 2 3 3 2 2 1 1 | Machico | IMG_9813, IMG_5883, IMG_0073 | own sound (wind) | yes, TikTok opens 14 Dec: 2026-12-24 21:00 | |
 | `casas-de-santana` | 15 | 2 2 3 3 1 2 1 1 | Santana | IMG_1207, IMG_3195, IMG_6229 | the lead picks | yes, TikTok opens 15 Dec: 2026-12-25 21:00 | |
-| `nove-quilometros-de-areia` | 16 | 2 2 3 3 1 2 2 1 | Porto Santo | STK-porto-santo, IMG_0137, IMG_0121, IMG_0145 | the lead picks | yes, TikTok opens 16 Dec: 2026-12-26 21:00 | |
-| `funchal-a-meia-noite` | 16 | 3 2 3 2 2 1 1 2 | Funchal | IMG_7290, IMG_4086 | the lead picks | yes, TikTok opens 20 Dec: 2026-12-30 21:00 | |
+| `nove-quilometros-de-areia` | 16 | 2 2 3 3 1 2 2 1 | Porto Santo | STK-porto-santo, IMG_0137, IMG_0121, IMG_0145 | the lead picks | yes, TikTok opens 16 Dec: 2026-12-26 21:00 | scheduled 2026-12-23 13:00 |
+| `funchal-a-meia-noite` | 16 | 3 2 3 2 2 1 1 2 | Funchal | IMG_7290, IMG_4086 | the lead picks | yes, TikTok opens 20 Dec: 2026-12-30 21:00 | scheduled 2026-12-30 13:00 |
 | `a-pista-da-madeira` | 15 | 2 2 3 3 1 2 2 0 | Santa Cruz (the airport) | IMG_7166, IMG_8142, APP:map | own sound | scheduled 2026-12-19 21:00 (moved from 2 Jan, the lead, 10 Dec; fresh 0: Santa Cruz on 14 Dec) | |
 | `o-carimbo-do-areeiro` | 16 | 2 2 3 3 1 2 2 1 | Pico do Areeiro | IMG_0764, IMG_2627, APP:stamp | the lead picks | yes, TikTok opens 21 Dec: 2026-12-31 21:00 | |
 | `o-fim-da-ilha` | 15 | 2 2 3 3 1 2 1 1 | Ponta de São Lourenço | STK-ponta-de-sao-lourenco, IMG_4032, IMG_3306, IMG_4036 | the lead picks | yes, TikTok opens 22 Dec: 2027-01-01 21:00 | |

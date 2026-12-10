@@ -278,7 +278,9 @@ REELS = {
     # and Tristão Vaz Teixeira, as tradition places it.
     'onde-a-madeira-comecou': dict(
         hook='Onde a Madeira começou.',
-        shots=[('IMG_9813', 3.6, None, 7.5),
+        # 10 Dec: from 4.0 s, where the camera pans across the bay (7.5 s barely moved; frame
+        # difference about 4x higher). Its sound before 7 s is not cleared, so the wind bed plays.
+        shots=[('IMG_9813', 3.6, None, 4.0),
                ('IMG_5883', 2.6, 'A baía de Machico.', 0),
                ('IMG_0073', 3.2, 'Em 1419, os primeiros navegadores desembarcaram aqui.', 0)],
         bed=['IMG_9813', 'IMG_2563'],
@@ -559,7 +561,8 @@ def sound_track(spec, total):
             i += 1
     t = 0.0
     for name, secs, _, start, _o in shots_of(spec):
-        if name in CLEAN_SOUND:
+        # Its own sound only inside the stretch cleared for voices; otherwise the bed runs on.
+        if name in CLEAN_SOUND and CLEAN_SOUND[name][0] <= start and start + secs <= CLEAN_SOUND[name][1] + 1e-6:
             a, b = int(t * SR), int((t + secs) * SR)
             own = fade(clip_sound(name, start, secs), 0.03, 0.03)[:b - a]
             ramp = fade(np.ones(b - a, np.float32), 0.03, 0.03)

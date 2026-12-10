@@ -34,6 +34,7 @@ bay) and `dia-1-e-dia-7` (a plane coming in at Santa Cruz, before the map). Scor
 the *stop* line is the one that should rise. The Instagram copies already booked are the old cuts;
 the TikTok slots booked by the 14 Dec and 22 Dec tasks take these files. Two more the same evening, each opening on a named stock clip (`../footage/SOURCES.md`):
 `nove-quilometros-de-areia` (Porto Santo from above) and `o-fim-da-ilha` (São Lourenço's cliffs).
+**10 Dec:** `onde-a-madeira-comecou` re-cut from 4.0 s of IMG_9813, where the camera pans across the bay (7.5 s barely moved); the pan shows in the first half second, then only the palms move, so it is a gentle opener, for the lead to judge. Its sound before 7 s is not cleared for voices, so the wind bed plays under it (the renderer now plays a clip's own sound only inside its cleared stretch). Score not re-done. Found the same day: `STK-porto-santo` barely moves from 0.5 s, where `nove-quilometros-de-areia` starts it, and climbs and turns from 6.5 s; that piece is booked, so it is left as it is until the lead says.
 Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
 `parece-uma-cratera`, `casas-de-santana`, `o-carimbo-do-areeiro`.
 

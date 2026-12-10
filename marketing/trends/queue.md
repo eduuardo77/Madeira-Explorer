@@ -71,6 +71,13 @@ Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
 | `a-rocha-da-aguia` | 15 | 2 2 3 3 1 2 1 1 | Penha d'Águia | IMG_6119, IMG_6128, IMG_6207 | the lead picks | **not going out**: outside read ~9, under 15 (the lead, 8 Dec) | |
 | `before-you-go` (TikTok photo post, English) | 16 | 2 3 3 3 2 1 1 1 | Pico do Areeiro, Curral das Freiras, Levada do Rei, Garajau, São Vicente, Rabaçal | IMG_0802, IMG_0974, IMG_2651, IMG_7668, IMG_6044, IMG_3119, IMG_2496, IMG_1639 | the lead picks | proposed 2026-12-11 13:00, by hand (`../action-2026-12-10.md`) | scheduled grid 2026-12-16 19:00 (10 Dec, the lead's yes) |
 | `quantos-ja-fizeste` (TikTok photo post, Portuguese) | 16 | 2 3 3 3 2 1 1 1 | ten stamps, from Pico do Areeiro to Porto Santo | IMG_6383, IMG_0802, IMG_2627, IMG_1639, IMG_7585, IMG_0974, IMG_2455, IMG_4032, IMG_3119, IMG_6044, IMG_0134 | the lead picks | proposed 2026-12-12 13:00, by hand | scheduled grid 2026-12-12 19:00, the 10 slide cut `quantos-ja-fizeste-ig` (10 Dec, the lead's yes) |
+| `pov-window-seat` | 15 | 3 2 3 2 2 1 1 1 | Madeira airport | IMG_7166, IMG_8142 | needs one: silent | proposed 2026-12-13 13:00, by hand with a song (hook test: pov; A/B with a-pista-da-madeira) | |
+| `sem-palavras` | 15 | 2 1 3 3 2 2 1 1 | Ponta de São Lourenço, Seixal, Machico | STK-ponta-de-sao-lourenco, IMG_7857, IMG_9813 | the lead picks | proposed 2026-12-14 13:00 (hook test: none) | |
+| `liga-o-som` | 17 | 2 2 3 3 2 3 1 1 | Levada do Rei, Paul do Mar, Caniço | IMG_2280, IMG_9908, IMG_8281 | none: own sound at -18 dB | proposed 2026-12-15 13:00 (hook test: sound) | |
+| `a-madeira-nao-tem-praias` | 17 | 2 3 3 3 2 2 1 1 | Caniço, Calheta, Machico, Porto Santo | IMG_8281, STK-calheta, IMG_5883, STK-porto-santo | the lead picks | proposed 2026-12-16 13:00 (hook test: contrarian) | |
+| `espera-pelo-ultimo` | 16 | 2 2 3 3 2 2 1 1 | Caniço, Garajau, Ponta de São Lourenço | IMG_8281, IMG_2563, STK-ponta-de-sao-lourenco | the lead picks | proposed 2026-12-17 13:00 (hook test: open-loop) | |
+| `580-metros` | 15 | 2 2 3 3 2 2 1 0 | Cabo Girão | STK-camara-de-lobos, IMG_6387 | the lead picks | proposed 2026-12-18 13:00 (hook test: number; A/B with por-baixo-do-cabo-girao) | |
+| `flying-to-madeira` | 16 | 2 3 3 2 2 1 2 1 | São Jorge, Levada do Rei, Machico | STK-sao-jorge, IMG_2280, IMG_9813, APP:map | the lead picks | proposed 2026-12-19 13:00 (hook test: address) | |
 | `acima-das-nuvens` | 14 | 2 1 3 3 1 2 1 1 | Pico do Areeiro | IMG_0802, IMG_0766, IMG_2651, IMG_0794 | | **fails**: no reason to stay, silent, stills | |
 
 ## History (before the gate; the dates are not the plan)

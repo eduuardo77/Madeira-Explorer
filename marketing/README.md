@@ -11,6 +11,8 @@ this file disagrees, `BRAND.md` wins.
 **`content-audit-2026-12-08.md` is the fix plan** (8 Dec): Claude's own work scored 9/20, the
 bar is 15, with a quality gate every piece must pass and the order of work to get there.
 
+**`metrics/hooks.md` is the hook test** (10 Dec): seven short looping videos, one hook type each, two of them A/B pairs on the same footage, read on Thursdays.
+
 **`action-2026-12-10.md` is what to try next** (10 Dec, *"my pages are really quiet"*): useful carousels on TikTok (two made, on the P30), the founder on camera, fifteen minutes a day in TikTok search.
 
 **`downloads-plan-2026-12-09.md` is the install plan** (9 Dec, after *"5 downloads"*): 3,000

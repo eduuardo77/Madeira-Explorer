@@ -370,6 +370,67 @@ REELS = {
                ('IMG_7514', 1.6, 'E para descer, um cesto de vime.', 0)],
         bed=['IMG_2280', 'IMG_8281'],
     ),
+    # ---- The hook test, 10 Dec 2026 (marketing/metrics/hooks.md). One hook type per video, all
+    # opening on footage that moves, 8 to 11 s, no end card (the video loops; Bruma is in the
+    # caption), so the hook is the thing that differs. Where a piece reuses an earlier piece's
+    # footage on purpose, the pair is an A/B of the hook alone (noted per piece).
+    # POV, English, for the search that found us ("madeira landing"). Same clips as
+    # a-pista-da-madeira (claim hook): an A/B. A window seat on the ground, another plane on the runway.
+    'pov-window-seat': dict(
+        hook='POV: your window seat at Madeira airport.',
+        shots=[('IMG_7166', 4.6, None, 5.0),
+               ('IMG_8142', 4.0, 'Santa Cruz, right behind the runway.', 1.5)],
+        end=False,
+    ),
+    # Open loop: the payoff is held to the end.
+    'espera-pelo-ultimo': dict(
+        hook='Três sítios da Madeira. Espera pelo último.',
+        shots=[('IMG_8281', 2.2, 'Caniço.', 0),
+               ('IMG_2563', 2.2, 'Garajau, ao fim do dia.', 0),
+               ('STK-ponta-de-sao-lourenco', 4.0, 'Ponta de São Lourenço.', 4.0)],
+        bed=['IMG_8281'], end=False,
+    ),
+    # Contrarian: a thing people say, then the answer. Praias (useful) was the most shared post.
+    'a-madeira-nao-tem-praias': dict(
+        hook='Dizem que a Madeira não tem praias.',
+        shots=[('IMG_8281', 2.2, 'Aqui, é verdade.', 0),
+               ('STK-calheta', 2.6, 'Calheta: areia.', 18.0),
+               ('IMG_5883', 2.2, 'Machico: areia dourada.', 0),
+               ('STK-porto-santo', 3.0, 'E o Porto Santo: nove quilómetros dela.', 0.5)],
+        bed=['IMG_8281', 'IMG_2563'], end=False,
+    ),
+    # Sound: the instruction is the hook, and the sound is the payoff (louder than a bed).
+    'liga-o-som': dict(
+        hook='Liga o som.',
+        shots=[('IMG_2280', 2.8, 'Levada do Rei.', 0),
+               ('IMG_9908', 2.8, 'Paul do Mar.', 1.0),
+               ('IMG_8281', 2.8, 'Caniço.', 0)],
+        sound_db=-18.0, end=False,
+    ),
+    # A bare number. Same footage as por-baixo-do-cabo-girao (place hook, 9 Dec): an A/B.
+    '580-metros': dict(
+        hook='580 metros.',
+        shots=[('STK-camara-de-lobos', 3.4, 'O Cabo Girão, visto de Câmara de Lobos.', 30.0),
+               ('IMG_6387', 3.0, 'E visto lá de cima.', 0)],
+        bed=['IMG_2563'], end=False,
+    ),
+    # No words at all on the first shot: does text help or hurt the first second?
+    'sem-palavras': dict(
+        hook='',
+        shots=[('STK-ponta-de-sao-lourenco', 3.0, None, 0.5),
+               ('IMG_7857', 3.0, None, 1.0),
+               ('IMG_9813', 3.4, 'Madeira.', 8.0)],
+        bed=['IMG_8281'], end=False,
+    ),
+    # Direct address to the person about to fly, English, useful, the app last.
+    'flying-to-madeira': dict(
+        hook='Flying to Madeira this winter? Three things first.',
+        shots=[('STK-sao-jorge', 2.8, 'The north coast gets the rain. Bring a jacket.', 4.0),
+               ('IMG_2280', 2.8, 'Levada paths are wet. Wear shoes with grip.', 0),
+               ('IMG_9813', 2.8, 'And up high, the wind is real.', 8.0),
+               ('APP:map', 3.0, 'Bruma draws every road you take on your map.', 0)],
+        bed=['IMG_8281'], end=False,
+    ),
 }
 
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }
@@ -520,7 +581,7 @@ def top_shade():
 BED_RMS_DB = -30.0   # about 14 dB under a song at -16 dB RMS: the "about 20%" of BRAND.md §8
 
 
-def clip_sound(name, start, secs):
+def clip_sound(name, start, secs, db=BED_RMS_DB):
     """Mono float audio of a CLEAN_SOUND clip, from `start` for `secs`, high-passed (phone wind
     rumble), no metadata (it never leaves this process)."""
     a, b, _ = CLEAN_SOUND[name]
@@ -532,7 +593,7 @@ def clip_sound(name, start, secs):
                           '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).copy()
     rms = float(np.sqrt(np.mean(x ** 2))) or 1e-6
-    return x * (10 ** (BED_RMS_DB / 20) / rms)
+    return x * (10 ** (db / 20) / rms)
 
 
 def fade(x, a, b):
@@ -565,7 +626,7 @@ def sound_track(spec, total):
         # Its own sound only inside the stretch cleared for voices; otherwise the bed runs on.
         if name in CLEAN_SOUND and CLEAN_SOUND[name][0] <= start and start + secs <= CLEAN_SOUND[name][1] + 1e-6:
             a, b = int(t * SR), int((t + secs) * SR)
-            own = fade(clip_sound(name, start, secs), 0.03, 0.03)[:b - a]
+            own = fade(clip_sound(name, start, secs, spec.get('sound_db', BED_RMS_DB)), 0.03, 0.03)[:b - a]
             ramp = fade(np.ones(b - a, np.float32), 0.03, 0.03)
             out[a:a + len(own)] = out[a:a + len(own)] * (1 - ramp[:len(own)]) + own
         t += secs
@@ -592,7 +653,8 @@ def strip(rid, tag='', src=None):
         if k:
             marks.append((t + secs / 2, f'shot {k + 1}'))
         t += secs
-    marks.append((t + END_SECS - 0.1, 'end card'))
+    if spec.get('end', True):
+        marks.append((t + END_SECS - 0.1, 'end card'))
     h = STRIP_W * H // W
     sheet = Image.new('RGB', (len(marks) * (STRIP_W + 8) + 8, h + 40), (24, 24, 24))
     draw = ImageDraw.Draw(sheet)
@@ -810,9 +872,12 @@ def render(rid):
     if spec.get('week'):
         return render_week(rid)
     shots, app_k, line_k = check(spec)
-    hook = layer(f'<div class="a hook" id="h">{spec["hook"]}</div>')
+    # Hook test options (10 Dec 2026, marketing/metrics/hooks.md): hook='' opens on the footage
+    # alone, end=False drops the end card so the video loops, sound_db raises the clips' own sound.
+    hook = layer(f'<div class="a hook" id="h">{spec["hook"]}</div>') if spec['hook'] else None
+    end = spec.get('end', True)
     # The rule sits 34 px under the hook's last line: find where Chrome put the text.
-    rows = np.where(hook[..., 3].max(axis=1) > 0.3)[0]
+    rows = np.where(hook[..., 3].max(axis=1) > 0.3)[0] if hook is not None else []
     rule_y = int(rows.max()) + 40 if len(rows) else 560
     bottom = bottom_shade()
 
@@ -830,10 +895,10 @@ def render(rid):
 
     f0, n0 = first = load(0)
     firsts = [frame(0, f0, i, n0) for i in range(0, n0, 6)]
-    top, _, report = hook_shade(hook, firsts)
-    print(f'{rid}: {report}')
-
-    length = sum(s[1] for s in shots) + END_SECS
+    if hook is not None:
+        top, _, report = hook_shade(hook, firsts)
+        print(f'{rid}: {report}')
+    length = sum(s[1] for s in shots) + (END_SECS if end else 0)
     wav = WORK / f'{rid}-bed.f32'
     sound_track(spec, length).astype('<f4').tofile(wav)
     proc = subprocess.Popen([FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
@@ -859,7 +924,7 @@ def render(rid):
         for i in range(n):
             t = i / FPS
             f = frame(k, frames, i, n)
-            if k == 0:
+            if k == 0 and hook is not None:
                 f = f * (1 - top)
                 f = over(f, hook)
                 if line_k is None:
@@ -880,12 +945,12 @@ def render(rid):
                 f = mist(f, app_pre[0][j], (j + 1) / (d_n + 1))
             emit(f)
         total += secs
-    for f in end_card():
+    for f in (end_card() if end else []):
         emit(f)
     proc.stdin.close()
     proc.wait()
     wav.unlink()
-    print(f'{rid}.mp4: {total + END_SECS:.1f} s, sound: {", ".join(spec.get("bed") or ["none"])}; strip {strip(rid).name}')
+    print(f'{rid}.mp4: {total + (END_SECS if end else 0):.1f} s, sound: {", ".join(spec.get("bed") or ["none"])}; strip {strip(rid).name}')
 
 
 # ---------- the week: the app's map after each day (dia-1-e-dia-7) ----------

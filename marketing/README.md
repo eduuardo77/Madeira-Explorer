@@ -11,6 +11,8 @@ this file disagrees, `BRAND.md` wins.
 **`content-audit-2026-12-08.md` is the fix plan** (8 Dec): Claude's own work scored 9/20, the
 bar is 15, with a quality gate every piece must pass and the order of work to get there.
 
+**`plan-30-dias-2026-12-11.md` is the calendar to 9 Jan** (10 Dec): every booked post labelled by hook source and audience, seven new pieces with scripts (two need the lead on camera), Instagram's empty days filled by TikTok's winners, Story link sets twice a week.
+
 **`STRATEGY.md` is what each post is for** (10 Dec): the business, the audiences, six hook sources that come from them, each pillar judged on its own number. **The weekly review** (`metrics/README.md`) runs every Sunday, writes `metrics/reviews/<Monday>.md` and moves the lines of `metrics/learnings.md`; the Sunday production run follows its decisions. First review: `metrics/reviews/2026-11-30.md`.
 
 **`metrics/hooks.md` is the hook test** (10 Dec): seven short looping videos, one hook type each, two of them A/B pairs on the same footage, read on Thursdays.

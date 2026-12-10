@@ -181,3 +181,4 @@ it. In order of what they are worth:
 | Date | Change |
 | --- | --- |
 | 10 Dec 2026 | First version, with the weekly review and `metrics/learnings.md` |
+| 10 Dec 2026 | The first month carried out in `plan-30-dias-2026-12-11.md` (11 Dec to 9 Jan) |

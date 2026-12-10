@@ -88,6 +88,47 @@ export const SETS = {
       ['IMG_0134', 'Porto Santo', 'Areia e dunas', 'Sand and dunes'],
     ],
   },
+  // 10 Dec 2026: two "useful" sets for the trip planner and the local (the lead asked for new
+  // approaches; *Praias*, the one useful carousel, was the most shared post). `look: 'tips'`:
+  // a photo cover, one tip or place per photo slide, a Paper slide that hands over to Bruma, the end
+  // card in the set's own language. One language on screen (BRAND.md §6).
+  'before-you-go': {
+    look: 'tips', lang: 'en', cover: 'IMG_0802', coverPlace: 'Pico do Areeiro',
+    title: 'Madeira tips from someone who lives here.',
+    items: [
+      ['IMG_0974', 'Rent a small car.', 'Roads climb steeply and villages get narrow. A small car makes every bend easier.'],
+      ['IMG_2651', 'Check the peaks, not Funchal.', 'Funchal can be sunny while Pico do Areeiro sits in cloud. Look at a mountain webcam before you drive up.'],
+      ['IMG_7668', 'Bring a torch for the levadas.', 'Some walks go through long dark tunnels, and the paths are wet. Wear shoes with grip.'],
+      ['IMG_6044', 'Most beaches are pebbles.', 'For sand, go to Machico, Prainha or the long beach on Porto Santo.'],
+      ['IMG_3119', 'The north is another island.', 'Greener, wilder, wetter, and the sea hits harder. Give it a whole day.'],
+      ['IMG_2496', 'Order espada with banana.', 'Black scabbard fish with fried banana. It sounds wrong. Order it anyway.'],
+      ['IMG_1639', 'Start early.', 'The popular levadas and their car parks are quieter in the morning.'],
+    ],
+    hand: ['Keep the whole trip.', [
+      'Bruma draws every road you drive and every levada you walk onto your own map, by itself.',
+      'Install it before you fly. By the airport you have the whole trip on one map.',
+    ], 'Free on Google Play. Android only, for now.'],
+  },
+  'quantos-ja-fizeste': {
+    look: 'tips', lang: 'pt', cover: 'IMG_6383', coverPlace: 'Cabo Girão',
+    title: 'Dez coisas para fazer na tua ilha. Conta quantas já fizeste.',
+    items: [
+      ['IMG_0802', 'Pico do Areeiro', 'Subir acima das nuvens'],
+      ['IMG_2627', 'Pico Ruivo', 'Lá chegar a pé, desde o Areeiro'],
+      ['IMG_1639', 'Levada do Alecrim', 'Até à cascata'],
+      ['IMG_7585', 'Levada do Rei', 'Ao lado da água, dentro da Laurissilva'],
+      ['IMG_0974', 'Curral das Freiras', 'O vale visto de cima'],
+      ['IMG_2455', 'Véu da Noiva', 'Uma cascata a cair no mar'],
+      ['IMG_4032', 'Ponta do Rosto', 'Onde a ilha acaba em rocha e mar'],
+      ['IMG_3119', 'São Vicente', 'A costa norte, colada ao mar'],
+      ['IMG_6044', 'Praia do Garajau', 'Um mergulho debaixo da falésia'],
+      ['IMG_0134', 'Porto Santo', 'A praia comprida'],
+    ],
+    hand: ['O Bruma conta por ti.', [
+      'Cada um destes sítios tem um carimbo no Bruma. O Porto Santo tem o seu próprio passaporte.',
+      'Chegas lá, o carimbo é teu. E cada estrada e levada fica desenhada no teu mapa.',
+    ], 'Grátis no Google Play. Só Android, por agora.'],
+  },
 };
 
 const PIN = '<svg width="30" height="38" viewBox="0 0 24 30"><path d="M12 1a10 10 0 0 1 10 10c0 7.5-10 18-10 18S2 18.5 2 11A10 10 0 0 1 12 1z" fill="#fff"/><circle cx="12" cy="11" r="4" fill="#e0452b"/></svg>';
@@ -124,9 +165,18 @@ const textB = (title, lines, note = '') => `<div class="slide paper"><div class=
   ${lines.map((l) => `<div class="pline">${l}</div>`).join('')}
   ${note ? `<div class="pnote">${note}</div>` : ''}</div></div>`;
 
-const endB = () => `<div class="slide paper bend"><div class="eisland">${islandSvg(840, 420)}</div>
-  <div class="bbrand">Bruma</div><div class="bclaim">Cada caminho que fazes, no teu mapa.</div>
-  <div class="bplay">Grátis no Google Play</div></div>`;
+const endB = (lang = 'pt') => `<div class="slide paper bend"><div class="eisland">${islandSvg(840, 420)}</div>
+  <div class="bbrand">Bruma</div><div class="bclaim">${lang === 'en' ? 'Every road you take, on your map.' : 'Cada caminho que fazes, no teu mapa.'}</div>
+  <div class="bplay">${lang === 'en' ? 'Free on Google Play' : 'Grátis no Google Play'}</div></div>`;
+
+const tipsSlides = (s) => [
+  `<div class="slide"><img class="bg" src="photos/${s.cover}.jpg"><div class="topshade strong"></div><div class="botshade"></div>
+  <div class="bhead"><div class="btitle">${s.title}</div><div class="rule"></div></div>
+  <div class="bfoot"><div class="bplace">${s.coverPlace}</div><div class="bswipe">${s.lang === 'en' ? 'Swipe' : 'Desliza'}</div></div></div>`,
+  ...s.items.map((p, i) => placeB(p, i + 1).replace('<div class="botshade">', '<div class="tipshade">')),
+  textB(...s.hand),
+  endB(s.lang),
+];
 
 const brandSlides = (s) => [coverB(s), ...s.places.filter((_, i) => i !== (s.cover ?? 0)).map((p, i) => placeB(p, i + 2)), endB()];
 
@@ -158,7 +208,7 @@ export const POSTS = {
 
 const slides = {
   ...Object.fromEntries(Object.entries(SETS).map(([id, s]) => [id,
-    s.look === 'brand' ? brandSlides(s) : [cover(s), ...s.places.map((p, i) => place(p, i + 1)), end()]])),
+    s.look === 'tips' ? tipsSlides(s) : s.look === 'brand' ? brandSlides(s) : [cover(s), ...s.places.map((p, i) => place(p, i + 1)), end()]])),
   ...POSTS,
 };
 const tiktokOf = (id) => !(id in POSTS) && SETS[id].tiktok !== false;
@@ -205,6 +255,7 @@ html, body { background: #000; font-family: Inter, system-ui, sans-serif; }
 .bnum { font: 600 28px Inter, sans-serif; letter-spacing: 3px; color: ${B.trace}; }
 .bname { margin-top: 10px; font: 400 92px/1.02 'Instrument Serif', serif; }
 .bline { margin-top: 14px; font: 400 38px/1.3 Inter, sans-serif; color: rgba(255,255,255,.92); }
+.tipshade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.55) calc(var(--bbot) + 330px), rgba(0,0,0,0) calc(var(--bbot) + 620px)); }
 .paper { background: ${B.paper}; color: ${B.ink}; }
 .ptext { position: absolute; left: 110px; right: var(--right2); top: 0; bottom: var(--pbot); display: flex; flex-direction: column; justify-content: center; }
 .ptitle { text-wrap: balance; font: 400 88px/1.05 'Instrument Serif', serif; }

@@ -11,6 +11,8 @@ this file disagrees, `BRAND.md` wins.
 **`content-audit-2026-12-08.md` is the fix plan** (8 Dec): Claude's own work scored 9/20, the
 bar is 15, with a quality gate every piece must pass and the order of work to get there.
 
+**`action-2026-12-10.md` is what to try next** (10 Dec, *"my pages are really quiet"*): useful carousels on TikTok (two made, on the P30), the founder on camera, fifteen minutes a day in TikTok search.
+
 **`downloads-plan-2026-12-09.md` is the install plan** (9 Dec, after *"5 downloads"*): 3,000
 Instagram profile visits gave 1 link click and 21 Play page visitors gave 5 installs, so the leak is
 social to store, not the store. Ranked actions and ready copy for every channel; every link now goes

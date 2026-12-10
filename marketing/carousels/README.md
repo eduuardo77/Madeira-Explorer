@@ -26,6 +26,12 @@ fishing near enough to recognise), Porto Moniz (the photo is a plate of food). T
 walkers on Pico do Areeiro and Ponta do Garajau and the bathers seen from above at Prainha and
 Reis Magos stay: nobody can be told apart.
 
+**10 Dec: two useful sets, `look: 'tips'`** (`../action-2026-12-10.md`): `before-you-go` (English,
+for visitors, 10 slides) and `quantos-ja-fizeste` (Portuguese, for locals, 13 slides). A photo
+cover, one tip or place per slide over a stronger shade than the brand sets (the words sat on
+bright sky and pale paths), a Paper slide that hands over to Bruma, the end card in the set's
+language. Both on the P30, captions in `legendas-10-dez.txt` (also here).
+
 ## When
 
 The lead's rule (6 Dec): shuffle the formats, never a week of only videos and then a week of only

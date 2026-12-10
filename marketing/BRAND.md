@@ -210,7 +210,9 @@ decision for the lead.
 
 Two ways only: **a hand holding the phone outdoors**, at the place in the video, filmed for real;
 or **a clean screen recording** in a thin flat phone outline on Paper. Demo data only, never a
-real person's trip (D-016). Never a screen the app does not have. Notifications hidden, movements
+real person's trip (D-016). **One exception (10 Dec 2026, the lead):** the lead's own map,
+in pieces where the lead appears as the maker, exported by the app with home masked (D-016) and
+checked frame by frame before posting so that nothing shows near home. Never a screen the app does not have. Notifications hidden, movements
 slow.
 
 ### Covers and grid
@@ -312,3 +314,4 @@ gate in that file's §5 (15/20, no line at 0).
 | 8 Dec 2026 | The lead films one outing a week; licensed online footage from Pexels and Pixabay allowed, at most half of a video's shots (§8) |
 | 8 Dec 2026 | Applies from today, not 18 Jan (the lead, after the 9/20 audit). Every scheduled post scored with the gate in `content-audit-2026-12-08.md` (§10 there); 82 of 92 pulled, 11 remain. |
 | 8 Dec 2026 | §9 rhythm: two a day per platform is a ceiling, not a target; only pieces scoring 15 or more go out. |
+| 10 Dec 2026 | §8: the lead's own map may be shown in the maker's pieces, home masked (the lead, for `plan-30-dias-2026-12-11.md` N1, N3, N6) |

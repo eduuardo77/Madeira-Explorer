@@ -37,7 +37,6 @@ _spec.loader.exec_module(R)
 W, H, FPS = R.W, R.H, R.FPS
 RID = 'fixado-demonstracao'
 PICO = (588, 354)          # the Pico do Areeiro in the island crop's pixels (from Funchal and Porto Moniz)
-STAMP_CROP = (240, 150, 600, 1067)   # round the stamp in the 1080 x 2340 recording, scaled 1.8x
 INK = np.array(R.hexrgb('#1C1C1E'), np.float32)
 
 # ---------- the map ----------
@@ -46,7 +45,8 @@ maps = R.week_maps()
 SEA = np.median(maps[7][:12, :].reshape(-1, 3), axis=0)
 h0, w0 = maps[7].shape[:2]
 S0 = (W - 16) / w0          # zoom 1: the island edge to edge
-MAP_CY = 930
+MAP_CY = 900
+Z = 1.4                     # the island bigger than the frame (the lead, 11 Dec): the camera pans along it
 
 
 def lit(a):
@@ -74,10 +74,12 @@ def island(d):
     return maps[1] * (1 - m) + maps[7] * m
 
 
-def place(img, zoom, focus=0.0):
-    """The island on the sea at `zoom`; `focus` 0 to 1 moves the anchor from the island's centre to
-    the Pico do Areeiro (and the screen point it lands on from the island's spot to the frame centre)."""
-    ax = w0 / 2 + (PICO[0] - w0 / 2) * focus
+def place(img, zoom, focus=0.0, pan=0.5):
+    """The island on the sea at `zoom`, looking at `pan` (0 west to 1 east of the island's width);
+    `focus` 0 to 1 moves the anchor on to the Pico do Areeiro (and the screen point it lands on from
+    the island's spot to the frame centre)."""
+    px = w0 * pan
+    ax = px + (PICO[0] - px) * focus
     ay = h0 / 2 + (PICO[1] - h0 / 2) * focus
     cx, cy = W / 2, MAP_CY + (H / 2 - MAP_CY) * focus
     s = S0 * zoom
@@ -105,44 +107,88 @@ def show(f, lay, t, t_in, t_out, rise=14):
     return R.over(f, np.roll(lay, dy, axis=0) if dy else lay, a)
 
 
-# The island at zoom 1 spans about y 640 to 1220: words above it in the sea, words below it.
-HOOK = text('hook', 'Vais à Madeira?', 400, size=100)
-LINE = text('sub', 'Cada caminho que fazes, no teu mapa.', 1330)
-STAMP_TXT = text('sub', 'E cada lugar vira um carimbo.', 1330, color='#FFFFFF')
-WHERE = text('sub', 'Grátis no Google Play, para Android.', 1330)
-DAY = {k: text('day', f'Dia {k}', 470, size=64) for k in range(1, 8)}
+# At Z the island spans about y 500 to 1300: the words in the sea above it, the day count below.
+HOOK = text('hook', 'Vais à Madeira?', 250, size=104)
+LINE = text('sub', 'Cada caminho que fazes, no teu mapa.', 250, size=76)
+STAMP_TXT = text('sub', 'E cada lugar vira um carimbo.', 250, color='#FFFFFF', size=76)
+WHERE = text('sub', 'Grátis no Google Play, para Android.', 250, size=76)
+DAY = {k: text('day', f'Dia {k}', 1390, size=64) for k in range(1, 8)}
 DEMO_DARK = R.layer(R.demo_label())
 
 # ---------- the stamp ----------
 
-stamp = R.app_frames('stamp', 2.97, 2.8, 1, hold=True, crop=STAMP_CROP)   # carries the light demo label
+# The reward screen recorded again on 11 Dec, whole, at 30 fps by the emulator's own recorder (the
+# 7 Dec clip was 9 fps and stopped as the stamp appeared): the madeira AVD, version 18, the demo
+# week's day 7 database (40 of 84, Pico do Areeiro its last stamp), the passport's Pico do Areeiro.
+# 720 x 1560; the spotlight lands at 2.25 s, the stamp rises from 2.4 s, its name and date follow.
+REVEAL = R.ROOT / 'tools' / 'out' / 'demo-v18' / 'clips' / 'stamp-reveal-30fps.webm'
+REVEAL_AT = 2.0                        # seek a little early; _reveal starts at the first dark frame
+STAMP_SECS = 3.2
+CROP_X, CROP_Y0, CROP_Y1 = 62, 175, 720   # stamp, name and date: the "40.º" count above and the medal below out
+STAMP_Y = 470                             # where the crop sits in the frame; our line goes in the dark above
+STAMP_S = W / (720 - 2 * CROP_X)
+
+
+def _reveal():
+    import imageio_ffmpeg
+    n = round((STAMP_SECS + 0.2) * FPS)
+    reader = imageio_ffmpeg.read_frames(str(REVEAL), input_params=['-ss', f'{REVEAL_AT}'])
+    meta = next(reader)
+    w, h = meta['size']
+    ch = round((CROP_Y1 - CROP_Y0) * STAMP_S)
+    out = []
+    for raw in reader:
+        a = np.frombuffer(raw, np.uint8).reshape(h, w, 3).astype(np.float32)
+        if not out and a.mean() > 60:          # the input seek lands early: wait for the dark stage
+            continue
+        a = a[CROP_Y0:CROP_Y1, CROP_X:w - CROP_X].clip(0, 255).astype(np.uint8)
+        a = np.asarray(Image.fromarray(a).resize((W, ch), Image.LANCZOS), np.float32) / 255.0
+        # Above and below, the stage fades from the crop's edge row into its own dark, so the
+        # spotlight seems to come from out of frame and our line sits on plain dark.
+        dark = np.median(a[-1], axis=0)
+        k = (1 - (1 - np.linspace(0, 1, STAMP_Y)) ** 2)[:, None, None]   # 0 at the top
+        top = dark * (1 - k) + a[:1] * k
+        rest = H - STAMP_Y - ch
+        k = (1 - (1 - np.linspace(1, 0, rest)) ** 2)[:, None, None]
+        bot = dark * (1 - k) + a[-1:] * k
+        f = np.concatenate([top, a, bot], axis=0)
+        out.append(R.over(f, DEMO_LIGHT))
+        if len(out) >= n:
+            break
+    reader.close()
+    return out
+
+
+DEMO_LIGHT = R.layer(R.demo_label('#8E887E'))
+stamp = _reveal()
 
 
 def stamp_frame(t):
-    """The stamp view at t seconds into its shot. Not scaled: the demo label is in the frame, and a
-    breathing zoom doubled it under the mist."""
-    return stamp[min(int(t * FPS), len(stamp) - 1)].copy()
+    """The reward screen t seconds after the spotlight lands."""
+    return stamp[min(max(int(t * FPS), 0), len(stamp) - 1)].copy()
 
 
 # ---------- the timeline ----------
 
-T_HOOK, T_WEEK, T_DIVE, T_STAMP, T_BACK, T_END = 0.0, 2.4, 7.4, 8.2, 11.0, 13.4
+T_HOOK, T_WEEK, T_DIVE, T_STAMP, T_BACK, T_END = 0.0, 2.4, 7.4, 8.2, 8.2 + STAMP_SECS, 8.2 + STAMP_SECS + 2.4
 MIST = 0.6
 
 
 def map_frame(t):
+    # The camera drifts west to east along the island while it lights up, then dives.
+    pan = 0.40 + 0.20 * min(t / T_DIVE, 1.0)
     if t < T_WEEK:                                   # day 1, pushing in
-        d, z, foc = 1.0, 1.0 + 0.03 * t / T_WEEK, 0.0
+        d, z, foc = 1.0, Z + 0.03 * t / T_WEEK, 0.0
     elif t < T_DIVE:                                 # the week
         p = (t - T_WEEK) / (T_DIVE - T_WEEK - 0.4)
-        d, z, foc = 1 + 6 * min(p, 1.0), 1.03 + 0.05 * (t - T_WEEK) / (T_DIVE - T_WEEK), 0.0
+        d, z, foc = 1 + 6 * min(p, 1.0), Z + 0.03 + 0.07 * (t - T_WEEK) / (T_DIVE - T_WEEK), 0.0
     elif t < T_STAMP:                                # the dive to the Pico do Areeiro
         p = R.ease((t - T_DIVE) / (T_STAMP - T_DIVE))
-        d, z, foc = 7.0, 1.08 + 1.6 * p * p, p
-    else:                                            # back out, the whole week
+        d, z, foc = 7.0, Z + 0.1 + 1.4 * p * p, p
+    else:                                            # back out over the whole week, centred
         p = R.ease((t - T_BACK) / (T_END - T_BACK))
-        d, z, foc = 7.0, 1.14 - 0.12 * p, 0.0
-    f = place(island(d), z, foc)
+        d, z, foc, pan = 7.0, Z + 0.25 - 0.2 * p, 0.0, 0.5
+    f = place(island(d), z, foc, pan)
     f = R.over(f, DEMO_DARK)
     if t < T_DIVE:
         if t < T_WEEK:
@@ -152,7 +198,7 @@ def map_frame(t):
             f = show(f, DAY[k], t, T_WEEK + 0.1 if k == 2 else -9, T_DIVE - 0.1, rise=14 if k == 2 else 0)
             f = show(f, LINE, t, T_WEEK + 0.25, T_DIVE - 0.1)
     elif t >= T_BACK:
-        f = show(f, WHERE, t, T_BACK + MIST, T_END - 0.05)
+        f = show(f, WHERE, t, T_BACK + 0.1, T_END - 0.05)
     return f
 
 

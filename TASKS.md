@@ -626,7 +626,14 @@ permission, L3 privacy contact.
       in layout. An experiment build without the locked mini stamps' SVG blur
       (`FeGaussianBlur`, `LOCKED_BLUR`) cut them to ~230 and ~250 ms, five runs each, Levada dos
       Tornos (six locked minis). The passport draws the same blur on every locked stamp.
-      **Open: a cheaper frost for locked stamps is the lead's call** (it is the sales look, E3).
+      **Frost, the lead said build it (11 Dec):** on Android `StampArt` draws a locked stamp sharp
+      but tiny (`FROST_PIXELS_PER_BLUR` = 1.2 screen pixels per blur radius) into a hardware
+      texture the GPU enlarges; the enlargement is the softening. Other platforms keep the SVG
+      blur. On the P30, five runs each: the passport's open from ~800 to 980 ms twice (about
+      1.7 s frozen) to ~120 to 150 ms twice; the stamp page from ~410 + 590 ms to ~225 + 270 ms.
+      Looks close to the blur, a touch blockier at the edges and less halo (screenshots
+      compared 11 Dec; 1.5 was crisper). APK `bruma-field-frost-t364.apk`, backup
+      `p30-2026-12-11-before-frost`, on the P30 since 09:14. **The lead to judge the look.**
       On the P30 since 09:04 (backup `p30-2026-12-11-before-t364`, integrity ok; APK
       `Madeira-fieldwork/apks/bruma-field-b1ded88-t364.apk`). Not in Play.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back

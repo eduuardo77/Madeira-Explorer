@@ -16,6 +16,7 @@
  * has been seen is the browser's SVG, in the workbench and in the preview.
  */
 
+import { PixelRatio, Platform, View } from 'react-native';
 import Svg, { ClipPath, Defs, FeGaussianBlur, Filter, G, Polygon } from 'react-native-svg';
 import ArtElement from './ArtElement';
 import {
@@ -72,11 +73,19 @@ export default function StampArt({
   const pad = rim === undefined || rim === null ? GLOW_PAD_UNITS : RIM_PAD_UNITS;
   const clipId = `stamp-panel-${placeId}`;
   const blurId = `stamp-blur-${placeId}`;
+  const viewBoxSize = CANVAS + 2 * pad;
 
-  return (
+  // T-364: on Android the frost is not an SVG blur. `FeGaussianBlur` cost the
+  // stamp page ~0.6 s of frozen frames on opening (P30, 11 Dec 2026, six
+  // locked minis). The stamp is drawn sharp but tiny, a few pixels per blur
+  // radius, into a texture the GPU enlarges: the enlargement is the softening.
+  const frost = blur !== undefined && Platform.OS === 'android';
+  const drawn = frost ? frostSize(size, blur, viewBoxSize) : size;
+
+  const art = (
     <Svg
-      width={size}
-      height={size}
+      width={drawn}
+      height={drawn}
       viewBox={`${-pad} ${-pad} ${CANVAS + 2 * pad} ${CANVAS + 2 * pad}`}
       // The tilt is applied here rather than inside the drawing, so the cut
       // edge is never clipped by its own viewBox.
@@ -93,17 +102,49 @@ export default function StampArt({
         <ClipPath id={clipId}>
           <Polygon points={toPolygon(design.panel)} />
         </ClipPath>
-        {blur === undefined ? null : (
+        {blur === undefined || frost ? null : (
           <Filter id={blurId} x="-20%" y="-20%" width="140%" height="140%">
             <FeGaussianBlur stdDeviation={blur} />
           </Filter>
         )}
       </Defs>
-      <G filter={blur === undefined ? undefined : `url(#${blurId})`}>
+      <G filter={blur === undefined || frost ? undefined : `url(#${blurId})`}>
         {elements.map((element, index) => (
           <ArtElement key={`${element.kind}-${index}`} element={element} clipId={clipId} />
         ))}
       </G>
     </Svg>
   );
+  if (!frost) return art;
+  const offset = (size - drawn) / 2;
+  return (
+    <View style={{ width: size, height: size }} pointerEvents="none">
+      <View
+        // A texture of the tiny drawing, enlarged about its centre.
+        renderToHardwareTextureAndroid
+        style={{
+          position: 'absolute',
+          left: offset,
+          top: offset,
+          width: drawn,
+          height: drawn,
+          transform: [{ scale: size / drawn }],
+        }}
+      >
+        {art}
+      </View>
+    </View>
+  );
+}
+
+/**
+ * Screen pixels across the tiny drawing per blur radius. 1.2 reads close to
+ * the SVG blur it replaces; fewer is softer and blockier. Judged on the P30.
+ */
+export const FROST_PIXELS_PER_BLUR = 1.2;
+
+/** The tiny drawing's size in dp: never larger than the stamp itself. */
+export function frostSize(size: number, blur: number, viewBoxSize: number): number {
+  const pixelsAcross = (FROST_PIXELS_PER_BLUR * viewBoxSize) / (2 * blur);
+  return Math.min(size, pixelsAcross / PixelRatio.get());
 }

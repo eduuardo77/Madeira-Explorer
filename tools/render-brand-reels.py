@@ -9,7 +9,7 @@ Every Reel here is the same machine, so they cannot drift apart:
 - Real clips first (`tools/out/photos/<IMG>.mp4`), photos only between them, on a slow push.
 - The hook in Instrument Serif, white, centred in the top third, on screen for the whole first
   shot, with the orange rule drawing itself under it (the line, BRAND.md §7, way 3).
-- Subtitles in Inter 600, one or two lines, changing on cuts, never below y 1450.
+- Subtitles in Instrument Serif like every text in a video (BRAND.md §7, 11 Dec), one or two lines, changing on cuts, never below y 1450.
 - Hard cuts. No zooms, shakes, stickers or emoji. One grade for every frame.
 - The end card, 2.5 s, identical on every Reel: Paper, the coast in Ink, the orange trace
   drawing across it, then *Bruma*, the line and *Grátis no Google Play*.
@@ -206,29 +206,7 @@ REELS = {
                ('WEEK:7', 2.6, 'Liga a gravação automática uma vez. O resto fica no mapa.', 0)],
         bed=['IMG_2563', 'IMG_8281'],
     ),
-    # 11 Dec 2026, the lead's brief for pinned post 1 (Instagram): the app only, demo data from the
-    # emulator (the lead chose it over the P30, which holds real trips, D-016). The almost empty map,
-    # the week lighting up day by day, a stamp opening (Pico do Areeiro), the full map. The brief's
-    # "fica desenhado" became the line, which is never reworded (BRAND.md §1), and "Grátis para
-    # Android" says where, since "free" never stands alone (§6).
-    'fixado-demonstracao': dict(
-        week=True,
-        full=True,   # the map full bleed, not in a card (the lead, 11 Dec)
-        serif=True,  # every text in the serif of the hook (the lead, 11 Dec: "the same font in the texts")
-        hook='Vais à Madeira?',
-        shots=[('WEEK:1', 2.2, None, 0),
-               ('WEEK:2', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
-               ('WEEK:3', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
-               ('WEEK:4', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
-               ('WEEK:5', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
-               ('WEEK:6', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
-               ('WEEK:7', 1.0, 'Cada caminho que fazes, no teu mapa.', 0),
-               ('APP:stamp', 3.2, 'E cada lugar vira um carimbo.', 3.0, dict(hold=True, crop=(240, 150, 600, 1067))),
-               # the stamp view is mostly black with the stamp small at the top (the lead, 11 Dec): cropped
-               # round the stamp, full bleed; it opens at 3.0 s and the recording ends at 3.4, so it holds
-               ('WEEK:7', 2.0, 'Grátis no Google Play, para Android.', 0)],
-        bed=['IMG_9813'],   # wind on the Pico do Facho
-    ),
+    # Pinned post 1 (fixado-demonstracao) has its own script: tools/render-pinned-demo.py.
 
     # ---- TikTok volume, 8 Dec 2026 night (the lead: "at least for tiktok I need volume"). Each a
     # different hook shape: a surprise, a place, a myth put right, food, a number, a date. Facts
@@ -472,13 +450,13 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .a { position: absolute; left: 90px; right: 90px; text-align: center; }
 .hook { top: 300px; font: 400 100px/1.04 'Instrument Serif', serif; color: #fff; text-wrap: balance;
         text-shadow: 0 2px 22px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3); }
-.sub { bottom: 470px; font: 600 50px/1.25 Inter, sans-serif; color: #fff; text-wrap: balance;
+.sub { bottom: 470px; font: 400 72px/1.1 'Instrument Serif', serif; color: #fff; text-wrap: balance;
        text-shadow: 0 2px 12px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4); }
 .sub.ink { color: #1C1C1E; text-shadow: none; top: 150px; bottom: auto; }  /* above the phone */
-.demo { top: 92px; font: 400 26px Inter, sans-serif; color: #6B604E; }
+.demo { top: 92px; font: 400 34px 'Instrument Serif', serif; color: #6B604E; }
 .brand { top: 1040px; font: 400 132px/1 'Instrument Serif', serif; color: #1C1C1E; }
-.claim { top: 1205px; font: 400 42px/1.3 Inter, sans-serif; color: #1C1C1E; }
-.play { top: 1340px; font: 600 32px Inter, sans-serif; color: #6B604E; }
+.claim { top: 1205px; font: 400 54px/1.2 'Instrument Serif', serif; color: #1C1C1E; }
+.play { top: 1340px; font: 400 40px 'Instrument Serif', serif; color: #6B604E; }
 .isl { position: absolute; left: 117px; top: 497px; }
 .hook.ink { top: 190px; color: #1C1C1E; text-shadow: none; font-size: 88px; }
 .day { position: absolute; font: 400 64px/1 'Instrument Serif', serif; color: #1C1C1E; }
@@ -1077,8 +1055,6 @@ def week_frame(name, a=1.0):
     maps = week_maps()
     f = np.ones((H, W, 3), np.float32) * np.array(PAPER, np.float32)
     days = [int(d) for d in name[5:].split('+')]
-    if WEEK_FULL and len(days) == 1:
-        return week_full(days[0], a)
     if len(days) == 2:
         w = 900
         x = (W - w) // 2
@@ -1105,40 +1081,16 @@ def week_frame(name, a=1.0):
     return over(f, layer(labels + '<div class="a demo">Gravação do ecrã com dados de demonstração.</div>'))
 
 
-WEEK_FULL = False   # set per Reel by render_week from the spec's full=True
-SERIF = False       # set per Reel by render_week from the spec's serif=True: all text in Instrument Serif
-
-
 def demo_label(color=None):
-    """The demo data line, in Inter or, for a serif=True Reel, the hook's serif."""
-    st = ("font:400 34px 'Instrument Serif', serif;" if SERIF else '') + (f'color:{color};' if color else '')
+    """The demo data line, in `color` when given (over a dark screen)."""
+    st = f'color:{color};' if color else ''
     return f'<div class="a demo"{f" style=\"{st}\"" if st else ""}>Gravação do ecrã com dados de demonstração.</div>'
-
-
-def week_full(k, a=1.0):
-    """Day k's map full bleed (the lead, 11 Dec: "the map has to be bigger, not only a window"): the
-    app's own sea fills the frame and the island runs edge to edge, no card. Same fade of the day's
-    new roads as week_frame."""
-    maps = week_maps()
-    m = maps[k] if a >= 1 or k == 1 else maps[k] * (1 - week_new_roads(k) * (1 - a)) + maps[k - 1] * week_new_roads(k) * (1 - a)
-    sea = np.median(maps[7][:12, :].reshape(-1, 3), axis=0)
-    f = np.ones((H, W, 3), np.float32) * sea
-    w = W - 16
-    h = round(m.shape[0] * w / m.shape[1])
-    im = Image.fromarray((np.clip(m, 0, 1) * 255 + 0.5).astype(np.uint8)).resize((w, h), Image.LANCZOS)
-    x, y = (W - w) // 2, 930 - h // 2
-    f[y:y + h, x:x + w] = np.asarray(im, np.float32) / 255.0
-    return over(f, layer(f'<div class="day" style="left:60px;top:{y - 40}px">Dia {k}</div>'
-                         + demo_label()))
 
 
 def render_week(rid):
     """dia-1-e-dia-7: the app's map stills on Paper, hard cuts to the lead's shots, the end card.
     The hook is Ink on Paper, so no shade; the sound is the bed (no shot here has clean sound)."""
-    global WEEK_FULL, SERIF
     spec = REELS[rid]
-    WEEK_FULL = spec.get('full', False)
-    SERIF = spec.get('serif', False)
     shots = shots_of(spec)
     hook = layer(f'<div class="a hook ink">{spec["hook"]}</div>')
     bottom = bottom_shade()
@@ -1167,8 +1119,7 @@ def render_week(rid):
             frames = None if is_week or not (PHOTOS / f'{name}.mp4').exists() else clip_frames(name, start, secs)
         dark = is_app and o.get('crop')   # a full bleed app screen: the app's own dark stamp view
         sub_layer = layer(f'<div class="a sub{" ink" if (is_week or is_app) and not dark else ""}"'
-                          f' style="{"top:auto;bottom:330px;" if is_week else ""}{"top:150px;bottom:auto;" if dark else ""}'
-                          f'{"font:400 72px/1.1 Instrument Serif, serif;" if SERIF else ""}">{sub}</div>') if sub else None
+                          f' style="{"top:auto;bottom:330px;" if is_week else ""}{"top:150px;bottom:auto;" if dark else ""}">{sub}</div>') if sub else None
         # A subtitle carried over from the shot before stays put instead of fading in again.
         held = k > 0 and sub and shots[k - 1][2] == sub and shots[k - 1][0].startswith('WEEK:') == is_week
         for i in range(n):

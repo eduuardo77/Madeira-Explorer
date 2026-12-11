@@ -143,7 +143,9 @@ frame. Comparison: `app-screens/v18/two-oranges.png`.
 ### Type
 
 - **Headlines:** *Instrument Serif*, regular, sentence case. Never bold, never all caps.
-- **Everything else:** *Inter*: 600 for subtitles, 400 for small text.
+- **In videos, every text is *Instrument Serif***: hook, subtitles, labels, the demo note and the
+  end card (the lead, 11 Dec 2026). One typeface on screen reads as one voice.
+- **Everything else** (carousels, the site, print): *Inter*: 600 for subtitles, 400 for small text.
 - **No third typeface, ever.**
 
 ### The signature: the orange line
@@ -160,13 +162,13 @@ lines and eight words, on screen for at least 2 s. No box, no outline, no emoji.
 
 ### Subtitles
 
-Inter 600, 50 px, white, the same soft shadow, centred, lower third, never below y 1450 on a 1920
+Instrument Serif, regular, 72 px, white, the same soft shadow, centred, lower third, never below y 1450 on a 1920
 frame (the apps' buttons). One line, two at most. They change on cuts; no word by word bouncing.
 
 ### The end card (2.5 s, the same on every video)
 
 Paper background; the island outline thin in Ink; the orange trace draws across it in 1.2 s; then
-*Bruma* in Instrument Serif and the line in Inter 400; *Grátis no Google Play* (or *Free on Google
+*Bruma* and the line in Instrument Serif; *Grátis no Google Play* (or *Free on Google
 Play*) small at the bottom. One shared file, never redrawn per video.
 
 ### Logo
@@ -277,7 +279,7 @@ The brand is built into the generators, so following it is the default, not an e
 - `tools/preview-carousels.mjs`, `look: 'brand'`: carousels and app posts (photo cover, serif
   title, the orange rule, Paper end card). `python tools/render-carousels.py <id>`.
 - `tools/render-brand-reels.py`: Reels (clips first, serif hook with the rule drawing under it,
-  Inter subtitles, the grade, the animated end card). First one: `ha-dias-de-bruma`.
+  serif subtitles, the grade, the animated end card). First one: `ha-dias-de-bruma`.
 
 A design change goes into these, never into one post by hand.
 
@@ -315,3 +317,4 @@ gate in that file's §5 (15/20, no line at 0).
 | 8 Dec 2026 | Applies from today, not 18 Jan (the lead, after the 9/20 audit). Every scheduled post scored with the gate in `content-audit-2026-12-08.md` (§10 there); 82 of 92 pulled, 11 remain. |
 | 8 Dec 2026 | §9 rhythm: two a day per platform is a ceiling, not a target; only pieces scoring 15 or more go out. |
 | 10 Dec 2026 | §8: the lead's own map may be shown in the maker's pieces, home masked (the lead, for `plan-30-dias-2026-12-11.md` N1, N3, N6) |
+| 11 Dec 2026 | §7: videos use Instrument Serif for every text, subtitles and end card included (the lead, after the pinned demo Reel: "o mesmo tipo de fonte nos textos") |

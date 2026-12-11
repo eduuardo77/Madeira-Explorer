@@ -14,8 +14,8 @@
  * With the phone's "remove animations" on, it all appears at once, still.
  */
 
-import { useEffect, useMemo, useRef } from 'react';
-import { Alert, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, Animated, Easing, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, Ellipse, LinearGradient, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { APP_NAME } from '../brand';
 import { t } from '../i18n';
@@ -89,6 +89,11 @@ export default function TrophyCard({
   const design = placeDesign(stamp.placeId, stamp.category);
   const anim = useEntrance(reduceMotion, medal?.stamps.length ?? 0);
   const shareRef = useRef<View>(null);
+  // T-364: the card never scrolls (the lead, 11 Dec). A screen too short for
+  // the stamp, its medal and the next stamp shrinks the lot to fit instead.
+  const [boxHeight, setBoxHeight] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
+  const fit = boxHeight > 0 && contentHeight > boxHeight ? boxHeight / contentHeight : 1;
 
   const share = () => {
     void (async () => {
@@ -102,12 +107,12 @@ export default function TrophyCard({
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.screen} accessibilityViewIsModal>
-        {/* N11: scrolls rather than run under the buttons when a short screen
-            cannot hold the stamp, its medal and the next stamp. */}
-        <ScrollView
-          style={styles.middle}
-          contentContainerStyle={styles.middleContent}
-          showsVerticalScrollIndicator={false}
+        {/* N11: never under the buttons on a short screen. It scrolled until
+            T-364; now it shrinks to fit, so the page stays still. */}
+        <View style={styles.middle} onLayout={(e) => setBoxHeight(e.nativeEvent.layout.height)}>
+        <View
+          style={[styles.middleContent, fit < 1 && { transform: [{ scale: fit }] }]}
+          onLayout={(e) => setContentHeight(e.nativeEvent.layout.height)}
         >
           {/* What Partilhar photographs: the stamp, its name and its medal. */}
           <View ref={shareRef} collapsable={false} style={styles.shareable}>
@@ -147,6 +152,9 @@ export default function TrophyCard({
                 styles.stamp,
                 { opacity: anim.rise, transform: [{ translateY: anim.riseY }, { scale: anim.riseScale }, { translateY: anim.float }] },
               ]}
+              // Drawn once into a texture and moved as a picture: the float
+              // otherwise redraws the whole SVG stamp every frame.
+              renderToHardwareTextureAndroid
             >
               {/* T-236: a still band of light, the stamp's gloss (D-089 rule 7). */}
               <View>
@@ -261,7 +269,8 @@ export default function TrophyCard({
               </Pressable>
             </Animated.View>
           )}
-        </ScrollView>
+        </View>
+        </View>
 
         <Animated.View style={[styles.buttons, { opacity: anim.buttons }]}>
           <Pressable
@@ -385,10 +394,11 @@ const styles = StyleSheet.create({
   middle: {
     flex: 1,
     alignSelf: 'stretch',
-  },
-  middleContent: {
-    flexGrow: 1,
     justifyContent: 'center',
+  },
+  /** Its own height, never the box's, so an overflow can be measured. */
+  middleContent: {
+    alignSelf: 'stretch',
   },
   shareable: {
     alignSelf: 'stretch',

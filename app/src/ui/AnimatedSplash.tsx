@@ -23,7 +23,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, Text } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 import { APP_NAME } from '../brand';
-import { CANVAS, COLOURS, CROSS, ISLAND, ROAD, ROAD_LENGTH } from './splashArt';
+import { CANVAS, COLOURS, CROSS, ISLAND, ROAD } from './splashArt';
 import { fontSize, spacing } from './theme';
 
 /** As Android's splash draws it: `imageWidth` in `app.json`. */
@@ -40,7 +40,18 @@ const BREATH_MS = 1_000;
 /** From the splash's first frame, the longest it waits for the app. */
 const MAX_WAIT_MS = 6_000;
 
-const AnimatedPath = Animated.createAnimatedComponent(Path);
+/**
+ * Where the road starts and ends across the icon, in dp, with room for its
+ * round caps. The road only ever runs west to east (its x never falls), so a
+ * window sliding right reveals it in the order the stroke used to draw it.
+ */
+const ROAD_SPAN = (() => {
+  const numbers = (ROAD.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+  const xs = numbers.filter((_, i) => i % 2 === 0);
+  const cap = 2.5;
+  const toDp = (units: number) => (units * ICON_SIZE) / CANVAS;
+  return { from: toDp(Math.min(...xs) - cap), to: toDp(Math.max(...xs) + cap) };
+})();
 
 export default function AnimatedSplash({
   appShown,
@@ -76,8 +87,11 @@ export default function AnimatedSplash({
         toValue: 1,
         duration: DRAW_MS,
         easing: Easing.inOut(Easing.cubic),
-        // A stroke offset is an SVG prop, which the native driver cannot animate.
-        useNativeDriver: false,
+        // T-364: on the native driver. It drew the road by animating the
+        // stroke's dash offset, an SVG prop only JavaScript can move, on the
+        // very thread that is busiest loading the app: the drawing stuttered.
+        // Now a window slides over a road drawn once.
+        useNativeDriver: true,
       }).start(() => setRoadDrawn(true));
     })();
     return () => {
@@ -122,7 +136,16 @@ export default function AnimatedSplash({
     }).start(onDone);
   }, [leaving, shown, onDone]);
 
-  const dashOffset = drawn.interpolate({ inputRange: [0, 1], outputRange: [ROAD_LENGTH, 0] });
+  // The window's right edge runs from the road's start to its end; the road
+  // inside moves the other way, so it stays still on screen.
+  const windowX = drawn.interpolate({
+    inputRange: [0, 1],
+    outputRange: [ROAD_SPAN.from - ICON_SIZE, ROAD_SPAN.to - ICON_SIZE],
+  });
+  const roadX = drawn.interpolate({
+    inputRange: [0, 1],
+    outputRange: [ICON_SIZE - ROAD_SPAN.from, ICON_SIZE - ROAD_SPAN.to],
+  });
   const scale = shown.interpolate({ inputRange: [0, 1], outputRange: [1.15, 1] });
   // The name follows the road rather than fading with it from the first
   // frame: it arrives over the drawing's second half, rising a little.
@@ -163,27 +186,21 @@ export default function AnimatedSplash({
         {/* The road on a layer of its own, so its breathing is a view's
             opacity, which the native driver animates off the busy JS thread. */}
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: breath }]}>
-          <Svg width={ICON_SIZE} height={ICON_SIZE} viewBox={`0 0 ${CANVAS} ${CANVAS}`}>
-            <AnimatedPath
-              d={ROAD}
-              fill="none"
-              stroke="#FFFFFF"
-              strokeOpacity={0.8}
-              strokeWidth={5}
-              strokeLinecap="round"
-              strokeDasharray={[ROAD_LENGTH, ROAD_LENGTH]}
-              strokeDashoffset={dashOffset}
-            />
-            <AnimatedPath
-              d={ROAD}
-              fill="none"
-              stroke={COLOURS.road}
-              strokeWidth={2.6}
-              strokeLinecap="round"
-              strokeDasharray={[ROAD_LENGTH, ROAD_LENGTH]}
-              strokeDashoffset={dashOffset}
-            />
-          </Svg>
+          <Animated.View style={[styles.window, { transform: [{ translateX: windowX }] }]}>
+            <Animated.View style={{ transform: [{ translateX: roadX }] }} renderToHardwareTextureAndroid>
+              <Svg width={ICON_SIZE} height={ICON_SIZE} viewBox={`0 0 ${CANVAS} ${CANVAS}`}>
+                <Path
+                  d={ROAD}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeOpacity={0.8}
+                  strokeWidth={5}
+                  strokeLinecap="round"
+                />
+                <Path d={ROAD} fill="none" stroke={COLOURS.road} strokeWidth={2.6} strokeLinecap="round" />
+              </Svg>
+            </Animated.View>
+          </Animated.View>
         </Animated.View>
       </Animated.View>
       {/* Out of the layout flow, so the icon stays exactly where Android's
@@ -207,6 +224,15 @@ const styles = StyleSheet.create({
     elevation: 1000,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  /** The icon's size, clipping: what of the road it covers is what is drawn. */
+  window: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width: ICON_SIZE,
+    height: ICON_SIZE,
+    overflow: 'hidden',
   },
   nameBox: {
     position: 'absolute',

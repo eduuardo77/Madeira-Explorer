@@ -107,7 +107,12 @@ export default function StampNewsCard({
             {/* Behind the stamp and centred on it: the rays, the flash, the ink
                 ring and the confetti all start where it lands. */}
             <View style={styles.burst} pointerEvents="none">
-              <Animated.View style={{ opacity: anim.rays, transform: [{ scale: anim.rays }, { rotate: anim.spin }] }}>
+              {/* As textures: the rays turn and the stamp spins for seconds, and
+                  without one Android redraws each SVG on every frame (T-364). */}
+              <Animated.View
+                style={{ opacity: anim.rays, transform: [{ scale: anim.rays }, { rotate: anim.spin }] }}
+                renderToHardwareTextureAndroid
+              >
                 <Rays />
               </Animated.View>
               <Animated.View style={[styles.flash, { opacity: anim.flashOpacity, transform: [{ scale: anim.flashScale }] }]} />
@@ -115,6 +120,7 @@ export default function StampNewsCard({
               {reduceMotion ? null : <Confetti progress={anim.confetti} />}
             </View>
             <Animated.View
+              renderToHardwareTextureAndroid
               style={[
                 styles.stamp,
                 {
@@ -335,16 +341,28 @@ function useTimeline(reduceMotion: boolean, locked: boolean, barFrom: number) {
     const spin = Animated.loop(
       Animated.timing(v.spin, { toValue: 1, duration: 10000, easing: Easing.linear, useNativeDriver: true })
     );
-    timeline.start();
-    spin.start();
-    // The impact, felt. Short, once; a locked stamp lands just as hard.
-    const buzz = setTimeout(() => Vibration.vibrate(locked ? 25 : 40), IMPACT_MS);
-    // The postmark, felt lighter. A locked stamp gets no postmark, so no tap.
-    const tap = locked ? null : setTimeout(() => Vibration.vibrate(12), POSTMARK_MS + 120);
+    // T-364: started once the card has drawn its first frame. Started at
+    // mount, the opening flash and the drop ran while the modal and its SVGs
+    // were still being built, and their first frames were skipped.
+    let buzz: ReturnType<typeof setTimeout> | null = null;
+    let tap: ReturnType<typeof setTimeout> | null = null;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => {
+        timeline.start();
+        spin.start();
+        // The impact, felt. Short, once; a locked stamp lands just as hard.
+        buzz = setTimeout(() => Vibration.vibrate(locked ? 25 : 40), IMPACT_MS);
+        // The postmark, felt lighter. A locked stamp gets no postmark, so no tap.
+        if (!locked) tap = setTimeout(() => Vibration.vibrate(12), POSTMARK_MS + 120);
+      });
+    });
     return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
       timeline.stop();
       spin.stop();
-      clearTimeout(buzz);
+      if (buzz !== null) clearTimeout(buzz);
       if (tap !== null) clearTimeout(tap);
     };
   }, [reduceMotion, locked, v]);

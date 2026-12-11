@@ -60,22 +60,36 @@ const WEEK = [
   ['monte', 'pico-do-areeiro'],
 ];
 const WEEK_BASE = 'se-do-funchal';   // the stay, for DEMO_BASE
+// DEMO_EXTRA=1 (with DEMO_WEEK=7): two more days after the week, for the screens a week of drives
+// cannot give (Post 2 carousel, 11 Dec 2026): Levada do Rei walked end to end, and a day on Porto
+// Santo. A `via` entry may name one geofence (`<place>-start`) instead of a place.
+const EXTRA = [
+  { walk: true, via: ['levada-do-rei-start', 'levada-do-rei-end'] },
+  { via: ['vila-baleira-main', 'pico-do-castelo', 'praia-do-porto-santo', 'ponta-da-calheta', 'vila-baleira-main'] },
+];
 const WEEK_DAYS = Number(process.env.DEMO_WEEK ?? 0);
 if (WEEK_DAYS > 0) {
   DAYS.length = 0;
+  const extra = process.env.DEMO_EXTRA ? EXTRA : [];
+  const total = WEEK_DAYS + extra.length;
+  for (let i = 0; i < extra.length; i += 1) {
+    DAYS.push({ ...extra[i], date: new Date(Date.now() - (extra.length - 1 - i) * 86_400_000).toISOString().slice(0, 10) });
+  }
   for (let i = 0; i < WEEK_DAYS; i += 1) {
     // DEMO_BASE=1: every day leaves from and comes back to one stay in Funchal, as a visitor's
     // days do. Without it each drive starts and ends at its first and last place, and the map
     // shows lines that begin and end in the middle of nowhere (the lead, 11 Dec 2026).
     const via = process.env.DEMO_BASE ? [WEEK_BASE, ...WEEK[i], WEEK_BASE] : WEEK[i];
-    DAYS.push({ date: new Date(Date.now() - (6 - i) * 86_400_000).toISOString().slice(0, 10), via });
+    DAYS.splice(i, 0, { date: new Date(Date.now() - (total - 1 - i) * 86_400_000).toISOString().slice(0, 10), via });
   }
 }
 
 const pois = JSON.parse(readFileSync(path.join(root, 'content/pois.json'), 'utf8'));
 const places = new Map(pois.places.map((place) => [place.id, place]));
 const graph = decodeRoadGraph(JSON.parse(readFileSync(path.join(root, 'content/roads.json'), 'utf8')));
-const allowed = (e) => DRIVE.includes(graph.edgeKindCodes[e].toLowerCase());
+const WALK = 'lftr'; // levada, footway, track, residential
+let kinds = DRIVE;
+const allowed = (e) => kinds.includes(graph.edgeKindCodes[e].toLowerCase());
 const scratch = routing.createScratch(graph);
 const random = rng(11);
 
@@ -83,7 +97,7 @@ const metres = (a, b) =>
   Math.hypot((a.lat - b.lat) * 110_540, (a.lon - b.lon) * 111_320 * Math.cos((a.lat * Math.PI) / 180));
 
 function roadNear(id) {
-  const fence = places.get(id)?.geofences[0];
+  const fence = places.get(id)?.geofences[0] ?? pois.places.flatMap((p) => p.geofences).find((g) => g.id === id);
   if (fence === undefined) throw new Error(`no place ${id}`);
   // Several candidates, nearest first, each at its nearest point to the place:
   // the nearest piece of road can be cut off from the network or reached only
@@ -162,13 +176,15 @@ const metresOf = (pieces) => pieces.reduce((sum, p) => sum + Math.abs(p.to - p.f
 const fixes = [];
 const awards = new Map();
 for (const day of DAYS) {
+  kinds = day.walk ? WALK : DRIVE;
   const pieces = route(day.via.map(roadNear));
-  const day_fixes = drive(pieces, Date.parse(`${day.date}T09:40:00Z`));
+  const day_fixes = day.walk
+    ? drive(pieces, Date.parse(`${day.date}T09:40:00Z`), 1.2, 5, 4).map((f) => ({ ...f, activity: 'walking' }))
+    : drive(pieces, Date.parse(`${day.date}T09:40:00Z`));
   fixes.push(...day_fixes);
   for (const place of pois.places) {
-    if (awards.has(place.id) || place.geofences[0].lat > 32.95) continue; // Porto Santo: no drives there
-    const fence = place.geofences[0];
-    const inside = day_fixes.find((fix) => metres(fix, fence) <= fence.radiusM + 60);
+    if (awards.has(place.id)) continue;
+    const inside = day_fixes.find((fix) => place.geofences.some((fence) => metres(fix, fence) <= fence.radiusM + 60));
     if (inside !== undefined) awards.set(place.id, inside.ts);
   }
   console.log(`${day.date}: ${Math.round(metresOf(pieces) / 1000)} km, ${day_fixes.length} fixes`);

@@ -1,0 +1,21 @@
+<pt-PT>
+• Todas as tuas viagens somam: o mapa, o passaporte e as medalhas mostram tudo junto.
+• De carro, as estradas acesas seguem melhor as estradas principais.
+• O passaporte e a página de cada carimbo abrem mais depressa, e a página já não desliza.
+• O carimbo novo chega com mais vida, e a abertura da aplicação está mais suave.
+• Nomes curtos nos carimbos que não cabiam, e podes partilhar um carimbo outra vez.
+</pt-PT>
+<en-US>
+• All your trips add up: the map, the passport and the medals show them together.
+• By car, lit roads follow the main roads more closely.
+• The passport and each stamp's page open faster, and the page no longer scrolls.
+• A new stamp arrives with more life, and the app opens more smoothly.
+• Short names on stamps that did not fit, and you can share a stamp again.
+</en-US>
+<de-DE>
+• Alle Reisen zählen zusammen: Karte, Pass und Medaillen zeigen sie gemeinsam.
+• Mit dem Auto folgen die befahrenen Straßen besser den Hauptstraßen.
+• Der Pass und die Seite jedes Stempels öffnen schneller, die Seite scrollt nicht mehr.
+• Ein neuer Stempel kommt lebendiger an, und die App startet flüssiger.
+• Kurze Namen auf Stempeln, die nicht passten, und Stempel lassen sich wieder teilen.
+</de-DE>

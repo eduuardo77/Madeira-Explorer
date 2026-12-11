@@ -50,7 +50,7 @@ const MINI = 30;
 /** The gap between minis when the row has room for gaps. */
 const MINI_GAP = 4;
 /** The next stamp, beside its name. */
-const NEXT_MINI = 30;
+const NEXT_MINI = 26;
 
 export interface TrophyStamp {
   placeId: string;
@@ -280,7 +280,7 @@ export default function TrophyCard({
                 </View>
                 <Text style={styles.nextDistance}>{next.distance}</Text>
                 <View style={styles.nextGo}>
-                  <ChevronMark size={22} color={reward.link} />
+                  <ChevronMark size={18} color={reward.textMuted} />
                 </View>
               </Pressable>
             </Animated.View>
@@ -526,9 +526,10 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     paddingHorizontal: spacing.sm,
     borderRadius: radius.sheet,
-    borderWidth: 1,
+    // T-364, the lead: slightly more subtle. An outline, no fill, and no
+    // colour but the stamp's: the page's subject is the stamp above.
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: reward.panelEdge,
-    backgroundColor: reward.cardFill,
   },
   nextStamp: {
     width: NEXT_MINI,
@@ -539,15 +540,15 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
   },
   nextLabel: {
-    color: reward.link,
+    color: reward.textMuted,
     fontSize: fontSize.small,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 1.5,
   },
   nextName: {
     color: reward.text,
     fontSize: fontSize.label,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   nextDistance: {
     color: reward.textMuted,

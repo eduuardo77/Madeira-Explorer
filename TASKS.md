@@ -641,6 +641,9 @@ permission, L3 privacy contact.
       accessibility label; *counts for the medal* is no longer shown. The stamp grew 176 to 200 dp
       into the room given back; it fits the P30 unscaled. On the P30 09:29 (backup
       `p30-2026-12-11-before-compact2`; APK `bruma-field-compact-t364.apk`).
+      **Then: the next stamp slightly more subtle** (the lead): no fill, a hairline outline,
+      label and chevron muted instead of link blue, name in 600 not 800, mini 26 dp. On the P30
+      (backup `p30-2026-12-11-before-subtle-next`; APK `bruma-field-subtle-next-t364.apk`).
       On the P30 since 09:04 (backup `p30-2026-12-11-before-t364`, integrity ok; APK
       `Madeira-fieldwork/apks/bruma-field-b1ded88-t364.apk`). Not in Play.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back

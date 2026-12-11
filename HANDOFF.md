@@ -22,8 +22,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   passes on the P30 (field build). **Live on Google Play 9 Dec** (approved, the lead).
 - **11 Dec: version 20 (1.0.3) AAB built** (T-365) from 2eab596, `bruma-1.0.3-vc20.aab`,
   SHA-256 `7c1faff7…e004549e7`; carries the list below plus T-363/T-364 (stamp animation,
-  splash, stamp page, frost). Smoke test still to pass on the P30 (it clashed with a reel
-  recording on demo data); then the lead uploads. Notes `store/release-notes/vc20.txt`.
+  splash, stamp page, frost). Smoke passes on the P30 (rerun on the lead's restored data after
+  a clash with a reel recording on demo data). Awaits the lead's upload. Notes `store/release-notes/vc20.txt`.
 - **(Was:) Next: version 20, after the lead's next drive** (the lead, 9 Dec: "Yes, after the drive").
   Carries T-313 (minor roads dearer by car), T-314/D-117, T-322 (fort cut), T-328, T-331, T-361,
   T-362. Before building: compare that drive's P30 against the iPhone (`compare-sensorlogger.mjs`).

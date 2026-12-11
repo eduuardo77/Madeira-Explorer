@@ -627,8 +627,10 @@ permission, L3 privacy contact.
       **demo data in the database**; the two uiautomators clashed and the stamp step failed
       (uiautomator's own crash, not Bruma's). The backup taken at 09:56 is demo data, renamed
       `p30-2026-12-11-before-vc20-DEMO-DATA-not-the-leads`; the lead's real copy is
-      `Madeira-fieldwork/p30-2026-12-11-before-demo-recording` (the reel session's). **Left:**
-      rerun `smoke-release.mjs` once the reel session restores the lead's data, then the lead uploads.
+      `Madeira-fieldwork/p30-2026-12-11-before-demo-recording` (the reel session's).
+      **Smoke passed 11 Dec ~10:05** on the lead's restored data (31 trips, integrity ok, location
+      on; backup `p30-2026-12-11-before-vc20-smoke`): every screen, the stamp page and the trophy
+      included, no crash. **Left: the lead uploads.**
 - [ ] **T-364** **Still laggy, and the stamp page must not scroll (11 Dec, the lead).** b1ded88.
       Stamp page (`TrophyCard.tsx`): N11's ScrollView replaced by shrink-to-fit; on the P30 it
       fits at full size (screenshot 11 Dec). Splash: the road is no longer a JS-driven dash

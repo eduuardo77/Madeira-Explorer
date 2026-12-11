@@ -615,6 +615,20 @@ permission, L3 privacy contact.
       3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
       `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
       lead to look at the splash and the next stamp. Not in Play.
+- [ ] **T-364** **Still laggy, and the stamp page must not scroll (11 Dec, the lead).** b1ded88.
+      Stamp page (`TrophyCard.tsx`): N11's ScrollView replaced by shrink-to-fit; on the P30 it
+      fits at full size (screenshot 11 Dec). Splash: the road is no longer a JS-driven dash
+      offset; drawn once, revealed by a native-driven window (its x never falls). Celebration:
+      rays, spinning stamp and the trophy's floating stamp as hardware textures; the timeline
+      starts after the card's first frame. **Measured on the P30** (gfxinfo, after warm-up):
+      the trophy page's open frames are unchanged at ~3% janky, cold start unchanged. ⚠ **The lag
+      the lead feels is the page's opening**: two stalled frames, ~410 and ~590 ms, nearly all
+      in layout. An experiment build without the locked mini stamps' SVG blur
+      (`FeGaussianBlur`, `LOCKED_BLUR`) cut them to ~230 and ~250 ms, five runs each, Levada dos
+      Tornos (six locked minis). The passport draws the same blur on every locked stamp.
+      **Open: a cheaper frost for locked stamps is the lead's call** (it is the sales look, E3).
+      On the P30 since 09:04 (backup `p30-2026-12-11-before-t364`, integrity ok; APK
+      `Madeira-fieldwork/apks/bruma-field-b1ded88-t364.apk`). Not in Play.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back
       on").** `SHOW_SHARE = true` in `TrophyCard.tsx`; T-327 had hidden it 24 Nov, code kept. Since
       T-359 the picture goes with *Feito com o Bruma: https://bruma.lol*. 1,406 tests, tsc clean.

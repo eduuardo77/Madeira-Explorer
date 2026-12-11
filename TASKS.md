@@ -600,6 +600,18 @@ permission, L3 privacy contact.
       11:52** as a field build of dc9e4e5 (backup `p30-2026-12-09-before-t362`, integrity ok): the
       PNG that Partilhar sends, pulled from the cache, ends in BRUMA under the medal
       (`tools/out/t362-trophy-picture-shared-p30.png`). Not in Play. **Left:** a store build.
+- [ ] **T-363** **Polish: the stamp celebration and the opening splash (11 Dec, the lead).**
+      `StampNewsCard.tsx`: the stamp presses into the page as it lands (scale to 0.93 and back);
+      the postmark lands softer (back 1.6 from 1.8x, was back 3 from 2.4x) with its own light
+      12 ms tap; the set's bar grows from where the set stood before this stamp (was always from
+      75%); the beats no longer overlap (the rank arrived while the counter turned over); title
+      grows from 0.6, not 0; name, rank and buttons ease in with a little rise; confetti in three
+      sizes and turning over as it falls. ⚠ **The buttons were pressable while invisible**: a tap
+      during the drop could open the unlock sheet unseen; they now take touches only once shown
+      (2.9 s, at once with remove animations on). `AnimatedSplash.tsx`: the name follows the road
+      over its second half, rising 6 dp, instead of fading from the first frame; the waiting
+      breath dims to 0.55, not 0.35, which read as a flicker. tsc clean, 1,414 tests. **Not yet
+      seen on a phone**: timing is judged by eye.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back
       on").** `SHOW_SHARE = true` in `TrophyCard.tsx`; T-327 had hidden it 24 Nov, code kept. Since
       T-359 the picture goes with *Feito com o Bruma: https://bruma.lol*. 1,406 tests, tsc clean.

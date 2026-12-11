@@ -4,8 +4,9 @@
  * 2026-10-05 from `tools/preview-trophy-options.mjs`).
  *
  * A gold flash opens rotating rays; the stamp drops in spinning and lands with
- * a shake, a short vibration, an ink ring and confetti; a postmark is stamped
- * on with the day; then the passport's counter ticks up, the set's bar fills,
+ * a press, a shake, a short vibration, an ink ring and confetti; a postmark is
+ * stamped on with the day, felt as a lighter tap; then the passport's counter
+ * ticks up, the set's bar fills from where it stood before this stamp,
  * and, only when this stamp crossed a line, the passport's new rank arrives.
  * Every number is `stampCelebration.ts`'s, as of this stamp.
  *
@@ -17,7 +18,7 @@
  * phone's "remove animations" setting on, everything appears at once, still.
  */
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -47,6 +48,10 @@ const RAYS_SIZE = 560;
 const CONFETTI = 26;
 /** When the stamp lands, in ms: the impact everything else is timed from. */
 const IMPACT_MS = 1100;
+/** When the postmark lands, in ms: a second, lighter beat. */
+const POSTMARK_MS = IMPACT_MS + 450;
+/** When the buttons are on screen, and only then may they be pressed. */
+const BUTTONS_MS = 2900;
 
 export default function StampNewsCard({
   stamp,
@@ -64,8 +69,15 @@ export default function StampNewsCard({
   onUnlock?: () => void;
 }) {
   const reduceMotion = useReduceMotion();
-  const anim = useTimeline(reduceMotion, stamp.locked);
   const celebration = stamp.celebration;
+  // The bar grows from where the set stood before this stamp, not from an
+  // arbitrary three quarters of it.
+  const barFrom =
+    celebration === null || celebration.inCategory === 0
+      ? 0
+      : (celebration.inCategory - 1) / celebration.inCategory;
+  const anim = useTimeline(reduceMotion, stamp.locked, barFrom);
+  const buttonsLive = useAfter(reduceMotion ? 0 : BUTTONS_MS);
   // D-105: the third and fifth stamps offer the unlock too, as a locked one does.
   const offer = (stamp.locked || stamp.freeLeft !== null) && onUnlock !== undefined;
   const postmark = postmarkFor(stamp.awardedTs);
@@ -85,7 +97,7 @@ export default function StampNewsCard({
 
         <View style={styles.middle}>
           <Animated.Text
-            style={[styles.heading, { opacity: anim.title, transform: [{ scale: anim.title }] }]}
+            style={[styles.heading, { opacity: anim.title, transform: [{ scale: anim.titleScale }] }]}
             accessibilityRole="header"
           >
             {t('stampNews.heading')}
@@ -111,6 +123,7 @@ export default function StampNewsCard({
                     { translateX: anim.shake },
                     { translateY: anim.dropY },
                     { scale: anim.dropScale },
+                    { scale: anim.press },
                     { rotate: anim.dropRotate },
                   ],
                 },
@@ -137,7 +150,7 @@ export default function StampNewsCard({
             </Animated.View>
           </View>
 
-          <Animated.Text style={[styles.place, { opacity: anim.name }]}>{stamp.name}</Animated.Text>
+          <Animated.Text style={[styles.place, { opacity: anim.name, transform: [{ translateY: anim.nameY }] }]}>{stamp.name}</Animated.Text>
 
           {stamp.locked ? (
             <Animated.Text style={[styles.lockedLine, { opacity: anim.details }]}>
@@ -181,7 +194,7 @@ export default function StampNewsCard({
                   </Text>
                 </View>
               ) : (
-                <Animated.View style={[styles.rankUp, { opacity: anim.rank, transform: [{ scale: anim.rank }] }]}>
+                <Animated.View style={[styles.rankUp, { opacity: anim.rank, transform: [{ scale: anim.rankScale }] }]}>
                   <View style={[styles.medal, { backgroundColor: reward.medal[celebration.rankUp] }]}>
                     <Text style={styles.medalText}>{celebration.collectedAfter}</Text>
                   </View>
@@ -230,7 +243,12 @@ export default function StampNewsCard({
           })}
         </View>
 
-        <Animated.View style={[styles.actions, { opacity: anim.buttons }]}>
+        {/* Not pressable while invisible: a tap during the drop landed on the
+            unlock button no one could see yet. */}
+        <Animated.View
+          style={[styles.actions, { opacity: anim.buttons, transform: [{ translateY: anim.buttonsY }] }]}
+          pointerEvents={buttonsLive ? 'auto' : 'none'}
+        >
           <Pressable
             accessibilityRole="button"
             onPress={offer ? onUnlock : onOpenPassport}
@@ -252,7 +270,7 @@ export default function StampNewsCard({
 }
 
 /** Every moving value, on one timeline that starts when the card opens. */
-function useTimeline(reduceMotion: boolean, locked: boolean) {
+function useTimeline(reduceMotion: boolean, locked: boolean, barFrom: number) {
   const v = useRef({
     flash: new Animated.Value(0),
     rays: new Animated.Value(0),
@@ -260,6 +278,7 @@ function useTimeline(reduceMotion: boolean, locked: boolean) {
     title: new Animated.Value(0),
     drop: new Animated.Value(0),
     shake: new Animated.Value(0),
+    press: new Animated.Value(0),
     ring: new Animated.Value(0),
     confetti: new Animated.Value(0),
     postmark: new Animated.Value(0),
@@ -279,6 +298,7 @@ function useTimeline(reduceMotion: boolean, locked: boolean) {
       }
       v.flash.setValue(1);
       v.ring.setValue(1);
+      v.press.setValue(1);
       return;
     }
     const at = (ms: number, value: Animated.Value, duration: number, easing = Easing.out(Easing.cubic)) =>
@@ -298,15 +318,19 @@ function useTimeline(reduceMotion: boolean, locked: boolean) {
       at(700, v.title, 500, Easing.out(Easing.back(2))),
       at(350, v.drop, IMPACT_MS - 350, Easing.in(Easing.cubic)),
       shake,
+      // The stamp pressed into the page as it lands, then back.
+      at(IMPACT_MS, v.press, 320, Easing.out(Easing.quad)),
       at(IMPACT_MS, v.ring, 1000),
       at(IMPACT_MS, v.confetti, 1800, Easing.out(Easing.quad)),
-      at(IMPACT_MS + 450, v.postmark, 350, Easing.out(Easing.back(3))),
-      at(1300, v.name, 400),
-      at(1600, v.details, 400),
-      at(2100, v.counter, 500),
-      at(2500, v.bar, 900),
-      at(2300, v.rank, 500, Easing.out(Easing.back(2))),
-      at(2500, v.buttons, 400),
+      at(POSTMARK_MS, v.postmark, 300, Easing.out(Easing.back(1.6))),
+      at(1350, v.name, 400),
+      at(1700, v.details, 400),
+      at(1950, v.counter, 450, Easing.inOut(Easing.cubic)),
+      // Each beat after the one before it: the rank used to arrive while the
+      // counter was still turning over.
+      at(2350, v.bar, 800, Easing.inOut(Easing.cubic)),
+      at(2400, v.rank, 500, Easing.out(Easing.back(1.8))),
+      at(BUTTONS_MS - 300, v.buttons, 400),
     ]);
     const spin = Animated.loop(
       Animated.timing(v.spin, { toValue: 1, duration: 10000, easing: Easing.linear, useNativeDriver: true })
@@ -315,10 +339,13 @@ function useTimeline(reduceMotion: boolean, locked: boolean) {
     spin.start();
     // The impact, felt. Short, once; a locked stamp lands just as hard.
     const buzz = setTimeout(() => Vibration.vibrate(locked ? 25 : 40), IMPACT_MS);
+    // The postmark, felt lighter. A locked stamp gets no postmark, so no tap.
+    const tap = locked ? null : setTimeout(() => Vibration.vibrate(12), POSTMARK_MS + 120);
     return () => {
       timeline.stop();
       spin.stop();
       clearTimeout(buzz);
+      if (tap !== null) clearTimeout(tap);
     };
   }, [reduceMotion, locked, v]);
 
@@ -329,28 +356,33 @@ function useTimeline(reduceMotion: boolean, locked: boolean) {
       rays: v.rays,
       spin: v.spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }),
       title: v.title,
+      titleScale: v.title.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }),
       dropOpacity: v.drop.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 1] }),
       dropY: v.drop.interpolate({ inputRange: [0, 1], outputRange: [-260, 0] }),
       dropScale: v.drop.interpolate({ inputRange: [0, 1], outputRange: [2.2, 1] }),
       dropRotate: v.drop.interpolate({ inputRange: [0, 1], outputRange: ['-200deg', '-4deg'] }),
       shake: v.shake,
+      press: v.press.interpolate({ inputRange: [0, 0.3, 1], outputRange: [1, 0.93, 1] }),
       // Hidden until its moment: an animation not yet started shows its first frame.
       ringOpacity: v.ring.interpolate({ inputRange: [0, 0.01, 1], outputRange: [0, 0.95, 0] }),
       ringScale: v.ring.interpolate({ inputRange: [0, 1], outputRange: [0.6, 2] }),
       confetti: v.confetti,
-      postmark: v.postmark,
-      postmarkScale: v.postmark.interpolate({ inputRange: [0, 1], outputRange: [2.4, 1] }),
+      postmark: v.postmark.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1] }),
+      postmarkScale: v.postmark.interpolate({ inputRange: [0, 1], outputRange: [1.8, 1] }),
       name: v.name,
+      nameY: v.name.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }),
       details: v.details,
       counterOld: v.counter.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0, 0] }),
       counterOldY: v.counter.interpolate({ inputRange: [0, 0.5], outputRange: [0, -20], extrapolate: 'clamp' }),
       counterNew: v.counter.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 0, 1] }),
       counterNewY: v.counter.interpolate({ inputRange: [0.5, 1], outputRange: [20, 0], extrapolate: 'clamp' }),
-      bar: v.bar.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }),
+      bar: v.bar.interpolate({ inputRange: [0, 1], outputRange: [barFrom, 1] }),
       rank: v.rank,
+      rankScale: v.rank.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }),
       buttons: v.buttons,
+      buttonsY: v.buttons.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }),
     }),
-    [v]
+    [v, barFrom]
   );
 }
 
@@ -388,6 +420,9 @@ function Confetti({ progress }: { progress: Animated.Value }) {
         lift: 40 + ((i * 29) % 70),
         turn: (i * 47) % 360,
         left: ((i * 37) % 90) - 45,
+        // Three sizes, so the cloud has depth rather than one stamped shape.
+        size: [0.7, 1, 1.25][i % 3],
+        flutters: 3 + (i % 4),
       })),
     []
   );
@@ -417,6 +452,9 @@ function Confetti({ progress }: { progress: Animated.Value }) {
                     outputRange: [`${piece.turn}deg`, `${piece.turn + 540}deg`],
                   }),
                 },
+                { scale: piece.size },
+                // Paper turning over as it falls: its width swings through edge-on.
+                { scaleX: flutter(progress, piece.flutters) },
               ],
             },
           ]}
@@ -424,6 +462,31 @@ function Confetti({ progress }: { progress: Animated.Value }) {
       ))}
     </>
   );
+}
+
+/** A value that swings 1, edge-on, 1, `times` times over the fall. */
+function flutter(progress: Animated.Value, times: number) {
+  const inputRange: number[] = [];
+  const outputRange: number[] = [];
+  for (let i = 0; i <= times * 2; i += 1) {
+    inputRange.push(i / (times * 2));
+    outputRange.push(i % 2 === 0 ? 1 : 0.15);
+  }
+  return progress.interpolate({ inputRange, outputRange });
+}
+
+/** True once `ms` have passed since the first render; at once when 0. */
+function useAfter(ms: number): boolean {
+  const [done, setDone] = useState(ms === 0);
+  useEffect(() => {
+    if (ms === 0) {
+      setDone(true);
+      return undefined;
+    }
+    const timer = setTimeout(() => setDone(true), ms);
+    return () => clearTimeout(timer);
+  }, [ms]);
+  return done;
 }
 
 /** A cancellation in red ink with the day: rings, the date, wavy lines. */

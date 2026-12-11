@@ -99,7 +99,8 @@ export default function AnimatedSplash({
     };
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(breath, { toValue: 0.35, ...half }),
+        // Dimmed, not gone: at 0.35 it read as a flicker more than a breath.
+        Animated.timing(breath, { toValue: 0.55, ...half }),
         Animated.timing(breath, { toValue: 1, ...half }),
       ])
     );
@@ -123,6 +124,10 @@ export default function AnimatedSplash({
 
   const dashOffset = drawn.interpolate({ inputRange: [0, 1], outputRange: [ROAD_LENGTH, 0] });
   const scale = shown.interpolate({ inputRange: [0, 1], outputRange: [1.15, 1] });
+  // The name follows the road rather than fading with it from the first
+  // frame: it arrives over the drawing's second half, rising a little.
+  const nameOpacity = drawn.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 0, 1] });
+  const nameY = drawn.interpolate({ inputRange: [0.5, 1], outputRange: [6, 0], extrapolate: 'clamp' });
 
   return (
     <Animated.View
@@ -184,7 +189,7 @@ export default function AnimatedSplash({
       {/* Out of the layout flow, so the icon stays exactly where Android's
           still splash put it: in the flow, the name lifted the icon 23 dp and
           the handover jumped (P30, 2026-10-07). */}
-      <Animated.View style={[styles.nameBox, { opacity: drawn }]}>
+      <Animated.View style={[styles.nameBox, { opacity: nameOpacity, transform: [{ translateY: nameY }] }]}>
         <Text style={styles.name}>{APP_NAME}</Text>
       </Animated.View>
     </Animated.View>

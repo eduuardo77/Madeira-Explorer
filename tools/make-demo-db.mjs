@@ -59,11 +59,16 @@ const WEEK = [
   ['pico-dos-barcelos', 'eira-do-serrado', 'curral-das-freiras'],
   ['monte', 'pico-do-areeiro'],
 ];
+const WEEK_BASE = 'se-do-funchal';   // the stay, for DEMO_BASE
 const WEEK_DAYS = Number(process.env.DEMO_WEEK ?? 0);
 if (WEEK_DAYS > 0) {
   DAYS.length = 0;
   for (let i = 0; i < WEEK_DAYS; i += 1) {
-    DAYS.push({ date: new Date(Date.now() - (6 - i) * 86_400_000).toISOString().slice(0, 10), via: WEEK[i] });
+    // DEMO_BASE=1: every day leaves from and comes back to one stay in Funchal, as a visitor's
+    // days do. Without it each drive starts and ends at its first and last place, and the map
+    // shows lines that begin and end in the middle of nowhere (the lead, 11 Dec 2026).
+    const via = process.env.DEMO_BASE ? [WEEK_BASE, ...WEEK[i], WEEK_BASE] : WEEK[i];
+    DAYS.push({ date: new Date(Date.now() - (6 - i) * 86_400_000).toISOString().slice(0, 10), via });
   }
 }
 

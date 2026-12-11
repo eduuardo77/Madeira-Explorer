@@ -611,7 +611,10 @@ permission, L3 privacy contact.
       (2.9 s, at once with remove animations on). `AnimatedSplash.tsx`: the name follows the road
       over its second half, rising 6 dp, instead of fading from the first frame; the waiting
       breath dims to 0.55, not 0.35, which read as a flicker. tsc clean, 1,414 tests. **Not yet
-      seen on a phone**: timing is judged by eye.
+      seen on a phone**: timing is judged by eye. **On the P30 11 Dec 08:54** as a field build of
+      3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
+      `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
+      lead to look at the splash and the next stamp. Not in Play.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back
       on").** `SHOW_SHARE = true` in `TrophyCard.tsx`; T-327 had hidden it 24 Nov, code kept. Since
       T-359 the picture goes with *Feito com o Bruma: https://bruma.lol*. 1,406 tests, tsc clean.

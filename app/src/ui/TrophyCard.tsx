@@ -39,14 +39,18 @@ import { useReduceMotion } from './useReduceMotion';
  */
 const SHOW_SHARE = true;
 
-const STAMP_SIZE = 176;
-const MINI = 46;
+/** 200 since T-364: the set and the next stamp gave back the room. */
+const STAMP_SIZE = 200;
 /**
- * A set larger than a row (Santana has 12) wraps, with smaller stamps, rather
- * than running off the card's sides as the first version did on the emulator.
+ * The set's stamps, in one row (T-364, the lead: the set took far too much
+ * room and the stamp shrank for it). A set too long for the row overlaps its
+ * stamps like a fanned hand rather than wrapping onto more rows.
  */
-const MINI_ROW = 6;
-const MINI_SMALL = 36;
+const MINI = 30;
+/** The gap between minis when the row has room for gaps. */
+const MINI_GAP = 4;
+/** The next stamp, beside its name. */
+const NEXT_MINI = 30;
 
 export interface TrophyStamp {
   placeId: string;
@@ -89,6 +93,7 @@ export default function TrophyCard({
   const design = placeDesign(stamp.placeId, stamp.category);
   const anim = useEntrance(reduceMotion, medal?.stamps.length ?? 0);
   const shareRef = useRef<View>(null);
+  const [rowWidth, setRowWidth] = useState(0);
   // T-364: the card never scrolls (the lead, 11 Dec). A screen too short for
   // the stamp, its medal and the next stamp shrinks the lot to fit instead.
   const [boxHeight, setBoxHeight] = useState(0);
@@ -195,14 +200,24 @@ export default function TrophyCard({
                     <Text style={styles.medalProgress}>{medal.progress}</Text>
                   </View>
                 </View>
-                <View style={styles.setRow} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <View
+                  // Hidden for the one frame before it is measured, when every
+                  // mini would sit on the first.
+                  style={[styles.setRow, rowWidth === 0 && styles.unmeasured]}
+                  onLayout={(e) => setRowWidth(e.nativeEvent.layout.width)}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                >
                   {medal.stamps.map((each, i) => {
-                    const size = medal.stamps.length > MINI_ROW ? MINI_SMALL : MINI;
+                    const size = MINI;
+                    const step = miniStep(rowWidth, medal.stamps.length);
+                    const rowLength = size + step * (medal.stamps.length - 1);
                     return (
                       <Animated.View
                         key={each.placeId}
                         style={[
                           styles.mini,
+                          { left: (rowWidth - rowLength) / 2 + step * i },
                           each.collected
                             ? { opacity: anim.lit[i], transform: [{ scale: anim.litScale[i] }] }
                             : styles.miniDim,
@@ -252,17 +267,18 @@ export default function TrophyCard({
                     name={next.name}
                     collected={false}
                     postmark={null}
-                    size={40}
+                    size={NEXT_MINI}
                   />
                 </View>
+                {/* T-364: the label and the name, not four lines. The full
+                    sentence, "from this place, in a straight line", is in the
+                    accessibility label; "counts for the medal" is the set's
+                    card just above. */}
                 <View style={styles.nextText}>
-                  <Text style={styles.nextLabel}>{t('trophy.next.label')}</Text>
-                  <Text style={styles.nextName}>{next.name}</Text>
-                  <Text style={styles.nextDetail}>
-                    {t('trophy.next.distance', { distance: next.distance })}
-                    {next.countsForMedal ? ` · ${t('trophy.next.medal')}` : ''}
-                  </Text>
+                  <Text style={styles.nextLabel} numberOfLines={1}>{t('trophy.next.label')}</Text>
+                  <Text style={styles.nextName} numberOfLines={2}>{next.name}</Text>
                 </View>
+                <Text style={styles.nextDistance}>{next.distance}</Text>
                 <View style={styles.nextGo}>
                   <ChevronMark size={22} color={reward.link} />
                 </View>
@@ -382,6 +398,15 @@ function useEntrance(reduceMotion: boolean, setSize: number) {
   );
 }
 
+/**
+ * How far apart the set's minis sit: a gap between them when the row has room,
+ * overlapping evenly when it does not. 0 before the row has been measured.
+ */
+function miniStep(rowWidth: number, count: number): number {
+  if (rowWidth <= 0 || count <= 1) return 0;
+  return Math.min(MINI + MINI_GAP, (rowWidth - MINI) / (count - 1));
+}
+
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -460,9 +485,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sealMini: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: reward.gold,
@@ -478,16 +503,17 @@ const styles = StyleSheet.create({
   },
   medalProgress: {
     color: reward.textMuted,
-    fontSize: fontSize.label,
+    fontSize: fontSize.small,
   },
   setRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    alignSelf: 'stretch',
+    height: MINI,
     marginTop: spacing.sm,
   },
+  unmeasured: { opacity: 0 },
   mini: {
-    marginHorizontal: spacing.xs,
+    position: 'absolute',
+    top: 0,
   },
   miniDim: {
     opacity: 0.55,
@@ -505,8 +531,8 @@ const styles = StyleSheet.create({
     backgroundColor: reward.cardFill,
   },
   nextStamp: {
-    width: 40,
-    height: 40,
+    width: NEXT_MINI,
+    height: NEXT_MINI,
   },
   nextText: {
     flex: 1,
@@ -523,9 +549,10 @@ const styles = StyleSheet.create({
     fontSize: fontSize.label,
     fontWeight: '800',
   },
-  nextDetail: {
+  nextDistance: {
     color: reward.textMuted,
     fontSize: fontSize.small,
+    marginLeft: spacing.sm,
   },
   nextGo: { marginLeft: spacing.sm },
   // N11: the card's usual gap; the next stamp's box sat on the buttons.

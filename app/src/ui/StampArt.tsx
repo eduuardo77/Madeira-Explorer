@@ -138,10 +138,11 @@ export default function StampArt({
 }
 
 /**
- * Screen pixels across the tiny drawing per blur radius. 1.2 reads close to
- * the SVG blur it replaces; fewer is softer and blockier. Judged on the P30.
+ * Screen pixels across the tiny drawing per blur radius; fewer is softer and
+ * blockier. 1.2 read close to the SVG blur it replaces; the lead asked for
+ * softer (11 Dec 2026). Judged on the P30.
  */
-export const FROST_PIXELS_PER_BLUR = 1.2;
+export const FROST_PIXELS_PER_BLUR = 0.8;
 
 /** The tiny drawing's size in dp: never larger than the stamp itself. */
 export function frostSize(size: number, blur: number, viewBoxSize: number): number {

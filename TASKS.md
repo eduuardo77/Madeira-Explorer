@@ -634,6 +634,13 @@ permission, L3 privacy contact.
       Looks close to the blur, a touch blockier at the edges and less halo (screenshots
       compared 11 Dec; 1.5 was crisper). APK `bruma-field-frost-t364.apk`, backup
       `p30-2026-12-11-before-frost`, on the P30 since 09:14. **The lead to judge the look.**
+      **Lead, same day: softer; the set and the next stamp take far too much room.** Frost now
+      0.8. Stamp page: the set's minis in one 30 dp row, overlapping like a fanned hand when long
+      (was up to three rows of 36 to 46 dp); the next stamp a 30 dp mini, its label and a name of
+      up to two lines, the distance on the right (was four lines). The long sentence stays in its
+      accessibility label; *counts for the medal* is no longer shown. The stamp grew 176 to 200 dp
+      into the room given back; it fits the P30 unscaled. On the P30 09:29 (backup
+      `p30-2026-12-11-before-compact2`; APK `bruma-field-compact-t364.apk`).
       On the P30 since 09:04 (backup `p30-2026-12-11-before-t364`, integrity ok; APK
       `Madeira-fieldwork/apks/bruma-field-b1ded88-t364.apk`). Not in Play.
 - [ ] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back

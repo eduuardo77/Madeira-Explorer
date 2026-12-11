@@ -615,6 +615,20 @@ permission, L3 privacy contact.
       3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
       `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
       lead to look at the splash and the next stamp. Not in Play.
+- [ ] **T-365** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
+      with all of this").** Carries T-313, T-314/D-117, T-322, T-328, T-331, T-361 to T-364.
+      (HANDOFF had it after the lead's next drive and a SensorLogger comparison; the lead asked
+      for it now.) **`bruma-1.0.3-vc20.aab`** (`Madeira-fieldwork/apks/`) from 2eab596, SHA-256
+      `7c1faff7…e004549e7`, 64.8 MB, upload key `87:5F:7F…47:61`, four ABIs, R8 on (DEX 12 MB),
+      both keep rules hold; mapping `bruma-1.0.3-vc20-mapping.txt`; permissions identical to 19's
+      (17 read the same way). Notes `store/release-notes/vc20.txt` (409, 365, 394 characters).
+      1,414 tests. Field build of the same JS bundle (SHA-256 `ce45d647…`) on the P30 09:57.
+      ⚠ **Smoke not passed yet:** it ran while another session was filming a reel on the P30 with
+      **demo data in the database**; the two uiautomators clashed and the stamp step failed
+      (uiautomator's own crash, not Bruma's). The backup taken at 09:56 is demo data, renamed
+      `p30-2026-12-11-before-vc20-DEMO-DATA-not-the-leads`; the lead's real copy is
+      `Madeira-fieldwork/p30-2026-12-11-before-demo-recording` (the reel session's). **Left:**
+      rerun `smoke-release.mjs` once the reel session restores the lead's data, then the lead uploads.
 - [ ] **T-364** **Still laggy, and the stamp page must not scroll (11 Dec, the lead).** b1ded88.
       Stamp page (`TrophyCard.tsx`): N11's ScrollView replaced by shrink-to-fit; on the P30 it
       fits at full size (screenshot 11 Dec). Splash: the road is no longer a JS-driven dash

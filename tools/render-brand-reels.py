@@ -206,6 +206,25 @@ REELS = {
                ('WEEK:7', 2.6, 'Liga a gravação automática uma vez. O resto fica no mapa.', 0)],
         bed=['IMG_2563', 'IMG_8281'],
     ),
+    # 11 Dec 2026, the lead's brief for pinned post 1 (Instagram): the app only, demo data from the
+    # emulator (the lead chose it over the P30, which holds real trips, D-016). The almost empty map,
+    # the week lighting up day by day, a stamp opening (Pico do Areeiro), the full map. The brief's
+    # "fica desenhado" became the line, which is never reworded (BRAND.md §1), and "Grátis para
+    # Android" says where, since "free" never stands alone (§6).
+    'fixado-demonstracao': dict(
+        week=True,
+        hook='Vais à Madeira?',
+        shots=[('WEEK:1', 2.2, None, 0),
+               ('WEEK:2', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
+               ('WEEK:3', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
+               ('WEEK:4', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
+               ('WEEK:5', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
+               ('WEEK:6', 0.8, 'Cada caminho que fazes, no teu mapa.', 0),
+               ('WEEK:7', 1.0, 'Cada caminho que fazes, no teu mapa.', 0),
+               ('APP:stamp', 3.2, 'E cada lugar vira um carimbo.', 1.9, dict(hold=True)),   # opens at 3.0 s, ends 3.4
+               ('WEEK:7', 2.0, 'Grátis no Google Play, para Android.', 0)],
+        bed=['IMG_9813'],   # wind on the Pico do Facho
+    ),
 
     # ---- TikTok volume, 8 Dec 2026 night (the lead: "at least for tiktok I need volume"). Each a
     # different hook shape: a surprise, a place, a myth put right, food, a number, a date. Facts
@@ -759,6 +778,7 @@ def shots_of(spec):
     line=[(x, y), ...]   the orange line over the road in the shot, in frame pixels at the shot's
                          first frame (a still's slow push carries it along); at=, draw= seconds
     speed=               an APP: shot's recording played this many times faster
+    hold=True            an APP: shot shorter than the recording left holds its last frame
     A file 'APP:<name>' is a clean screen recording from APP_SCREENS, in a thin phone outline on
     Paper, entered through the mist dissolve (BRAND.md §8, once per Reel at most)."""
     return [tuple(s) + ({},) if len(s) == 4 else tuple(s) for s in spec['shots']]
@@ -770,7 +790,7 @@ DISSOLVE = 0.8                              # the mist dissolve, seconds, the la
 LINE_PX, LINE_SECS = 4, 2.0                 # BRAND.md §7: 4 px, on screen no more than 2 s
 
 
-def app_frames(name, start, secs, speed):
+def app_frames(name, start, secs, speed, hold=False):
     """A screen recording in its phone outline on Paper. The recording is the emulator's, demo
     data only (app-screens/v18/README.md); played `speed` times faster, as float RGB frames."""
     n = round(secs * FPS)
@@ -784,6 +804,8 @@ def app_frames(name, start, secs, speed):
         if len(shots) >= n:
             break
     reader.close()
+    if len(shots) < n and hold:   # the recording ends on its payoff: hold its last frame
+        shots += [shots[-1]] * (n - len(shots))
     if len(shots) < n:
         raise SystemExit(f'APP:{name}: only {len(shots) / FPS:.1f} s at {speed}x from {start} s, wanted {secs} s')
     # The outline: Ink, 4 px, 22 px clear of the screen, rounded; the screen's own corners rounded.
@@ -1095,13 +1117,21 @@ def render_week(rid):
     for k, (name, secs, sub, start, o) in enumerate(shots):
         n = round(secs * FPS)
         is_week = name.startswith('WEEK:')
+        is_app = name.startswith('APP:')   # a screen recording in its phone outline (app_frames)
         still = week_frame(name) if is_week else None
-        frames = None if is_week or not (PHOTOS / f'{name}.mp4').exists() else clip_frames(name, start, secs)
-        sub_layer = layer(f'<div class="a sub{" ink" if is_week else ""}"'
+        if is_app:
+            frames = app_frames(name[4:], start, secs, o.get('speed', 1), o.get('hold', False))
+        else:
+            frames = None if is_week or not (PHOTOS / f'{name}.mp4').exists() else clip_frames(name, start, secs)
+        sub_layer = layer(f'<div class="a sub{" ink" if is_week or is_app else ""}"'
                           f'{" style=\"top:auto;bottom:330px\"" if is_week else ""}>{sub}</div>') if sub else None
+        # A subtitle carried over from the shot before stays put instead of fading in again.
+        held = k > 0 and sub and shots[k - 1][2] == sub and shots[k - 1][0].startswith('WEEK:') == is_week
         for i in range(n):
             t = i / FPS
-            if is_week:
+            if is_app:
+                f = frames[i].copy()
+            elif is_week:
                 grow = ease((t - 0.1) / 0.5) if '+' not in name else 1.0
                 f = still.copy() if grow >= 1 else week_frame(name, grow)
             else:
@@ -1111,7 +1141,7 @@ def render_week(rid):
             if k == 0:
                 f = over(f, hook)
             if sub_layer is not None:
-                f = over(f, sub_layer, ease(t / 0.2) if not is_week else ease((t - 0.3) / 0.3))
+                f = over(f, sub_layer, 1.0 if held else ease(t / 0.2) if not (is_week or is_app) else ease((t - 0.3) / 0.3))
             emit(f)
     for f in end_card():
         emit(f)

@@ -50,7 +50,7 @@ const MINI = 30;
 /** The gap between minis when the row has room for gaps. */
 const MINI_GAP = 4;
 /** The next stamp, beside its name. */
-const NEXT_MINI = 26;
+const NEXT_MINI = 22;
 
 export interface TrophyStamp {
   placeId: string;
@@ -276,11 +276,11 @@ export default function TrophyCard({
                     card just above. */}
                 <View style={styles.nextText}>
                   <Text style={styles.nextLabel} numberOfLines={1}>{t('trophy.next.label')}</Text>
-                  <Text style={styles.nextName} numberOfLines={2}>{next.name}</Text>
+                  <Text style={styles.nextName} numberOfLines={1}>{next.name}</Text>
                 </View>
                 <Text style={styles.nextDistance}>{next.distance}</Text>
                 <View style={styles.nextGo}>
-                  <ChevronMark size={18} color={reward.textMuted} />
+                  <ChevronMark size={16} color={reward.link} />
                 </View>
               </Pressable>
             </Animated.View>
@@ -523,13 +523,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: MIN_TAP_TARGET,
-    paddingVertical: spacing.xs,
+    paddingVertical: 2,
     paddingHorizontal: spacing.sm,
     borderRadius: radius.sheet,
-    // T-364, the lead: slightly more subtle. An outline, no fill, and no
-    // colour but the stamp's: the page's subject is the stamp above.
-    borderWidth: StyleSheet.hairlineWidth,
+    // T-364, the lead: subtle in size, not in colour. One tap target high,
+    // the name on one line; the blue and the card stay.
+    borderWidth: 1,
     borderColor: reward.panelEdge,
+    backgroundColor: reward.cardFill,
   },
   nextStamp: {
     width: NEXT_MINI,
@@ -540,20 +541,20 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
   },
   nextLabel: {
-    color: reward.textMuted,
-    fontSize: fontSize.small,
-    fontWeight: '700',
-    letterSpacing: 1.5,
+    color: reward.link,
+    fontSize: fontSize.small - 2,
+    fontWeight: '800',
+    letterSpacing: 1.2,
   },
   nextName: {
     color: reward.text,
-    fontSize: fontSize.label,
-    fontWeight: '600',
+    fontSize: fontSize.small,
+    fontWeight: '800',
   },
   nextDistance: {
     color: reward.textMuted,
-    fontSize: fontSize.small,
-    marginLeft: spacing.sm,
+    fontSize: fontSize.small - 2,
+    marginLeft: spacing.xs,
   },
   nextGo: { marginLeft: spacing.sm },
   // N11: the card's usual gap; the next stamp's box sat on the buttons.

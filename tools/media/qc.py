@@ -100,10 +100,13 @@ def sheets(video, duration):
     base = video.with_suffix('')
     rate = 8 / duration
     run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(video), '-vf',
-         f"fps={rate:.4f},scale=360:-2,drawtext=text='%{{pts\\:hms}}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.5,tile=8x1",
+         f"fps={rate:.4f},scale=360:-2,drawtext=fontfile=C\\\\:/Windows/Fonts/arial.ttf:text='%{{pts\\:hms}}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.5,tile=8x1",
          '-frames:v', '1', f'{base}.sheet.jpg'])
     run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(video), '-vf',
          'fps=2,scale=-2:360,tile=40x1', '-frames:v', '1', f'{base}.strip.jpg'])
+    for made in (f'{base}.sheet.jpg', f'{base}.strip.jpg'):
+        if not pathlib.Path(made).exists():
+            sys.exit(f'could not make {made}: the reviewer needs it')
     return f'{base}.sheet.jpg', f'{base}.strip.jpg'
 
 

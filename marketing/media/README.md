@@ -82,3 +82,23 @@ Written by people and agents (the script never overwrites them):
   `drone`), subjects (`road`, `sea`, `plane`, `levada`, `village`, `phone`, ...).
 - `usableRanges`: `[[in, out], ...]` in seconds of the mezzanine, the parts worth cutting from.
 - `notes`: anything the next editor should know.
+
+## The second critic that hears (`tools/media/gemini_review.py`)
+
+`qc.py` and the qc-reviewer agent see frames only. This script uploads a finished render to
+Google Gemini, which watches it and hears it, then deletes the upload.
+
+```bash
+python tools/media/gemini_review.py review marketing/studio/out/<slug>.mp4 \
+  --edit marketing/studio/edits/<slug>.json [--script marketing/studio/scripts/<slug>.md]
+python tools/media/gemini_review.py compare <old.mp4> <new.mp4>   # run in both orders
+python tools/media/gemini_review.py --dry-run review <video>       # prompt only, no key needed
+```
+
+- Key: `GEMINI_API_KEY`, else one line in `%USERPROFILE%\.bruma\gemini.key`, never in the repo.
+- Writes `<slug>.gemini.json` beside the video (compare: `<a>.vs.<b>.gemini.json`). Exit 1 on
+  FAIL, 2 with no key, 3 when the call or the answer failed.
+- `compare` names a winner only when both orders agree; otherwise `tie / inconsistent`.
+- Default model `gemini-3.8-flash` (free tier); `--model` changes it. Free use from the EEA is
+  under Google's paid data terms, but send only our own renders.
+- Tests: `python -m unittest discover -s tools/media`.

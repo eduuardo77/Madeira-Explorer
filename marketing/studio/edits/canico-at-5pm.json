@@ -1,0 +1,17 @@
+{
+  "slug": "canico-at-5pm",
+  "template": "Montage",
+  "language": "en",
+  "shots": [
+    {"clip": "iph-4344", "in": 0.2, "out": 2.6, "gainDb": -60},
+    {"clip": "iph-4342", "in": 0.3, "out": 3.3, "gainDb": -60},
+    {"clip": "iph-4341", "in": 0.5, "out": 3.0, "gainDb": -60},
+    {"clip": "iph-4343", "in": 0.3, "out": 5.2, "gainDb": -60}
+  ],
+  "text": [
+    {"at": 0.1, "dur": 12.7, "text": "December light at 5pm,\neast of Funchal.", "slot": "center", "style": "hook"},
+    {"at": 0.1, "dur": 12.7, "text": "Caniço, 14 December", "slot": "note", "style": "note"}
+  ],
+  "beds": [{"src": "clips/iph-4340.mp4", "gainDb": -8}],
+  "endCard": {"cta": "Free map on Google Play, Android. Link in bio."}
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-14T11:25:11Z",
+  "generated": "2026-12-14T19:22:25Z",
   "tool": "tools/media/ingest.py",
   "clips": [
     {
@@ -782,6 +782,505 @@
           9.5
         ]
       ]
+    },
+    {
+      "id": "iph-4337",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4337.MOV",
+      "alternateSource": null,
+      "sourceHash": "6972125244307f3d8f8dafc979dc4186b4d789c6ddcef4efaa13115276e8a140",
+      "mezzanine": "marketing/media/clips/iph-4337.mp4",
+      "sheet": "marketing/media/sheets/iph-4337.jpg",
+      "durationS": 7.1,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T15:19:03+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.996,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 18.01,
+        "panSpeed": 6.7,
+        "shake": 0.33,
+        "shakeBySecond": [
+          0.08,
+          0.07,
+          0.06,
+          0.04,
+          0.34,
+          0.75,
+          0.29,
+          0.02
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            7.1
+          ]
+        ],
+        "blur": 3.72,
+        "meanLuma": 145.3,
+        "lumaLow": 74.8,
+        "lumaHigh": 191.0,
+        "loudnessLufs": -35.1,
+        "lowFreqShare": 0.925,
+        "audio": "wind"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4338",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4338.MOV",
+      "alternateSource": null,
+      "sourceHash": "b180720f2e88178ff5e7add6ec57fd4d3c82c298b1b6a8260ccf3ff35e0580a7",
+      "mezzanine": "marketing/media/clips/iph-4338.mp4",
+      "sheet": "marketing/media/sheets/iph-4338.jpg",
+      "durationS": 5.967,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T15:21:40+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.829,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 26.49,
+        "panSpeed": 152.0,
+        "shake": 4.64,
+        "shakeBySecond": [
+          2.47,
+          1.99,
+          4.44,
+          6.84,
+          2.75,
+          6.83
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            3.0
+          ]
+        ],
+        "blur": 3.7,
+        "meanLuma": 150.0,
+        "lumaLow": 73.5,
+        "lumaHigh": 204.7,
+        "loudnessLufs": -47.8,
+        "lowFreqShare": 0.876,
+        "audio": "wind"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4339",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4339.MOV",
+      "alternateSource": null,
+      "sourceHash": "cdca74873ed0f8b3e9d5849605e128ce154084147b3e0929c6e70e562a6fcd3b",
+      "mezzanine": "marketing/media/clips/iph-4339.mp4",
+      "sheet": "marketing/media/sheets/iph-4339.jpg",
+      "durationS": 5.833,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T15:25:57+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.571,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 19.46,
+        "panSpeed": 60.0,
+        "shake": 3.64,
+        "shakeBySecond": [
+          1.86,
+          5.09,
+          3.49,
+          4.79,
+          3.25,
+          1.44
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.83
+          ]
+        ],
+        "blur": 3.82,
+        "meanLuma": 141.1,
+        "lumaLow": 60.4,
+        "lumaHigh": 191.7,
+        "loudnessLufs": -23.1,
+        "lowFreqShare": 0.547,
+        "audio": "ambient"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4340",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4340.MOV",
+      "alternateSource": null,
+      "sourceHash": "26bd2d6fd0743a6c05344ced6fb100e149e6692f38e1fd3dc13bae88e91c2156",
+      "mezzanine": "marketing/media/clips/iph-4340.mp4",
+      "sheet": "marketing/media/sheets/iph-4340.jpg",
+      "durationS": 5.467,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T15:27:13+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.512,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 19.58,
+        "panSpeed": 69.6,
+        "shake": 3.96,
+        "shakeBySecond": [
+          2.62,
+          5.04,
+          4.53,
+          4.19,
+          3.85,
+          0.43
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.47
+          ]
+        ],
+        "blur": 4.02,
+        "meanLuma": 140.5,
+        "lumaLow": 48.0,
+        "lumaHigh": 194.5,
+        "loudnessLufs": -26.0,
+        "lowFreqShare": 0.415,
+        "audio": "ambient"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4341",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4341.MOV",
+      "alternateSource": null,
+      "sourceHash": "5b673d89bc00e068c2f16ab6c450fdc6d1bd56dc47f1160c49bd009e2bde1136",
+      "mezzanine": "marketing/media/clips/iph-4341.mp4",
+      "sheet": "marketing/media/sheets/iph-4341.jpg",
+      "durationS": 5.067,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T16:59:13+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.426,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 7.53,
+        "panSpeed": 4.9,
+        "shake": 0.32,
+        "shakeBySecond": [
+          0.16,
+          0.19,
+          0.17,
+          0.52,
+          0.37,
+          0.0
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.07
+          ]
+        ],
+        "blur": 3.5,
+        "meanLuma": 147.1,
+        "lumaLow": 72.1,
+        "lumaHigh": 201.3,
+        "loudnessLufs": -50.5,
+        "lowFreqShare": 0.773,
+        "audio": "silent"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4342",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4342.MOV",
+      "alternateSource": null,
+      "sourceHash": "40c88bbc26c287bea3f0772e902d692175c47f7a4e705469ab5c0a2de0ff7d16",
+      "mezzanine": "marketing/media/clips/iph-4342.mp4",
+      "sheet": "marketing/media/sheets/iph-4342.jpg",
+      "durationS": 5.467,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T17:01:50+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.472,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 8.97,
+        "panSpeed": 6.8,
+        "shake": 0.67,
+        "shakeBySecond": [
+          0.29,
+          0.88,
+          0.71,
+          0.92,
+          0.43,
+          0.11
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.47
+          ]
+        ],
+        "blur": 3.65,
+        "meanLuma": 134.9,
+        "lumaLow": 58.5,
+        "lumaHigh": 202.0,
+        "loudnessLufs": -33.0,
+        "lowFreqShare": 0.864,
+        "audio": "wind"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4343",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4343.MOV",
+      "alternateSource": null,
+      "sourceHash": "2569ad48ab672539befd71e7009bdc6bc3e9152ad47865e1c109fedbf6819d21",
+      "mezzanine": "marketing/media/clips/iph-4343.mp4",
+      "sheet": "marketing/media/sheets/iph-4343.jpg",
+      "durationS": 5.5,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T17:04:19+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.407,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 7.27,
+        "panSpeed": 3.0,
+        "shake": 0.13,
+        "shakeBySecond": [
+          0.1,
+          0.2,
+          0.12,
+          0.14,
+          0.12,
+          0.03
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.5
+          ]
+        ],
+        "blur": 3.7,
+        "meanLuma": 142.8,
+        "lumaLow": 68.0,
+        "lumaHigh": 206.0,
+        "loudnessLufs": -32.5,
+        "lowFreqShare": 0.927,
+        "audio": "wind"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
+    },
+    {
+      "id": "iph-4344",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_4344.MOV",
+      "alternateSource": null,
+      "sourceHash": "fced574c3735307bd20f40f3f72788c90caa7db79dab561bac713c814714ecff",
+      "mezzanine": "marketing/media/clips/iph-4344.mp4",
+      "sheet": "marketing/media/sheets/iph-4344.jpg",
+      "durationS": 6.233,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-12-14T17:04:28+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.407,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 13.79,
+        "panSpeed": 242.2,
+        "shake": 3.92,
+        "shakeBySecond": [
+          3.17,
+          6.44,
+          1.46,
+          0.48,
+          4.37,
+          4.71,
+          0.22
+        ],
+        "steadyRanges": [
+          [
+            2.0,
+            6.23
+          ]
+        ],
+        "blur": 3.89,
+        "meanLuma": 141.5,
+        "lumaLow": 66.8,
+        "lumaHigh": 204.8,
+        "loudnessLufs": -35.7,
+        "lowFreqShare": 0.833,
+        "audio": "wind"
+      },
+      "rating": null,
+      "tags": [],
+      "notes": "",
+      "usableRanges": []
     },
     {
       "id": "iph-7166",

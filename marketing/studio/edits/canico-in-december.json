@@ -1,0 +1,17 @@
+{
+  "slug": "canico-in-december",
+  "template": "Montage",
+  "language": "en",
+  "shots": [
+    {"clip": "iph-4339", "in": 0.3, "out": 3.3, "gainDb": -10},
+    {"clip": "iph-4337", "in": 1.0, "out": 3.5, "gainDb": -60},
+    {"clip": "iph-4340", "in": 0.4, "out": 5.2, "gainDb": -10},
+    {"clip": "iph-4338", "in": 0.3, "out": 3.0, "gainDb": -60}
+  ],
+  "text": [
+    {"at": 0.1, "dur": 12.9, "text": "This is Madeira\nin mid December.", "slot": "center", "style": "hook"},
+    {"at": 0.1, "dur": 12.9, "text": "Caniço, 14 December, 3pm", "slot": "note", "style": "note"}
+  ],
+  "beds": [{"src": "clips/iph-4340.mp4", "gainDb": -8}],
+  "endCard": {"cta": "Free map on Google Play, Android. Link in bio."}
+}

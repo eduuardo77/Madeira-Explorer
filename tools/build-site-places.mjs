@@ -4,7 +4,7 @@
  *
  *     node tools/build-site-places.mjs      (build-site.mjs runs it too)
  *
- * Why they exist (marketing/downloads-plan-2026-12-09.md §7): the lead spends no money on
+ * Why they exist (marketing/archive/downloads-plan-2026-12-09.md §7): the lead spends no money on
  * marketing, and people planning a trip search for "Levada do Furado distance" or "miradouros
  * Madeira". These pages answer from the app's own content, so they never list a place the
  * passport lacks and they move when content/pois.json does.

@@ -1,5 +1,5 @@
 /**
- * A week of Instagram Stories made for the link sticker (marketing/downloads-plan-2026-12-09.md
+ * A week of Instagram Stories made for the link sticker (marketing/archive/downloads-plan-2026-12-09.md
  * §3 item 4): 3,000 profile visits gave 1 link click, and a sticker is one tap where the bio link
  * is two. Each Story leaves a clear band (y 1180 to 1420 on 1080 x 1920) for the sticker, which
  * the lead adds in the Instagram app (stickers cannot be added from outside it).

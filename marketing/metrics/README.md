@@ -86,8 +86,9 @@ purpose or dropped. Thursday stays a quick reading, only while a test is running
 3. **Three posts below the account median and a pattern stops.** One bad post decides nothing.
 4. **The week is judged on median held** against the four weeks before it. If it is not better,
    the next week's new pieces are all rule 1, no tests.
-5. **The gate still applies** (`../content-audit-2026-12-08.md` §5). The numbers choose between
-   pieces that pass it; they never let a piece under 15 through.
+5. **QC still applies** (`../PRODUCTION.md`: the three gates and the QC reviewer, which replaced
+   the 15/20 gate of 8 Dec on 14 Dec). The numbers choose between pieces that pass it; they never
+   let a failed piece through.
 
 ## What the first reading says (10 Dec, 19 posts)
 

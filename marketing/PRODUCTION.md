@@ -1,0 +1,110 @@
+# Bruma: how videos are made
+
+**The source of truth for video production**, approved by the lead on 14 Dec 2026
+(`archive/PRODUCTION-PLAN-2026-12-14.md`, with the audit of why the old videos looked amateur).
+How Bruma looks and speaks is `BRAND.md`; what to film is `SHOOTING.md`.
+
+Constraints from the lead: **free tools only**; **Claude edits fully by code**, the lead approves
+or rejects with a reason; **new footage only on trips the lead already makes**; phones are an
+iPhone 15 and an iPhone 17.
+
+## 1. The stack
+
+⚠ **Being built in Phase 0** (14 Dec 2026). None of the tools below is finished yet. Phase 0's
+proof: remake `em-santa-cruz-os-avioes` in the new stack and put it beside the old one with both QC
+reports. If the remake is not clearly better, stop and rethink before anything else.
+
+| Layer | Tool | Job |
+| --- | --- | --- |
+| Ingest | ffmpeg 8 full build + `tools/media/ingest.py` | HDR to SDR tone map, the LUT, vidstab where shaky, 1080x1920 H.264 proxies, a catalogue entry per clip with the place matched from its GPS to `content/pois.json` before the GPS is stripped |
+| Catalogue | `marketing/media/catalog.json` + a contact sheet per clip | every usable second searchable by place, shot type, rating. The editor picks from this, never from a folder of IMG_ names |
+| Edit | Remotion 4.x in `marketing/studio/` (pinned at 4.x for its licence) | the video is code: deterministic, versioned, reusable |
+| The cut | `marketing/studio/edits/<slug>.json`, schema checked | shots with in and out points, text beats, sound cues. A rejected cut is fixed by changing a line, not by writing a new script |
+| Templates | `Montage`, `RoadLightsUp`, `PhoneInPlace`, `Carousel` | each series is a template plus an edit list, never a new renderer |
+| Grade | one `.cube` LUT with a commercial licence, stored beside its licence | the same look on every clip, applied at ingest after tone mapping |
+| Beat | librosa | when the track comes first, cuts land on its beats and phrases |
+| QC | `tools/media/qc.py` | fails the render, not just reports (§5) |
+
+Kept from the old tools: `tools/prep-photos.py` (GPS stripping, HLG tone mapping, the crop that
+keeps people out), the 360 px review strip and the `--repeats` freshness check in
+`tools/render-brand-reels.py`, and `footage/SOURCES.md`.
+
+## 2. Stages and the three gates
+
+Five stages; each leaves a file behind. The lead sees three gates and answers each with a yes or
+a line of change.
+
+1. **Brief** (`studio/briefs/<slug>.md`, half a page): goal, the one thing the viewer should feel
+   or learn, the hook in the first second, length, references, footage needed.
+   **Gate 1: the lead approves the brief.**
+2. **Selects:** clips proposed from the catalogue; missing shots go on the trip list (`SHOOTING.md`).
+3. **Rough cut:** the edit list rendered at preview quality. **Gate 2: story and pacing only.**
+4. **Finish:** grade, sound, text, end card, then QC by the reviewer agent (§6).
+5. **Final.** **Gate 3: the lead watches it on the phone, sound on**, then it goes to the queue
+   (`trends/queue.md`).
+
+After posting, the weekly review (`metrics/README.md`) records hold at 3 s, average watch, sends
+per reach and profile taps, and feeds the next briefs.
+
+## 3. Edit rules
+
+- **At least 80% of runtime is real moving footage.** A still appears only with a reason.
+- **Open on movement already under way:** a road lighting up, a stamp landing, a car cresting a
+  ridge. Never on a title over a photo. The product or the line is visible in the first 2 s.
+- **Shot length 1.5 to 3.5 s, varied,** with one held shot of 4 to 6 s as the breath.
+- **Cut on action or on the beat.** J-cuts (the next shot's sound 0.5 s early) by default.
+- **Transitions:** hard cut, match cut, and a dissolve only for time passing. No zoom punches,
+  shakes, stickers, glitches or 3D phone spins.
+- **Length:** 10 to 15 s by default; longer only with retention evidence.
+- **The product full frame,** never as specks in a small phone.
+- **Hook text:** at most two lines and eight words, on screen at least 2 s. The CTA is on screen in
+  the last scene, not only in the caption (wording in `BRAND.md` §6).
+- **End card 1.2 s,** the same on every video: Paper, the island outline in Ink, the orange trace
+  drawing across it, *Bruma* and the line, the CTA small at the bottom. One shared composition.
+- **Covers:** a frame of footage with the hook, inside the central 1080 x 1440 (the grid crops
+  to 3:4).
+- **Every frame checked for counts** (x/y badges, totals) and covered or cropped before rendering.
+
+## 4. Sound
+
+- An **ambient bed recorded on location** plus 2 to 4 effects (stamp tap, door, water).
+- Mastered to **-14 LUFS integrated, -1 dBTP**, two-pass loudnorm. The file stands on its own.
+- The Instagram song is laid on top in the app, following the music rule in `BRAND.md` §8.
+
+## 5. QC thresholds (`qc.py`, being built)
+
+A render fails on any of:
+
+| Check | Threshold |
+| --- | --- |
+| Black or frozen frames | none |
+| Loudness | -14 LUFS, -1 dBTP |
+| Stills | at most 20% of runtime |
+| Shot length | 1.5 to 3.5 s, one held shot of 4 to 6 s allowed |
+| End card | 1.2 s |
+| Text safe zone | clear of the top 270 px, bottom 670 px and 65 px each side, from Remotion's layout data |
+| Text | readable contrast over the frame; no dashes |
+
+It writes a contact sheet and the 360 px strip, which the reviewer and the lead look at.
+
+## 6. Who does what
+
+Claude is no longer one session that researches, writes, edits and grades its own work. Each role
+is a Claude Code agent in `.claude/agents/` (being defined in Phase 0).
+
+| Role | Does | Why separate |
+| --- | --- | --- |
+| **Producer** (the marketing chat) | briefs, edit lists, assembly, talks to the lead | holds the plan and the brand |
+| **Footage logger** | runs ingest after every trip, rates and tags clips, flags the unusable, reports what the shot list still lacks | keeps the producer's context free |
+| **QC reviewer** | watches the finished render cold: runs `qc.py`, scores against two reference Reels, returns pass or fail with reasons | it never saw the brief, so it cannot be generous the way the old self-gate was (about 5 points generous) |
+| **Scout** (monthly) | refreshes the reference library and trend notes | keeps research out of production |
+
+A week of Reels can run as separate sessions, one per video, each starting from its approved brief.
+
+## 7. Order of work
+
+- **Phase 0, desk:** ffmpeg full build; ingest and catalogue the footage we have, the unused 4K
+  stock included; Remotion with `Montage` and the end card; `qc.py`; the agents. Then the proof
+  remake (§1).
+- **Phase 1:** `RoadLightsUp` and `PhoneInPlace`; a reference library of 15 Reels.
+- **Phase 2, needs trips:** the shot list in use; the first briefs from new footage.

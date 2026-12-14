@@ -27,9 +27,10 @@ grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the wa
 - `CONTEXT.md` — the *why*. **§6 conventions** and **§9 the doc protocol** before writing code;
   the rest on demand.
 
-**Marketing content of any kind** (posts, Reels, captions, the site, the listing): read
-`marketing/BRAND.md` first and follow it. It wins over any older marketing file. Then `marketing/STRATEGY.md` (what each post is for; the weekly review in `marketing/metrics/README.md` updates it). Then `marketing/content-audit-2026-12-08.md`:
-the quality gate every post must pass (15/20) and, in §12, the work in progress.
+**Marketing content of any kind** (posts, Reels, captions, the site, the listing): start at
+`marketing/README.md` (the map and current state). `marketing/BRAND.md` (identity, voice, claims) wins
+over every other marketing file; then `STRATEGY.md` (what each post is for), `PRODUCTION.md` (how
+videos are made, the gates and QC) and `SHOOTING.md` (what to film). `marketing/archive/` is history.
 
 **Mode: EXECUTION.** Do not open research threads or propose decisions unless genuinely blocked.
 

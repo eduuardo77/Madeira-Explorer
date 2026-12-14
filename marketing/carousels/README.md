@@ -26,7 +26,7 @@ fishing near enough to recognise), Porto Moniz (the photo is a plate of food). T
 walkers on Pico do Areeiro and Ponta do Garajau and the bathers seen from above at Prainha and
 Reis Magos stay: nobody can be told apart.
 
-**10 Dec: two useful sets, `look: 'tips'`** (`../action-2026-12-10.md`): `before-you-go` (English,
+**10 Dec: two useful sets, `look: 'tips'`** (`../archive/action-2026-12-10.md`): `before-you-go` (English,
 for visitors, 10 slides) and `quantos-ja-fizeste` (Portuguese, for locals, 13 slides). A photo
 cover, one tip or place per slide over a stronger shade than the brand sets (the words sat on
 bright sky and pale paths), a Paper slide that hands over to Bruma, the end card in the set's
@@ -58,7 +58,7 @@ TikTok carousel a week, so TikTok never runs a week of only videos either.
 music for feed carousels; they go up silent.
 
 **TikTok:** by hand in the app, as a photo post (the steps are in the TikTok guide doc linked
-from `../README.md`). The slides are on the P30 in the album **Bruma carrosseis**, the captions
+from `../archive/log-2026.md`). The slides are on the P30 in the album **Bruma carrosseis**, the captions
 in Download, `legendas-carrosseis.txt`.
 
 ## Captions

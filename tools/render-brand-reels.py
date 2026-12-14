@@ -26,7 +26,7 @@ ffmpeg.
     python tools/render-brand-reels.py --sheet <id> ...     # the covers side by side, as a feed
 
 Every render also writes its strip: tools/out/brand/<id>-strip.png, the file the gate is scored
-from (content-audit-2026-12-08.md §5).
+from (marketing/archive/content-audit-2026-12-08.md §5).
 """
 
 import hashlib
@@ -132,7 +132,7 @@ REELS = {
                ('IMG_7770', 3.0, 'E o fim do dia, na Calheta.', 0)],
         bed=['IMG_2563', 'IMG_8281'],   # the Paul do Mar shot plays its own waterfall
     ),
-    # ---- Phase 1 re-cuts, 8 Dec 2026 (content-audit-2026-12-08.md §12 step 8). Every time and
+    # ---- Phase 1 re-cuts, 8 Dec 2026 (marketing/archive/content-audit-2026-12-08.md §12 step 8). Every time and
     # date on screen is the one the photo or clip records (EXIF / creation date).
     # Caniço at four hours, from four days: the light is the story, the clip is the moving heart.
     'canico-a-qualquer-hora': dict(
@@ -371,7 +371,7 @@ REELS = {
                ('IMG_7514', 1.6, 'E para descer, um cesto de vime.', 0)],
         bed=['IMG_2280', 'IMG_8281'],
     ),
-    # 10 Dec 2026, marketing/plan-30-dias-2026-12-11.md N4 (recognition, for locals). Opens on moving
+    # 10 Dec 2026, marketing/archive/plan-30-dias-2026-12-11.md N4 (recognition, for locals). Opens on moving
     # water (a still loses the first second); the car is in the hook only, there is no driving clip.
     'a-pe-e-outra-ilha': dict(
         hook='Conheces a Madeira de carro. A pé é outra ilha.',

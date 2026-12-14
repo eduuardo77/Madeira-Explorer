@@ -3,7 +3,7 @@
 Why: 3,044 Instagram profile visits in the 30 days to 10 Dec gave 37 bio link taps (about 1.2%;
 the "1 link click" first quoted here was Business Suite's different metric, corrected 11 Dec 2026). A Story with a link
 sticker is one tap to the store, and followers see Stories more than posts.
-(`../../downloads-plan-2026-12-09.md` §3 item 4.)
+(`../../archive/downloads-plan-2026-12-09.md` §3 item 4.)
 
 Made by `node tools/render-link-stories.mjs`. Change the design there, never in the images.
 

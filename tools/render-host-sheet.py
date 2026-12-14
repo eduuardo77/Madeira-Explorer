@@ -1,7 +1,7 @@
 """
 A sheet for holiday rental hosts: one A4 page for the house guide or the fridge, and the same
 as a 1080 x 1350 picture to send guests on WhatsApp or put in a digital guide.
-(marketing/downloads-plan-2026-12-09.md §8: one host reaches every guest of the house.)
+(marketing/archive/downloads-plan-2026-12-09.md §8: one host reaches every guest of the house.)
 
     python tools/render-host-sheet.py      (needs: pip install segno)
 

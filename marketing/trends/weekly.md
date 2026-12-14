@@ -1,7 +1,10 @@
 # The weekly task: a week of TikTok videos ready every Sunday
 
+> **14 Dec 2026:** production now follows `../PRODUCTION.md` (briefs, three gates, QC reviewer);
+> the 15/20 gate and the `BRAND.md` section numbers below refer to `../archive/BRAND-until-2026-12-14.md`.
+
 > **11 Dec 2026, superseded rhythm.** TikTok is **paused** until the Instagram funnel converts
-> (`../shot-list-18jan-7feb.md`, `../CHANGES-2026-12-11.md`). Cadence is at most 1 post a day in total, 2 to 4 strong
+> (`../archive/shot-list-18jan-7feb.md`, `../archive/CHANGES-2026-12-11.md`). Cadence is at most 1 post a day in total, 2 to 4 strong
 > pieces a week, batched in off blocks; no daily quotas. Any "one a day" or "two a day" below is
 > history. Instagram music: Sound Collection, original or ambient audio only (`../BRAND.md`).
 
@@ -28,7 +31,7 @@ one slot, and nothing the review stopped goes in. Each new piece is made from a 
 and the pillar, so the next review can read it. If no review was written this week, say so in
 the sheet's first line and follow the newest one there is.
 
-**Every piece goes through the gate** in `content-audit-2026-12-08.md` §5 (20 points, 15 or more
+**Every piece goes through the gate** in `../archive/content-audit-2026-12-08.md` §5 (20 points, 15 or more
 and no line at 0) before it goes in the sheet. Write its score in `queue.md`. A piece under 15 is
 not posted.
 

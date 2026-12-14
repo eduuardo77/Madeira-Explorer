@@ -676,7 +676,7 @@ permission, L3 privacy contact.
       install cut the T-360 session's memory measurement (T-197); tell that session before the
       next P30 install. Not in Play: version 19 was uploaded without it. **Left:** a store build.
 - [ ] **T-359** **A shared trip carries a link to get the app (9 Dec, item 12 of
-      `marketing/downloads-plan-2026-12-09.md`).** The share intent now holds a caption beside the
+      `marketing/archive/downloads-plan-2026-12-09.md`).** The share intent now holds a caption beside the
       file, in the phone's language: *Feito com o Bruma: https://bruma.lol* (EN *Made with*, DE
       *Erstellt mit*), the same for the picture and the video. ⚠ **The plain site, not the tagged
       `bruma.lol/get?p=share&m=app`** that a7523c4 first shipped: the lead tried it 9 Dec and

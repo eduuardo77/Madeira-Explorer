@@ -1,6 +1,6 @@
 # Bruma video production: the new stack (proposal, 14 Dec 2026)
 
-Status: **proposal, awaiting the lead.** Nothing below is built yet. When approved, this file is
+Status: **approved by the lead on 14 Dec 2026; archived the same day.** Carried into `../PRODUCTION.md` and `../SHOOTING.md`. Original status: proposal, awaiting the lead. Nothing below is built yet. When approved, this file is
 split into `marketing/PRODUCTION.md` (the system) and `marketing/studio/README.md` (how to run it),
 and the old rules it replaces are archived.
 

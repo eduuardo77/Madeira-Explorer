@@ -66,7 +66,7 @@ ${body}
 writeFileSync(path.join(site, 'privacy.html'), html, 'utf8');
 console.log(`site/privacy.html: ${policySections().length} sections`);
 
-// The place pages and the sitemap, from content/ (marketing/downloads-plan-2026-12-09.md).
+// The place pages and the sitemap, from content/ (marketing/archive/downloads-plan-2026-12-09.md).
 await import('./build-site-places.mjs');
 
 // The dash guard, over every page, visible text only (comments stripped).

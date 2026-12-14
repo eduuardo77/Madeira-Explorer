@@ -1,11 +1,14 @@
 # TikTok queue: one video a day
 
+> **14 Dec 2026:** the 15/20 gate scores below are historical. New pieces pass the three gates and
+> the QC reviewer in `../PRODUCTION.md` instead.
+
 > **11 Dec 2026, superseded rhythm.** TikTok is **paused** until the Instagram funnel converts
-> (`../shot-list-18jan-7feb.md`, `../CHANGES-2026-12-11.md`). Cadence is at most 1 post a day in total, 2 to 4 strong
+> (`../archive/shot-list-18jan-7feb.md`, `../archive/CHANGES-2026-12-11.md`). Cadence is at most 1 post a day in total, 2 to 4 strong
 > pieces a week, batched in off blocks; no daily quotas. Any "one a day" or "two a day" below is
 > history. Instagram music: Sound Collection, original or ambient audio only (`../BRAND.md`).
 
-**8 Dec 2026, the gate applied (scores go in this file from now).** `BRAND.md` applies from today and every scheduled post was scored with the gate in `content-audit-2026-12-08.md` §5. 82 of 92 were pulled from TikTok and Instagram; what is still scheduled is listed in §10 there, and the dates below are history, not the plan. Nothing goes on a schedule again without a score of 15 or more written next to it.
+**8 Dec 2026, the gate applied (scores go in this file from now).** `BRAND.md` applies from today and every scheduled post was scored with the gate in `../archive/content-audit-2026-12-08.md` §5. 82 of 92 were pulled from TikTok and Instagram; what is still scheduled is listed in §10 there, and the dates below are history, not the plan. Nothing goes on a schedule again without a score of 15 or more written next to it.
 
 Read and updated by the weekly task (`weekly.md`) every Sunday at 18:00. The lead can reorder
 lines, add or remove rows: the task takes whatever is next and not yet *ready* or *posted*.
@@ -17,7 +20,7 @@ Reel a day at 21:00 to Sun 20 Dec** (`../archive/feed-plan.md`), so Instagram ma
 
 ## Gate
 
-**Read first. Every piece that may be scheduled, with its gate score** (`content-audit-2026-12-08.md`
+**Read first. Every piece that may be scheduled, with its gate score** (`../archive/content-audit-2026-12-08.md`
 §5: 15 or more, no line at 0), scored from its 360 px strip (`tools/out/brand/<id>-strip.png`)
 and the file played with sound on and off. Lines in §5 order: stop, reason, real, brand, craft,
 sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
@@ -25,13 +28,13 @@ sound, Bruma, fresh. Dates are ISO so the repeat check can read them:
 (7 days), shots and songs (30 days) a piece shares with anything in this table on that platform.
 *Song* is what the lead adds in the app; fill it in when posting, or the song check cannot run.
 
-**8 Dec, the lead: "we agreed it should be 15 or higher. 10 out of 20 is too low."** From now the score that decides is the honest outside read (look at the strip at phone size as a stranger scrolling would), not the rule count; the self-gate ran about 5 points generous on still slideshows (`content-audit-2026-12-08.md`, 8 Dec outside read). Rows scored before this are not re-scored. **The lead, 8 Dec: "Keep what's scheduled"**: everything already scheduled, and what the 14 Dec and 22 Dec tasks schedule, stays; nothing new goes on a schedule under 15 on the honest read.
+**8 Dec, the lead: "we agreed it should be 15 or higher. 10 out of 20 is too low."** From now the score that decides is the honest outside read (look at the strip at phone size as a stranger scrolling would), not the rule count; the self-gate ran about 5 points generous on still slideshows (`../archive/content-audit-2026-12-08.md`, 8 Dec outside read). Rows scored before this are not re-scored. **The lead, 8 Dec: "Keep what's scheduled"**: everything already scheduled, and what the 14 Dec and 22 Dec tasks schedule, stays; nothing new goes on a schedule under 15 on the honest read.
 
 **One time task `bruma-schedule-14-dec`** (14 Dec 10:00, the lead's yes of 8 Dec): schedules Caniço (TikTok 20 Dec) and `dia-1-e-dia-7` (TikTok 23 Dec) and Costa norte (Instagram 11 Jan), then updates this table. Moved from 13 Dec to 14 Dec: on the 13th, 23 Dec 21:00 is more than 10 days out. Costa norte on TikTok opens 31 Dec, by hand.
 
 **One time task `bruma-schedule-22-dec`** (22 Dec 10:00): schedules `casas-de-santana`, `nove-quilometros-de-areia`, `funchal-a-meia-noite`, `o-carimbo-do-areeiro` and `o-fim-da-ilha` on TikTok (25, 26, 30, 31 Dec, 1 Jan). **One time task `bruma-schedule-14-dec-volume`** (14 Dec 10:30, allowed by the lead 8 Dec): schedules `uma-tarde-no-funchal`, `parece-uma-cratera` and `onde-a-madeira-comecou` on TikTok (21, 22, 24 Dec); 19 Dec went to `a-pista-da-madeira` on 10 Dec and Porto Moniz to 2 Jan. Still empty on TikTok: 27, 28, 29 Dec and 3 Jan.
 
-**9 Dec, re-cut to open on motion** (`../instagram-insights-2026-12-09.md`: on both platforms most
+**9 Dec, re-cut to open on motion** (`../archive/instagram-insights-2026-12-09.md`: on both platforms most
 viewers leave in the first second, and a still photo with a title is what lost). Four pieces now
 open on one of the lead's clips: `canico-a-qualquer-hora` (the waves below the cliff),
 `costa-norte-de-carro` (the waves at Seixal), `uma-tarde-no-funchal` (the Santa Maria crossing the
@@ -75,7 +78,7 @@ Still opening on a still, no usable clip of the place: `almoco-em-porto-moniz`,
 | `no-monte-desce-se-assim` | 15 | 2 2 3 3 1 2 1 1 | Monte | IMG_7548, IMG_2842, IMG_7514 | the lead picks | **not going out**: outside read ~10; toboggan only 1.6 s, under 15 (the lead, 8 Dec) | |
 | `tres-miradouros-norte` | 16 | 2 2 3 3 1 1 2 2 | Pico do Guindaste, Rocha do Navio, Ribeira da Janela | IMG_3190, IMG_2174, IMG_7960, APP:passport | the lead picks | **not going out**: outside read ~11, under 15 (the lead, 8 Dec) | |
 | `a-rocha-da-aguia` | 15 | 2 2 3 3 1 2 1 1 | Penha d'Águia | IMG_6119, IMG_6128, IMG_6207 | the lead picks | **not going out**: outside read ~9, under 15 (the lead, 8 Dec) | |
-| `before-you-go` (TikTok photo post, English) | 16 | 2 3 3 3 2 1 1 1 | Pico do Areeiro, Curral das Freiras, Levada do Rei, Garajau, São Vicente, Rabaçal | IMG_0802, IMG_0974, IMG_2651, IMG_7668, IMG_6044, IMG_3119, IMG_2496, IMG_1639 | the lead picks | proposed 2026-12-11 13:00, by hand (`../action-2026-12-10.md`) | scheduled grid 2026-12-16 19:00 (10 Dec, the lead's yes) |
+| `before-you-go` (TikTok photo post, English) | 16 | 2 3 3 3 2 1 1 1 | Pico do Areeiro, Curral das Freiras, Levada do Rei, Garajau, São Vicente, Rabaçal | IMG_0802, IMG_0974, IMG_2651, IMG_7668, IMG_6044, IMG_3119, IMG_2496, IMG_1639 | the lead picks | proposed 2026-12-11 13:00, by hand (`../archive/action-2026-12-10.md`) | scheduled grid 2026-12-16 19:00 (10 Dec, the lead's yes) |
 | `quantos-ja-fizeste` (TikTok photo post, Portuguese) | 16 | 2 3 3 3 2 1 1 1 | ten stamps, from Pico do Areeiro to Porto Santo | IMG_6383, IMG_0802, IMG_2627, IMG_1639, IMG_7585, IMG_0974, IMG_2455, IMG_4032, IMG_3119, IMG_6044, IMG_0134 | the lead picks | proposed 2026-12-12 13:00, by hand | scheduled grid 2026-12-12 19:00, the 10 slide cut `quantos-ja-fizeste-ig` (10 Dec, the lead's yes) |
 | `pov-window-seat` | 15 | 3 2 3 2 2 1 1 1 | Madeira airport | IMG_7166, IMG_8142 | needs one: silent | proposed 2026-12-13 13:00, by hand with a song (hook test: pov; A/B with a-pista-da-madeira) | |
 | `sem-palavras` | 15 | 2 1 3 3 2 2 1 1 | Ponta de São Lourenço, Seixal, Machico | STK-ponta-de-sao-lourenco, IMG_7857, IMG_9813 | the lead picks | scheduled 2026-12-14 13:00 (10 Dec, the lead's yes; hook test: none) | |

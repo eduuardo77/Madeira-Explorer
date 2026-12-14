@@ -149,7 +149,7 @@ export const SETS = {
       'Chegas lá, o carimbo é teu. E cada estrada e levada fica desenhada no teu mapa.',
     ], 'Grátis no Google Play. Só Android, por agora.'],
   },
-  // 10 Dec 2026, marketing/plan-30-dias-2026-12-11.md: N2, N5 and N7, each in English for the
+  // 10 Dec 2026, marketing/archive/plan-30-dias-2026-12-11.md: N2, N5 and N7, each in English for the
   // Instagram grid (`tiktok: false`) and in Portuguese for a TikTok photo post. Frames from clips:
   // STK-calheta-sand (Pexels 39452114 at 18.5 s), IMG_7290-fireworks (the lead's, 1 Jan 2026, 4.5 s).
   // Seixal left out: the only shot of its beach has two children in the middle of the frame.

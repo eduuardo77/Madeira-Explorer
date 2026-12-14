@@ -6,7 +6,7 @@ out who is wrong, add who is missing (a guesthouse you know beats any name here)
 
 When one says yes: add them to `partners.json` with a tag, render their cards
 (`python tools/render-partner-cards.py`), print, drop them off. Their installs then show apart in
-Play Console under that tag. What to say walking in: `downloads-plan-2026-12-09.md` §5.4. The
+Play Console under that tag. What to say walking in: `../archive/downloads-plan-2026-12-09.md` §5.4. The
 DM for Instagram: §5.2.
 
 ## Partners on the island (cards on the counter)

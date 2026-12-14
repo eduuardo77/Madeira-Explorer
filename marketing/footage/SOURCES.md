@@ -17,7 +17,7 @@ themselves live in `footage/online/` and stay out of git (size).
 
 ## Rejected on 9 Dec, and why
 
-Looked for openers for six Reels that began on a still (`../instagram-insights-2026-12-09.md`).
+Looked for openers for six Reels that began on a still (`../archive/instagram-insights-2026-12-09.md`).
 Pexels 32707287 (a path in fog at sunrise, "Madeira's misty mountains"): downloaded and deleted;
 nothing in it names the Pico do Areeiro, and it barely moves. Porto Moniz (Pexels 3554213,
 3554220): named, but 1080p landscape only, so the upright crop would be enlarged almost twice.

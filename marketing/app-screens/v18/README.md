@@ -1,7 +1,7 @@
 # App screens from version 18 (1.0.1), recorded 7 Dec 2026
 
 The app as it is in the version uploaded to Play on 7 Dec, for marketing that shows the app
-(`../../BRAND.md` §8, "App on screen"). They replace the stale captures in
+(`../../BRAND.md` §8, "What we show"). They replace the stale captures in
 `tools/out/demo-db/shots/` (22 Nov: a dark red trace on an old build, a 43/81 badge, Google's
 place pins that T-348 removed).
 

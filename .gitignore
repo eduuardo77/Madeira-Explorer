@@ -76,3 +76,8 @@ content/pois.candidates.json
 # Only rendered, metadata-free derivatives are committed (marketing/instagram, marketing/reels).
 marketing/photos/
 marketing/footage/online/
+
+# Footage mezzanines and contact sheets (tools/media/ingest.py): gigabytes, rebuilt from the
+# originals by one command. marketing/media/catalog.json and README.md ARE committed.
+marketing/media/clips/
+marketing/media/sheets/

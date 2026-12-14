@@ -1,0 +1,2359 @@
+{
+  "version": 1,
+  "generated": "2026-12-14T11:25:11Z",
+  "tool": "tools/media/ingest.py",
+  "clips": [
+    {
+      "id": "iph-1447",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_1447.MOV",
+      "alternateSource": null,
+      "sourceHash": "04236911fc6c73530897255904bcd29583611cda91d752149205cd13a79ac80f",
+      "mezzanine": "marketing/media/clips/iph-1447.mp4",
+      "sheet": "marketing/media/sheets/iph-1447.jpg",
+      "durationS": 10.033,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-06-06T16:49:48+0100",
+      "place": {
+        "id": "praia-de-machico",
+        "name": "Praia de Machico",
+        "distanceKm": 0.177,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 6.55,
+        "panSpeed": 8.3,
+        "shake": 0.55,
+        "shakeBySecond": [
+          0.21,
+          0.51,
+          0.46,
+          1.06,
+          0.65,
+          0.49,
+          0.6,
+          0.35,
+          0.46,
+          0.25
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            10.0
+          ]
+        ],
+        "blur": 4.06,
+        "meanLuma": 178.1,
+        "lumaLow": 144.2,
+        "lumaHigh": 211.7,
+        "loudnessLufs": -20.2,
+        "lowFreqShare": 0.739,
+        "audio": "ambient"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "locked",
+        "sea",
+        "ship",
+        "overcast"
+      ],
+      "notes": "The replica caravel off Machico under a grey sky. Steady but the ship is small and the light flat.",
+      "usableRanges": [
+        [
+          0.3,
+          9.7
+        ]
+      ]
+    },
+    {
+      "id": "iph-1460",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_1460.MOV",
+      "alternateSource": null,
+      "sourceHash": "1b50a17f15634c96f40997f715407c5b352ffa43c245069730b4bd7a20beb246",
+      "mezzanine": "marketing/media/clips/iph-1460.mp4",
+      "sheet": "marketing/media/sheets/iph-1460.jpg",
+      "durationS": 19.733,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "355200/11839",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-06-06T17:50:44+0100",
+      "place": {
+        "id": "praia-de-machico",
+        "name": "Praia de Machico",
+        "distanceKm": 0.208,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 21.45,
+        "panSpeed": 7.7,
+        "shake": 8.56,
+        "shakeBySecond": [
+          1.18,
+          1.3,
+          0.34,
+          0.13,
+          0.19,
+          0.28,
+          0.23,
+          0.44,
+          0.27,
+          0.3,
+          0.34,
+          0.59,
+          0.44,
+          0.59,
+          0.52,
+          22.93,
+          29.4,
+          6.53,
+          2.36,
+          0.1
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            15.0
+          ],
+          [
+            18.0,
+            19.73
+          ]
+        ],
+        "blur": 4.74,
+        "meanLuma": 142.2,
+        "lumaLow": 49.6,
+        "lumaHigh": 217.5,
+        "loudnessLufs": -17.0,
+        "lowFreqShare": 0.43,
+        "audio": "ambient"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "handheld",
+        "village",
+        "festival",
+        "people"
+      ],
+      "notes": "Machico parade, crowd in costume. Strangers recognisable in the foreground; a whip pan at 15 s.",
+      "usableRanges": [
+        [
+          0.5,
+          14.5
+        ]
+      ]
+    },
+    {
+      "id": "iph-1622",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_1622.MOV",
+      "alternateSource": null,
+      "sourceHash": "7dc30334e26af03b6ad17d1ba0b259a36a8fa605fc52a6bf1ca2c7c3bdba4d55",
+      "mezzanine": "marketing/media/clips/iph-1622.mp4",
+      "sheet": "marketing/media/sheets/iph-1622.jpg",
+      "durationS": 13.167,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "79000/2633",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-06-21T07:25:56+0100",
+      "place": null,
+      "analysis": {
+        "shots": [],
+        "meanMotion": 7.9,
+        "panSpeed": 6.0,
+        "shake": 6.87,
+        "shakeBySecond": [
+          19.19,
+          15.87,
+          0.53,
+          0.25,
+          0.12,
+          0.07,
+          0.13,
+          0.1,
+          0.14,
+          0.06,
+          0.13,
+          0.15,
+          0.11,
+          0.03
+        ],
+        "steadyRanges": [
+          [
+            2.0,
+            13.17
+          ]
+        ],
+        "blur": 3.85,
+        "meanLuma": 126.6,
+        "lumaLow": 56.1,
+        "lumaHigh": 200.7,
+        "loudnessLufs": -18.0,
+        "lowFreqShare": 0.335,
+        "audio": "ambient"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "locked",
+        "road",
+        "airport",
+        "vehicle"
+      ],
+      "notes": "Airport apron through a vehicle roof edge. Nothing happens; no place within 1.5 km.",
+      "usableRanges": [
+        [
+          2.5,
+          13.0
+        ]
+      ]
+    },
+    {
+      "id": "iph-1680",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_1680.MOV",
+      "alternateSource": null,
+      "sourceHash": "c6c041f93fcf33dd2a52193e72d66acb8356bc5322fd08747e8dcb6c59f1e17e",
+      "mezzanine": "marketing/media/clips/iph-1680.mp4",
+      "sheet": "marketing/media/sheets/iph-1680.jpg",
+      "durationS": 11.933,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-06-29T09:59:29+0100",
+      "place": null,
+      "analysis": {
+        "shots": [],
+        "meanMotion": 16.67,
+        "panSpeed": 210.7,
+        "shake": 12.32,
+        "shakeBySecond": [
+          6.22,
+          14.62,
+          16.01,
+          6.95,
+          13.73,
+          18.55,
+          8.89,
+          1.45,
+          22.97,
+          8.21,
+          6.4,
+          0.74
+        ],
+        "steadyRanges": [],
+        "blur": 4.89,
+        "meanLuma": 148.8,
+        "lumaLow": 94.3,
+        "lumaHigh": 206.6,
+        "loudnessLufs": -21.5,
+        "lowFreqShare": 0.762,
+        "audio": "wind"
+      },
+      "rating": 1,
+      "tags": [
+        "medium",
+        "moving",
+        "handheld",
+        "plane",
+        "airport",
+        "vehicle"
+      ],
+      "notes": "A TAP jet landing seen from a ground vehicle, through the windscreen at first. Shaky throughout; no place match (may not be Madeira).",
+      "usableRanges": [
+        [
+          3.3,
+          6.5
+        ]
+      ]
+    },
+    {
+      "id": "iph-1697",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_1697.MOV",
+      "alternateSource": null,
+      "sourceHash": "10c8a1208c74959fe7f0d6657b8b2c0d3f08cd9d208ffd33bab9557562947275",
+      "mezzanine": "marketing/media/clips/iph-1697.mp4",
+      "sheet": "marketing/media/sheets/iph-1697.jpg",
+      "durationS": 6.0,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-07-01T12:21:37+0100",
+      "place": {
+        "id": "camara-de-lobos",
+        "name": "Câmara de Lobos",
+        "distanceKm": 0.284,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 17.96,
+        "panSpeed": 83.7,
+        "shake": 2.81,
+        "shakeBySecond": [
+          0.52,
+          3.79,
+          3.22,
+          1.61,
+          3.97,
+          1.96
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            6.0
+          ]
+        ],
+        "blur": 3.84,
+        "meanLuma": 140.0,
+        "lumaLow": 79.5,
+        "lumaHigh": 193.2,
+        "loudnessLufs": -18.3,
+        "lowFreqShare": 0.943,
+        "audio": "wind"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "locked",
+        "sea",
+        "beach",
+        "boats"
+      ],
+      "notes": "Pebble beach with swimmers and rowing boats under a blank sky. Ordinary composition.",
+      "usableRanges": [
+        [
+          0.3,
+          5.7
+        ]
+      ]
+    },
+    {
+      "id": "iph-2110",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_2110.MOV",
+      "alternateSource": null,
+      "sourceHash": "90b1eee92c95e59914c761d6c5b845bbb963f8f9ff8323f06a6865dd3a4dbcac",
+      "mezzanine": "marketing/media/clips/iph-2110.mp4",
+      "sheet": "marketing/media/sheets/iph-2110.jpg",
+      "durationS": 8.7,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-07-31T11:46:18+0100",
+      "place": {
+        "id": "santa-cruz",
+        "name": "Santa Cruz",
+        "distanceKm": 1.3,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 15.44,
+        "panSpeed": 130.5,
+        "shake": 5.72,
+        "shakeBySecond": [
+          2.94,
+          0.75,
+          0.42,
+          0.69,
+          1.11,
+          6.51,
+          13.01,
+          6.35,
+          5.58
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.0
+          ]
+        ],
+        "blur": 4.84,
+        "meanLuma": 148.6,
+        "lumaLow": 97.4,
+        "lumaHigh": 190.7,
+        "loudnessLufs": -19.0,
+        "lowFreqShare": 0.741,
+        "audio": "ambient"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "moving",
+        "road",
+        "runway",
+        "plane",
+        "airport",
+        "vehicle"
+      ],
+      "notes": "Madeira runway from a vehicle, the hillside behind, a jet lining up; the 05-23 marking slides in at 7 s but that part is shaky.",
+      "usableRanges": [
+        [
+          0.3,
+          5.0
+        ]
+      ]
+    },
+    {
+      "id": "iph-2280",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_2280.MOV",
+      "alternateSource": null,
+      "sourceHash": "8d001c09fc541a3c0cb7c5f1fc56fcd9bff5cd85b1583ba3528d4ced7a940d14",
+      "mezzanine": "marketing/media/clips/iph-2280.mp4",
+      "sheet": "marketing/media/sheets/iph-2280.jpg",
+      "durationS": 7.967,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "143400/4781",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-08-16T16:03:39+0100",
+      "place": {
+        "id": "levada-do-rei",
+        "name": "Levada do Rei",
+        "distanceKm": 0.069,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 41.74,
+        "panSpeed": 96.8,
+        "shake": 26.63,
+        "shakeBySecond": [
+          0.8,
+          5.84,
+          11.48,
+          56.94,
+          36.92,
+          28.42,
+          5.38,
+          4.22
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            2.0
+          ],
+          [
+            6.0,
+            7.97
+          ]
+        ],
+        "blur": 4.3,
+        "meanLuma": 135.2,
+        "lumaLow": 56.4,
+        "lumaHigh": 210.7,
+        "loudnessLufs": -23.1,
+        "lowFreqShare": 0.246,
+        "audio": "ambient"
+      },
+      "rating": 1,
+      "tags": [
+        "detail",
+        "handheld",
+        "moving",
+        "levada",
+        "water",
+        "forest"
+      ],
+      "notes": "Levada do Rei: water down a chute, then a walk to the reservoir. Very shaky in the middle; the last two seconds (water spilling into the tank) are the keeper.",
+      "usableRanges": [
+        [
+          0.2,
+          2.0
+        ],
+        [
+          6.0,
+          7.9
+        ]
+      ]
+    },
+    {
+      "id": "iph-2563",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_2563.MOV",
+      "alternateSource": null,
+      "sourceHash": "4cc3cd01f0c4f4992102ff1cea825781f315b0ea4c19fdb55eadb6ea037d081f",
+      "mezzanine": "marketing/media/clips/iph-2563.mp4",
+      "sheet": "marketing/media/sheets/iph-2563.jpg",
+      "durationS": 6.7,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-08-31T20:10:34+0100",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.906,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 39.19,
+        "panSpeed": 9.2,
+        "shake": 0.55,
+        "shakeBySecond": [
+          0.73,
+          0.55,
+          1.04,
+          0.24,
+          0.13,
+          0.11,
+          0.11
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            6.7
+          ]
+        ],
+        "blur": 4.19,
+        "meanLuma": 131.7,
+        "lumaLow": 66.8,
+        "lumaHigh": 210.2,
+        "loudnessLufs": -34.2,
+        "lowFreqShare": 0.808,
+        "audio": "wind"
+      },
+      "rating": 2,
+      "tags": [
+        "detail",
+        "locked",
+        "sea",
+        "texture"
+      ],
+      "notes": "Top down on deep blue sea from a cliff edge, rocks along the bottom. A calm bed for text.",
+      "usableRanges": [
+        [
+          0.2,
+          6.6
+        ]
+      ]
+    },
+    {
+      "id": "iph-3176",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_3176.MOV",
+      "alternateSource": null,
+      "sourceHash": "f6ed4d3d789166ae7860140c63b4ef0c4181d48c9910ce4cb43b7494d76a07dc",
+      "mezzanine": "marketing/media/clips/iph-3176.mp4",
+      "sheet": "marketing/media/sheets/iph-3176.jpg",
+      "durationS": 8.7,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2025-10-02T15:39:52+0100",
+      "place": {
+        "id": "levada-do-castelejo",
+        "name": "Levada do Castelejo",
+        "distanceKm": 0.709,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 21.22,
+        "panSpeed": 124.3,
+        "shake": 8.7,
+        "shakeBySecond": [
+          7.39,
+          14.39,
+          4.66,
+          4.2,
+          2.89,
+          11.01,
+          12.59,
+          8.01,
+          1.91
+        ],
+        "steadyRanges": [
+          [
+            2.0,
+            5.0
+          ]
+        ],
+        "blur": 4.01,
+        "meanLuma": 159.7,
+        "lumaLow": 78.0,
+        "lumaHigh": 213.5,
+        "loudnessLufs": -42.2,
+        "lowFreqShare": 0.904,
+        "audio": "wind"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "handheld",
+        "pan",
+        "viewpoint",
+        "mountain",
+        "village"
+      ],
+      "notes": "Pan off the railing to Penha d'Aguia over Porto da Cruz, overcast. The GPS match is the nearest stamp place, not the view itself.",
+      "usableRanges": [
+        [
+          3.5,
+          8.6
+        ]
+      ]
+    },
+    {
+      "id": "iph-3477",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_3477.MOV",
+      "alternateSource": null,
+      "sourceHash": "2bbd5bb965152605cb23161677fe48c5386d5944ad20b46a6e76544d55f52bc0",
+      "mezzanine": "marketing/media/clips/iph-3477.mp4",
+      "sheet": "marketing/media/sheets/iph-3477.jpg",
+      "durationS": 13.8,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "248400/8279",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2025-10-05T15:38:58+0100",
+      "place": {
+        "id": "santa-cruz",
+        "name": "Santa Cruz",
+        "distanceKm": 0.547,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 27.57,
+        "panSpeed": 21.3,
+        "shake": 74.21,
+        "shakeBySecond": [
+          0.29,
+          0.35,
+          0.6,
+          0.84,
+          0.75,
+          0.43,
+          3.57,
+          6.43,
+          5.35,
+          10.41,
+          29.19,
+          106.31,
+          188.71,
+          190.58
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            7.0
+          ]
+        ],
+        "blur": 6.26,
+        "meanLuma": 144.1,
+        "lumaLow": 65.5,
+        "lumaHigh": 211.6,
+        "loudnessLufs": -14.9,
+        "lowFreqShare": 0.432,
+        "audio": "ambient"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "handheld",
+        "plane",
+        "sky",
+        "sea"
+      ],
+      "notes": "A jet coming in over the sea at Santa Cruz, filmed from below; it passes overhead at 11 s but the camera whips (unusable past 10 s).",
+      "usableRanges": [
+        [
+          0.3,
+          9.5
+        ]
+      ]
+    },
+    {
+      "id": "iph-7166",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_7166.MOV",
+      "alternateSource": null,
+      "sourceHash": "e270ba25ad3fe8e27d13978ee42f16096791d4897ec30a881b2b8fc23096d719",
+      "mezzanine": "marketing/media/clips/iph-7166.mp4",
+      "sheet": "marketing/media/sheets/iph-7166.jpg",
+      "durationS": 11.267,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2025-12-26T16:11:51+0000",
+      "place": {
+        "id": "santa-cruz",
+        "name": "Santa Cruz",
+        "distanceKm": 0.269,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 15.5,
+        "panSpeed": 126.4,
+        "shake": 13.95,
+        "shakeBySecond": [
+          3.63,
+          5.13,
+          1.05,
+          0.4,
+          3.34,
+          1.93,
+          1.04,
+          5.88,
+          7.69,
+          8.27,
+          44.27,
+          5.12
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            8.0
+          ]
+        ],
+        "blur": 5.47,
+        "meanLuma": 156.0,
+        "lumaLow": 98.3,
+        "lumaHigh": 211.6,
+        "loudnessLufs": -20.3,
+        "lowFreqShare": 0.852,
+        "audio": "wind"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "moving",
+        "plane",
+        "airport",
+        "vehicle"
+      ],
+      "notes": "Apron through a dirty, sunlit windscreen; a Wizz jet taxis in at the end. Glare and smears.",
+      "usableRanges": [
+        [
+          2.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "id": "iph-7290",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_7290.MOV",
+      "alternateSource": null,
+      "sourceHash": "eeaa95f684ce7f8d421d4495ac5419cd2a5bcf4b418e92a4b40537695295be99",
+      "mezzanine": "marketing/media/clips/iph-7290.mp4",
+      "sheet": "marketing/media/sheets/iph-7290.jpg",
+      "durationS": 13.2,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-01T00:01:18+0000",
+      "place": {
+        "id": "museu-cr7",
+        "name": "Museu CR7",
+        "distanceKm": 0.165,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 7.34,
+        "panSpeed": 101.0,
+        "shake": 1.74,
+        "shakeBySecond": [
+          0.33,
+          0.69,
+          0.3,
+          0.24,
+          0.58,
+          2.76,
+          4.63,
+          0.64,
+          0.52,
+          0.49,
+          0.42,
+          2.25,
+          1.92,
+          0.58
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            13.2
+          ]
+        ],
+        "blur": 4.91,
+        "meanLuma": 57.2,
+        "lumaLow": 16.4,
+        "lumaHigh": 91.2,
+        "loudnessLufs": -14.8,
+        "lowFreqShare": 0.752,
+        "audio": "wind"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "locked",
+        "night",
+        "fireworks",
+        "city"
+      ],
+      "notes": "New Year fireworks over Funchal. Steady, noisy in the dark, smoke from 9 s. A seasonal opener candidate for a New Year post only.",
+      "usableRanges": [
+        [
+          0.3,
+          8.0
+        ],
+        [
+          9.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "id": "iph-7509",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_7509.MOV",
+      "alternateSource": null,
+      "sourceHash": "591e44803b6f84453771946de89eab3c9681549a7e44a304a5e4ac824cccff40",
+      "mezzanine": "marketing/media/clips/iph-7509.mp4",
+      "sheet": "marketing/media/sheets/iph-7509.jpg",
+      "durationS": 2.6,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-03T17:27:02+0000",
+      "place": {
+        "id": "jardim-tropical-monte-palace",
+        "name": "Jardim Tropical Monte Palace",
+        "distanceKm": 0.241,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 20.12,
+        "panSpeed": 16.6,
+        "shake": 0.37,
+        "shakeBySecond": [
+          0.35,
+          0.41,
+          0.35
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            2.6
+          ]
+        ],
+        "blur": 4.03,
+        "meanLuma": 153.8,
+        "lumaLow": 67.7,
+        "lumaHigh": 218.0,
+        "loudnessLufs": -34.4,
+        "lowFreqShare": 0.86,
+        "audio": "wind"
+      },
+      "rating": 2,
+      "tags": [
+        "medium",
+        "locked",
+        "road",
+        "toboggan",
+        "people"
+      ],
+      "notes": "Monte toboggan coming straight at the camera. Iconic and steady but only 2.6 s; the riders' faces are recognisable.",
+      "usableRanges": [
+        [
+          0.0,
+          2.6
+        ]
+      ]
+    },
+    {
+      "id": "iph-7514",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_7514.MOV",
+      "alternateSource": null,
+      "sourceHash": "eb20198ea511831f5b36a84674207a84e129d7e13353bc40583057bb87964cd9",
+      "mezzanine": "marketing/media/clips/iph-7514.mp4",
+      "sheet": "marketing/media/sheets/iph-7514.jpg",
+      "durationS": 4.7,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-03T17:28:19+0000",
+      "place": {
+        "id": "jardim-tropical-monte-palace",
+        "name": "Jardim Tropical Monte Palace",
+        "distanceKm": 0.241,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 30.29,
+        "panSpeed": 175.2,
+        "shake": 5.61,
+        "shakeBySecond": [
+          5.08,
+          6.11,
+          8.89,
+          2.18,
+          0.15
+        ],
+        "steadyRanges": [
+          [
+            3.0,
+            4.7
+          ]
+        ],
+        "blur": 4.09,
+        "meanLuma": 150.3,
+        "lumaLow": 57.4,
+        "lumaHigh": 220.9,
+        "loudnessLufs": -26.9,
+        "lowFreqShare": 0.627,
+        "audio": "ambient"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "handheld",
+        "pan",
+        "road",
+        "toboggan",
+        "city"
+      ],
+      "notes": "Toboggan drivers from above, the camera follows them down with Funchal and the sea behind; cars take over after 3 s.",
+      "usableRanges": [
+        [
+          0.0,
+          2.2
+        ]
+      ]
+    },
+    {
+      "id": "iph-7687",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_7687.MOV",
+      "alternateSource": null,
+      "sourceHash": "41b47954710b6261ba80cba35af466a83e1cadea111cf76398b5fe615740a1c0",
+      "mezzanine": "marketing/media/clips/iph-7687.mp4",
+      "sheet": "marketing/media/sheets/iph-7687.jpg",
+      "durationS": 6.1,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-09T16:33:15+0000",
+      "place": {
+        "id": "santa-cruz",
+        "name": "Santa Cruz",
+        "distanceKm": 0.299,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 19.08,
+        "panSpeed": 103.1,
+        "shake": 9.45,
+        "shakeBySecond": [
+          3.21,
+          4.56,
+          1.72,
+          20.91,
+          7.22,
+          4.22,
+          0.06
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            3.0
+          ]
+        ],
+        "blur": 4.06,
+        "meanLuma": 162.7,
+        "lumaLow": 82.0,
+        "lumaHigh": 213.2,
+        "loudnessLufs": -17.5,
+        "lowFreqShare": 0.479,
+        "audio": "ambient"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "handheld",
+        "pan",
+        "plane",
+        "sea",
+        "coast"
+      ],
+      "notes": "A BA jet on approach, then a tilt down to the shore. The tilt is shaky.",
+      "usableRanges": [
+        [
+          0.3,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "iph-7857",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_7857.MOV",
+      "alternateSource": null,
+      "sourceHash": "2b66d8763d47503c998ae8da5d134ffae9e6ecca295381cfe3ee6b4be439be33",
+      "mezzanine": "marketing/media/clips/iph-7857.mp4",
+      "sheet": "marketing/media/sheets/iph-7857.jpg",
+      "durationS": 9.4,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-11T12:22:58+0000",
+      "place": {
+        "id": "praia-do-porto-do-seixal",
+        "name": "Praia do Porto do Seixal",
+        "distanceKm": 0.062,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 6.28,
+        "panSpeed": 4.5,
+        "shake": 0.51,
+        "shakeBySecond": [
+          0.18,
+          0.29,
+          0.24,
+          0.16,
+          0.32,
+          0.42,
+          0.55,
+          0.64,
+          1.09,
+          0.28
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            9.4
+          ]
+        ],
+        "blur": 4.56,
+        "meanLuma": 131.1,
+        "lumaLow": 69.6,
+        "lumaHigh": 191.8,
+        "loudnessLufs": -25.9,
+        "lowFreqShare": 0.275,
+        "audio": "ambient"
+      },
+      "rating": 3,
+      "tags": [
+        "wide",
+        "locked",
+        "beach",
+        "sea",
+        "mountain",
+        "people"
+      ],
+      "notes": "Seixal black sand, mist and sun rays on the cliffs, two small figures at the water. Steady and beautiful: an opener.",
+      "usableRanges": [
+        [
+          0.2,
+          9.3
+        ]
+      ]
+    },
+    {
+      "id": "iph-8142",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_8142.MOV",
+      "alternateSource": null,
+      "sourceHash": "92273224e28fc284ccb4556bdacc61af6b003139f6c71c6040fc7c4da3c4bc3c",
+      "mezzanine": "marketing/media/clips/iph-8142.mp4",
+      "sheet": "marketing/media/sheets/iph-8142.jpg",
+      "durationS": 6.7,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-16T14:42:04+0000",
+      "place": {
+        "id": "santa-cruz",
+        "name": "Santa Cruz",
+        "distanceKm": 1.317,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 11.17,
+        "panSpeed": 156.4,
+        "shake": 16.98,
+        "shakeBySecond": [
+          1.47,
+          4.1,
+          1.41,
+          2.71,
+          5.46,
+          35.23,
+          30.58
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            5.0
+          ]
+        ],
+        "blur": 5.0,
+        "meanLuma": 144.9,
+        "lumaLow": 79.0,
+        "lumaHigh": 220.3,
+        "loudnessLufs": -20.3,
+        "lowFreqShare": 0.877,
+        "audio": "wind"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "moving",
+        "plane",
+        "airport",
+        "vehicle"
+      ],
+      "notes": "Apron again from a vehicle, a small plane far off. Ordinary.",
+      "usableRanges": [
+        [
+          0.3,
+          4.5
+        ]
+      ]
+    },
+    {
+      "id": "iph-8281",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_8281.MOV",
+      "alternateSource": null,
+      "sourceHash": "37d9ba3b3820b2a422e451162cc6e556074342a811c30168237f51816d0ea4a2",
+      "mezzanine": "marketing/media/clips/iph-8281.mp4",
+      "sheet": "marketing/media/sheets/iph-8281.jpg",
+      "durationS": 7.567,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-01-29T18:09:54+0000",
+      "place": {
+        "id": "praia-dos-reis-magos",
+        "name": "Praia dos Reis Magos",
+        "distanceKm": 0.884,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 18.27,
+        "panSpeed": 5.1,
+        "shake": 0.34,
+        "shakeBySecond": [
+          0.17,
+          0.41,
+          0.65,
+          0.29,
+          0.41,
+          0.08,
+          0.05,
+          0.03
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            7.57
+          ]
+        ],
+        "blur": 4.16,
+        "meanLuma": 122.6,
+        "lumaLow": 51.7,
+        "lumaHigh": 207.8,
+        "loudnessLufs": -23.8,
+        "lowFreqShare": 0.746,
+        "audio": "ambient"
+      },
+      "rating": 2,
+      "tags": [
+        "medium",
+        "locked",
+        "sea",
+        "cliff",
+        "waves",
+        "golden-hour"
+      ],
+      "notes": "Waves breaking under a cliff-top hotel in golden light, rock steady. The building is a recognisable private hotel.",
+      "usableRanges": [
+        [
+          0.2,
+          7.5
+        ]
+      ]
+    },
+    {
+      "id": "iph-9813",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_9813.MOV",
+      "alternateSource": null,
+      "sourceHash": "772976f9b59e1f48ad1d90f11c20ea61fad7f19f41e383d3a650d6a3a90a7dea",
+      "mezzanine": "marketing/media/clips/iph-9813.mp4",
+      "sheet": "marketing/media/sheets/iph-9813.jpg",
+      "durationS": 22.167,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "133000/4433",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 1080,
+      "sourceHeight": 1920,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-09-03T10:35:08+0100",
+      "place": {
+        "id": "pico-do-facho",
+        "name": "Pico do Facho",
+        "distanceKm": 0.011,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 10.39,
+        "panSpeed": 3.1,
+        "shake": 1.84,
+        "shakeBySecond": [
+          0.05,
+          0.09,
+          0.5,
+          2.57,
+          8.01,
+          1.45,
+          0.82,
+          0.61,
+          0.46,
+          0.52,
+          0.36,
+          0.24,
+          0.05,
+          0.07,
+          0.11,
+          0.09,
+          0.1,
+          0.05,
+          0.05,
+          0.15,
+          0.11,
+          0.1,
+          0.02
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            4.0
+          ],
+          [
+            5.0,
+            22.17
+          ]
+        ],
+        "blur": 3.77,
+        "meanLuma": 142.0,
+        "lumaLow": 87.3,
+        "lumaHigh": 192.7,
+        "loudnessLufs": -28.2,
+        "lowFreqShare": 0.701,
+        "audio": "ambient"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "locked",
+        "viewpoint",
+        "sea",
+        "coast",
+        "airport"
+      ],
+      "notes": "From Pico do Facho over Machico bay and the runway; long and steady, planes are specks at 15 to 21 s.",
+      "usableRanges": [
+        [
+          0.2,
+          3.0
+        ],
+        [
+          5.0,
+          22.0
+        ]
+      ]
+    },
+    {
+      "id": "iph-9908",
+      "kind": "iphone",
+      "source": "marketing/photos/IMG_9908.MOV",
+      "alternateSource": null,
+      "sourceHash": "0e0433f07f6e00220d24cd8345a0ae444b5d93763de9cedb0fe007cb6a823e83",
+      "mezzanine": "marketing/media/clips/iph-9908.mp4",
+      "sheet": "marketing/media/sheets/iph-9908.jpg",
+      "durationS": 8.168,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "24500/817",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "hevc Main 10",
+      "sourceTransfer": "arib-std-b67",
+      "toneMap": "libplacebo bt.2390",
+      "lut": null,
+      "crop": null,
+      "hasAudio": true,
+      "createdAt": "2026-03-28T17:07:36+0000",
+      "place": {
+        "id": "paul-do-mar",
+        "name": "Paul do Mar",
+        "distanceKm": 0.433,
+        "source": "gps"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 28.28,
+        "panSpeed": 87.9,
+        "shake": 14.01,
+        "shakeBySecond": [
+          0.18,
+          0.13,
+          0.63,
+          10.37,
+          24.44,
+          11.25,
+          24.2,
+          13.39,
+          0.04
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            3.0
+          ]
+        ],
+        "blur": 4.7,
+        "meanLuma": 142.0,
+        "lumaLow": 62.5,
+        "lumaHigh": 214.5,
+        "loudnessLufs": -16.8,
+        "lowFreqShare": 0.443,
+        "audio": "ambient"
+      },
+      "rating": 2,
+      "tags": [
+        "medium",
+        "handheld",
+        "tilt",
+        "waterfall",
+        "sea"
+      ],
+      "notes": "A waterfall down red rock near Paul do Mar, then a shaky tilt to the shore. Only the first 3 s.",
+      "usableRanges": [
+        [
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "stk-calheta",
+      "kind": "stock",
+      "source": "marketing/footage/online/4k/39452114.mp4",
+      "alternateSource": "marketing/footage/online/pexels-39452114-calheta.mp4",
+      "sourceHash": "98ad9dba1baa8075804d16abf2e3e4942fc5d69e55f56566df85042e5bd5a6a4",
+      "mezzanine": "marketing/media/clips/stk-calheta.mp4",
+      "sheet": "marketing/media/sheets/stk-calheta.jpg",
+      "durationS": 24.833,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30000/1001",
+      "orientation": "landscape",
+      "width": 3840,
+      "height": 2160,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "unknown",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": {
+        "widthAt1920": 3413,
+        "cropHeadroomPx": 2333,
+        "cropScale": 0.889
+      },
+      "hasAudio": false,
+      "createdAt": null,
+      "place": {
+        "id": "calheta",
+        "name": "Calheta",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 20.32,
+        "panSpeed": 6.6,
+        "shake": 1.43,
+        "shakeBySecond": [
+          0.06,
+          0.1,
+          0.13,
+          0.1,
+          0.06,
+          0.17,
+          0.16,
+          0.07,
+          0.09,
+          0.06,
+          0.05,
+          0.08,
+          0.13,
+          0.42,
+          0.05,
+          0.08,
+          0.05,
+          0.94,
+          1.22,
+          0.07,
+          1.51,
+          6.78,
+          0.18,
+          0.04,
+          0.06
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            21.0
+          ],
+          [
+            22.0,
+            24.83
+          ]
+        ],
+        "blur": 4.16,
+        "meanLuma": 111.5,
+        "lumaLow": 64.5,
+        "lumaHigh": 172.9,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "drone",
+        "moving",
+        "village",
+        "terraces",
+        "beach",
+        "sea"
+      ],
+      "notes": "Terraces over red cliffs, the beach and breakwaters come in from 10 s. Flat light. Landscape: crop to 9:16 later.",
+      "usableRanges": [
+        [
+          0.0,
+          20.5
+        ],
+        [
+          22.0,
+          24.8
+        ]
+      ]
+    },
+    {
+      "id": "stk-camara-de-lobos",
+      "kind": "stock",
+      "source": "marketing/footage/online/4k/12936390.mp4",
+      "alternateSource": "marketing/footage/online/pexels-12936390-camara-de-lobos.mp4",
+      "sourceHash": "16a1a17b885ea4cb4dd9120e9b9c4ea800d36a32d346249a0e90c1bed8ba37bf",
+      "mezzanine": "marketing/media/clips/stk-camara-de-lobos.mp4",
+      "sheet": "marketing/media/sheets/stk-camara-de-lobos.jpg",
+      "durationS": 56.938,
+      "fps": "24000/1001",
+      "fpsValue": 23.976,
+      "sourceFps": "24000/1001",
+      "orientation": "landscape",
+      "width": 3840,
+      "height": 2160,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "bt709",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": {
+        "widthAt1920": 3413,
+        "cropHeadroomPx": 2333,
+        "cropScale": 0.889
+      },
+      "hasAudio": true,
+      "createdAt": "2022-07-22T07:07:20.000000Z",
+      "place": {
+        "id": "camara-de-lobos",
+        "name": "Câmara de Lobos",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 2.59,
+        "panSpeed": 0.0,
+        "shake": 0.01,
+        "shakeBySecond": [
+          0.02,
+          0.03,
+          0.02,
+          0.01,
+          0.02,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.0,
+          0.0,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.02,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.0,
+          0.01,
+          0.01,
+          0.01,
+          0.0,
+          0.0,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.0,
+          0.0,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.0,
+          0.01,
+          0.01,
+          0.02,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            56.94
+          ]
+        ],
+        "blur": 4.35,
+        "meanLuma": 143.2,
+        "lumaLow": 82.8,
+        "lumaHigh": 206.0,
+        "loudnessLufs": -70.0,
+        "lowFreqShare": null,
+        "audio": "silent"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "locked",
+        "sea",
+        "cliff",
+        "boats"
+      ],
+      "notes": "Cabo Girao and Camara de Lobos, locked off; a boat wake crosses 28 to 50 s. 23.976 fps. Landscape.",
+      "usableRanges": [
+        [
+          0.0,
+          56.9
+        ]
+      ]
+    },
+    {
+      "id": "stk-garajau",
+      "kind": "stock",
+      "source": "marketing/footage/online/pexels-30100487-garajau-vertical.mp4",
+      "alternateSource": null,
+      "sourceHash": "5fa50678e70e32664dead20499c4e45ddcda3d34545723fcb1059e13ae4108f9",
+      "mezzanine": "marketing/media/clips/stk-garajau.mp4",
+      "sheet": "marketing/media/sheets/stk-garajau.jpg",
+      "durationS": 18.733,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30000/1001",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 1080,
+      "sourceHeight": 1920,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "bt709",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": null,
+      "hasAudio": false,
+      "createdAt": null,
+      "place": {
+        "id": "praia-do-garajau",
+        "name": "Praia do Garajau",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 16.48,
+        "panSpeed": 3.7,
+        "shake": 0.52,
+        "shakeBySecond": [
+          0.04,
+          0.04,
+          0.05,
+          0.08,
+          0.04,
+          0.08,
+          0.1,
+          0.05,
+          0.06,
+          0.09,
+          0.09,
+          0.15,
+          0.06,
+          0.05,
+          0.11,
+          0.24,
+          0.46,
+          2.02,
+          0.99
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            18.73
+          ]
+        ],
+        "blur": 3.71,
+        "meanLuma": 128.1,
+        "lumaLow": 69.7,
+        "lumaHigh": 194.8,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 3,
+      "tags": [
+        "wide",
+        "drone",
+        "moving",
+        "beach",
+        "sea",
+        "waves",
+        "cliff"
+      ],
+      "notes": "Native vertical: waves washing up the pebble beach under the cliff, Funchal across the bay. Strong opener.",
+      "usableRanges": [
+        [
+          0.0,
+          18.7
+        ]
+      ]
+    },
+    {
+      "id": "stk-ponta-de-sao-lourenco",
+      "kind": "stock",
+      "source": "marketing/footage/online/pexels-33050416-ponta-de-sao-lourenco-vertical.mp4",
+      "alternateSource": null,
+      "sourceHash": "01e8538614b7622513f24a2a59b2570a70eab98472f6d22e9e7794cdf59d06fd",
+      "mezzanine": "marketing/media/clips/stk-ponta-de-sao-lourenco.mp4",
+      "sheet": "marketing/media/sheets/stk-ponta-de-sao-lourenco.jpg",
+      "durationS": 12.08,
+      "fps": "25/1",
+      "fpsValue": 25.0,
+      "sourceFps": "25/1",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "bt709",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": null,
+      "hasAudio": false,
+      "createdAt": null,
+      "place": {
+        "id": "ponta-de-sao-lourenco",
+        "name": "Ponta de São Lourenço",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 5.86,
+        "panSpeed": 69.6,
+        "shake": 3.83,
+        "shakeBySecond": [
+          4.05,
+          3.52,
+          2.25,
+          5.17,
+          3.19,
+          2.65,
+          3.14,
+          5.08,
+          2.63,
+          5.68,
+          3.87,
+          3.04,
+          0.0
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            12.08
+          ]
+        ],
+        "blur": 4.16,
+        "meanLuma": 92.4,
+        "lumaLow": 39.0,
+        "lumaHigh": 169.7,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 3,
+      "tags": [
+        "wide",
+        "drone",
+        "moving",
+        "cliff",
+        "sea",
+        "sea-stack"
+      ],
+      "notes": "Native vertical drift along red cliffs to a sea stack. Comes with a heavy teal and orange stock grade; match it or grade it down.",
+      "usableRanges": [
+        [
+          0.0,
+          12.0
+        ]
+      ]
+    },
+    {
+      "id": "stk-porto-da-cruz-1416",
+      "kind": "stock",
+      "source": "marketing/footage/online/4k/19951416.mp4",
+      "alternateSource": "marketing/footage/online/pexels-19951416-porto-da-cruz.mp4",
+      "sourceHash": "73d137f717a8bf94abef7b346bb85f6698e2e80320400e26a99031c41404bcee",
+      "mezzanine": "marketing/media/clips/stk-porto-da-cruz-1416.mp4",
+      "sheet": "marketing/media/sheets/stk-porto-da-cruz-1416.jpg",
+      "durationS": 19.28,
+      "fps": "25/1",
+      "fpsValue": 25.0,
+      "sourceFps": "25/1",
+      "orientation": "landscape",
+      "width": 3840,
+      "height": 2160,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "bt709",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": {
+        "widthAt1920": 3413,
+        "cropHeadroomPx": 2333,
+        "cropScale": 0.889
+      },
+      "hasAudio": false,
+      "createdAt": "2024-01-21T23:50:08.000000Z",
+      "place": {
+        "id": "porto-da-cruz",
+        "name": "Porto da Cruz",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 11.36,
+        "panSpeed": 3.1,
+        "shake": 0.14,
+        "shakeBySecond": [
+          0.25,
+          0.31,
+          0.26,
+          0.03,
+          0.07,
+          0.08,
+          0.07,
+          0.12,
+          0.08,
+          0.07,
+          0.08,
+          0.05,
+          0.06,
+          0.05,
+          0.08,
+          0.12,
+          0.2,
+          0.1,
+          0.04,
+          0.05
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            19.28
+          ]
+        ],
+        "blur": 4.5,
+        "meanLuma": 127.3,
+        "lumaLow": 51.7,
+        "lumaHigh": 227.5,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 2,
+      "tags": [
+        "wide",
+        "drone",
+        "sea",
+        "waves",
+        "village",
+        "overcast"
+      ],
+      "notes": "Waves crashing over the Porto da Cruz sea pool, grey day. 25 fps. Landscape.",
+      "usableRanges": [
+        [
+          0.0,
+          19.2
+        ]
+      ]
+    },
+    {
+      "id": "stk-porto-da-cruz-1453",
+      "kind": "stock",
+      "source": "marketing/footage/online/4k/19951453.mp4",
+      "alternateSource": "marketing/footage/online/pexels-19951453-porto-da-cruz.mp4",
+      "sourceHash": "c77766bfdac4458dfab1be754ddca8ba7aae69ec566dd3e7242652534fb43c57",
+      "mezzanine": "marketing/media/clips/stk-porto-da-cruz-1453.mp4",
+      "sheet": "marketing/media/sheets/stk-porto-da-cruz-1453.jpg",
+      "durationS": 31.88,
+      "fps": "25/1",
+      "fpsValue": 25.0,
+      "sourceFps": "25/1",
+      "orientation": "landscape",
+      "width": 3840,
+      "height": 2160,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "bt709",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": {
+        "widthAt1920": 3413,
+        "cropHeadroomPx": 2333,
+        "cropScale": 0.889
+      },
+      "hasAudio": false,
+      "createdAt": "2024-01-21T23:48:42.000000Z",
+      "place": {
+        "id": "porto-da-cruz",
+        "name": "Porto da Cruz",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 4.65,
+        "panSpeed": 1.5,
+        "shake": 0.07,
+        "shakeBySecond": [
+          0.06,
+          0.04,
+          0.04,
+          0.03,
+          0.04,
+          0.05,
+          0.04,
+          0.04,
+          0.03,
+          0.04,
+          0.08,
+          0.09,
+          0.06,
+          0.05,
+          0.05,
+          0.06,
+          0.06,
+          0.06,
+          0.12,
+          0.04,
+          0.03,
+          0.12,
+          0.07,
+          0.04,
+          0.03,
+          0.09,
+          0.06,
+          0.06,
+          0.04,
+          0.04,
+          0.1,
+          0.25
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            31.88
+          ]
+        ],
+        "blur": 4.48,
+        "meanLuma": 91.8,
+        "lumaLow": 47.0,
+        "lumaHigh": 180.7,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 3,
+      "tags": [
+        "wide",
+        "drone",
+        "moving",
+        "mountain",
+        "village",
+        "sea"
+      ],
+      "notes": "Penha d'Aguia over Porto da Cruz in sun, a slow orbit. The rock sits right of centre, which leaves room for a 9:16 crop. 25 fps.",
+      "usableRanges": [
+        [
+          0.0,
+          31.8
+        ]
+      ]
+    },
+    {
+      "id": "stk-porto-santo",
+      "kind": "stock",
+      "source": "marketing/footage/online/pixabay-344377-porto-santo-vertical.mp4",
+      "alternateSource": null,
+      "sourceHash": "c124f7fd55770b4403ff66311bb9934e5f8ce89ae1d09391de6dde4b669a8254",
+      "mezzanine": "marketing/media/clips/stk-porto-santo.mp4",
+      "sheet": "marketing/media/sheets/stk-porto-santo.jpg",
+      "durationS": 13.5,
+      "fps": "30",
+      "fpsValue": 30.0,
+      "sourceFps": "30000/1001",
+      "orientation": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "sourceWidth": 2160,
+      "sourceHeight": 3840,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "unknown",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": null,
+      "hasAudio": false,
+      "createdAt": null,
+      "place": {
+        "id": "ponta-da-calheta",
+        "name": "Ponta da Calheta",
+        "distanceKm": null,
+        "source": "SOURCES.md"
+      },
+      "analysis": {
+        "shots": [],
+        "meanMotion": 9.67,
+        "panSpeed": 46.1,
+        "shake": 3.45,
+        "shakeBySecond": [
+          0.07,
+          0.04,
+          0.05,
+          0.06,
+          0.04,
+          0.18,
+          6.6,
+          1.17,
+          4.77,
+          2.97,
+          0.17,
+          0.22,
+          8.74,
+          3.94
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            6.0
+          ],
+          [
+            7.0,
+            12.0
+          ]
+        ],
+        "blur": 4.03,
+        "meanLuma": 128.9,
+        "lumaLow": 59.8,
+        "lumaHigh": 192.1,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 3,
+      "tags": [
+        "wide",
+        "drone",
+        "moving",
+        "beach",
+        "sea",
+        "island"
+      ],
+      "notes": "Native vertical over Ponta da Calheta, turquoise water, then up to the long beach. The tilt at 6 to 13 s reads as shake in the numbers but is a deliberate move.",
+      "usableRanges": [
+        [
+          0.0,
+          13.4
+        ]
+      ]
+    },
+    {
+      "id": "stk-sao-jorge",
+      "kind": "stock",
+      "source": "marketing/footage/online/4k/19951366.mp4",
+      "alternateSource": "marketing/footage/online/pexels-19951366-sao-jorge.mp4",
+      "sourceHash": "95e60d3eefa35da48cf2b8cbf7f41d22690560b1c93f74bedd13feb9878048cb",
+      "mezzanine": "marketing/media/clips/stk-sao-jorge.mp4",
+      "sheet": "marketing/media/sheets/stk-sao-jorge.jpg",
+      "durationS": 26.04,
+      "fps": "25/1",
+      "fpsValue": 25.0,
+      "sourceFps": "25/1",
+      "orientation": "landscape",
+      "width": 3840,
+      "height": 2160,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceCodec": "h264 High",
+      "sourceTransfer": "bt709",
+      "toneMap": "none (SDR source)",
+      "lut": null,
+      "crop": {
+        "widthAt1920": 3413,
+        "cropHeadroomPx": 2333,
+        "cropScale": 0.889
+      },
+      "hasAudio": false,
+      "createdAt": "2024-01-21T23:50:53.000000Z",
+      "place": null,
+      "analysis": {
+        "shots": [],
+        "meanMotion": 1.29,
+        "panSpeed": 0.5,
+        "shake": 0.02,
+        "shakeBySecond": [
+          0.05,
+          0.03,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.03,
+          0.02,
+          0.02,
+          0.03,
+          0.02,
+          0.03,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.03,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.03,
+          0.03,
+          0.01
+        ],
+        "steadyRanges": [
+          [
+            0.0,
+            26.0
+          ]
+        ],
+        "blur": 5.45,
+        "meanLuma": 115.5,
+        "lumaLow": 52.4,
+        "lumaHigh": 179.1,
+        "loudnessLufs": null,
+        "lowFreqShare": null,
+        "audio": "none"
+      },
+      "rating": 1,
+      "tags": [
+        "wide",
+        "drone",
+        "cliff",
+        "sea",
+        "haze"
+      ],
+      "notes": "North coast cliffs in haze, barely moves, soft (highest blur of the stock). No stamp place named.",
+      "usableRanges": [
+        [
+          0.0,
+          26.0
+        ]
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "source": "marketing/photos/IMG_7514 2.MOV",
+      "duplicateOf": "iph-7514"
+    },
+    {
+      "source": "marketing/photos/IMG_8281 2.MOV",
+      "duplicateOf": "iph-8281"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+// The frame and where text may go. Pure: no React, no Remotion, so it is tested under Node.
+//
+// Instagram covers parts of a Reel with its own buttons and caption. The margins below are Meta's
+// ad-spec figures (14% top, 35% bottom, 6% sides) plus the button rail on the right; they are
+// third-party numbers, not an Instagram promise, so the slots sit well inside them.
+
+export const W = 1080;
+export const H = 1920;
+export const FPS = 30;
+
+export const SAFE = {top: 270, bottom: 670, left: 65, right: 120} as const;
+
+export type Box = {x: number; y: number; w: number; h: number};
+
+// The safe rectangle: anything a viewer must read sits inside it.
+export const SAFE_BOX: Box = {
+  x: SAFE.left,
+  y: SAFE.top,
+  w: W - SAFE.left - SAFE.right,
+  h: H - SAFE.top - SAFE.bottom,
+};
+
+// Text slots. Centred on the frame (x 120 to 960), so the right-hand button rail is clear.
+export const SLOTS = {
+  hook: {x: 120, y: 300, w: 840, h: 380},
+  center: {x: 120, y: 760, w: 840, h: 380},
+  caption: {x: 120, y: 1010, w: 840, h: 230},
+} as const satisfies Record<string, Box>;
+
+export type SlotName = keyof typeof SLOTS;
+
+export const inside = (inner: Box, outer: Box): boolean =>
+  inner.x >= outer.x &&
+  inner.y >= outer.y &&
+  inner.x + inner.w <= outer.x + outer.w &&
+  inner.y + inner.h <= outer.y + outer.h;
+
+// Type sizes and line limits per text style.
+export const TYPE = {
+  hook: {family: 'serif', maxSize: 104, minSize: 72, maxLines: 2},
+  caption: {family: 'sans', maxSize: 58, minSize: 44, maxLines: 2},
+} as const;
+
+export const COLOURS = {
+  trace: '#FF9A3C',
+  ink: '#1C1C1E',
+  paper: '#F5EEDC',
+  mist: '#E7E7EE',
+  white: '#FFFFFF',
+  gold: '#F2B820',
+} as const;
+
+export const END_CARD_SECONDS = 1.2;

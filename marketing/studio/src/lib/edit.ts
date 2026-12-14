@@ -6,7 +6,7 @@ import {z} from 'zod';
 const seconds = z.number().min(0);
 
 export const Shot = z.object({
-  clip: z.string().describe('Catalogue id from marketing/media/catalog.json'),
+  clip: z.string().describe('Catalogue id from marketing/media/catalog.json, or app:<file> for a recording in marketing/app-screens'),
   src: z.string().optional().describe('Filled in by the render script from the catalogue'),
   in: seconds,
   out: seconds,
@@ -26,8 +26,9 @@ export const TextBeat = z.object({
   at: seconds,
   dur: z.number().min(0.6),
   text: z.string().min(1),
-  slot: z.enum(['hook', 'center', 'caption']),
-  style: z.enum(['hook', 'caption']),
+  slot: z.enum(['hook', 'center', 'caption', 'note']),
+  style: z.enum(['hook', 'caption', 'note']),
+  colour: z.enum(['white', 'ink']).default('white').describe('ink over light screens such as the app map'),
 });
 
 export const Bed = z.object({

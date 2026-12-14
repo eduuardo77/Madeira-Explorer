@@ -77,7 +77,7 @@ export const Montage: React.FC<EditT> = (edit) => {
         const frames = Math.round(t.dur * FPS);
         return (
           <Sequence key={`t${i}`} from={Math.round(t.at * FPS)} durationInFrames={frames} layout="none">
-            <KineticText text={t.text} slot={t.slot} style={t.style} durationInFrames={frames} />
+            <KineticText text={t.text} slot={t.slot} style={t.style} colour={t.colour} durationInFrames={frames} />
           </Sequence>
         );
       })}

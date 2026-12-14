@@ -24,7 +24,9 @@ export const SAFE_BOX: Box = {
 export const SLOTS = {
   hook: {x: 120, y: 300, w: 840, h: 380},
   center: {x: 120, y: 760, w: 840, h: 380},
-  caption: {x: 120, y: 1010, w: 840, h: 230},
+  caption: {x: 120, y: 1010, w: 840, h: 170},
+  // The demo-data note under an app screen (BRAND §8: app on screen shows demo data only).
+  note: {x: 120, y: 1190, w: 840, h: 50},
 } as const satisfies Record<string, Box>;
 
 export type SlotName = keyof typeof SLOTS;
@@ -39,6 +41,7 @@ export const inside = (inner: Box, outer: Box): boolean =>
 export const TYPE = {
   hook: {family: 'serif', maxSize: 104, minSize: 72, maxLines: 2},
   caption: {family: 'sans', maxSize: 58, minSize: 44, maxLines: 2},
+  note: {family: 'sans', maxSize: 30, minSize: 26, maxLines: 1},
 } as const;
 
 export const COLOURS = {

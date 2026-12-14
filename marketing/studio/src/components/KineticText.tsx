@@ -7,12 +7,15 @@ import {fitTextOnNLines} from '@remotion/layout-utils';
 import {COLOURS, SLOTS, TYPE, type SlotName} from '../lib/frame.ts';
 import {FONTS} from './fonts.ts';
 
-type Props = {text: string; slot: SlotName; style: 'hook' | 'caption'; durationInFrames: number};
+type Props = {
+  text: string; slot: SlotName; style: 'hook' | 'caption' | 'note'; colour?: 'white' | 'ink';
+  durationInFrames: number;
+};
 
 const STAGGER = 3;
 const EXIT = 8;
 
-export const KineticText: React.FC<Props> = ({text, slot, style, durationInFrames}) => {
+export const KineticText: React.FC<Props> = ({text, slot, style, colour = 'white', durationInFrames}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const box = SLOTS[slot];
@@ -49,7 +52,7 @@ export const KineticText: React.FC<Props> = ({text, slot, style, durationInFrame
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
   });
   let wordIndex = 0;
-  const align = slot === 'hook' ? 'flex-start' : slot === 'caption' ? 'flex-end' : 'center';
+  const align = slot === 'hook' ? 'flex-start' : slot === 'center' ? 'center' : 'flex-end';
 
   return (
     <div style={{
@@ -57,12 +60,21 @@ export const KineticText: React.FC<Props> = ({text, slot, style, durationInFrame
       display: 'flex', flexDirection: 'column', justifyContent: align, alignItems: 'center',
       opacity: fadeOut,
     }}>
+      <div style={{position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center',
+        width: '100%'}}>
+      {colour === 'white' && (
+        // A soft shade behind white text, so it reads over cloud and sea without a visible box.
+        <div style={{position: 'absolute', inset: '-60px -40px',
+          background: 'radial-gradient(ellipse closest-side, rgba(0,0,0,0.34), rgba(0,0,0,0.18) 55%, rgba(0,0,0,0) 100%)'}} />
+      )}
       {text.split('\n').map((line, li) => (
         <div key={li} style={{
           fontFamily: font.family, fontWeight: font.weight, fontSize: layout.size,
-          lineHeight: style === 'hook' ? 1.05 : 1.2, color: COLOURS.white, textAlign: 'center',
+          lineHeight: style === 'hook' ? 1.05 : 1.2, textAlign: 'center', position: 'relative',
+          color: colour === 'ink' ? COLOURS.ink : COLOURS.white,
+          opacity: style === 'note' ? 0.85 : 1,
           letterSpacing: style === 'hook' ? '-0.01em' : '0',
-          textShadow: '0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)',
+          textShadow: colour === 'ink' ? 'none' : '0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)',
           width: '100%', textWrap: 'balance',
         }}>
           {line.split(' ').map((word, wi) => {
@@ -80,6 +92,7 @@ export const KineticText: React.FC<Props> = ({text, slot, style, durationInFrame
           })}
         </div>
       ))}
+      </div>
     </div>
   );
 };

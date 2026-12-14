@@ -1,0 +1,89 @@
+{
+  "slug": "santa-cruz-avioes-v2",
+  "template": "Montage",
+  "language": "pt",
+  "brief": "briefs/santa-cruz-avioes-v2.md",
+  "shots": [
+    {
+      "clip": "iph-3477",
+      "in": 4.0,
+      "out": 8.0,
+      "gainDb": -4
+    },
+    {
+      "clip": "iph-3477",
+      "in": 10.7,
+      "out": 11.5,
+      "gainDb": 0,
+      "jcut": 0
+    },
+    {
+      "clip": "iph-7687",
+      "in": 0.3,
+      "out": 2.8,
+      "gainDb": -6
+    },
+    {
+      "clip": "iph-2110",
+      "in": 0.5,
+      "out": 4.5,
+      "gainDb": -8
+    },
+    {
+      "clip": "app:v18/film.mp4",
+      "in": 6.0,
+      "out": 16.0,
+      "speed": 2,
+      "gainDb": -60,
+      "focusY": 1.0
+    }
+  ],
+  "text": [
+    {
+      "at": 0.1,
+      "dur": 3.7,
+      "text": "Em Santa Cruz, os aviões passam assim.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 4.9,
+      "dur": 2.3,
+      "text": "E descem sobre o mar.",
+      "slot": "caption",
+      "style": "caption"
+    },
+    {
+      "at": 7.5,
+      "dur": 3.6,
+      "text": "Até à pista, entre a montanha e o mar.",
+      "slot": "caption",
+      "style": "caption"
+    },
+    {
+      "at": 11.6,
+      "dur": 4.5,
+      "text": "Liga o Bruma quando aterras.\nCada estrada acende no mapa.",
+      "slot": "caption",
+      "style": "caption",
+      "colour": "ink"
+    },
+    {
+      "at": 11.6,
+      "dur": 4.5,
+      "text": "Dados de demonstração.",
+      "slot": "note",
+      "style": "note",
+      "colour": "ink"
+    }
+  ],
+  "beds": [
+    {
+      "src": "clips/iph-8281.mp4",
+      "gainDb": -6
+    }
+  ],
+  "endCard": {
+    "cta": "Mapa grátis no Google Play, para Android. Link na bio."
+  }
+}

@@ -34,7 +34,19 @@ const edit = JSON.parse(fs.readFileSync(path.join(STUDIO, 'edits', `${slug}.json
 const catalog = JSON.parse(fs.readFileSync(path.join(MEDIA, 'catalog.json'), 'utf8'));
 const byId = new Map(catalog.clips.map((c) => [c.id, c]));
 
+// An app screen recording (app:v18/film.mp4) is copied into the media folder Remotion serves.
+const ffprobe = path.join(path.dirname(ffmpeg), 'ffprobe.exe');
 for (const shot of edit.shots) {
+  if (shot.clip.startsWith('app:')) {
+    const rel = shot.clip.slice(4);
+    const from = path.join(ROOT, 'marketing', 'app-screens', rel);
+    const to = path.join(MEDIA, 'clips', 'app-' + rel.replace(/[\\/]/g, '-'));
+    if (!fs.existsSync(to) || fs.statSync(to).mtimeMs < fs.statSync(from).mtimeMs) fs.copyFileSync(from, to);
+    const dur = Number(execFileSync(ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', to], {encoding: 'utf8'}));
+    if (shot.out > dur + 0.01) throw new Error(`${shot.clip}: out ${shot.out} s is past its end (${dur} s)`);
+    shot.src = path.relative(MEDIA, to).split(path.sep).join('/');
+    continue;
+  }
   const clip = byId.get(shot.clip);
   if (!clip) throw new Error(`clip ${shot.clip} is not in the catalogue`);
   if (shot.out > clip.durationS + 0.01) throw new Error(`${shot.clip}: out ${shot.out} s is past its end (${clip.durationS} s)`);

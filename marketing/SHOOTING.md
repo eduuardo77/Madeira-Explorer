@@ -38,6 +38,8 @@ For the lead's phone. Only on trips you already make. Approved 14 Dec 2026 (`PRO
 - Moving: one unbroken walk to the Curral das Freiras viewpoint (the first *Onde fica?*); the
   Areeiro ridge path walking forward at golden hour; the sea road at São Vicente from the
   passenger seat; Fanal in fog, a slow pan across the trees.
+- Santa Cruz (14 Dec, the proof remake has nothing that places it): a plane low over the runway
+  or the coast road, from the promenade, with the town or the road in frame; 10 s locked off.
 
 The longer outing list for January (Areeiro at sunrise, the north coast, the cloud drive, Caldeirão
 Verde, the east end, Levada do Rei, a quiet coast) is in `archive/shot-list-18jan-7feb.md`.

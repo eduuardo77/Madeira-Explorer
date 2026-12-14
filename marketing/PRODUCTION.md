@@ -10,9 +10,12 @@ iPhone 15 and an iPhone 17.
 
 ## 1. The stack
 
-⚠ **Being built in Phase 0** (14 Dec 2026). None of the tools below is finished yet. Phase 0's
-proof: remake `em-santa-cruz-os-avioes` in the new stack and put it beside the old one with both QC
-reports. If the remake is not clearly better, stop and rethink before anything else.
+**Phase 0 built on 14 Dec 2026:** ingest and catalogue (28 clips), the studio with `Montage` and
+the end card, `qc.py`, the three agents. How to run it: `studio/README.md`. The proof,
+`studio/edits/santa-cruz-avioes-v2.json`, passes `qc.py`; the reviewer rated it clearly better
+than the old one and still failed it on footage we do not have (nothing proves Santa Cruz, the
+app map fills only the top 40% of the frame). Not built yet: the LUT, beat sync, `RoadLightsUp`,
+`PhoneInPlace`, `Carousel`, the reference library.
 
 | Layer | Tool | Job |
 | --- | --- | --- |
@@ -71,7 +74,7 @@ per reach and profile taps, and feeds the next briefs.
 - Mastered to **-14 LUFS integrated, -1 dBTP**, two-pass loudnorm. The file stands on its own.
 - The Instagram song is laid on top in the app, following the music rule in `BRAND.md` §8.
 
-## 5. QC thresholds (`qc.py`, being built)
+## 5. QC thresholds (`tools/media/qc.py`)
 
 A render fails on any of:
 
@@ -80,17 +83,19 @@ A render fails on any of:
 | Black or frozen frames | none |
 | Loudness | -14 LUFS, -1 dBTP |
 | Stills | at most 20% of runtime |
-| Shot length | 1.5 to 3.5 s, one held shot of 4 to 6 s allowed |
+| Length | 10 to 15 s, end card included |
+| Shot length | 1.5 to 3.5 s, one held shot of 4 to 6 s allowed (read from the edit list) |
+| Opening and hook | the first second moves; the hook is on by 0.5 s, held 2 s, at most 8 words |
 | End card | 1.2 s |
 | Text safe zone | clear of the top 270 px, bottom 670 px and 65 px each side, from Remotion's layout data |
-| Text | readable contrast over the frame; no dashes |
+| Text | no dashes. Contrast is judged by the reviewer (white text gets a soft shade, `ink` text goes over light screens); not measured yet |
 
 It writes a contact sheet and the 360 px strip, which the reviewer and the lead look at.
 
 ## 6. Who does what
 
 Claude is no longer one session that researches, writes, edits and grades its own work. Each role
-is a Claude Code agent in `.claude/agents/` (being defined in Phase 0).
+is a Claude Code agent in `.claude/agents/`.
 
 | Role | Does | Why separate |
 | --- | --- | --- |
@@ -103,7 +108,7 @@ A week of Reels can run as separate sessions, one per video, each starting from 
 
 ## 7. Order of work
 
-- **Phase 0, desk:** ffmpeg full build; ingest and catalogue the footage we have, the unused 4K
+- **Phase 0, desk (done 14 Dec):** ffmpeg full build; ingest and catalogue the footage we have, the unused 4K
   stock included; Remotion with `Montage` and the end card; `qc.py`; the agents. Then the proof
   remake (§1).
 - **Phase 1:** `RoadLightsUp` and `PhoneInPlace`; a reference library of 15 Reels.

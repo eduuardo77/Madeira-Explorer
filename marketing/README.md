@@ -31,7 +31,7 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
   install. The bio link goes straight to Google Play (10 Dec, no tag).
 - **Live on Instagram:** the pinned demo Reel (Post 1) and the passport carousel (Post 2), both
   11 Dec. Post 3 (how it works) is made; it was not on Instagram by 13 Dec.
-- **Production:** the new stack (`PRODUCTION.md`) is in Phase 0. The 30 day calendar to 9 Jan
+- **Production:** the new stack (`PRODUCTION.md`) was built on 14 Dec (Phase 0); Phase 1 is next. The 30 day calendar to 9 Jan
   (`archive/plan-30-dias-2026-12-11.md`) still names the pieces booked; new pieces start from a brief.
 - **Hook test:** 13 to 19 Dec, read in `metrics/hooks.md`.
 

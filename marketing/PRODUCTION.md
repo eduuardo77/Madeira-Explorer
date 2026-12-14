@@ -37,11 +37,17 @@ keeps people out), the 360 px review strip and the `--repeats` freshness check i
 Five stages; each leaves a file behind. The lead sees three gates and answers each with a yes or
 a line of change.
 
-1. **Brief** (`studio/briefs/<slug>.md`, half a page): goal, the one thing the viewer should feel
-   or learn, the hook in the first second, length, references, footage needed.
-   **Gate 1: the lead approves the brief.**
-2. **Selects:** clips proposed from the catalogue; missing shots go on the trip list (`SHOOTING.md`).
-3. **Rough cut:** the edit list rendered at preview quality. **Gate 2: story and pacing only.**
+1. **Brief** (producer, `studio/briefs/<slug>.md`, half a page): goal, the one thing the viewer
+   should feel or learn, length, language, references, footage available. No words for the screen:
+   those are the writer's.
+2. **Script** (the **writer** agent, `studio/scripts/<slug>.md`): three scripts that differ in
+   idea, each a beat sheet of shots, exact words and sound, with checked facts and sources.
+   Added 14 Dec 2026 after the lead rejected words the editor had written for itself
+   (*"Descem sobre o mar, rente à costa"*: it said what the picture already showed).
+   **Gate 1: the lead picks a script** (or sends it back).
+3. **Rough cut:** the producer turns the chosen script into the edit list and renders it at
+   preview quality. **The words are the script's, exactly**; a change goes back to the writer.
+   Missing shots go on the trip list (`SHOOTING.md`). **Gate 2: story and pacing only.**
 4. **Finish:** grade, sound, text, end card, then QC by the reviewer agent (§6).
 5. **Final.** **Gate 3: the lead watches it on the phone, sound on**, then it goes to the queue
    (`trends/queue.md`).
@@ -100,6 +106,7 @@ is a Claude Code agent in `.claude/agents/`.
 | Role | Does | Why separate |
 | --- | --- | --- |
 | **Producer** (the marketing chat) | briefs, edit lists, assembly, talks to the lead | holds the plan and the brand |
+| **Writer** | the script: the idea, every word on screen, checked facts (`.claude/agents/writer.md`) | the editor writing its own words produced captions that narrated the picture |
 | **Footage logger** | runs ingest after every trip, rates and tags clips, flags the unusable, reports what the shot list still lacks | keeps the producer's context free |
 | **QC reviewer** | watches the finished render cold: runs `qc.py`, scores against two reference Reels, returns pass or fail with reasons | it never saw the brief, so it cannot be generous the way the old self-gate was (about 5 points generous) |
 | **Scout** (monthly) | refreshes the reference library and trend notes | keeps research out of production |

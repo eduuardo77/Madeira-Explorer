@@ -23,6 +23,10 @@ Steps:
    - Is any shot soft, shaky, tilted, or ordinary (could be any coast anywhere)?
    - Is the colour consistent across shots, with no milky blacks or blown skies?
    - Is every line of text readable at phone size in one second, in the brand's voice, no dashes?
+   - **The words, read aloud.** Does any line say what the picture already shows? Does any line
+     sound written rather than spoken (literary, poetic, brochure)? Does each line add a fact, a
+     surprise or a reason? Quote any line that fails. If the edit list's words differ from
+     `marketing/studio/scripts/<slug>.md`, that is a FAIL: the words are the writer's.
    - Is the product (the lit road, the stamp) shown big enough to understand?
    - Could anything read as AI-made or as an ad?
 4. If `marketing/references/` exists, pick the two closest reference Reels from its index and

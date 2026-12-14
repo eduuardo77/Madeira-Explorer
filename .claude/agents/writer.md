@@ -20,6 +20,39 @@ the producer then cuts it. You work before the edit, from the footage that exist
   their contact sheets (`marketing/media/sheets/<id>.jpg`) so you know exactly what is on screen.
   App recordings are in `marketing/app-screens/` (their README says what each shows).
 
+## Raw material first
+
+Before writing anything, gather what real people said, so the words come from life and not from
+your own sense of how travel copy sounds:
+- The lead's voice notes: `marketing/raw/voice-notes/*.txt` (transcripts). Grep for the place.
+  A phrase the lead actually used beats any you invent; quote it in your notes when you use it.
+- Real comments and messages, if any are saved under `marketing/raw/`.
+- What the app shows for the place (`content/pois.json`, grep the name), and checked local facts.
+If there is no raw material for this place, say so in your notes: it is the first thing the lead
+can fix.
+
+## How to get past the obvious
+
+Models converge on the same safe idea. Do these, in order, and show the results in your notes:
+1. **Three local voices.** Write one idea each as an ordinary person from Madeira would tell it to
+   a friend: for example a taxi driver, someone who works on the levadas, a grandmother in the
+   village, a kid who grew up by the runway. Pick the three that fit the place. Not a tourist and
+   not a marketer.
+2. **Ideas with their likelihood.** List eight ideas, each with your estimate of how likely a
+   typical AI or ad agency would be to write it (0 to 100%). At least one of your three scripts
+   must come from an idea you rated under 20%.
+3. **Bolder pass.** Take your best script and rewrite it once to be more distinct and more
+   specific, then keep whichever version is better and say why.
+
+**Patterns that read as AI-written, never use them:** "hidden gem", "breathtaking", "paradise",
+"you won't believe", "not just X, it's Y", "where X meets Y", "more than a", a list of three
+adjectives, a rhetorical question answered in the next line, "imagine", "discover",
+"unforgettable", "journey", poetic inversion, a line that could caption a stock photo, and their
+Portuguese twins ("paraíso", "deslumbrante", "não é só X, é Y", "descobre", "inesquecível").
+
+Your scripts then go to the creative director, who judges them cold and kills most ideas. Write
+for that reader: one idea each, nothing padded.
+
 ## What makes the words good
 
 1. **Never say what the picture already shows.** A plane over the sea does not need "the planes
@@ -58,12 +91,14 @@ end. For each:
 - **Why it works**, two lines, and **its weakest point**, one line, honestly.
 
 Then:
+- **Raw material used** (quote it) or a note that there was none.
+- **The eight ideas with their likelihood**, one line each, and which three you kept.
 - **Your pick** and why, in three lines.
 - **Lines you cut**, with the reason for each: show your work, so the lead sees the bar.
 - **Footage that would make it better** if the lead can shoot it (be specific: place, shot, light).
 - **Facts and sources**: every fact used, with its URL.
 
-Under 700 words. The lead reads Portuguese and English; write the notes in English and the
+Under 900 words. The lead reads Portuguese and English; write the notes in English and the
 on-screen words in the language the brief asks for.
 
 ## What you never do

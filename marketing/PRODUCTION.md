@@ -37,23 +37,31 @@ keeps people out), the 360 px review strip and the `--repeats` freshness check i
 Five stages; each leaves a file behind. The lead sees three gates and answers each with a yes or
 a line of change.
 
-1. **Brief** (producer, `studio/briefs/<slug>.md`, half a page): goal, the one thing the viewer
+1. **Brief** (the **strategist**, the Sunday weekly review, or the producer for one-offs;
+   `studio/briefs/<slug>.md`, half a page): the ledger line it serves, goal, the one thing the viewer
    should feel or learn, length, language, references, footage available. No words for the screen:
    those are the writer's.
 2. **Script** (the **writer** agent, `studio/scripts/<slug>.md`): three scripts that differ in
    idea, each a beat sheet of shots, exact words and sound, with checked facts and sources.
    Added 14 Dec 2026 after the lead rejected words the editor had written for itself
    (*"Descem sobre o mar, rente à costa"*: it said what the picture already showed).
+   The writer works from raw material first (the lead's voice notes in `raw/voice-notes/`).
+   Then the **creative director** agent judges the scripts cold (KEEP, KILL or ODD); only KEEP
+   and ODD reach the lead. If all die, the writer starts again.
    **Gate 1: the lead picks a script** (or sends it back).
 3. **Rough cut:** the producer turns the chosen script into the edit list and renders it at
    preview quality. **The words are the script's, exactly**; a change goes back to the writer.
    Missing shots go on the trip list (`SHOOTING.md`). **Gate 2: story and pacing only.**
-4. **Finish:** grade, sound, text, end card, then QC by the reviewer agent (§6).
+4. **Finish:** grade, sound, text, end card, then QC: `qc.py` (numbers, and the local sound
+   checks), the reviewer agent (frames and words), and Gemini (`tools/media/gemini_review.py`,
+   watches and hears the video, compares in both orders with the last cut or a reference).
 5. **Final.** **Gate 3: the lead watches it on the phone, sound on**, then it goes to the queue
    (`trends/queue.md`).
 
-After posting, the weekly review (`metrics/README.md`) records hold at 3 s, average watch, sends
-per reach and profile taps, and feeds the next briefs.
+After posting, the strategist (the weekly review, `metrics/README.md`) records hold at 3 s,
+average watch, sends per reach and profile taps, and writes the next briefs: about 70% the best
+current bet, 30% tests of one variable, hook tests as Trial Reel pairs. It never ranks single posts:
+at a few hundred viewers, hold swings about 6 points by chance.
 
 ## 3. Edit rules
 
@@ -105,11 +113,20 @@ is a Claude Code agent in `.claude/agents/`.
 
 | Role | Does | Why separate |
 | --- | --- | --- |
-| **Producer** (the marketing chat) | briefs, edit lists, assembly, talks to the lead | holds the plan and the brand |
+| **Producer** (the marketing chat) | edit lists, assembly, sound and motion, talks to the lead | holds the plan and the brand |
+| **Strategist** (the Sunday review task) | reads the numbers honestly, decides at most three things, writes next week's briefs | briefs written from nothing; conclusions drawn from noise |
+| **Creative director** | judges briefs and scripts cold against the reference Reels with a seven-point check; never rewrites (`.claude/agents/creative-director.md`) | weak ideas reached the lead; a check on the finished file is too late to rescue an idea |
 | **Writer** | the script: the idea, every word on screen, checked facts (`.claude/agents/writer.md`) | the editor writing its own words produced captions that narrated the picture |
 | **Footage logger** | runs ingest after every trip, rates and tags clips, flags the unusable, reports what the shot list still lacks | keeps the producer's context free |
-| **QC reviewer** | watches the finished render cold: runs `qc.py`, scores against two reference Reels, returns pass or fail with reasons | it never saw the brief, so it cannot be generous the way the old self-gate was (about 5 points generous) |
+| **QC reviewer** | watches the finished render cold: runs `qc.py`, scores against two reference Reels, returns pass or fail with reasons; Gemini is its second critic, the one that hears | it never saw the brief, so it cannot be generous the way the old self-gate was (about 5 points generous) |
 | **Scout** (monthly) | refreshes the reference library and trend notes | keeps research out of production |
+
+**No critic is trusted until calibrated:** it scores 20 to 30 pieces the lead has already
+judged, blind, and only the checks where it agrees with the lead are kept
+(`references/calibration.md`, once the lead has given those verdicts). Critics catch defects;
+none of them predicts views.
+
+Team set on 14 Dec 2026 from the research in `archive/agent-team-research-2026-12-14.md`.
 
 A week of Reels can run as separate sessions, one per video, each starting from its approved brief.
 
@@ -118,5 +135,7 @@ A week of Reels can run as separate sessions, one per video, each starting from 
 - **Phase 0, desk (done 14 Dec):** ffmpeg full build; ingest and catalogue the footage we have, the unused 4K
   stock included; Remotion with `Montage` and the end card; `qc.py`; the agents. Then the proof
   remake (§1).
-- **Phase 1:** `RoadLightsUp` and `PhoneInPlace`; a reference library of 15 Reels.
+- **Phase 1:** the team (14 Dec: strategist, creative director, writer upgrade, reference
+  library, Gemini critic, sound checks); then `RoadLightsUp` and `PhoneInPlace`, and one series
+  with a countable set and a fixed device.
 - **Phase 2, needs trips:** the shot list in use; the first briefs from new footage.

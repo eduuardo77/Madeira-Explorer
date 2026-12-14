@@ -32,12 +32,13 @@ def tool(name):
 FFMPEG, FFPROBE = tool('ffmpeg'), tool('ffprobe')
 
 # Thresholds. Change them here and in PRODUCTION.md together.
-LOUDNESS = (-15.5, -12.5)      # integrated LUFS; mastered to -14
-TRUE_PEAK_MAX = -0.5           # dBTP; mastered to -1
+LOUDNESS = (-15.0, -13.0)      # integrated LUFS; mastered to -14
+TRUE_PEAK_MAX = -1.0           # dBTP ceiling (render.mjs aims at -1.5 to leave room)
 STILL_SHARE_MAX = 0.20         # share of runtime where the picture does not move
 FREEZE_MIN_S = 1.0             # a freeze shorter than this is not counted
-SHOT_MAX_S = 6.0               # longer only as the one deliberate breath: a WARN
-SHOT_MIN_S = 0.5
+SHOT_RANGE = (1.5, 3.5)        # every shot, except one held breath of 4 to 6 s
+BREATH_RANGE = (4.0, 6.0)
+LENGTH_RANGE = (10.0, 15.0)    # seconds, end card included; longer needs retention evidence
 END_CARD_MAX_S = 1.5
 OPENING_MOTION_MIN = 1.5       # mean frame difference in the first second (0 to 255 luma)
 HOOK_BY_S = 0.5                # the first words must be on screen by then
@@ -131,7 +132,7 @@ def main():
 
     check('size', 'FAIL', (v['width'], v['height']) == (1080, 1920), f"{v['width']}x{v['height']}")
     check('frame rate', 'FAIL', abs(fps - 30) < 0.01, f'{fps:.2f} fps')
-    check('length', 'WARN', 6 <= duration <= 60, f'{duration:.1f} s')
+    check('length', 'FAIL', LENGTH_RANGE[0] <= duration <= LENGTH_RANGE[1] + 0.05, f'{duration:.1f} s')
     check('has sound', 'FAIL', bool(audio), f'{len(audio)} audio stream(s)')
 
     if audio:
@@ -155,14 +156,22 @@ def main():
     motion = opening_motion(video)
     check('opens on movement', 'FAIL', motion >= OPENING_MOTION_MIN, f'mean frame change {motion:.2f} in the first second')
 
-    times = [0.0] + [t for t in cuts(video) if t < body - 0.1] + [body]
-    shots = [round(b - a, 2) for a, b in zip(times, times[1:])]
-    long = [s for s in shots if s > SHOT_MAX_S]
-    check('shot lengths', 'WARN', len(long) <= 1 and min(shots) >= SHOT_MIN_S,
-          f'{len(shots)} shots, {min(shots):.1f} to {max(shots):.1f} s, mean {sum(shots) / len(shots):.1f} s')
-    if len(shots) >= 4:
-        spread = max(shots) - min(shots)
-        check('varied pacing', 'WARN', spread >= 1.0, f'shortest to longest spread {spread:.1f} s')
+    if edit:
+        # Shot lengths from the edit list (scene detection misses cuts between similar shots and
+        # sees cuts inside fast pans), laid out the way the studio's timeline.ts does.
+        shots, cursor = [], 0
+        for i, sh in enumerate(edit['shots']):
+            frames = round((sh['out'] - sh['in']) / sh.get('speed', 1) * 30)
+            overlap = min(12, frames - 1) if i and sh.get('transitionIn') == 'dissolve' else 0
+            cursor = cursor - overlap + frames
+            shots.append(round(frames / 30, 2))
+    else:
+        times = [0.0] + [t for t in cuts(video) if t < body - 0.1] + [body]
+        shots = [round(b - a, 2) for a, b in zip(times, times[1:])]
+    breaths = [x for x in shots if not SHOT_RANGE[0] <= x <= SHOT_RANGE[1]]
+    ok_shots = len(breaths) <= 1 and all(BREATH_RANGE[0] <= x <= BREATH_RANGE[1] for x in breaths)
+    check('shot lengths', 'FAIL' if edit else 'WARN', ok_shots,
+          f'{shots}: {SHOT_RANGE[0]} to {SHOT_RANGE[1]} s, one breath of {BREATH_RANGE[0]} to {BREATH_RANGE[1]} s allowed')
 
     if edit:
         check('end card length', 'FAIL', end_card <= END_CARD_MAX_S, f'{end_card} s')
@@ -174,6 +183,8 @@ def main():
         if hooks:
             first = min(t['at'] for t in hooks)
             check('hook on time', 'FAIL', first <= HOOK_BY_S, f'first hook at {first} s')
+            short = [t['text'] for t in hooks if t['dur'] < 2.0]
+            check('hook held 2 s', 'FAIL', not short, short or 'all at least 2 s')
             wordy = [t['text'] for t in hooks if len(t['text'].split()) > HOOK_MAX_WORDS]
             check('hook length', 'FAIL', not wordy, wordy or f'all within {HOOK_MAX_WORDS} words')
         late = [t['text'] for t in texts if t['at'] + t['dur'] > body + 0.05]

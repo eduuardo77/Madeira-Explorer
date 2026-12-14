@@ -66,7 +66,7 @@ if (remotion.status !== 0) process.exit(remotion.status ?? 1);
 console.log(`rendered in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 
 // Two-pass loudness: measure, then correct linearly to -14 LUFS integrated, -1 dBTP.
-const target = 'I=-14:TP=-1:LRA=11';
+const target = 'I=-14:TP=-1.5:LRA=11';
 const probe = spawnSync(ffmpeg, ['-hide_banner', '-nostats', '-i', raw, '-af', `loudnorm=${target}:print_format=json`,
   '-f', 'null', '-'], {encoding: 'utf8'});
 const jsonAt = probe.stderr.lastIndexOf('{');

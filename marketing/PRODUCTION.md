@@ -45,15 +45,16 @@ a line of change.
    idea, each a beat sheet of shots, exact words and sound, with checked facts and sources.
    Added 14 Dec 2026 after the lead rejected words the editor had written for itself
    (*"Descem sobre o mar, rente à costa"*: it said what the picture already showed).
-   The writer works from raw material first (the lead's voice notes in `raw/voice-notes/`).
+   The writer works from raw material first (the lead's notes in `raw/voice-notes/`: typed, or voice
+   notes transcribed).
    Then the **creative director** agent judges the scripts cold (KEEP, KILL or ODD); only KEEP
    and ODD reach the lead. If all die, the writer starts again.
    **Gate 1: the lead picks a script** (or sends it back).
 3. **Rough cut:** the producer turns the chosen script into the edit list and renders it at
    preview quality. **The words are the script's, exactly**; a change goes back to the writer.
    Missing shots go on the trip list (`SHOOTING.md`). **Gate 2: story and pacing only.**
-4. **Finish:** grade, sound, text, end card, then QC: `qc.py` (numbers, and the local sound
-   checks), the reviewer agent (frames and words), and Gemini (`tools/media/gemini_review.py`,
+4. **Finish:** grade, sound, text, end card, then QC: `qc.py` (numbers), the reviewer agent
+   (frames and words), and Gemini (`tools/media/gemini_review.py`,
    watches and hears the video, compares in both orders with the last cut or a reference).
 5. **Final.** **Gate 3: the lead watches it on the phone, sound on**, then it goes to the queue
    (`trends/queue.md`).
@@ -136,6 +137,7 @@ A week of Reels can run as separate sessions, one per video, each starting from 
   stock included; Remotion with `Montage` and the end card; `qc.py`; the agents. Then the proof
   remake (§1).
 - **Phase 1:** the team (14 Dec: strategist, creative director, writer upgrade, reference
-  library, Gemini critic, sound checks); then `RoadLightsUp` and `PhoneInPlace`, and one series
+  library, Gemini critic; local sound models declined by the lead on 14 Dec as
+  too big a download, so Gemini is the only critic that hears); then `RoadLightsUp` and `PhoneInPlace`, and one series
   with a countable set and a fixed device.
 - **Phase 2, needs trips:** the shot list in use; the first briefs from new footage.

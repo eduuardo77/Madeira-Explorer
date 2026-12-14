@@ -29,9 +29,17 @@ Steps:
      `marketing/studio/scripts/<slug>.md`, that is a FAIL: the words are the writer's.
    - Is the product (the lit road, the stamp) shown big enough to understand?
    - Could anything read as AI-made or as an ad?
-4. If `marketing/references/` exists, pick the two closest reference Reels from its index and
+4. **The ears.** You cannot hear; Gemini can. Run
+   `python tools/media/gemini_review.py review <video> --edit <edit list>` (it uploads the video to
+   Google under the EEA paid-tier terms; our own finished videos only). Read `<video>.gemini.json`.
+   A sound issue it marks `fail` is a FAIL unless you can show it is wrong with a measurement
+   (for a sudden drop, `ffmpeg -ss <t> -t 1 -i <video> -af volumedetect -f null -`). Its other
+   points are evidence to weigh, not verdicts: check any claim about the picture against the frames.
+   If it exits 2 (no key) or fails after its retries, say "not heard" in your verdict; never pass a
+   video on sound you did not hear.
+5. If `marketing/references/` exists, pick the two closest reference Reels from its index and
    say, line by line, where this video loses to them.
 
-Return: `VERDICT: PASS` or `VERDICT: FAIL`, then the qc.py summary, then your lines, then the
+Return: `VERDICT: PASS` or `VERDICT: FAIL`, then the qc.py summary, Gemini's verdict and its sound lines, then your lines, then the
 three things that would most improve it, in order. Keep it under 300 words. Never soften a FAIL
 because the maker worked hard on it.

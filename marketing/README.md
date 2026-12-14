@@ -1,7 +1,33 @@
 # Marketing, from launch: what was decided and what exists
 
+## State on 11 Dec 2026 (read this first)
+
+- **Order of authority: `BRAND.md` > `STRATEGY.md` > current plan > this README log.**
+  `archive/marketing-plan.md` and `archive/feed-plan.md` are archive/history only; do not reuse their copy or sounds.
+- **Done 10 Dec:** new Instagram bio applied, and the bio link now goes **directly to
+  Google Play** (no tag/redirect). Trade-off recorded: zero extra friction, but installs
+  from Instagram cannot be attributed by source while the direct link is used. Decision
+  pending: keep direct, or return to `bruma.lol/get?p=<source>` for attribution at the
+  cost of one extra hop.
+- **Done 11 Dec:** Post 1 (pinned demo Reel) published and pinned. Posts 2 (passport)
+  and 3 (how it works) are still to produce and outrank new discovery volume.
+- **Music reality:** the Instagram business account lost its licensed music library in
+  Dec 2026. Instagram: **Sound Collection, original or ambient audio only; never plan a
+  licensed track for Instagram.** TikTok music rules are separate.
+- **Funnel baseline (10 Dec 2026):** 693 followers; 3,044 profile visits and **37 bio
+  link taps** in 30 days; 5 Play acquisitions in 28 days. Bio link taps (Instagram's
+  count of taps on the bio link) are not the same metric as redirect clicks through
+  `bruma.lol/get`; older "1 link click" figures measured the redirect, not bio taps.
+- **Play listing:** the live listing still shows place/levada counts ("84 places",
+  "18 levadas") despite the no-counts rule (D-114). Removing them is pending Eduardo's
+  decision; do not describe the live listing as no-counts until that is done.
+- **Cadence:** at most 1 post/day in total, target 2 to 4 strong pieces/week, batched
+  in off blocks. No daily mandatory tasks.
+- **Identity:** Eduardo grew up in Lisbon and has lived in Madeira since Oct 2025.
+  Never claim he is Madeiran/from Madeira; say he lives in Madeira.
+
 The record of the marketing work begun on 2 December 2026, nine days after Bruma went live on
-Google Play (23 Nov). The older `docs/marketing-plan.md` (August) covers the listing and ASO
+Google Play (23 Nov). The older `marketing/archive/marketing-plan.md` (August) covers the listing and ASO
 before launch; this file covers the push after it. Keep it current as items close.
 
 **`BRAND.md` is the standing brand guide** (identity, goals, personality, voice, look, what we
@@ -19,10 +45,13 @@ bar is 15, with a quality gate every piece must pass and the order of work to ge
 
 **`action-2026-12-10.md` is what to try next** (10 Dec, *"my pages are really quiet"*): useful carousels on TikTok (two made, on the P30), the founder on camera, fifteen minutes a day in TikTok search.
 
-**`downloads-plan-2026-12-09.md` is the install plan** (9 Dec, after *"5 downloads"*): 3,000
-Instagram profile visits gave 1 link click and 21 Play page visitors gave 5 installs, so the leak is
-social to store, not the store. Ranked actions and ready copy for every channel; every link now goes
-through `bruma.lol/get?p=<source>&m=social` so installs are counted by source.
+**`downloads-plan-2026-12-09.md` is the install plan** (9 Dec, after *"5 downloads"*).
+Corrected funnel (baseline 10 Dec 2026): 3,044 Instagram profile visits and 37 bio link
+taps in 30 days; 5 Play acquisitions in 28 days. The plan's "1 link click" measured
+redirect clicks through `bruma.lol/get`, a different metric from bio link taps, so the
+leak between content and store is real but less extreme than "3,000 to 1" suggested.
+The bio link currently goes directly to Google Play (applied 10 Dec, no tag); whether
+to return to `bruma.lol/get?p=<source>` for source attribution is a pending decision.
 
 ## Where it started
 
@@ -115,12 +144,13 @@ the account is new, controversy included, and a video that sells the app with an
   a day later.
 - **Instagram, scheduled 3 Dec.** Sixteen grid posts, Fri 4 to Wed 30 Dec, all at 19:00, set by
   Claude in Meta Business Suite: the image posts and reels 1 to 4, each Reel with a sound from
-  Business Suite's own music library (it has one; the earlier worry was unfounded). The order was
+  Business Suite's own music library (true then; **superseded Dec 2026: the business
+    account lost the licensed library, Sound Collection/original/ambient only on Instagram**). The order was
   reshuffled so no place repeats within a fortnight; the calendar and the reasons are in
-  `feed-plan.md`. Business Suite cannot keep a Reel off the grid, so the lead removes each
+  `archive/feed-plan.md`. Business Suite cannot keep a Reel off the grid, so the lead removes each
   **trend video** Reel from the grid once live. At the lead's request (they wanted the account
   current, not waiting three days) those run **one a day at 21:00, Thu 3 to Sun 20 Dec**,
-  eighteen Reels, each with a library sound; the list is in `feed-plan.md`.
+  eighteen Reels, each with a library sound; the list is in `archive/feed-plan.md`.
 - **Two new trend videos, 3 Dec, to post at once** on TikTok and as Instagram Reels:
   `nao-e-a-irlanda` (part two of the Japan one) and `levada-ou-vereda`, from photos never used in a
   trend video. Captions in `trends/README.md` and the week sheet.
@@ -176,10 +206,26 @@ Two living docs in Claude Docs, the full text of each:
 - **Demo data only**, never someone's real trip (D-016). The lead's photos go out only as the
   metadata-free copies `tools/prep-photos.py` makes; the originals in `marketing/photos/` carry
   GPS and stay out of git. Nobody in a photo who has not agreed to be there.
-- **Portuguese first, English after**, German where tourists will read it. No dashes.
-- **Music: mainstream but premium** (the lead, 6 Dec). Well-known songs with some class: classics,
-  polished pop, piano and film scores, always the original version. Never meme sounds, sped-up or
-  DJ remixes, or viral novelty audio: the Banana remix on the banana Reel read as cheap.
+- **Language follows the audience:** visitor pieces lead in English, local pieces in
+  Portuguese; the other language follows in the caption. German where tourists will read
+  it. One language on screen per video. No dashes.
+- **Music (corrected 11 Dec 2026):** the Instagram business account lost its licensed
+  music library in Dec 2026. On Instagram use **Sound Collection, original or ambient
+  audio only**, chosen for the same premium, calm mood; **never plan a licensed track
+  for Instagram**. TikTok's library is a separate situation with its own rules. Never
+  meme sounds, sped-up or DJ remixes, or viral novelty audio on either platform.
+- **Identity:** Eduardo grew up in Lisbon and lives in Madeira since Oct 2025. Never
+  "madeirense" / "from Madeira"; say "vivo na Madeira" / "I live in Madeira".
+- **Cadence:** at most 1 post/day in total across platforms, target 2 to 4 strong
+  pieces/week, produced in batches in off blocks. No daily mandatory tasks, no
+  "reply within the hour" on flying days.
+- **Format defaults:** Reels 10 to 15 s; product/the line visible in the first 2 s;
+  CTA on screen (not only in the caption); end card 1 to 1.5 s. Caption/end-card line:
+  *Mapa grátis no Google Play, para Android. Link na bio.* / *Free map on Google Play,
+  Android. Link in bio.* Never bare "Grátis/Free" without saying what is free.
+- **No-counts procedure:** before rendering, inspect every frame and screenshot for
+  x/y badges, totals and category counts; cover or crop them; review the final contact
+  sheet before delivery. The rule alone was not enough (a 42/83 badge shipped twice).
 - **The launch price** is €2.99 until 28 February 2027, then €5.99. The website says so; the
   line changes on 1 March. Print never mentions a price.
 
@@ -188,7 +234,7 @@ Two living docs in Claude Docs, the full text of each:
 | What | Where | Made by |
 | --- | --- | --- |
 | Website (bruma.lol), price and privacy lines | `site/` | hand, `node tools/build-site.mjs` checks |
-| Play listing text, no counts | `store/listing/{en,pt,de}.txt` | hand |
+| Play listing text files, no counts (live listing still shows 84/18 counts; removal pending Eduardo's decision) | `store/listing/{en,pt,de}.txt` | hand |
 | Store screenshot 3, new headline | `store/screenshots/*/3.png` | `tools/store-shots.html` |
 | Instagram profile and nine app posts | `marketing/instagram/` | `bash tools/render-instagram.sh` |
 | Stamp of the week, twelve posts | `marketing/stamp-of-the-week/` | `bash tools/render-stamp-week.sh` |
@@ -197,7 +243,7 @@ Two living docs in Claude Docs, the full text of each:
 | Reel 5, the app's own screens recorded on the emulator with the demo month | `marketing/reels/` | `bash tools/record-demo-reel.sh`, then `python tools/render-demo-reel.py` |
 | Seventeen trend videos and three carousels from the lead's photos and videos (montage, lists, this or that, the landing, red flags, ratings, hot takes) | `marketing/trends/` | `python tools/prep-photos.py`, then `python tools/render-trends.py` |
 | Five voice over videos (AI voice, word by word captions): the app sold in PT and EN, build in public day 1, five mistakes PT and EN | `marketing/trends/vo-*.mp4` | `python tools/render-voice-reels.py` (needs `pip install edge-tts` and the internet) |
-| Feed calendar, 2 Dec to 26 Feb | `marketing/feed-plan.md` | |
+| Feed calendar, 2 Dec to 26 Feb | `marketing/archive/feed-plan.md` | |
 | Instagram Highlights, covers and stories | `marketing/highlights/` | `bash tools/render-highlights.sh` |
 | Partner cards (A6, print ready) and their QR page | `marketing/partners/`, `site/get.html` | `python tools/render-partner-cards.py` |
 
@@ -235,16 +281,25 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 
 ## Open, and whose
 
+> **Cadence note (11 Dec 2026):** rows below written before the audit that prescribe
+> two posts a day, daily Stories/tasks or first-hour replies are superseded by the
+> current rule: max 1 post/day total, 2 to 4 strong pieces/week batched in off blocks,
+> no daily mandatory tasks. Treat those rows as backlog to re-plan, not as a schedule.
+>
+> **Paused 11 Dec 2026 (the lead):** the scheduled tasks `bruma-schedule-14-dec`,
+> `bruma-schedule-14-dec-volume`, `bruma-schedule-22-dec` and `bruma-weekly-videos`, as TikTok is
+> paused. `bruma-schedule-14-dec` also carried *Costa norte* on Instagram; re-plan it by hand.
+
 | Item | Who |
 | --- | --- |
-| **Listing in Play review since 9 Dec, as one review of ten changes:** the new short descriptions (EN, PT, DE), the corrected privacy paragraph (EN, PT, DE) and new listings in French, Spanish, Dutch and Polish, pasted from `store/listing/`. Once live, check one of the new languages on the store page | Claude |
+| **Listing in Play review since 9 Dec** (short descriptions, privacy paragraph, FR/ES/NL/PL listings). **Note 11 Dec: the live listing still shows counts (84 places, 18 levadas) against D-114; removing them awaits Eduardo's decision. Do not claim the live listing is no-counts.** Once changes are live, check one new language on the store page | Claude / Eduardo |
 | Press email: phone number, a quote and a photo of the lead, then Claude finishes the release and the four emails (§5.5, §5.6 of the plan) | lead, then Claude |
-| **A Story a day with a link sticker**, the seven in `stories/link-week/` in order (how: its README) | lead, from 10 Dec |
+| Stories with a link sticker about twice a week (not daily), from `stories/link-week/` in order (how: its README) | lead |
 | Send the Visit Madeira and Startup Madeira emails, and the hosts snippet to hosts you know (plan §8) | lead |
 | **Schedule `almoco-em-porto-moniz` on TikTok for Sat 2 Jan 21:00**: TikTok Studio takes it from about 23 Dec; caption in `trends/README.md`, *TikTok volume, 8 Dec night*. (`a-pista-da-madeira` took its 19 Dec slot, scheduled 10 Dec, the airport being the one theme with numbers behind it) | Claude, 23 Dec |
 | **The numbers loop** (`metrics/README.md`, 10 Dec): read Monday and Thursday into `metrics/posts.csv`, run `tools/content-scoreboard.py`, and let its rules choose the next unbooked slots. First test: the 10 to 18 Dec TikTok posts, motion against still openers, read Thu 17 Dec | Claude |
 | Read again on 16 Dec: Instagram insights for a second week, brand Reels included (`instagram-insights-2026-12-09.md`); the lead reads one retention curve in the app | Claude, the lead |
-| **Play: declare trader status by February 2027**, or Google removes the developer profile and its apps (Play Console home, "Declare seu status de comerciante") | lead |
+| **Play: declare trader status by 1 February 2027**, or Google removes the developer profile and its apps (Play Console home, "Declare seu status de comerciante") | lead |
 | Google Search Console for bruma.lol, submit `sitemap.xml` (needs a DNS record) | lead |
 | **Phase 1 of the content fix**: renderer (legible hook, real sound, the line over the road, app dissolve, 360 px strips), then re-cuts through the gate. Brief: `content-audit-2026-12-08.md` §12 | Claude |
 | Delete the held voice video, public on TikTok since 6 Dec | lead |
@@ -253,10 +308,10 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 | Allow the Sunday task to read TikTok and Instagram (update of `bruma-weekly-videos` was blocked by the permission check) | lead |
 | Play Console: paste the listing text, upload screenshot 3, developer name "Bruma", trader status | lead |
 | Five honest reviews from people who actually use it | lead |
-| ~~Instagram day 1~~ done 2 Dec (posts 1 to 3); then the calendar in `feed-plan.md` | lead |
+| ~~Instagram day 1~~ done 2 Dec (posts 1 to 3); then the calendar in `archive/feed-plan.md` | lead |
 | ~~Instagram Highlights~~ up 2 Dec, in order; add the stamp of the week to *Carimbos* on Fridays (it moves that Highlight to the front) | lead |
 | First followers: send the profile to the lead's own contacts, ask them to share Friday's reel in their stories; finish Instagram's setup checklist and post a first story | lead |
-| Daily, about 15 minutes: real comments on Madeira hiking, guide and photography accounts; a location tag on every post | lead |
+| Batched in off blocks (not a daily duty): real comments on Madeira hiking, guide and photography accounts; a location tag on every post | lead |
 | Reach beyond Instagram: the same reels on TikTok from 4 Dec; one helpful post each in Madeira hiking, expat and travel Facebook groups (rules first) and r/madeira; a Collab post with a local photographer or guide | lead (drafts of the WhatsApp message and the group post offered, declined for now) |
 | Measure installs, not followers: Play Console weekly, partner tags by referrer | lead |
 | Press release: fill the placeholders, send before 12 Dec | lead, then send |
@@ -266,8 +321,8 @@ no caption twice. Mon 7 Dec *Qual escolhes* was not checked; it was due before t
 | Every week: the videos in that Sunday's `trends/weeks/` sheet (two a day to 13 Dec, then one at 19:00). **8 to 17 Dec are scheduled in TikTok Studio** (Claude, 7 Dec); from 18 Dec as before. Silent ones: drafts with a premium, well-known sound in the TikTok app (never a meme or remix), published at their time. Voice ones: held since 5 Dec. Instagram Reels are scheduled by Claude in Business Suite (one a day at 21:00 to 20 Dec). Reply to every comment in the first hour | lead |
 | TikTok, the 21:00 Reels of 21 Dec to 10 Jan, one a day, as drafts with the sound named, published at 21:00. Guide doc with calendar and captions: https://claude.ai/artifact/JDFVDCubg5bGBJviximUxw. Videos on the P30 in the Bruma album, captions in Download/legendas-tiktok-21dez-10jan.txt (6 Dec) | lead |
 | Photo carousels (`carousels/`), shuffled with the videos at the lead's ask (never a week of one format). Instagram grid at 19:00: Sat 2 Jan (scheduled), Wed 6 Jan (12 Dec task), Wed 20 Jan, 3 Feb, 17 Feb (19 Jan task, with app posts 8 and 9 on 27 Jan and 10 Feb). TikTok photo posts at 13:00 by hand on Wed 9, 16, 23, 30 Dec and 6 Jan (the Sunday task puts each in its week sheet), then one new a week from that task. Steps in the TikTok guide doc | lead, Claude |
-| Schedule the January grid posts (from Fri 1 Jan, `feed-plan.md`) in Business Suite | Claude, late December |
-| Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `feed-plan.md`) | lead |
+| Schedule the January grid posts (from Fri 1 Jan, `archive/feed-plan.md`) in Business Suite | Claude, late December |
+| Remove each trend Reel from the Instagram grid once it is live (one a day at 21:00, Thu 3 to Sun 20 Dec, list in `archive/feed-plan.md`) | lead |
 | Check the scores in `notas-honestas-2` so it can go out | lead |
 | Post `nao-e-a-irlanda` and `levada-ou-vereda` now, TikTok and Instagram Reels (off the grid), with a sound | lead |
 | From Mon 18 Jan the Instagram Reels follow `BRAND.md` instead of this row: four a week at 19:00 (Mon, Wed, Fri, Sun), brand look only. Until then: schedule the next trend Reels, daily at 21:00 from Mon 18 Jan, and fill the 13:00 slot from Fri 25 Dec as new videos are made (21:00 filled to Sun 3 Jan on 6 Dec and 13:00 to Thu 24 Dec; three looks, serif, split and boxed, never two of one kind back to back) | Claude |

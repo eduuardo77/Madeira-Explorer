@@ -1,10 +1,15 @@
 # The weekly task: a week of TikTok videos ready every Sunday
 
+> **11 Dec 2026, superseded rhythm.** TikTok is **paused** until the Instagram funnel converts
+> (`../shot-list-18jan-7feb.md`, `../CHANGES-2026-12-11.md`). Cadence is at most 1 post a day in total, 2 to 4 strong
+> pieces a week, batched in off blocks; no daily quotas. Any "one a day" or "two a day" below is
+> history. Instagram music: Sound Collection, original or ambient audio only (`../BRAND.md`).
+
 Set up 2 Dec 2026 at the lead's request. A scheduled task on the lead's PC (Claude app,
 *Scheduled*, `bruma-weekly-videos`) runs every **Sunday at 18:00** and follows this file. It
 prepares; **it never publishes**. (Since 3 Dec: a scheduled TikTok cannot be edited and the web studio lacks the app's trending sounds, so silent videos are posted from the phone as drafts with a sound; only videos with a voice are scheduled in TikTok Studio. The week sheet says which is which.) The lead schedules the week's posts in TikTok Studio
 (tiktok.com/tiktokstudio, *Carregar*, *Agendar*). Instagram Reels are scheduled by Claude in Meta
-Business Suite, one a day at 21:00 (`feed-plan.md`); the lead only removes each from the grid once live. Change the procedure here, not in the task.
+Business Suite, one a day at 21:00 (`../archive/feed-plan.md`); the lead only removes each from the grid once live. Change the procedure here, not in the task.
 
 ## From 8 Dec 2026: the brand look and the gate, and nothing else
 

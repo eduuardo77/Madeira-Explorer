@@ -1,5 +1,29 @@
 # What the numbers say, Instagram and TikTok, 2 to 8 Dec 2026
 
+> **Status note — 11 Dec 2026.** Added later; the document below is unchanged history from
+> its own date and should be read that way. Where it conflicts with this note, this note wins.
+>
+> - **Bio and link:** new bio and a direct Google Play link were applied on 10 Dec 2026.
+>   Any bio/link proposal below is already done, not a pending action.
+> - **Pinned posts:** the architecture is now Post 1 demo / Post 2 passport / Post 3
+>   how-it-works. Post 1 (demo) was published and pinned on 11 Dec 2026; Posts 2 and 3 are
+>   still to produce. Any other pinned-post plan below is superseded.
+> - **Music:** the Instagram business account lost its licensed music library between 7 and
+>   11 Dec 2026. Only Meta Sound Collection (royalty-free/commercial) or original/ambient
+>   audio is available on Instagram. Every recommendation below that assumes licensed,
+>   premium or well-known tracks on Instagram is **superseded** — keep the mood it describes,
+>   find it in Sound Collection. (TikTok's library is a separate question.)
+> - **Baseline, 10 Dec 2026:** 693 followers; 3,044 profile visits and 37 bio link taps in
+>   30 days; 5 Google Play device acquisitions in 28 days. Older "1 link click" figures in
+>   these files measure something else (likely redirect clicks) and must not be compared
+>   directly with bio link taps.
+> - **Play listing counts:** the live Play Store listing still shows place/levada counts,
+>   pending correction. The no-counts rule (D-114) applies to video, screenshots, captions,
+>   site and store listing alike; never reuse a count from these files.
+> - **Cadence:** superseded to 2–4 strong pieces per week in total, batched around the
+>   5-on/4-off roster. Any daily or near-daily calendar below is history, not a plan.
+
+
 Read on 9 Dec from Meta Business Suite, Insights (Content and Results, last 30 days, data up to
 8 Dec). The web shows views, reach, interactions, watch time and **average watch time** per Reel;
 the retention curve and skip rate exist only in the Instagram app (each Reel, *View insights*).
@@ -17,7 +41,9 @@ So "held" below is average watch time divided by the Reel's length, measured fro
 - **Reach is falling**: about 600 to 900 accounts a day early in the week, about 300 by the 7th,
   with two or three posts a day. The newest Reels reach about 150 accounts each.
 - **The 610 follows are the follow-backs, not the content.** Summed over all 17 posts, the posts
-  themselves brought **9 follows**. One link click in the month.
+  themselves brought **9 follows**. One link click in the month. **[Metric note, 11 Dec 2026:
+  this "link click" is not the same measure as the 37 bio link taps in 30 days recorded on
+  10 Dec; do not compare them directly. See status note.]**
 - Audience of the best Reel: 67% men; ages 45 to 54 the largest group, then 25 to 34.
 
 ## Reels, best to worst by views
@@ -54,7 +80,8 @@ Photos: *Vereda do Areeiro* 657 views, 35 interactions (the most of any post); *
    views and every post on interactions. Keep photos and carousels in the week.
 5. **Posting more did not reach more.** Three a day to an audience of follow-backs who do not
    watch spread the same few hundred people thinner. Reach per post fell all week.
-6. **The posts do not send anyone to the app.** Nine follows and one link click from 17 posts. The
+6. **The posts do not send anyone to the app.** Nine follows and one link click from 17 posts.
+   **[11 Dec 2026: read with the metric note above and the 10 Dec baseline in the status note.]** The
    content can win attention; the Stories with the link sticker
    (`stories/link-week/`) and the captions' *Link na bio* line are what turn it into installs.
 
@@ -66,11 +93,14 @@ Photos: *Vereda do Areeiro* 657 views, 35 interactions (the most of any post); *
 - **One useful piece a week**, the kind people send to whoever they travel with: which beaches are
   sand, where to park for the Areeiro, what to bring on a levada.
 - **One a day is enough on Instagram**, until reach recovers; the slots already scheduled stay.
+  **[Superseded 11 Dec 2026: cadence is 2–4 strong pieces per week in total. See status note.]**
 - **Unfollowing down to under 300** (the lead) matters more than it looked: a follower who never
   watches makes each post look worse to Instagram.
 - **Check again on 16 Dec** with a second week of data, the brand Reels included, and read one
   retention curve in the app (the lead, *View insights* on *A aterragem*) to see the exact second
-  people leave.
+  people leave. **[11 Dec 2026: that check should read the whole funnel — views → profile
+  visits → bio link taps → Play listing views → acquisitions — against the 10 Dec baseline in
+  the status note, not views/reach alone.]**
 
 ## TikTok, the same week (read 9 Dec in TikTok Studio)
 
@@ -148,4 +178,5 @@ the four of 4 Dec were never posted by hand. Nine are booked, 10 to 18 Dec.
 **Instagram** (Business Suite, data to 9 Dec, the 9th partial): 689 followers. 8 Dec: 1,086
 views, 308 reach, 68 follows. Last post *Flamingos* (8 Dec 13:00, 183 views, 150 reach); the
 planner holds nothing on 9 and 10 Dec, the next is Alecrim on 11 Dec 13:00. Five comments
-unanswered in Business Suite. Link clicks still 1 in 30 days.
+unanswered in Business Suite. Link clicks still 1 in 30 days. **[11 Dec 2026: different
+measure from bio link taps — see status note.]**

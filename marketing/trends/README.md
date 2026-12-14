@@ -36,7 +36,7 @@ outside the app.
 - **TikTok first**: it shows new accounts' videos to strangers far more than Instagram does.
   About three a week.
 - **Instagram as Reels**, a day or two after TikTok. When sharing, switch off *Mostrar na grelha
-  do perfil* (show in profile grid), so the feed's checkerboard (`feed-plan.md`) is not
+  do perfil* (show in profile grid), so the feed's checkerboard (`../archive/feed-plan.md`) is not
   disturbed. They still reach people through the Reels tab and hashtags. If you would rather
   have them in the grid, treat them as photo posts in the alternation.
 - **Carousels** go in the Instagram feed as photo posts. They are made to be saved, and saves

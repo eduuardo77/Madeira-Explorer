@@ -1,7 +1,31 @@
 # Bruma: brand and marketing audit, and the plan that follows, 7 Dec 2026
 
+> **Status note — 11 Dec 2026.** Added later; the document below is unchanged history from
+> its own date and should be read that way. Where it conflicts with this note, this note wins.
+>
+> - **Bio and link:** new bio and a direct Google Play link were applied on 10 Dec 2026.
+>   Any bio/link proposal below is already done, not a pending action.
+> - **Pinned posts:** the architecture is now Post 1 demo / Post 2 passport / Post 3
+>   how-it-works. Post 1 (demo) was published and pinned on 11 Dec 2026; Posts 2 and 3 are
+>   still to produce. Any other pinned-post plan below is superseded.
+> - **Music:** the Instagram business account lost its licensed music library between 7 and
+>   11 Dec 2026. Only Meta Sound Collection (royalty-free/commercial) or original/ambient
+>   audio is available on Instagram. Every recommendation below that assumes licensed,
+>   premium or well-known tracks on Instagram is **superseded** — keep the mood it describes,
+>   find it in Sound Collection. (TikTok's library is a separate question.)
+> - **Baseline, 10 Dec 2026:** 693 followers; 3,044 profile visits and 37 bio link taps in
+>   30 days; 5 Google Play device acquisitions in 28 days. Older "1 link click" figures in
+>   these files measure something else (likely redirect clicks) and must not be compared
+>   directly with bio link taps.
+> - **Play listing counts:** the live Play Store listing still shows place/levada counts,
+>   pending correction. The no-counts rule (D-114) applies to video, screenshots, captions,
+>   site and store listing alike; never reuse a count from these files.
+> - **Cadence:** superseded to 2–4 strong pieces per week in total, batched around the
+>   5-on/4-off roster. Any daily or near-daily calendar below is history, not a plan.
+
+
 Read on 7 Dec from the live site, the live Instagram profile, the app's own theme, and the record
-in `README.md`, `feed-plan.md` and `research-2026-12-05.md`. Nothing public was changed.
+in `README.md`, `archive/feed-plan.md` and `research-2026-12-05.md`. Nothing public was changed.
 
 **The standing rules from this audit now live in `BRAND.md`**, which wins where the two differ.
 This file keeps the diagnosis, the five Reels and the calendar.
@@ -30,7 +54,7 @@ whole plan is judged by, and they need adding (see the questions at the end).
    views, 8 s average watch) and *Isto não é a Irlanda* (466 views, 3 shares) beat every list and
    every rating video. The video that sold the app straight reached least.
 5. **The name has a story.** *Bruma* is the mist every Madeiran knows. It is unused so far.
-6. **The music rule** (premium, well known, never a meme) is the right one and already written.
+6. **The music rule** (premium, well known, never a meme) is the right one and already written. **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]**
 7. **The photos are real and local.** That is a credibility advantage over AI travel pages.
 
 ### What is not working
@@ -38,7 +62,7 @@ whole plan is judged by, and they need adding (see the questions at the end).
 1. **There is no visual identity yet, only a series of experiments.** One grid today shows at
    least four visual languages: flat teal, blue and green app posts; stamp posts on photos; bold
    white TikTok captions on photos with an emoji; and a serif label post. The trend Reels are
-   still on the grid, so the colour and photo checkerboard in `feed-plan.md` has broken. Ahead in
+   still on the grid, so the colour and photo checkerboard in `archive/feed-plan.md` has broken. Ahead in
    the schedule are three more looks (serif, split, boxed), and for 11 to 17 Jan **seven new looks
    in seven typefaces**. Each one may be good alone; together they say "a small team trying
    things". This is the single biggest thing standing between Bruma and the premium feel you want.
@@ -193,6 +217,10 @@ place.
 
 ### Music and sound
 
+> **Superseded 11 Dec 2026:** the artist lists below assume Instagram's licensed library,
+> which the business account has lost. Keep the mood per pillar; source it from Meta Sound
+> Collection or original/ambient audio only. See status note.
+
 Keep the 6 Dec rule. Add one discipline: a family of sound per pillar so the account has a mood.
 
 - Discovery and emotion: piano, strings, quiet indie (Ólafur Arnalds, Bon Iver, Debussy).
@@ -258,7 +286,7 @@ the end. Captions follow the language rule: one language on screen, the other in
 7. **Transitions:** cuts on the beat; one mist dissolve at 0:11.
 8. **Voice:** none.
 9. **Music:** a piano piece that builds (for example Ólafur Arnalds, *saman*), the build landing on
-   the map reveal at 0:13. Wind and water under it.
+   the map reveal at 0:13. Wind and water under it. **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]**
 10. **Grade:** the standard preset.
 11. **CTA:** *"Free on Google Play. Start your line."*
 12. **Instagram caption:** *Every road you take in Madeira leaves a line. Bruma draws it, without
@@ -284,7 +312,7 @@ the end. Captions follow the language rule: one language on screen, the other in
    Caldeirão Verde, the steps up to Ponta do Rosto). No cuts. 0:11 to 0:13, the name in the serif,
    with the parish under it in Inter (for example *Caniçal*), no pin emoji. 0:13 to 0:15, the stamp
    card from the app slides up, then the end card (shortened to 1.5 s for this series).
-6. **Music:** one quiet track for the whole series, so it becomes recognisable.
+6. **Music:** one quiet track for the whole series, so it becomes recognisable. **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]**
 7. **CTA:** *"Reach it and the stamp is yours."*
 8. **Caption:** *Leave your guess before the end. The answer is in the video. Which place should be next?*
 9. **Cover:** a frame from the middle of the walk with *Onde fica?* and a number, *#1*.
@@ -347,6 +375,9 @@ two to four weeks to film. January to March is when visitors plan spring trips.
 **Rhythm:** Instagram, four Reels a week (Mon, Wed, Fri, Sun at 19:00), one carousel (Tue), one
 photo (Thu), Saturday off; Stories every day. TikTok, the same Reels plus one TikTok native video
 on Saturday (phone in hand, more casual). About 6 posts a week instead of 14.
+
+> **Superseded 11 Dec 2026:** cadence is now 2–4 strong pieces per week in total, batched
+> around the roster; this calendar is history. See status note.
 
 | Day | Format | Pillar | Concept | Hook | Objective | CTA | Needs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -457,6 +488,9 @@ nobody who opened the store page installed. Each step gets one fix.
    that ends with a question or a save prompt rather than "download now".
 3. **The profile does the selling, not each video.** Pin three posts: *A linha* (what it is), *Dia
    1 e dia 7* (why before the trip), and one clean explainer of the free part and the one payment.
+   **[Superseded 11 Dec 2026: pinned architecture is Post 1 demo (published and pinned
+   11 Dec) / Post 2 passport / Post 3 how-it-works; the new bio and direct Play link were
+   applied 10 Dec. See status note.]**
    Bio: *Cada caminho que fazes, no teu mapa. Every road you take, on your map. Free on Android,
    no account.* The link goes **straight to Play**, tagged so installs can be traced (the referrer
    tags already used for partners on `get.html`).

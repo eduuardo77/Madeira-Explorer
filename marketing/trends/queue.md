@@ -1,5 +1,10 @@
 # TikTok queue: one video a day
 
+> **11 Dec 2026, superseded rhythm.** TikTok is **paused** until the Instagram funnel converts
+> (`../shot-list-18jan-7feb.md`, `../CHANGES-2026-12-11.md`). Cadence is at most 1 post a day in total, 2 to 4 strong
+> pieces a week, batched in off blocks; no daily quotas. Any "one a day" or "two a day" below is
+> history. Instagram music: Sound Collection, original or ambient audio only (`../BRAND.md`).
+
 **8 Dec 2026, the gate applied (scores go in this file from now).** `BRAND.md` applies from today and every scheduled post was scored with the gate in `content-audit-2026-12-08.md` §5. 82 of 92 were pulled from TikTok and Instagram; what is still scheduled is listed in §10 there, and the dates below are history, not the plan. Nothing goes on a schedule again without a score of 15 or more written next to it.
 
 Read and updated by the weekly task (`weekly.md`) every Sunday at 18:00. The lead can reorder
@@ -8,7 +13,7 @@ lines, add or remove rows: the task takes whatever is next and not yet *ready* o
 One a day at 19:00 Lisbon time since 3 Dec 2026 (the lead asked for volume while the account is new; it was Monday, Wednesday and Friday). Instagram gets the same video as a
 Reel a day or two later, *Mostrar na grelha do perfil* off (`README.md`), unless the feed plan
 already has it. **Since 3 Dec the Instagram side is scheduled by Claude in Business Suite, one
-Reel a day at 21:00 to Sun 20 Dec** (`feed-plan.md`), so Instagram may run ahead of this queue.
+Reel a day at 21:00 to Sun 20 Dec** (`../archive/feed-plan.md`), so Instagram may run ahead of this queue.
 
 ## Gate
 

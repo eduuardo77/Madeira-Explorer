@@ -1,3 +1,24 @@
+# ⚠ HISTORY ONLY — ARCHIVE (banner added 11 Dec 2026)
+
+**This file is superseded. Do not reuse any copy from it.** It is the August 2026
+pre-launch plan and contains place/levada counts, privacy claims and listing text that
+current rules ban. Order of authority: `BRAND.md` > `STRATEGY.md` > current plan >
+`README.md` log. Current facts it does not reflect: no counts of places/levadas anywhere
+(D-114; the live Play listing still shows 84/18 counts, removal pending Eduardo's
+decision); Instagram business account lost its licensed music library in Dec 2026
+(Sound Collection/original/ambient only on Instagram, never plan a licensed track there;
+TikTok separate); Eduardo grew up in Lisbon and lives in Madeira since Oct 2025 (never
+Madeiran/from Madeira); cadence max 1 post/day total, 2 to 4 strong pieces/week batched
+in off blocks, no daily mandatory tasks; bio link direct to Google Play since 10 Dec 2026
+(no tag, attribution trade-off, direct vs. `/get` decision pending); funnel baseline
+10 Dec 2026: 3,044 profile visits, 37 bio link taps/30 days, 5 Play acquisitions/28 days
+(bio taps ≠ redirect clicks); Reels 10 to 15 s, end card 1 to 1.5 s, CTA on screen,
+product in first 2 s; caption line "Mapa grátis no Google Play, para Android. Link na
+bio."; language follows the audience; frame-by-frame x/y badge/count check with contact
+sheet review before delivery.
+
+---
+
 # Marketing — a free app, no budget, and one channel that matters
 
 **Written 2026-08-17**, after D-072 settled the app as **free on Google Play**. That decision

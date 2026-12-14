@@ -1,12 +1,63 @@
 # What to film for 18 Jan to 7 Feb 2027
 
-Written 7 Dec 2026, for the lead. Three weeks of the brand look (`BRAND.md`): twelve Reels (Mon,
-Wed, Fri, Sun), three Saturday TikToks and three Thursday photos, from the calendar in
-`brand-audit-2026-12-07.md` §E. The clips go into `marketing/photos/` as usual; I make the clean
-copies (no GPS, no sound) and build the Reels as they arrive.
+> **Status, corrected 11 Dec 2026.** Written 7 Dec 2026, for the lead. This is a **menu of
+> shots, not a publishing quota**. The original cadence (twelve Reels, three TikToks and three
+> photos in three weeks) is cut to what one person on a 5-on/4-off roster can sustain:
+> **about 2 Reels per week plus 1 saveable carousel per week**, batched on off days. Thursday
+> photos become carousel material, not standalone posts. **TikTok is paused** until the
+> Instagram → Play Store funnel converts; the TikTok slots below are kept only as footage ideas,
+> and finished Reels can be reused on TikTok later with no extra filming.
+>
+> **Priority before any January volume: pinned Post 2 (passport) and Post 3 (how it works).**
+> They are the shop window for profile visits and are worth more than any slot in this list.
+> January filming starts only once those are published, or in parallel if an outing is
+> weather-dependent and cannot wait.
+>
+> **Roster cross-check (TODO before fixing any date):** every outing deadline below must be
+> checked against Eduardo's actual 5-on/4-off roster and given a weather fallback day. No
+> fixed weekday publishing; slots move to whichever off days work. The measured bottleneck is
+> profile → install conversion and early retention (Post 1: ~5 s average watch on a 13 s Reel,
+> 43.5% skip rate), not volume, so fewer, stronger pieces beat filling this calendar.
 
-Seven outings cover all of it. Each one below lists its shots in the order you'll meet them, what
-each shot feeds, and a deadline that leaves a week to edit.
+## Non-negotiable rules for every shot and slot
+
+1. **No counts visible, ever.** No total places/levadas/stamps and no x/y fraction (e.g.
+   `42/83`) in any frame, screen recording or screenshot: app updates change these numbers.
+   Inspect every frame/screenshot for badges and totals before editing; cover with a
+   background-coloured rectangle or crop them out, then review the final contact sheet.
+   Personal demo progress numbers are covered or cropped too.
+2. **Music: Sound Collection or ambient/original audio only.** The Instagram business account
+   lost the licensed music library in Dec 2026; never plan a licensed track. Real place sound
+   (wind, water) can carry a piece on its own.
+3. **Every slot must specify, before filming or editing:** (a) the **hook in the first 2
+   seconds**, readable without sound; (b) the **app/product moment on screen** (map filling,
+   stamp unlocking, passport) — scenery-only slots do not ship; (c) the **on-screen CTA** in
+   the final seconds ("Mapa grátis no Google Play · Link na bio" / EN equivalent), not only
+   in the caption; (d) the **success metric** for that post (saves, profile visits, bio link
+   taps, or installs) and the 24 h / 7 d reading that decides repeat, revise or drop.
+   A slot missing any of the four is not ready.
+4. Captions PT/EN, language following the audience; "Android" named early so iPhone viewers
+   are not sent to a dead end.
+
+The clips go into `marketing/photos/` as usual; clean copies (no GPS) are made from them and
+the Reels built as they arrive. Seven outings cover the menu. Each one below lists its shots
+in the order you'll meet them, what each shot feeds, and a deadline that leaves a week to edit
+— deadlines to be re-checked against the roster (see status note).
+
+## Screen recordings needed (demo data only)
+
+Record these once, with demo data, and reuse across slots. Check every frame for x/y badges
+and totals (rule 1) before use:
+
+- Map filling in as a road is driven/walked (orange line appearing).
+- A stamp unlocking, close enough to read the place name.
+- Passport home and one category page (totals/fractions covered or cropped).
+- A levada detail showing how much of it was walked (no total counts).
+- Porto Santo passport.
+- First-run / "install before you fly" moment for Post 3.
+
+TODO: decide and record here whether Eduardo's own map may appear (see "One thing to decide"
+below) or demo data only; until decided, demo data only.
 
 ## How to film every shot
 
@@ -20,7 +71,7 @@ each shot feeds, and a deadline that leaves a week to edit.
 - **People:** backs or far away. No children's faces, no readable number plates, no shop or hotel
   names.
 - **Driving shots:** from the car mount or a passenger, never by the driver.
-- **Sound:** leave it on. I keep the wind and water under the music.
+- **Sound:** leave it on. Wind and water are kept as the bed, under Sound Collection music only (rule 2) — or as the whole soundtrack.
 
 ## One thing to decide before filming
 
@@ -47,8 +98,8 @@ A clear morning with cloud lying below the peak. Feeds four videos.
 | A1 | Above the clouds, the view east | 8 s | slow pan right | *A linha* (Mon 18) |
 | A2 | The sea of cloud below | 10 s | locked off, phone on a wall | *Bruma* (Wed 27) |
 | A3 | From the car park to the viewpoint, the view opening at the end | 15 s | one unbroken walk | *Stamp of the week* (Sun 31) |
-| A4 | Hand holding the phone with the map, the view behind out of focus | 8 s | still | *A linha*, TikTok (Sat 23) |
-| A5 | A few steps along the path towards Pico Ruivo | 8 s | walking forward | TikTok *Levada or vereda* (Sat 30) |
+| A4 | Hand holding the phone with the map, the view behind out of focus | 8 s | still | *A linha* (TikTok slot paused) |
+| A5 | A few steps along the path towards Pico Ruivo | 8 s | walking forward | *Levada or vereda* (TikTok slot paused) |
 
 ### B. North coast by car: São Vicente, Seixal, Porto Moniz (by Sun 10 Jan)
 
@@ -110,18 +161,20 @@ on what the app shows for it.
 | F1 | The P30 going into a pocket at the start | 4 s | close, still (someone else films) | *A levada que fica* |
 | F2 | The P30 coming out at the end | 4 s | close, still | *A levada que fica* |
 | F3 | Water in the channel | 8 s | close and low, locked off | *A levada que fica* |
-| F4 | Walking forward along the levada | 10 s | walking forward | *A levada que fica*, TikTok (Sat 30) |
+| F4 | Walking forward along the levada | 10 s | walking forward | *A levada que fica* (TikTok slot paused) |
 | F5 | The view or the end of the walk | 8 s | slow pan | *A levada que fica* |
 
 Filming yourself is fine with the phone on a rock for F1 and F2. After the walk, take a screen
-recording of the passport on the P30 showing Levada do Rei. **If what the app shows when a levada
+recording of the passport on the P30 showing Levada do Rei (cover/crop any x/y badge or
+total before use — rule 1). **If what the app shows when a levada
 is reached isn't satisfying on screen, tell me**: that is a design problem to fix in the app, not
 something to dress up in the edit.
 
 ### G. A quiet coast, any Sunday morning (by Sun 31 Jan)
 
-Paul do Mar, Jardim do Mar or Calheta. For *Sunday, nowhere to be* (Sun 7 Feb): four calm shots,
-no text after the hook.
+Paul do Mar, Jardim do Mar or Calheta. For *Sunday, nowhere to be* (Sun 7 Feb): four calm shots.
+Calm is fine; scenery-only is not — it still needs the app moment and on-screen CTA (rule 3),
+so plan the closing phone/passport shot before filming G1–G4.
 
 | Shot | What | Length | Camera |
 | --- | --- | --- | --- |
@@ -134,25 +187,30 @@ The Paul do Mar waterfall clip you already have (IMG_9908) can be one of the fou
 
 ## What each slot needs, and what we already have
 
+Menu, not quota (see status note): pick ~2 Reels + 1 carousel per week from this table.
+TikTok rows are **paused** (footage ideas only; reuse finished Reels later). Photo rows feed
+carousels. Before any slot is filmed or edited, fill in its hook (first 2 s), app moment,
+on-screen CTA and success metric (rule 3).
+
 | Day | Post | Needs | Already have |
 | --- | --- | --- | --- |
 | Mon 18 Jan | *A linha* | B1, D1, C3, A1, A4 | the map recording (`app-screens/v18/map.mp4`) |
 | Wed 20 | *Há dias de bruma* | nothing | made (`trends/ha-dias-de-bruma.mp4`) |
-| Thu 21 | Photo: Fanal in mist | nothing | IMG_3270 |
+| Thu 21 | Carousel material: Fanal in mist | nothing | IMG_3270 |
 | Fri 22 | *Onde fica? #1* | E1 | the stamp screen can be recorded any time |
-| Sat 23 | TikTok: phone in hand at a viewpoint | A4 | |
+| Sat 23 | ~~TikTok: phone in hand at a viewpoint~~ (paused; reuse Reel later) | A4 | |
 | Sun 24 | *Driving in Madeira* | B3, B4, your three tips | |
 | Mon 25 | *Dia 1 e dia 7* | D1, B1, B6 | the timelapse (`film.mp4`) |
 | Wed 27 | *Bruma* | C1, C2, A2 | |
-| Thu 28 | Photo: Porto Santo beach | nothing if IMG_0118 is empty of people | IMG_0118, to check full size |
+| Thu 28 | Carousel material: Porto Santo beach | nothing if IMG_0118 is empty of people | IMG_0118, to check full size |
 | Fri 29 | *Onde fica? #2* | D2 | |
-| Sat 30 | TikTok: *Levada or vereda* | F4, A5 | IMG_2280 (Levada do Rei water) |
+| Sat 30 | ~~TikTok: *Levada or vereda*~~ (paused; reuse Reel later) | F4, A5 | IMG_2280 (Levada do Rei water) |
 | Sun 31 | *Stamp of the week* | A3 | the stamp screen (`stamp.mp4`, Pico do Areeiro) |
 | Mon 1 Feb | *A levada que fica* | F1 to F5, the passport recording | |
 | Wed 3 | *North coast road* | B2 | |
-| Thu 4 | Photo: a village from above | B5 | |
+| Thu 4 | Carousel material: a village from above | B5 | |
 | Fri 5 | *Onde fica? #3* | E2 | |
-| Sat 6 | TikTok: three questions about Bruma | 20 s of you holding the phone, any place | |
+| Sat 6 | ~~TikTok: three questions about Bruma~~ (paused; make as Reel if used) | 20 s of you holding the phone, any place | |
 | Sun 7 | *Sunday, nowhere to be* | G1 to G4 | IMG_9908 |
 
 *Dia 1 e dia 7* also wanted a Porto Santo clip. No trip needed for it: the Porto Santo photo
@@ -161,7 +219,9 @@ stands in, or the Reel runs with three clips.
 ## If something doesn't come out
 
 The slot stays empty, or a Reel whose footage is in moves up. A weak post is worse than none
-(`BRAND.md` §9). The Saturday TikToks and Thursday photos are the first to drop.
+(`BRAND.md` §9). TikTok is already paused; carousel/photo slots drop before Reels with a
+strong app moment. Missing a week because of roster or weather is acceptable — do not fill
+the gap with generic Madeira scenery.
 
 ## Added 8 Dec 2026: what Phase 1 of the content fix is missing
 

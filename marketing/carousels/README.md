@@ -15,7 +15,7 @@ caption), and close on the Paper end card with the island. Their Instagram slide
 6 (the cover is one of the places). **Their TikTok slides are the 6 Dec ones, kept**: they post
 before 18 Jan (`tiktok: false` in the generator). Any new set from now on is `look: 'brand'`.
 
-**Why a flat colour cover** (the 6 Dec sets; retired from 18 Jan). The grid alternates colour and photo posts (`../feed-plan.md`), and
+**Why a flat colour cover** (the 6 Dec sets; retired from 18 Jan). The grid alternates colour and photo posts (`../archive/feed-plan.md`), and
 the colour posts run out after 13 Jan while the Friday stamps carry on to 26 Feb. A carousel
 whose first slide is a flat colour counts as a colour post, so these fill the Wednesdays between
 the stamps and the checkerboard holds.

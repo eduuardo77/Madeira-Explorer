@@ -23,10 +23,16 @@ personality should determine the hooks and strategies.*
 | One person, one phone, one outing a week of filming | The plan has to fit what can be filmed. An empty slot beats a weak post (`BRAND.md` §9). |
 | The season | December to March is high season for northern European visitors. Their planning window is now. |
 
-**The funnel today (30 days to 9 Dec):** about 3,000 Instagram profile visits, 1 link click,
-21 Play page visitors, 5 installs. The store converts (24%). **The leak is between the content
-and the store**, so the review judges content on whether it moves people towards the store, not
-on views.
+**The funnel baseline (10 Dec 2026):** 3,044 Instagram profile visits and **37 bio link
+taps** in 30 days; 5 Play acquisitions in 28 days. Metric definitions matter: *bio link
+taps* are Instagram's count of taps on the bio link; *redirect clicks* through
+`bruma.lol/get` are a different, smaller number (the "1 link click" in earlier files).
+The bio link now goes directly to Google Play (applied 10 Dec, no tag), which removes
+friction but also removes source attribution; direct vs. `/get` redirect is a pending
+decision. There is a leak between profile visits and installs, but it is less extreme
+than "3,000 to 1" suggested; the review judges content on profile visits, bio taps and
+installs, not on views alone. The live Play listing still shows place/levada counts
+(84/18) against the no-counts rule; correction pending Eduardo's decision.
 
 ## 2. Who, when, and what each one needs from us
 
@@ -34,7 +40,7 @@ The five audiences of `BRAND.md` §4, ordered by what they are worth to the busi
 
 | Audience | When they meet us | What they need | Content's job | Where | Judged on |
 | --- | --- | --- | --- | --- | --- |
-| **Visitors, planning** | weeks before the trip, searching *madeira trip*, *madeira airport* | to know what to expect and what to do | be the local who tells them, then *install before you fly* | TikTok (search), English first | shares, saves, profile visits |
+| **Visitors, planning** | weeks before the trip, searching *madeira trip*, *madeira airport* | to know what to expect and what to do | be the resident who tells them (Eduardo lives in Madeira since Oct 2025, grew up in Lisbon; never claim he is Madeiran), then *install before you fly* | TikTok (search), English first | shares, saves, profile visits |
 | **Visitors, on the island** | during the trip, on Instagram, at a host's | the most from the days left | show the map filling in; *start your line* today | Instagram Stories, hosts' sheets | link clicks |
 | **Locals** | any time, in Portuguese | pride, and to see more of their own island | recognition: *this is ours*; the map as a record of a year | Instagram and TikTok, Portuguese | shares, follows |
 | **Walkers** | before a levada | which levada, what to bring | useful, exact, then *every levada you walk stays drawn* | carousels, both | saves |
@@ -67,7 +73,7 @@ best on both platforms, and half of TikTok's search traffic to us was for the ai
 ### B. What a local would tell you (visitors and walkers; useful)
 
 One specific fact a visitor needs and a guidebook gets wrong or leaves out. **Why it fits:**
-Bruma's personality is *the friend from Madeira*; this is that friend talking, and it is what
+Bruma's personality is *the friend who lives in Madeira*; this is that friend talking, and it is what
 people send to whoever they travel with. **Data:** *Praias* got 9 shares, more than every other
 post together.
 
@@ -90,18 +96,18 @@ line. This is the biggest open question in the strategy.
 
 ### D. The maker (everyone; trust)
 
-The lead, from Madeira, showing the app on their own phone, in their own voice. **Why it fits:**
+The lead, who grew up in Lisbon and has lived in Madeira since Oct 2025, showing the app on their own phone, in their own voice. Never present him as Madeiran/from Madeira. **Why it fits:**
 it is real by definition, it answers *who is behind this*, and it is how small apps get believed.
 **Data:** never posted. Needs the lead on camera or voice (`action-2026-12-10.md` approach 2).
 
-- *Sou da Madeira e passei este ano a fazer uma app.*
+- *Vivo na Madeira e fiz a app que me faltava.*
 - *I live in Madeira. I made the app I wish visitors had.*
 - *A app grava sozinha. Eu só conduzo.*
 
 ### E. Recognition (locals; emotional)
 
 A shared Madeira experience stated plainly, so a local thinks *that is us* and sends it on. **Why
-it fits:** locals carry word of mouth, and Bruma is local, not touristy. **Data:** *Coisas
+it fits:** locals carry word of mouth, and Bruma is made by someone who lives here, not touristy. **Data:** *Coisas
 típicas* held at the account median with no shares; a list over stills. Untested as a moment
 with motion.
 
@@ -158,8 +164,13 @@ against these shares.
   to the end) are the cleanest test bed, so hooks are tested here first.
 - **Instagram: trust and the shop window.** A stranger decides on the profile: the grid, the
   pinned posts and the Highlights have to say *app* at a glance. Reels for reach, carousels for
-  saves, **Stories with the link sticker for conversion** (the one tap from content to the store
-  Instagram allows). One post a day at most until reach recovers.
+  saves, **Stories with the link sticker for conversion** about twice a week (the one tap
+  from content to the store Instagram allows). **Cadence (11 Dec 2026): at most 1 post/day
+  in total across platforms, target 2 to 4 strong pieces/week, batched in off blocks; no
+  daily mandatory tasks.** Instagram music is Sound Collection/original/ambient only (the
+  business account lost the licensed library in Dec 2026; never plan a licensed track for
+  Instagram). TikTok music rules are separate. Language follows the audience: visitor
+  pieces lead in English, local pieces in Portuguese.
 - **Off platform, where the decision is made:** hosts, Facebook groups, r/madeira, press
   (`downloads-plan-2026-12-09.md` §8). Not in this file's scope, but they convert better than
   any post, and the weekly review counts their installs beside social's.
@@ -182,3 +193,4 @@ it. In order of what they are worth:
 | --- | --- |
 | 10 Dec 2026 | First version, with the weekly review and `metrics/learnings.md` |
 | 10 Dec 2026 | The first month carried out in `plan-30-dias-2026-12-11.md` (11 Dec to 9 Jan) |
+| 11 Dec 2026 | Corrections after audit: funnel baseline/definitions (3,044 visits, 37 bio taps, 5 acquisitions); identity (lives in Madeira since Oct 2025, grew up in Lisbon); cadence 2 to 4 pieces/week, max 1/day total, no daily duties; Instagram music Sound Collection only; bio link direct to Play, attribution decision pending; live Play listing still has counts, correction pending |

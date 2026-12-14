@@ -43,7 +43,7 @@ Privacidade).
 
 ## Posting order
 
-**Superseded on 2 December by `marketing/feed-plan.md`**: these nine posts now alternate with
+**Superseded on 2 December by `marketing/archive/feed-plan.md`**: these nine posts now alternate with
 photos, stamps and reels; the account started on Wednesday 2 December. Post them in their own order, 1 to 9,
 in the slots that plan gives them. `grid-preview.png` shows the nine on their own, not the feed.
 
@@ -190,7 +190,7 @@ Alt text: The Bruma app icon, the flag of Madeira with the island in green, over
 
 ### `post-launch-price.png`: the week of 22 February 2027
 
-A flat colour post, so it keeps the feed's alternation (`marketing/feed-plan.md`). Post it on
+A flat colour post, so it keeps the feed's alternation (`marketing/archive/feed-plan.md`). Post it on
 Monday 22 or Wednesday 24 February, and again as a Story on Friday 26 with a link sticker to the
 listing. **On 1 March** the price changes in Play Console and the website line changes with it:
 check both before this post goes up, so it never promises something the store does not do.

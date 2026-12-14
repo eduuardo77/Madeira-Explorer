@@ -1,5 +1,29 @@
 # Bruma content audit and fix plan, 8 Dec 2026
 
+> **Status note — 11 Dec 2026.** Added later; the document below is unchanged history from
+> its own date and should be read that way. Where it conflicts with this note, this note wins.
+>
+> - **Bio and link:** new bio and a direct Google Play link were applied on 10 Dec 2026.
+>   Any bio/link proposal below is already done, not a pending action.
+> - **Pinned posts:** the architecture is now Post 1 demo / Post 2 passport / Post 3
+>   how-it-works. Post 1 (demo) was published and pinned on 11 Dec 2026; Posts 2 and 3 are
+>   still to produce. Any other pinned-post plan below is superseded.
+> - **Music:** the Instagram business account lost its licensed music library between 7 and
+>   11 Dec 2026. Only Meta Sound Collection (royalty-free/commercial) or original/ambient
+>   audio is available on Instagram. Every recommendation below that assumes licensed,
+>   premium or well-known tracks on Instagram is **superseded** — keep the mood it describes,
+>   find it in Sound Collection. (TikTok's library is a separate question.)
+> - **Baseline, 10 Dec 2026:** 693 followers; 3,044 profile visits and 37 bio link taps in
+>   30 days; 5 Google Play device acquisitions in 28 days. Older "1 link click" figures in
+>   these files measure something else (likely redirect clicks) and must not be compared
+>   directly with bio link taps.
+> - **Play listing counts:** the live Play Store listing still shows place/levada counts,
+>   pending correction. The no-counts rule (D-114) applies to video, screenshots, captions,
+>   site and store listing alike; never reuse a count from these files.
+> - **Cadence:** superseded to 2–4 strong pieces per week in total, batched around the
+>   5-on/4-off roster. Any daily or near-daily calendar below is history, not a plan.
+
+
 **Every piece judged here was made by Claude.** This is a self-audit, written to be acted on, not
 defended. The lead's brief: *fix everything and build something solid; the content and identity on
 Instagram and TikTok must reach at least 15 out of 20.*
@@ -98,7 +122,7 @@ About 5 follows from a week of daily content. Reach is drifting down too.
   day); Claude set it on 8 Dec after "feel free to spam TikTok". That was the wrong reading of a
   brief that also said *quality must be high*.
 - **Instagram:** 62 scheduled into January. Of the trend Reels with a format tag in
-  `feed-plan.md`, 5 are serif (closest to the brand), 8 boxed and 7 split (both off brand). The
+  `archive/feed-plan.md`, 5 are serif (closest to the brand), 8 boxed and 7 split (both off brand). The
   grid still carries the flat colour posts (App posts 5, 6, 7 and Reels 1, 2, 3) whose
   backgrounds `BRAND.md` §7 retired.
 - **The brand starts too late.** `BRAND.md` applies "from Mon 18 Jan". Until then six weeks of the
@@ -130,7 +154,7 @@ felt.
 | Hooks | 8 | Borrowed templates: 5 coisas, joias escondidas, red flags, POV, não devia partilhar, opinião impopular | A specific true thing about a named place, in eight words or fewer, that the video then pays off ("Esta praia tem teleférico.") |
 | Text on screen | 9 | Tiny English pills; serif lost on bright sky | Legible at 360 px wide (a phone feed thumbnail): hook on a soft top gradient whenever the sky is bright; subtitles Inter 600 at 50 px; one language |
 | Brand consistency | 6 | Three looks in one week | Every piece from the brand renderer; a stranger scrolling nine posts can tell they come from one account |
-| Music | 14 | Good choices; one remix posted; Riptide and Here Comes the Sun twice on Instagram in days | Original studio recordings only; no song twice on one platform within 30 days; real sound at about 20% under it |
+| Music | 14 | Good choices; one remix posted; Riptide and Here Comes the Sun twice on Instagram in days | Original studio recordings only; no song twice on one platform within 30 days; real sound at about 20% under it **[Superseded 11 Dec 2026 on Instagram: licensed recordings are no longer available to the business account — Sound Collection or original/ambient audio only. See status note.]** |
 | Captions | 10 | Long, bilingual walls, one pattern, a comment ask every time and zero comments | One fact the video did not say, one CTA from the rotation, at most one emoji; the comment ask only where there is a real question |
 | The app | 5 | 4 of 24 show it; the map lighting up, the one thing only we have, is nearly absent | About a quarter of posts show Bruma working (`BRAND.md` §9), filmed the two allowed ways (§8, *App on screen*) |
 | Variety | 8 | Cabo Girão, Porto da Cruz, Caniço, Penha d'Águia back within days, often in the same photos | No place twice on one platform within 7 days; no photo or clip twice within 30 |
@@ -174,7 +198,7 @@ into `trends/queue.md`. The lead can veto anything.
 | Real and specific: real footage, a named place, a fact instead of an adjective | 0 to 3 |
 | On brand: two typefaces, the palette, one language, no emoji or boxes, the line once, the end card | 0 to 3 |
 | Craft: moving shots, grade, cuts on the beat, legible at 360 px, real sound under the music | 0 to 3 |
-| Sound: premium original recording, fits the mood, not repeated on the platform within 30 days | 0 to 2 |
+| Sound: premium original recording, fits the mood, not repeated on the platform within 30 days **[Superseded 11 Dec 2026: on Instagram this now means a Sound Collection or original/ambient track that fits the mood; licensed recordings are unavailable. See status note.]** | 0 to 2 |
 | Bruma earns its place: the product shown, or the feeling of a map filling in; CTA rotated | 0 to 2 |
 | Fresh: no place on that platform in the last 7 days, no reused shot in 30 | 0 to 1 |
 
@@ -206,7 +230,7 @@ Fix the renderer once, so every piece after it is right by construction.
 1. **Hook legibility:** a soft top gradient (black, about 35% to 0) behind the serif whenever the
    top third is bright. Test every render at 360 px wide before it ships.
 2. **Real sound under the music:** a wind, water or gravel bed at about 20%, from the lead's own
-   clips (stock clips are silent). TikTok and Instagram add the song over it.
+   clips (stock clips are silent). TikTok and Instagram add the song over it. **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]**
 3. **The orange line drawn over the road in the shot,** as `BRAND.md` §7 prefers, not only the rule
    under the hook.
 4. **The mist dissolve into a clean app screen recording** (demo data, thin phone outline on
@@ -283,7 +307,9 @@ size.
   It should carry the line from `BRAND.md` §1, word for word, in both platforms' bios. Profile
   picture, pinned videos and link: to check.
 - **Both:** the same picture, the same line, the same pinned three (what Bruma is, how it records,
-  the passport).
+  the passport). **[Superseded 11 Dec 2026: pinned architecture is Post 1 demo (published and
+  pinned 11 Dec) / Post 2 passport / Post 3 how-it-works; bio and direct Play link applied
+  10 Dec. See status note.]**
 
 ## 8. Not covered by this audit
 
@@ -380,7 +406,7 @@ A new session picks the work up from this section. Phase 0 is done (§10). State
 2. **A 360 px check and a contact sheet, one command.** After each render, write a strip of
    frames at 360 px wide (hook frame, each shot, the end card) to `tools/out/brand/`, so a piece
    can be scored from it. The feed gate (§5) needs a weekly sheet of all of a week's covers.
-3. **Real sound under the music, about 20%** (BRAND.md §8). The clean copies in
+3. **Real sound under the music, about 20%** (BRAND.md §8). **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]** The clean copies in
    `tools/out/photos/` have no sound on purpose (`prep-photos.py` strips it: voices and privacy).
    Find where the lead's original clips live (`marketing/photos/`, see `trends/weekly.md`), and
    take only ambient sound (wind, water, waves, gravel) from clips with **no voices**; listen
@@ -397,7 +423,7 @@ A new session picks the work up from this section. Phase 0 is done (§10). State
    anything on that platform in the last 7 (places) or 30 days (shots, songs), from `queue.md`.
 7. **Re-render the six that passed** (§10) with fixes 1 and 3 (sound helps TikTok and Instagram
    only if the platform's song does not replace it: check how each platform mixes an added song
-   with the video's own sound before relying on it). Replace the scheduled files only if the
+   with the video's own sound before relying on it). **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]** Replace the scheduled files only if the
    lead agrees: replacing a scheduled post means deleting and re-scheduling it.
 8. **Re-cut into the brand look**, each through the gate, in this order: `quando-a-bruma-desce`
    (fix 1 should be enough), the six serif Reels of 5 and 6 Dec (`render-quiet-reels.py` made
@@ -436,7 +462,7 @@ Steps 1 to 6 of §12 are in `tools/render-brand-reels.py`:
   reading the Gate table in `trends/queue.md`). A rule check refuses two oranges in one frame.
 
 **Not checked:** whether TikTok and Instagram keep the video's own sound under an added song by
-default. Both have a slider for each. Keep the original sound up when adding the song.
+default. Both have a slider for each. Keep the original sound up when adding the song. **[Superseded 11 Dec 2026: licensed music is no longer available on the Instagram business account — Sound Collection or original/ambient audio only; see status note.]**
 
 **Scores** (the Gate table in `trends/queue.md` holds the lines and the proposed dates):
 

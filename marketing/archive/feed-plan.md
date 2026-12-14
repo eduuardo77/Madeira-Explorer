@@ -1,5 +1,27 @@
 # Instagram feed plan, December 2026 to February 2027
 
+> **ARCHIVE / HISTORY — corrected 11 Dec 2026. Do not execute this calendar.**
+> The calendar below was mostly withdrawn on 8 Dec (82 of 92 posts pulled by the gate)
+> and is kept only as a record of what was planned, scheduled and learned. Licensed
+> track names in the tables are historical annotations of withdrawn scheduling, not
+> tracks to use: the Instagram business account lost the licensed library between
+> 7 and 11 Dec, so Instagram music is now Meta Sound Collection or original/ambient
+> audio only. Never schedule a licensed track for Instagram; TikTok rules are separate.
+>
+> **Current state instead:** bio and direct Google Play link applied 10 Dec; pinned
+> Post 1 (demo) published and pinned 11 Dec; next conversion priority is pinned
+> Post 2 (passport) and Post 3 (how it works). Cadence is 2 to 4 strong pieces a week
+> in total, batched in the lead's pilot off blocks (5 on / 4 off), no daily quotas.
+> Reels are 10 to 15 s, product in the first 2 s, CTA on screen before the end
+> (*Mapa grátis no Google Play, para Android. Link na bio.*), frames checked for
+> place/levada totals or x/y badges. Funnel baseline: 3,044 profile visits and
+> 37 bio link taps in 30 days to 10 Dec (Business Suite "link clicks" is a different
+> metric). Bio link is direct to Play; direct-versus-`/get` attribution decision is
+> pending and recorded in `downloads-plan-2026-12-09.md`. Identity: Eduardo grew up
+> in Lisbon and has lived in Madeira since October 2025; never present him as from
+> Madeira.
+
+
 **8 Dec 2026, the gate applied (the calendar below is mostly withdrawn).** `BRAND.md` applies from today and every scheduled post was scored with the gate in `content-audit-2026-12-08.md` §5. 82 of 92 were pulled from TikTok and Instagram; what is still scheduled is listed in §10 there, and the dates below are history, not the plan. Nothing goes on a schedule again without a score of 15 or more written next to it.
 
 Prepared 2 December 2026. Four kinds of post take turns so the grid never reads as an advert:
@@ -27,14 +49,16 @@ The trend videos in `marketing/trends/` go to TikTok first and to Instagram as R
 photo posts. Their TikTok order is `trends/queue.md`, three a week, readied every Sunday by
 the weekly task (`trends/weekly.md`).
 
-## The weekly rhythm
+## The weekly rhythm (historical, superseded by the banner)
 
-**How they go up (3 Dec):** everything in the calendar below, Reels included, is scheduled from
-the PC in Meta Business Suite, which has its own music library for Reels. The trend videos are
+**How they went up (3 Dec, historical):** everything in the calendar below, Reels included, was scheduled from
+the PC in Meta Business Suite. Its licensed music library is no longer available to this
+account (lost between 7 and 11 Dec); Instagram music is Sound Collection or
+original/ambient audio only. The trend videos are
 the exception: they must stay off the grid, and only the Instagram app can do that (the grid
 toggle when sharing, or *Remove from profile grid* on a live Reel).
 
-All at about 19:00 Madeira time. Four slots a week while there are app posts and reels left:
+Historical rhythm, not current cadence (now 2 to 4 strong pieces a week in total, batched in off blocks). It ran at about 19:00 Madeira time, four slots a week:
 
 - **Monday:** a photo.
 - **Wednesday:** a reel, or an app post once the reels are used. Reels also go to TikTok.
@@ -44,18 +68,20 @@ All at about 19:00 Madeira time. Four slots a week while there are app posts and
 Missing a day is fine, as long as the next post keeps the alternation. Posting something weak to
 fill a slot is not.
 
-## The calendar
+## The calendar (history, do not schedule from this)
 
 Started on Wednesday 2 December, two days early; the dates below follow from that.
 
-**Rescheduled and scheduled on 3 December.** Everything to 30 December is now scheduled in Meta
-Business Suite at 19:00 (Lisbon time, the browser's zone). The order changed from the first draft
+**Rescheduled and scheduled on 3 December (historical state; withdrawn 8 Dec, see banner).** Everything to 30 December was then scheduled in Meta
+Business Suite at 19:00 (Lisbon time, the browser's zone). The "scheduled" / "to schedule" states in the table are that historical snapshot, not instructions. The order changed from the first draft
 so no place comes back too soon: photo 1 is already Vereda do Areeiro, so post 3 (the Areeiro
 stamp) moved to 19 Dec and stamp 1 (Areeiro) to January; stamp 2 (Santana) also moved, since
 photo 2 is Santana; the Friday stamps in December are Garajau, Porto Moniz and Vila Baleira.
-Reel 4's cover is its Fanal frame, not the Areeiro one, for the same reason. The Reels carry a
-sound from Business Suite's own library: reel 4 *Experience* and reel 1 *Nuvole Bianche*
-(Ludovico Einaudi), reel 2 *Una Mattina* (Einaudi), reel 3 *River Flows in You* (Yiruma).
+Reel 4's cover is its Fanal frame, not the Areeiro one, for the same reason. Historical
+note: those Reels were scheduled with licensed sounds from Business Suite's library
+(reel 4 *Experience*, reel 1 *Nuvole Bianche*, reel 2 *Una Mattina*, reel 3 *River Flows
+in You*). That library is gone for this account; do not reuse licensed tracks on
+Instagram. Sound Collection or original/ambient audio only.
 
 | # | Date | Post | Kind | State |
 | --- | --- | --- | --- | --- |
@@ -108,21 +134,22 @@ between them, so the checkerboard holds: the souvenir video once it is in Play, 
 price post** (`marketing/instagram/post-launch-price.png`, caption in that folder's README) on
 Monday 22 February. The price in Play and the website line change on 1 March.
 
-### The trend videos as Reels, off the grid: one a day at 21:00 (3 Dec)
+### The trend videos as Reels, off the grid (historical: one a day at 21:00, 3 Dec; withdrawn)
 
-One trend Reel **every day at 21:00**, from Thu 3 Dec, so the account is current every day rather
-than waiting for the grid slots (the lead asked on 3 Dec). 21:00 keeps them two hours clear of the
-19:00 grid posts. Business Suite puts them in the grid, so **the lead removes each from the grid
-once it is live** (in the app: the Reel, the three dots, *Remove from profile grid*); it stays in
-the Reels tab and keeps its reach. Each carries a sound from Business Suite's library. There is no
-AI label there, so the voice videos say *Voz gerada por IA* in the caption.
+Historical only: one trend Reel every day at 21:00 was the 3 Dec plan. It is withdrawn.
+Current cadence is 2 to 4 strong pieces a week in total, batched in off blocks, and the
+licensed sounds named in the tables below cannot be used on Instagram any more
+(Sound Collection or original/ambient audio only). The tables stay as a record of what
+was made and what was scheduled, not as a queue to execute. Any piece revived from here
+must pass the gate again, be cut to 10 to 15 s with the product in the first 2 s and the
+CTA on screen, and be checked frame by frame for place/levada totals or x/y badges.
 
 **5 Dec: the voice videos are held.** The lead judged them not good enough; they stay off every
 schedule until they are improved (`README.md`, open items). The two scheduled here were taken
 off with *Move to Drafts*, which answered "Update failed" and left both listed as *Failed to
 publish*; the lead deletes them to be sure.
 
-| Date, 21:00 | Video | Sound |
+| Date, 21:00 (history) | Video | Sound (historical, licensed; do not reuse on Instagram) |
 | --- | --- | --- |
 | Thu 3 Dec | `trends/a-aterragem.mp4` | Time, Hans Zimmer |
 | Fri 4 Dec | `trends/red-flags.mp4` | Espresso, Sabrina Carpenter |
@@ -171,9 +198,9 @@ publish*; the lead deletes them to be sure.
 | Sat 16 Jan | `trends/bora-a-levada.mp4` (chat), to schedule from 19 Dec | Budapest, George Ezra |
 | Sun 17 Jan | `trends/domingo-lento.mp4` (film), to schedule from 19 Dec | Cheek to Cheek, Ella Fitzgerald and Louis Armstrong (was Moon River; changed 7 Dec) |
 
-**A second slot at 13:00 since 4 Dec** (the lead asked for more volume), new videos only:
+**A second slot at 13:00 since 4 Dec** (historical; withdrawn with the rest of this calendar), new videos only:
 
-| Date, 13:00 | Video | Sound |
+| Date, 13:00 (history) | Video | Sound (historical, licensed; do not reuse on Instagram) |
 | --- | --- | --- |
 | Sat 5 Dec | `trends/onde-vais-a-banhos.mp4` | Sunroof, Nicky Youre |
 | Sun 6 Dec | `trends/coisas-muito-madeira.mp4` | Walking On Sunshine, Katrina and The Waves |
@@ -215,16 +242,18 @@ TikTok's queue gets to them, which is fine. Uploaded from the under 10 MB copies
 video at crf 25, maxrate 1.8M). Next batch from Mon 21 Dec: `notas-honestas-2` once the lead has
 checked it, new trend videos (the voice ones only once improved).
 
-### How Business Suite was driven (3 Dec)
+### How Business Suite was driven (3 Dec, historical)
 
-Create post (or Create reel), upload, caption, *Set date and time*, Schedule. Reels get their sound
-in the reel composer's Edit step (Audio, search the library) and their cover in Thumbnail. Business
+Create post (or Create reel), upload, caption, *Set date and time*, Schedule. Historical
+note: Reels then got licensed sound in the composer's Edit step; that library is no
+longer available to this account. Instagram sound is now chosen from Sound Collection,
+or the video carries original/ambient audio. Covers go in Thumbnail. Business
 Suite has **no option to keep a Reel off the grid**: anything scheduled there lands in it. A scheduled
 post can be edited or deleted under Content, Scheduled.
 
 ## Photography captions
 
-Short, the place first, one question to start a conversation. No sales line: the bio has the link.
+Short, the place first, one question to start a conversation. If any of these is reused, it now carries the CTA line (*Mapa grátis no Google Play, para Android. Link na bio.*); scenery with no route to the app is what the funnel data condemned.
 
 ```
 1  Vereda do Areeiro. Qual é o teu trilho preferido na serra? / The Pico do Areeiro trail. Which mountain path is your favourite?

@@ -1,5 +1,41 @@
 # Downloads plan, 9 Dec 2026
 
+> **Corrected 11 Dec 2026.** Status: live plan, with the corrections in this banner
+> winning over older wording below. Bio and direct Google Play link were applied
+> 10 Dec; pinned Post 1 (demo) was published and pinned 11 Dec. Next conversion
+> priority is pinned Post 2 (passport) and Post 3 (how it works), before more volume.
+> Cadence is 2 to 4 strong pieces a week in total, batched in the lead's pilot off
+> blocks (5 on / 4 off); no daily quotas and no within-the-hour replies on flight days.
+> Instagram music is Meta Sound Collection or original/ambient audio only: the business
+> account lost the licensed library between 7 and 11 Dec. Never plan a licensed track
+> for Instagram; TikTok sound rules are separate. Reels are 10 to 15 s, product visible
+> in the first 2 s, CTA on screen before the end, and every frame/screenshot checked for
+> place/levada totals or x/y badges (cover or crop them).
+>
+> **Identity, everywhere:** Eduardo grew up in Lisbon and has lived in Madeira since
+> October 2025. Say "vivo na Madeira" / "I live in Madeira", never that he is from
+> Madeira. "App feita na Madeira" / "made in Madeira" is true and may stay.
+>
+> **Funnel definitions (do not mix sources):** profile visits = Instagram profile
+> visits; bio link taps = taps on the bio link in Instagram insights (37 in the
+> 30 days to 10 Dec, against 3,044 profile visits); Business Suite "link clicks" (1)
+> is a different metric, apparently redirect clicks, and is not comparable with bio
+> taps; Play listing visitors and device acquisitions come from Play Console
+> (21 visitors, 5 acquisitions in 28 days). Windows and sources differ, so do not
+> chain them as one exact funnel.
+>
+> **Bio link decision, recorded once here:** the bio link currently goes straight to
+> Google Play (applied 10 Dec): least friction, no Instagram attribution. The
+> alternative is `bruma.lol/get?p=ig-bio...` (attribution by source, one extra
+> redirect). Decision pending; until it is taken, the bio stays direct and partner,
+> host, QR and Story-sticker links keep their `/get?p=` tags for attribution.
+>
+> **Play Console deadline:** declare trader status by 1 Feb 2027, deciding first
+> about public address/phone exposure on a personal account. The live Play listing
+> still shows place/levada counts, against the no-counts rule; removing them is a
+> pending decision (replacement English text already drafted).
+
+
 The lead, 9 Dec: *"We've only had 5 downloads. That's unacceptable. We need downloads."*
 This file is the answer: what the numbers say, where the installs are lost, and what to do, in
 order of installs per hour. Copy to send is in §5, ready to paste. Follows `BRAND.md` (no dashes,
@@ -11,8 +47,9 @@ no counts, no battery, *download* never alone).
 | --- | --- | --- |
 | Instagram reach | 2.9K accounts | Business Suite, Insights |
 | Instagram views | 9.4K | same |
-| **Instagram profile visits** | **about 3,000** | same, Results |
-| **Instagram link clicks** | **1** | same, Results |
+| **Instagram profile visits** | **3,044** (30 days to 10 Dec) | Instagram insights |
+| **Instagram bio link taps** | **37** (30 days to 10 Dec) | Instagram insights |
+| Business Suite "link clicks" | 1 (different metric, not bio taps; see banner) | Business Suite, Results |
 | Instagram follows | 610 (13 unfollows) | same |
 | Instagram following | **1,295** (README said 621 on 8 Dec) | the profile |
 | TikTok followers | 10 | the lead |
@@ -32,22 +69,20 @@ iPhone users are not sent on a trip that ends at "not available".
 **The captions never say where to get it.** The brand Reels' captions ask for the install
 (*Instala o Bruma antes de voares*, *Começa a tua linha*) but none says *Google Play*,
 *Android* or *link na bio*. Someone persuaded by a Reel has to work out the rest alone.
-Fix: every caption ends with one line, *Grátis no Google Play, para Android. Link na bio.* /
-*Free on Google Play, Android. Link in bio.* Instagram's scheduled posts can be edited in
+Fix: every caption ends with one line, *Mapa grátis no Google Play, para Android. Link na bio.* /
+*Free map on Google Play, Android. Link in bio.* ("Grátis" alone is banned: there is a paid unlock.) The CTA also goes on screen in the last seconds, not only in the caption. Instagram's scheduled posts can be edited in
 Business Suite (with the lead's yes); TikTok's scheduled ones cannot.
 **Tried 9 Dec, the lead's yes:** Business Suite will not save a caption change on a scheduled
 Reel ("We're having trouble processing your reel. Please try again later.", twice, on the
 11 Dec Levada do Alecrim). Nothing changed; all 11 scheduled Reels intact. A published post's
-caption can be edited, so the line goes in right after each one goes out (13:00 on 11, 13, 14,
-15, 19, 21, 25, 26, 28, 29 and 31 Dec); the two map Reels (21 and 31 Dec) already say Google
-Play and need only *para Android. Link na bio.*
+caption can be edited, so the line goes in right after each one goes out. **11 Dec update:** that December schedule is no longer assumed to stand; cadence is 2 to 4 pieces a week, and any scheduled Reel must be rechecked before publishing for licensed music (Sound Collection or original/ambient only on Instagram), length (10 to 15 s), CTA on screen and totals/x/y badges in frame.
 
 ## 2. Where the installs are lost
 
 **The store is not the problem.** 24% of the people who open the Play page install. That is a
 normal rate for a new app. The problem is that **only 21 people opened it in a month.**
 
-**Instagram sends almost nobody.** Three thousand profile visits, one link click. Three reasons,
+**Instagram converts weakly.** 3,044 profile visits produced 37 bio link taps (about 1.2%) in the 30 days to 10 Dec. (The "1 link click" in Business Suite is a different metric; see the banner.) Three reasons,
 in order of size:
 
 1. **The followers are follow backs, not an audience.** 610 follows from 2.9K reach is a ratio no
@@ -71,8 +106,8 @@ about to go or is on the island now, and December to March is the high season fo
 European visitors.
 
 **A cap to keep in mind:** Bruma is Android only. Every channel loses its iPhone share. That is
-not fixable in marketing; it is why every link goes through `bruma.lol/get` (it tells iPhone users
-honestly) and why the targeting below prefers Android audiences.
+not fixable in marketing; it is why partner/host/QR links go through `bruma.lol/get` (it tells iPhone users
+honestly, and tags the source) and why the targeting below prefers Android audiences. The bio link is the exception for now: direct to Play, decision pending (banner).
 
 ## 3. What to do, in order
 
@@ -80,28 +115,36 @@ Each line: who, how long, why it is in this place.
 
 ### This week (9 to 15 Dec)
 
-1. **Fix the profile.** **Revised 9 Dec, the lead:** the bio has an emoji per line for colour (map, pointing hand, leaf) and **the link is back to plain `bruma.lol`**: the tagged link was long and opened an almost blank page that needed a second tap to reach Play. Instagram installs are therefore not counted apart; `bruma.lol/get` no longer shows a page on Android: since 9 Dec the server redirects it straight to Play with the partner tag (`site/vercel.json`), tested live for Chrome, Instagram's browser, iPhone and desktop. The TikTok rename is locked until after 9 Dec. **First done 9 Dec by Claude, at the lead's yes:** the Instagram bio and link (set in Business Suite, since Instagram's web locks the link field) and the TikTok bio, all live and checked. TikTok has no website field below 1,000 followers on a personal account, so its bio names Google Play instead of an arrow. The TikTok name can change again from today (to *Bruma: Madeira Levadas & Roads*); not done, the lead's call. Original wording: Bio and link from §5.1 on Instagram
-   and TikTok. The link becomes `bruma.lol/get?p=ig-bio&m=social&c=organic`: Android goes straight
-   to Play, and every install from it is counted by source (the page now carries the source,
-   medium and campaign; `site/get.html`).
-2. **Stop following to be followed** (lead; ongoing). Unfollow down to under 300, about 100 a day
-   so Instagram does not lock the account. Follow only Madeira accounts worth reading.
-3. **Pin three posts** (lead or Claude; 10 min): the clearest *how it works* (the line drawing on
-   the map, `instagram/` app posts), a stamp post, and the next *install before you fly* piece.
-   Someone landing on the profile must see the app in the first row.
-4. **A Story with a link sticker every day** (lead; 2 min a day). The bio link is one extra tap;
-   a sticker is one tap. Last week had 28 Stories and, as far as the 1 link click says, no sticker
-   that anyone used. Sticker link: `bruma.lol/get?p=ig-story&m=social&c=organic`.
-5. **"Comenta MAPA" answered by hand** (lead; 5 min a day). Every Reel caption ends with it; the
-   lead sends the link by DM within the hour. At this size no tool is needed, and a DM link is the
-   shortest path there is. (ManyChat can automate it later; it needs an account, the lead's call.)
-6. **Instagram DMs, not Facebook or Reddit** (lead; 30 min, then 10 a day). The lead has
+1. **Fix the profile. Done 10 Dec:** new bio (see §5.1) and the bio link straight to
+   Google Play, verified live. This supersedes the 9 Dec plain `bruma.lol` link and the
+   tagged-link wording that used to be here; the direct-versus-`/get` trade-off and the
+   pending decision are recorded once in the banner. TikTok has no website field below
+   1,000 followers on a personal account, so its bio names Google Play instead of an arrow.
+2. **Stop following to be followed** (lead; ongoing). No mass-unfollow quota and no
+   target number or deadline: unfollow slowly and selectively, in batches during off
+   blocks, keeping local accounts that may be useful. The following count is not a goal.
+   Follow only Madeira accounts worth reading.
+3. **Pin three posts.** Post 1 (demo: map filling, stamp unlocking, CTA) is done:
+   published and pinned 11 Dec. **Next conversion priority, before more volume:**
+   Post 2 (passport carousel, no place totals in the visuals) and Post 3 (how it works /
+   install before you land, recording, no account). Someone landing on the profile must
+   see the app in the first row.
+4. **Story link sets, twice a week** (lead; batched with the week's pieces, no daily
+   quota). The bio link is one extra tap; a sticker is one tap. Sticker link keeps its
+   tag for attribution: `bruma.lol/get?p=ig-story&m=social&c=organic`. Read sticker taps
+   separately from bio link taps (37 in 30 days to 10 Dec).
+5. **"Comenta MAPA" only with a process, otherwise defer.** The primary CTA is the bio
+   link, on screen and in the caption, so the visit-to-tap-to-install path can be measured
+   first. If the keyword is used, replies are batched in off/standby blocks, never
+   within-the-hour and never on flight days. (ManyChat can automate it later; it needs an
+   account, the lead's call.)
+6. **Instagram DMs, not Facebook or Reddit** (lead; a few high-value DMs a week, batched in off blocks). The lead has
    neither Facebook nor Reddit (9 Dec), so the trip planners are reached on Instagram itself:
    a DM to the Madeira accounts that visitors already follow, asking them to try the app and, if
    they like it, share it in a Story or make a Collab post. §5.2 has the message and
-   `partners/targets.md` the accounts. Ten a day, each written to that person (one line about
+   `partners/targets.md` the accounts. A few a week, each written to that person (one line about
    something they posted), never pasted in bulk: Instagram limits accounts that send the same DM
-   to strangers.
+   to strangers. Quality of target beats volume.
 7. **Your own people** (lead; 20 min). §5.3 to WhatsApp contacts with an Android: install it,
    leave an honest review if they use it, and pass it to one person visiting Madeira. Reviews also
    lift the Play page, which has none.
@@ -120,9 +163,11 @@ Each line: who, how long, why it is in this place.
    story; one article reaches more Android owners in Madeira than a month of Reels.
 10. ~~A paid test~~ **No money on ads or marketing at all** (the lead, 9 Dec). Every channel in
     this plan is free; keep it that way unless the lead says otherwise.
-11. **Content changes** (Claude, a `BRAND.md` change the lead approves). Keep the beauty, but
-    every Reel's last three seconds show the app on a phone and one action (*Comenta MAPA*, or the
-    link). Conversion pieces from 10% to 25% while the account is this young, the *install before
+11. **Content changes** (Claude, a `BRAND.md` change the lead approves). Cadence 2 to 4
+    strong pieces a week in total across platforms, batched in off blocks. Keep the beauty, but
+    Reels are 10 to 15 s, the product is visible in the first 2 s, and the last seconds show
+    the app and the CTA on screen (*Mapa grátis no Google Play, para Android. Link na bio.*).
+    Instagram music: Sound Collection or original/ambient audio only. Conversion pieces from 10% to 25% while the account is this young, the *install before
     you fly* angle for visitors in English, the *how much of your own island have you seen* angle
     for locals in Portuguese.
 
@@ -153,6 +198,12 @@ description has no *map*, *walk* or *hiking*, which are what people type:
 | EN | Every levada and road you travel in Madeira, highlighted. See where you've been. | Your Madeira trip on one map: every levada walk and road drive, drawn as you go. |
 | PT | (see `store/listing/pt.txt`) | A tua viagem na Madeira num mapa: cada levada e estrada, desenhada onde vais. |
 | DE | (see `store/listing/de.txt`) | Ihre Madeira Reise auf einer Karte: jede Levada und Straße, die Sie gehen. |
+
+**Listing counts and trader status (11 Dec).** The live listing still shows place and
+levada counts, against the no-counts rule, because counts go stale with every app
+update; removing them (EN replacement text drafted, PT/DE to prepare) is a pending
+decision. Separately, trader status must be declared in Play Console by **1 Feb 2027**;
+decide first about public address/phone exposure on a personal account.
 
 ### 7.1 Four more store languages, and a claim that stopped being true (9 Dec)
 
@@ -190,7 +241,7 @@ Subject: **Bruma, uma app feita na Madeira para quem visita a ilha**
 ```
 Bom dia,
 
-Chamo-me [nome] e sou madeirense. Lancei em novembro o Bruma, uma app gratuita para Android
+Chamo-me [nome], cresci em Lisboa e vivo na Madeira desde outubro de 2025. Lancei em novembro o Bruma, uma app gratuita para Android
 que grava sozinha cada estrada e levada que o visitante percorre e desenha-as no seu mapa,
 com um carimbo para cada miradouro, levada, vila e praia que vale a pena, e um passaporte
 próprio para o Porto Santo. Não pede conta nem tem publicidade, e a viagem nunca nos é enviada.
@@ -205,12 +256,12 @@ Com os melhores cumprimentos,
 
 ### 8.2 Startup Madeira (Portuguese)
 
-Subject: **Bruma: app madeirense para visitantes, lançada no Google Play**
+Subject: **Bruma: app feita na Madeira para visitantes, lançada no Google Play**
 
 ```
 Olá,
 
-Sou [nome], madeirense, e lancei sozinho o Bruma, uma app para Android que desenha no mapa
+Sou [nome], vivo na Madeira desde outubro de 2025 (cresci em Lisboa) e lancei sozinho o Bruma, uma app para Android que desenha no mapa
 de cada visitante as estradas e levadas por onde passa, com um passaporte de carimbos da
 Madeira e do Porto Santo. Está no Google Play desde 23 de novembro.
 
@@ -250,29 +301,36 @@ Stempel für jeden sehenswerten Ort. https://bruma.lol
 
 ## 4. How we will know
 
-Every Monday, in `trends/weekly.md`'s read: Play listing visitors, installs, and installs by
-source (Play Console, *Acquisition*, by UTM source: each partner's tag from `bruma.lol/get?p=`). Instagram link clicks and Story sticker taps from
-Business Suite. Followers last.
+Weekly, batched in an off block, in `trends/weekly.md`'s read: Play listing visitors,
+installs, and installs by source (Play Console, *Acquisition*, by UTM source: each
+partner's tag from `bruma.lol/get?p=`). Instagram profile visits and bio link taps from
+Instagram insights; Story sticker taps counted separately; Business Suite "link clicks"
+is a different metric and is not compared with bio taps. Followers last.
 
-Baseline: 21 visitors and 5 installs in 28 days. The measure is that each week beats the one
+Baseline: 3,044 profile visits and 37 bio link taps in 30 days to 10 Dec; 21 Play
+visitors and 5 installs in 28 days. Different windows and sources: read direction, not
+an exact chained funnel. The measure is that each week beats the one
 before (`BRAND.md` §3). A target for 31 Jan is the lead's to set once two weeks of tagged numbers
 exist.
 
 ## 5. Copy, ready to paste
 
-Every link goes through `bruma.lol/get`, each with its own `p=` so its installs can be told apart.
+Partner, host, QR, WhatsApp and Story-sticker links go through `bruma.lol/get`, each with its own `p=` so its installs can be told apart. The bio link is currently direct to Google Play; the direct-versus-`/get` decision is pending and recorded once in the banner.
 
 ### 5.1 Profiles
 
-**Instagram bio** (three lines; the second line is the one the old bio lost to *mais*):
+**Instagram bio** (applied and verified 10 Dec):
 
 ```
-Cada caminho que fazes, no teu mapa.
-App grátis para Android, no Google Play ↓
-Every road you take, on your map.
+🗺️ Madeira no teu mapa · Madeira on your map
+🌿 Levadas, estradas e carimbos
+📱 Grátis / Free · Android 👇
 ```
 
-Link: `https://bruma.lol/get?p=ig-bio&m=social&c=organic`, link title *Bruma no Google Play*.
+Link: direct to Google Play (`https://play.google.com/store/apps/details?id=com.proa.madeira`),
+link title *Instalar grátis · Google Play*. The tagged alternative
+`https://bruma.lol/get?p=ig-bio&m=social&c=organic` is the pending decision in the banner,
+not the current state.
 
 **TikTok bio** (80 max):
 
@@ -280,7 +338,7 @@ Link: `https://bruma.lol/get?p=ig-bio&m=social&c=organic`, link title *Bruma no 
 Cada caminho que fazes, no teu mapa. App Android grátis ↓
 ```
 
-As set on 9 Dec, with no link field: `Cada caminho que fazes, no teu mapa. App grátis no Google Play (Android).` Link once the field appears: `https://bruma.lol/get?p=tiktok&m=social&c=organic`
+As set on 9 Dec, with no link field: `Cada caminho que fazes, no teu mapa. Mapa grátis no Google Play (Android).` Link once the field appears: `https://bruma.lol/get?p=tiktok&m=social&c=organic`
 
 **Story link sticker text:** *Bruma no Google Play*.
 
@@ -289,7 +347,7 @@ As set on 9 Dec, with no link field: `Cada caminho que fazes, no teu mapa. App g
 Start with one line about a post of theirs, written by hand. Then:
 
 ```
-Olá! Sou madeirense e lancei há pouco o Bruma, uma app para Android que desenha no teu mapa
+Olá! Vivo na Madeira desde outubro de 2025 e lancei há pouco o Bruma, uma app para Android que desenha no teu mapa
 cada estrada e levada por onde passas, e dá um carimbo em cada sítio que vale a pena. Sem
 conta, sem anúncios.
 
@@ -299,7 +357,7 @@ app feita cá. https://bruma.lol
 ```
 
 ```
-Hi! I'm from Madeira and just launched Bruma, an Android app that draws every road and levada
+Hi! I live in Madeira (since October 2025; I grew up in Lisbon) and just launched Bruma, an Android app that draws every road and levada
 you take onto your own map, with a stamp for each place worth going to. No account, no ads.
 
 It felt close to what you post. If you'd like to try it on your next walk, I'd value your honest
@@ -311,7 +369,7 @@ https://bruma.lol
 
 ```
 Olá! Lancei a app que andei a fazer este ano: o Bruma. Desenha no teu mapa cada estrada e
-levada por onde passas na Madeira, sozinho. É grátis no Google Play (só Android por agora):
+levada por onde passas na Madeira, sozinho. O mapa é grátis no Google Play (só Android por agora):
 https://bruma.lol/get?p=whatsapp&m=social&c=friends
 
 Três favores, se puderes: experimenta numa voltinha, deixa uma avaliação sincera se gostares,
@@ -321,7 +379,7 @@ e passa a quem vem visitar a Madeira. Obrigado!
 ### 5.4 Partners, walking in (Portuguese; the card does the rest)
 
 ```
-Bom dia. Sou de cá e fiz uma app para quem visita a ilha: desenha no mapa cada estrada e levada
+Bom dia. Vivo cá na Madeira desde outubro de 2025 e fiz uma app para quem visita a ilha: desenha no mapa cada estrada e levada
 por onde a pessoa passa e dá um carimbo em cada sítio que vale a pena. É grátis, sem conta,
 sem publicidade.
 
@@ -331,12 +389,12 @@ mapa da viagem para casa, e no cartão aparece o nome da casa. Não custa nada n
 
 ### 5.5 Press email (Portuguese; attach the release from the Claude Doc and the lead's photo)
 
-Subject: **Madeirense lança app que desenha no mapa cada levada e estrada da ilha**
+Subject: **App feita na Madeira desenha no mapa cada levada e estrada da ilha**
 
 ```
 Bom dia,
 
-Chamo-me [nome] e sou de [freguesia]. Lancei em novembro o Bruma, uma app para Android feita
+Chamo-me [nome], cresci em Lisboa e vivo na Madeira desde outubro de 2025. Lancei em novembro o Bruma, uma app para Android feita
 na Madeira: grava sozinha cada estrada e levada que a pessoa percorre e desenha-as no seu mapa,
 com um carimbo para cada sítio da ilha que vale a pena, e um passaporte próprio para o Porto
 Santo.

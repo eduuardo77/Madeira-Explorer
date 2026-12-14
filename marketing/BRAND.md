@@ -46,7 +46,9 @@ towards it.
 What we measure, in order of importance:
 
 1. Play installs, and where they came from (Play Console, referrer tags).
-2. Link clicks and profile visits.
+2. Bio link taps and profile visits. (Bio link taps are Instagram's tap count on the bio
+   link; redirect clicks through `bruma.lol/get` are a separate metric. Baseline
+   10 Dec 2026: 3,044 profile visits, 37 bio link taps/30 days, 5 Play acquisitions/28 days.)
 3. Saves and shares (they say the content was worth keeping).
 4. Watch time as a share of the video's length (the hook works or it doesn't).
 5. Reach and followers, last.
@@ -71,8 +73,9 @@ Visitors come first in reach and in installs; locals come first in trust and wor
 
 ## 5. Personality
 
-If Bruma were a person, it would be **a friend from Madeira who knows the island well, has been
-almost everywhere, and never brags about it.** It tells you about a place because it loves it,
+If Bruma were a person, it would be **a friend who lives in Madeira, knows the island well,
+has been almost everywhere, and never brags about it.** (Eduardo grew up in Lisbon and has
+lived in Madeira since Oct 2025; never present him, or Bruma, as Madeiran/from Madeira.) It tells you about a place because it loves it,
 not to sell you something.
 
 | Bruma is | Bruma is not |
@@ -97,9 +100,9 @@ not to sell you something.
 - **Emoji: none on screen.** At most one in a caption, and only if it adds meaning.
 - **Words to avoid:** *download* on its own, *hidden gem*, *paradise*, *breathtaking*, *must-see*,
   *ultimate*, *secret*, *you won't believe*.
-- **Languages:** Portuguese first, English after, German where tourists will read it. **One
-  language on screen per video**, the other in the caption. Content for visitors may lead in
-  English.
+- **Languages follow the audience:** visitor pieces lead in English, local pieces lead in
+  Portuguese; the other language follows in the caption. German where tourists will read
+  it. **One language on screen per video.**
 
 ### What we may claim, and what we may not
 
@@ -165,11 +168,14 @@ lines and eight words, on screen for at least 2 s. No box, no outline, no emoji.
 Instrument Serif, regular, 72 px, white, the same soft shadow, centred, lower third, never below y 1450 on a 1920
 frame (the apps' buttons). One line, two at most. They change on cuts; no word by word bouncing.
 
-### The end card (2.5 s, the same on every video)
+### The end card (1 to 1.5 s, the same on every video)
 
-Paper background; the island outline thin in Ink; the orange trace draws across it in 1.2 s; then
-*Bruma* and the line in Instrument Serif; *Grátis no Google Play* (or *Free on Google
-Play*) small at the bottom. One shared file, never redrawn per video.
+Paper background; the island outline thin in Ink; the orange trace draws across it; then
+*Bruma* and the line in Instrument Serif; *Mapa grátis no Google Play, para Android.
+Link na bio.* (or *Free map on Google Play, Android. Link in bio.*) small at the bottom.
+Never bare "Grátis/Free" without saying what is free. One shared file, never redrawn per
+video. The CTA also appears on screen in the last scene, not only on the end card and
+not only in the caption.
 
 ### Logo
 
@@ -195,14 +201,16 @@ decision for the lead.
   breathe; the first shot 1.5 to 2.5 s.
 - **Cuts, not effects.** Hard cuts on the beat. One transition only, the **mist dissolve**, once per
   video, from footage into the app. No zoom punches, shakes, stickers, glitches or 3D phone spins.
-- **Length:** 12 to 25 s; up to 40 s only when a story needs it.
+- **Length:** 10 to 15 s by default (watch time data shows early abandonment); longer
+  only with retention evidence. The product/the line is visible in the first 2 s.
 - **Colour grade:** natural and slightly soft. Blacks lifted a touch, greens towards olive and a
   little less saturated, stone and skin warm. One saved preset for every clip. No teal and orange,
   no heavy contrast, no grain filters.
-- **Music:** well known and premium, always the original version: classics, polished pop, piano,
-  film scores, quiet indie. **Never** meme sounds, sped up or slowed + reverb versions, DJ remixes or
-  viral novelty audio. A mood per kind of content: piano and strings for discovery and emotion; warm
-  and steady for the product; soft classics for light, useful pieces.
+- **Music (corrected 11 Dec 2026):** the Instagram business account lost its licensed
+  music library in Dec 2026. On Instagram: **Sound Collection, original or ambient audio
+  only**, chosen for a premium, calm mood; **never plan a licensed/commercial track for
+  Instagram**. TikTok's library is separate and follows its own rules. **Never** meme
+  sounds, sped up or slowed + reverb versions, DJ remixes or viral novelty audio.
 - **Real sound under the music** at about 20%: wind, levada water, gravel, a car on cobbles. Two
   signature effects only: a soft wind on the mist dissolve, a quiet pen stroke as the line draws.
 - **People:** backs or distance only, unless they have agreed. No children's faces.
@@ -240,12 +248,12 @@ do not.
 
 ### Rhythm
 
-**At most two Reels a day on each platform** (8 Dec 2026), and only pieces that pass the gate in `content-audit-2026-12-08.md`: Instagram at 13:00 and 21:00, off the grid;
-TikTok the same videos at 13:00 and 19:00. On top of that, the Instagram grid keeps a carousel and
-a photo a week at 19:00, and Stories daily. The lead asked for three a day, or two if three could
-not be held to the check in §11; three a day is 21 finished videos a week and the footage for that
-does not exist, so it is two. **An empty slot is still better than a weak post:** a day with one
-good Reel beats a day with two. Formats shuffle every week: never a run of one kind.
+**At most 1 post/day in total across platforms; target 2 to 4 strong pieces/week**
+(corrected 11 Dec 2026, superseding the two-a-day rhythm of 8 Dec, which one person with
+a 5-on/4-off roster cannot sustain at this quality bar). Produce in batches in off
+blocks; Stories with the link sticker about twice a week; **no daily mandatory tasks**.
+Only pieces that pass the gate in `content-audit-2026-12-08.md` go out. **An empty slot
+is still better than a weak post.** Formats shuffle: never a run of one kind.
 
 ### Series
 
@@ -264,10 +272,15 @@ Rotate; never the same one twice in a row:
 - *Reach it and the stamp is yours.*
 - *Comment MAPA and we'll send you the link.*
 
-The profile does the selling. The bio link goes straight to Google Play, tagged.
+The profile does the selling. The bio link currently goes straight to Google Play
+(applied 10 Dec 2026, no tag): zero extra friction, but no source attribution for
+Instagram installs. Decision pending: keep direct, or return to `bruma.lol/get?p=<source>`
+for attribution at the cost of one extra hop. The live Play listing still shows
+place/levada counts (84/18) against D-114; removing them is pending Eduardo's decision,
+so do not claim the live listing is no-counts.
 
-**Every caption ends with where to get it (9 Dec):** *Grátis no Google Play, para Android. Link na
-bio.* / *Free on Google Play, Android. Link in bio.* The site's numbers show half the phones that
+**Every caption ends with where to get it:** *Mapa grátis no Google Play, para Android.
+Link na bio.* / *Free map on Google Play, Android. Link in bio.* The site's numbers show half the phones that
 arrive from Instagram are iPhones; saying *Android* first saves them the trip, and saying *Google
 Play* tells the rest where to go.
 
@@ -290,10 +303,18 @@ Every item, every time. One "no" means it is not ready.
 1. Does the first second make someone stop, with the sound off?
 2. Is there a reason to watch to the end?
 3. Is it real footage, real places, real app screens?
-4. Is every claim true of the version on Play today, with no counts?
+4. Is every claim true of the version on Play today, with no counts? Every frame and
+   screenshot inspected for x/y badges, totals and category counts, covered or cropped
+   before rendering, and the final contact sheet reviewed before delivery?
 5. One language on screen, two typefaces, the palette, no emoji, no dashes?
 6. The orange line once, the end card, one transition at most?
-7. Is the music premium and original, with real sound under it?
+7. Is the music legal for the platform (Instagram: Sound Collection/original/ambient
+   only, never a planned licensed track; TikTok rules separate), premium in mood, with
+   real sound under it?
+11. Is the product/the line visible in the first 2 seconds, and the CTA on screen
+    (not only in the caption), with a 1 to 1.5 s end card?
+12. Language follows the audience, and identity is truthful (Eduardo lives in Madeira
+    since Oct 2025, grew up in Lisbon; never Madeiran/from Madeira)?
 8. Looked at full size, on a phone, sound on and off?
 9. Would it look at home on a premium outdoor or travel brand's account?
 10. Will someone save it, share it, or go to the profile because of it?
@@ -318,3 +339,4 @@ gate in that file's §5 (15/20, no line at 0).
 | 8 Dec 2026 | §9 rhythm: two a day per platform is a ceiling, not a target; only pieces scoring 15 or more go out. |
 | 10 Dec 2026 | §8: the lead's own map may be shown in the maker's pieces, home masked (the lead, for `plan-30-dias-2026-12-11.md` N1, N3, N6) |
 | 11 Dec 2026 | §7: videos use Instrument Serif for every text, subtitles and end card included (the lead, after the pinned demo Reel: "o mesmo tipo de fonte nos textos") |
+| 11 Dec 2026 | Audit corrections: Instagram music Sound Collection/original/ambient only (licensed library lost Dec 2026); cadence max 1 post/day total, 2 to 4 pieces/week batched, no daily duties; Reels 10 to 15 s, end card 1 to 1.5 s, product in first 2 s, CTA on screen; end-card/caption line "Mapa grátis no Google Play..."; language follows audience; identity truthful; frame-by-frame x/y/count check + contact sheet in §11; bio link direct to Play (no tag), attribution decision pending; live Play listing still has counts |

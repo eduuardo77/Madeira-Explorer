@@ -6,7 +6,11 @@ rest test one change at a time, and the week is judged against the weeks before 
 
 ## What is measured, in order
 
-**The week is judged on installs and link clicks** (`weekly.csv`, `../BRAND.md` §3). The post
+**The week is judged on installs and bio link taps** (`weekly.csv`, `../BRAND.md` §3). Bio link
+taps are Instagram's count of taps on the bio link (37 in the 30 days to 10 Dec 2026); Business
+Suite "link clicks" is a different, smaller metric and is not comparable (note of 11 Dec 2026).
+The `weekly.csv` column `ig_link_clicks` still has its old name: its 2026-11-30 row (1) is the
+old metric. The post
 numbers below explain the week; they are not its goal. **Each post is judged on its own pillar's
 number** (`../STRATEGY.md` §4): a useful carousel on shares and saves, a Reel of the line on
 follows, discovery on held.
@@ -14,7 +18,7 @@ follows, discovery on held.
 1. **Held**: average watch time over length, both platforms; on TikTok also *watched to the end*.
    This is what the algorithms push on, and the only thing a post controls.
 2. **Shares per 1,000 views**: shares reach people who do not follow us (*Praias*: 21 per 1,000).
-3. **Follows per 1,000 views**, and link clicks: the step towards an install.
+3. **Follows per 1,000 views**, and bio link taps: the step towards an install.
 
 Views are not a target. They follow from 1 and 2.
 
@@ -29,7 +33,7 @@ Views are not a target. They follow from 1 and 2.
   (`visitor`, `local`, `walker`, `collector`, `maps`) and `pillar` (`discovery`, `experience`,
   `useful`, `emotional`, `conversion`), the words of `../STRATEGY.md`.
 - `weekly.csv`: one row per week (its Monday), the account and the funnel: reach, profile visits,
-  link clicks, Story sticker taps, followers and following, TikTok views and profile views, site
+  bio link taps, Story sticker taps, followers and following, TikTok views and profile views, site
   visitors, **Play listing visitors and installs**. Blank where not read; never estimated.
 - `learnings.md`: the ledger of what the numbers have proved, each line a hypothesis, supported,
   confirmed or refuted.
@@ -51,7 +55,7 @@ any decision.
 1. **Read the week, read only.** TikTok Studio (*Publicações*, then each post's *Análise*: views,
    average watch time, watched to the end, shares, saves, new followers), Business Suite
    (*Insights*, *Content*: views, reach, shares, saves, follows, average watch time; *Results*:
-   reach, profile visits, link clicks; Stories: link sticker taps), Play Console (*Statistics*:
+   reach, profile visits, bio link taps; Stories: link sticker taps), Play Console (*Statistics*:
    installs by day, store listing visitors) and Vercel Analytics for bruma.lol (visitors). Update
    `posts.csv` for every post older than 48 hours, and add the week's row to `weekly.csv`. A number
    that cannot be read stays blank, with a note.

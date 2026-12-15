@@ -189,6 +189,10 @@ permission, L3 privacy contact.
       **Better terrain, asked 15 Dec:** the Madeira regional government lists a terrain model of the island (10 m
       on dados.gov.pt, its metadata elsewhere says 5 m, 2018/2019), licence not stated: ask DROTe before any use.
       Copernicus GLO-30 is free with "© DLR e.V." (30 m, as SRTM, but cleaner at coasts and voids).
+      Seen 15 Dec: the 5 m model is served at `geoservices.madeira.gov.pt/geoserver/EL_MDTMadeira_5m_2018/wcs`
+      (WCS 2.0.1, EPSG:5016, "Fees NONE, AccessConstraints NONE", which is not a licence). A 6.6 by 4.9 km piece
+      around Seixal, swapped in on the P30 in place of SRTM: `terrain-5m-seixal.jpg`. Ravines and the cliff edge
+      appear and the coast road sits on its shelf, at a day's distance as well as close. Not in the app.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

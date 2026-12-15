@@ -615,6 +615,7 @@ permission, L3 privacy contact.
       3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
       `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
       lead to look at the splash and the next stamp. Not in Play.
+- [ ] **T-366** **See the *Mais perto* video's lowered centre on the P30 (15 Dec, split from T-329).** `videoJob.ts` `LOWER.close` (150) shifts the close camera's centre down so the pen sits below the title; built 25 Nov, never looked at. Make a *Mais perto* video of a long trip and a day, check the pen stays in the clear area. The whole trip and the day framing were seen in T-340.
 - [ ] **T-365** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
       with all of this").** Carries T-313, T-314/D-117, T-322, T-328, T-331, T-361 to T-364.
       (HANDOFF had it after the lead's next drive and a SensorLogger comparison; the lead asked
@@ -1144,7 +1145,7 @@ permission, L3 privacy contact.
       (Play ties the best results to AGP 9, which the deadline does not need). Play found the
       mapping inside the bundle by itself. **The lead promoted 17 to production on 5 Dec; live on Play the same day.** Left: a
       week of Play's crash reports (*Falhas e ANRs*), then close this task.
-- [ ] **T-329** **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
+- [x] **T-329** ✅ **Closed 15 Dec: shipped. On Play since version 16 (4 Dec), in every store build since;** polish after the entry below is T-337 to T-340 (5 Dec) and T-359 (the share caption). The one thing never seen, the close camera's lowered centre, moved to T-366. **The film as a video to keep: sketched on Bruma's own map, awaits the lead (24 Nov).**
       ⚠ **The exported video cannot be Google's map.** The Maps SDK's `GoogleMap.snapshot()` docs:
       images of the map "must not be transmitted to your servers, or otherwise used outside of the
       application"; Maps Platform Terms 3.2.3(a) *No Scraping*: no exporting or resharing Google Maps

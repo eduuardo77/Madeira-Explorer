@@ -124,16 +124,21 @@ async function makeMap(styleIn) {
   style.sources.trip = { type: 'geojson', data: roadData };
   const firstLabel = style.layers.findIndex((l) => l.type === 'symbol');
   const at = firstLabel < 0 ? style.layers.length : firstLabel;
-  // Thinned by four tenths (T-367, the lead, 15 Dec: Funchal "a spaghetti mess", the
-  // road to Porto Moniz "crooked"). The line is painted on the ground, so a wide one
-  // ran over neighbouring streets, and on a cliff seen face on it stood tall and looped.
-  const width = (k) => ['interpolate', ['linear'], ['zoom'], 8, 2.2 * k, 10, 3.2 * k, 12, 4.6 * k];
+  // The line, D of four tried at Funchal on the P30 (T-367; the lead, 15 Dec 2026: "D for
+  // now"). No white edge: the expressway's two carriageways are two roads on the map, and
+  // edged they read as two or three lines with white between them, "a spaghetti mess";
+  // unedged they fuse into one road. Thinner around zoom 10, where Funchal's main roads,
+  // 100 to 300 m apart, ran together; as before from zoom 12 in. Not thinner below 10:
+  // D as first built took it to 1.2 at zoom 8 and the whole trip's line (zoom 8.6) all
+  // but vanished on the island. Town streets at half weight (`s`, from the road graph).
+  const width = (k) => {
+    const byKind = (w) => ['case', ['==', ['get', 's'], 1], w * STREET_WIDTH, w];
+    return ['interpolate', ['linear'], ['zoom'], 8, byKind(2.6 * k), 10, byKind(2.6 * k), 11, byKind(3.0 * k), 12, byKind(4.6 * k)];
+  };
   const on = ['boolean', ['feature-state', 'on'], false];
   style.layers.splice(at, 0,
     { id: 'trip-glow', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': rgb(LIT), 'line-width': width(2.2), 'line-blur': 4, 'line-opacity': 0 } },
-    { id: 'trip-casing', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#ffffff', 'line-width': width(1.15), 'line-opacity': ['case', on, 0.85, 0] } },
     { id: 'trip', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': coreColor(0), 'line-width': width(0.6), 'line-opacity': ['case', on, 1, 0] } },
   );
@@ -158,6 +163,8 @@ function settled(m, ms) {
 // --- the roads: one feature per segment, shown by time -------------------------
 
 let roadData = null;
+/** A town street's line against a main road's, as a share of its width (T-367). */
+const STREET_WIDTH = 0.5;
 /** [endMs, id] in the order the pen reaches them. */
 let segments = [];
 /** Each segment's two ends, [lon, lat], by id: which terrain tiles to redraw when it changes. */
@@ -172,7 +179,7 @@ function buildRoads() {
     for (let k = 1; k < stroke.c.length; k += 1) {
       const a = stroke.c[k - 1];
       const b = stroke.c[k];
-      features.push({ type: 'Feature', id, properties: {}, geometry: { type: 'LineString', coordinates: [[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]] } });
+      features.push({ type: 'Feature', id, properties: stroke.s && stroke.s[k - 1] === 1 ? { s: 1 } : {}, geometry: { type: 'LineString', coordinates: [[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]] } });
       segments.push([stroke.t[k], id]);
       segmentEnds.push([[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]]);
       id += 1;

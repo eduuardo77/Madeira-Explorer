@@ -200,6 +200,13 @@ permission, L3 privacy contact.
       4.8 to 6.7 MB, APK +1.9 MB (measured). Credit from the style's `madeira:relief`. Field build
       `bruma-field-t367e.apk`; on the P30, `day-regional.mp4` and `trip-regional.mp4`, sheet `regional-in-video.jpg`:
       plain on a day, slight on the whole trip. ⚠ Field only until DROTe answers on the licence.
+      **The line, 15 Dec (the lead: "D for now", so provisional):** Funchal's knot was not side streets (almost
+      all main roads): the white edge split the expressway's two carriageways into lines with white between, and
+      from far away a line was about 200 m wide on the ground. D drops the edge and thins around zoom 10 (unchanged
+      from 12). D as first built also thinned below 10 and the whole trip's line (zoom 8.6) all but vanished, so it
+      holds 2.6 there, near the old weight; town streets (OSM residential, unclassified, service; `TimedPoint.street`) at half weight, a small
+      help. Options sheet `line-options-funchal.jpg`; field build `bruma-field-t367g.apk`, `trip-lineD.mp4`,
+      `day-lineD.mp4`. ⚠ Close up, no edge costs contrast on pale ground: the lead to judge on the P30.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

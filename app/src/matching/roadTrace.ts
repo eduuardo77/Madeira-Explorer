@@ -25,10 +25,20 @@
  */
 
 import type { MatchedChain } from './mapMatch.ts';
-import { edgeSlice, isFaded } from './roadGraph.ts';
+import { edgeKind, edgeSlice, isFaded } from './roadGraph.ts';
 import type { RoadGraph } from './roadGraph.ts';
 
-export type TimedPoint = { lat: number; lon: number; ts: number };
+export type TimedPoint = {
+  lat: number;
+  lon: number;
+  ts: number;
+  /**
+   * The stretch ending here is a town street (residential, unclassified or
+   * service), when asked for (`chainTimedRuns`'s `streets`). The video draws
+   * those finer than main roads, so a city's grid does not knot (T-367).
+   */
+  street?: true;
+};
 
 /** A stretch of a chain's route that is all faded (tunnel, cable car) or all not. */
 export type TimedRun = { points: TimedPoint[]; faded: boolean };
@@ -54,7 +64,7 @@ export function chainTimedPath(graph: RoadGraph, chain: MatchedChain): TimedPoin
  * the other the line stays continuous; the film fades the underground ones,
  * as the map does (D-093).
  */
-export function chainTimedRuns(graph: RoadGraph, chain: MatchedChain): TimedRun[] {
+export function chainTimedRuns(graph: RoadGraph, chain: MatchedChain, options: { streets?: boolean } = {}): TimedRun[] {
   const runs: TimedRun[] = [];
   const anchors = chain.anchors;
   let atM = 0;
@@ -82,6 +92,7 @@ export function chainTimedRuns(graph: RoadGraph, chain: MatchedChain): TimedRun[
     }
     const run = runs[runs.length - 1];
     const slice = edgeSlice(graph, piece.edge, piece.from, piece.to);
+    const street = options.streets === true && edgeKind(graph, piece.edge) === 'r';
     for (let i = 0; i < slice.length; i += 1) {
       if (i > 0) {
         atM += metres(slice[i - 1], slice[i]);
@@ -91,7 +102,7 @@ export function chainTimedRuns(graph: RoadGraph, chain: MatchedChain): TimedRun[
       if (last !== undefined && last.lat === lat && last.lon === lon) {
         continue;
       }
-      run.points.push({ lat, lon, ts: timeAt(atM) });
+      run.points.push(street ? { lat, lon, ts: timeAt(atM), street } : { lat, lon, ts: timeAt(atM) });
     }
   }
   return runs.filter((each) => each.points.length >= 2);

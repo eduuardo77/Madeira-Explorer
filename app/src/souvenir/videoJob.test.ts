@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { cameraSetup, islandCentre, TURNED_LOWER, TURNED_PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, islandCentre, TURNED_LOWER, TURNED_PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, streetKey, streetPairs, sweepTimes, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -194,4 +194,19 @@ test('the island the trip is on joins up from its outlines; one across the sea d
 test('the credit names who made the terrain, from the caller; the old pack\'s source when none is given (T-367)', () => {
   assert.match(buildVideoJob(input({ relief: 'Someone' })).overlays[0].credit, /Someone/);
   assert.match(buildVideoJob(input()).overlays[0].credit, /NASA SRTM/);
+});
+
+test('a town street\'s stretches reach the job as `s`, kept through the cut by time (T-367)', () => {
+  const cut = splitByTime([[0, 0], [1, 0], [2, 0]], [0, 100, 110], 30, [1, 0]);
+  assert.deepEqual(cut.flags, [1, 1, 1, 1, 0]);
+  assert.equal(cut.coordinates.length, cut.flags!.length + 1);
+  // The first road's second half a street: its stretches carry s = 1, the rest 0.
+  const pts = roads[0].points.map((p, i) => (i > roads[0].points.length / 2 ? { ...p, street: true as const } : p));
+  const keys = streetPairs([{ points: pts }, roads[1]]);
+  assert.ok(keys.has(streetKey([pts[pts.length - 2].lon, pts[pts.length - 2].lat], [pts[pts.length - 1].lon, pts[pts.length - 1].lat])));
+  const job = buildVideoJob(input({ roads: [{ points: pts }, roads[1]], streets: keys }));
+  const flags = job.strokes.flatMap((s) => s.s ?? []);
+  assert.ok(flags.includes(1) && flags.includes(0));
+  assert.ok(job.strokes.every((s) => s.s === undefined || s.s.length === s.c.length - 1));
+  assert.ok(buildVideoJob(input()).strokes.every((s) => s.s === undefined));
 });

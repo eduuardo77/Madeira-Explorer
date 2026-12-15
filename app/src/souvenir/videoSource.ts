@@ -30,7 +30,7 @@ import { getSouvenirComposition } from './souvenirPlan';
 import { loadTripView } from './tripViewerData';
 import type { Tier } from './videoOverlay';
 import { RELIEF_CREDIT } from '../map/reliefCredit';
-import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoChoices, type VideoJobInput } from './videoJob';
+import { buildVideoJob, prepareVideo, streetPairs, type PreparedVideo, type VideoChoices, type VideoJobInput } from './videoJob';
 
 export type VideoSource =
   | { ok: true; tripId: number; input: Omit<VideoJobInput, 'choices'>; mapStyle: string }
@@ -63,6 +63,8 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   const segments = (await exportRoadSegments(trace.fixes, trace.accommodation, MASK_RADIUS_M))
     .map((segment) => segment.fixes.filter((fix) => inRange(fix.ts)))
     .filter((fixes) => fixes.length >= 2);
+  // Fewer points, the same line, as the film draws them (`souvenirPlan.ts`).
+  const roads = segments.map((fixes) => ({ points: keepSimplified(fixes) }));
   const pack = getContentPack();
   const places = new Map(pack.places.map((place) => [place.id, place.name]));
   const awards = allAwards
@@ -80,8 +82,9 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     mapStyle: JSON.stringify(mapStyle),
     input: {
       film,
-      // Fewer points, the same line, as the film draws them (`souvenirPlan.ts`).
-      roads: segments.map((fixes) => ({ points: keepSimplified(fixes) })),
+      roads,
+      // Town streets drawn finer than main roads, so a city's grid does not knot (T-367).
+      streets: streetPairs(roads),
       awards,
       placeNames: places,
       totalKm: (litM ?? 0) / 1000,

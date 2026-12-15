@@ -55,6 +55,11 @@ export type VideoJobInput = {
   /** The destination's name, from content (D-017). */
   title: string;
   /** Each municipality's outline on the main island, [lon, lat], for the watermark. */
+  /**
+   * The town streets among the roads, each stretch as `streetKey` of its two
+   * ends (`streetPairs`): drawn finer than main roads (T-367). None when absent.
+   */
+  streets?: ReadonlySet<string>;
   /** Who made the terrain, for the credit (`map/reliefCredit`); NASA SRTM when not given. */
   relief?: string;
   islandOutlines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
@@ -76,8 +81,11 @@ export type VideoJob = {
    */
   frames: [number, number, number, number, number, number, number][];
   overlays: OverlayFrame[];
-  /** The pen's strokes: points in 1e-5 degrees, [lon, lat], and when the pen reaches each. */
-  strokes: { c: [number, number][]; t: number[] }[];
+  /**
+   * The pen's strokes: points in 1e-5 degrees, [lon, lat], and when the pen
+   * reaches each; `s`, when any is, 1 for each stretch that is a town street.
+   */
+  strokes: { c: [number, number][]; t: number[]; s?: number[] }[];
   /** The main island in a 100-wide box, as rings of [x, y]. */
   glyph: { width: number; height: number; rings: [number, number][][] };
 };
@@ -204,10 +212,12 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
     finaleAtMs,
     strokes: paced.strokes.map((stroke) => {
       const times = stroke.quiet ? sweepTimes(stroke.coordinates, stroke.timesMs[0], QUIET_SWEEP_MS) : stroke.timesMs;
-      const split = splitByTime(stroke.coordinates, times, 1000 / VIDEO_FPS);
+      const flags = input.streets ? stroke.coordinates.slice(1).map((b, k) => (input.streets!.has(streetKey(stroke.coordinates[k], b)) ? 1 : 0)) : undefined;
+      const split = splitByTime(stroke.coordinates, times, 1000 / VIDEO_FPS, flags);
       return {
         c: split.coordinates.map(([lon, lat]) => [Math.round(lon * 1e5), Math.round(lat * 1e5)]),
         t: split.timesMs.map(Math.round),
+        ...(split.flags !== undefined && split.flags.includes(1) ? { s: split.flags } : {}),
       };
     }),
     glyph: islandGlyph(input.islandOutlines),
@@ -246,9 +256,12 @@ export function splitByTime(
   coordinates: readonly (readonly [number, number])[],
   timesMs: readonly number[],
   maxMs: number,
-): { coordinates: [number, number][]; timesMs: number[] } {
+  /** One per stretch; carried to each piece it is cut into. */
+  flags?: readonly number[],
+): { coordinates: [number, number][]; timesMs: number[]; flags?: number[] } {
   const outC: [number, number][] = [];
   const outT: number[] = [];
+  const outF: number[] = [];
   for (let k = 0; k < coordinates.length; k += 1) {
     if (k > 0) {
       const [ax, ay] = coordinates[k - 1];
@@ -256,6 +269,7 @@ export function splitByTime(
       const ta = timesMs[k - 1];
       const tb = timesMs[k];
       const pieces = Math.ceil((tb - ta) / maxMs);
+      if (flags) for (let j = 0; j < Math.max(1, pieces); j += 1) outF.push(flags[k - 1] ?? 0);
       for (let j = 1; j < pieces; j += 1) {
         const u = j / pieces;
         outC.push([ax + (bx - ax) * u, ay + (by - ay) * u]);
@@ -265,7 +279,25 @@ export function splitByTime(
     outC.push([coordinates[k][0], coordinates[k][1]]);
     outT.push(timesMs[k]);
   }
-  return { coordinates: outC, timesMs: outT };
+  return flags ? { coordinates: outC, timesMs: outT, flags: outF } : { coordinates: outC, timesMs: outT };
+}
+
+/** A stretch between two points, either way round, as `streetPairs` keys it. */
+export function streetKey(a: readonly [number, number], b: readonly [number, number]): string {
+  const ka = `${Math.round(a[0] * 1e5)},${Math.round(a[1] * 1e5)}`;
+  const kb = `${Math.round(b[0] * 1e5)},${Math.round(b[1] * 1e5)}`;
+  return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+}
+
+/** The stretches of `roads` that end on a point marked a town street (`TraceFix.street`). */
+export function streetPairs(roads: readonly { points: ReadonlyArray<{ lat: number; lon: number; street?: true }> }[]): Set<string> {
+  const keys = new Set<string>();
+  for (const { points } of roads) {
+    for (let k = 1; k < points.length; k += 1) {
+      if (points[k].street) keys.add(streetKey([points[k - 1].lon, points[k - 1].lat], [points[k].lon, points[k].lat]));
+    }
+  }
+  return keys;
 }
 
 /** The job for these choices; pass `prepared` (`prepareVideo`) to skip redoing the pacing. */

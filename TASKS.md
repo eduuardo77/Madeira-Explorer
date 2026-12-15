@@ -193,6 +193,9 @@ permission, L3 privacy contact.
       (WCS 2.0.1, EPSG:5016, "Fees NONE, AccessConstraints NONE", which is not a licence). A 6.6 by 4.9 km piece
       around Seixal, swapped in on the P30 in place of SRTM: `terrain-5m-seixal.jpg`. Ravines and the cliff edge
       appear and the coast road sits on its shelf, at a day's distance as well as close. Not in the app.
+      The same piece cut to 32 m and 16 m (`terrain-levels-seixal.jpg`): 32 m already shows the ravines and the
+      shelf (most of the gain, about +14 MB estimated); 16 m is hard to tell from 5 m at a day's distance. The flat
+      patch top left of the 32 m far view is this test's fallback failing on a tile, not the model.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

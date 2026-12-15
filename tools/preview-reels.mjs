@@ -72,6 +72,9 @@ const SCENES = {
     bg: C.sand, dark: true,
     body: head('Chega lá. <em>O carimbo é teu.</em>', 'Get there. The stamp is yours.', true) + sheet(n),
   }])),
+  // Reel 2's cover (14 Dec): the lead found the plain hook bland in the grid. The grid shows the
+  // middle 3:4 (y 240 to 1680), so the words sit below 240 and the island map fills the rest.
+  'collect-cover': { bg: C.sand, dark: true, body: `<div class="head dark" style="top:300px"><div class="pt" style="font-size:104px;letter-spacing:-3px">Coleciona <em>a Madeira.</em></div><div class="en">Collect the island.</div></div>` + phone('1-map-island.png').replace('class="phone"', 'class="phone" style="top:640px"') + `<div style="position:absolute;z-index:3;left:40px;right:40px;top:1330px;display:flex;justify-content:center;gap:10px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))">${['ponta-de-sao-lourenco', 'cabo-girao', 'levada-das-25-fontes'].map((id, i) => `<div style="transform:rotate(${[-8, 3, 9][i]}deg)">${stamp(id, 300)}</div>`).join('')}</div>` },
   'collect-kinds': { bg: C.sand, dark: true, body: head('Da serra ao mar. <em>E o Porto Santo.</em>', 'From the mountains to the sea. And Porto Santo.', true) + sheet(6) },
 
   'quiet-hook': { bg: C.teal, body: hook('Numa levada, <em>sem rede?</em>', 'On a levada, with no signal?') },

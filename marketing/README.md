@@ -33,6 +33,8 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
   11 Dec. Post 3 (how it works) is made; it was not on Instagram by 13 Dec.
 - **Production:** the new stack (`PRODUCTION.md`) was built on 14 Dec (Phase 0); Phase 1 is next. The 30 day calendar to 9 Jan
   (`archive/plan-30-dias-2026-12-11.md`) still names the pieces booked; new pieces start from a brief.
+- **Grid:** the 2 Dec checkerboard is back (the lead, 14 Dec), 13 posts, one a day, 15 to 27 Dec:
+  `instagram/feed-plan.md`. All scheduled in Business Suite; the other queued posts moved to 1 to 9 Jan.
 - **Hook test:** 13 to 19 Dec, read in `metrics/hooks.md`.
 
 ## Decisions waiting on the lead

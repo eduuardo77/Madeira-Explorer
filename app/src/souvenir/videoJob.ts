@@ -19,8 +19,8 @@ import { APP_NAME } from '../brand.ts';
 import { fitBounds } from '../map/cameraFit.ts';
 import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
-import { dayDrawnBoundsAt, easeDays, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
+import { dayDrawnBoundsAt, easeDays, headAt, penWindowBounds, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
+import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, squareBox, turnedBearings, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
 import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -122,11 +122,26 @@ export const TRIP_PITCH = 35;
 export const TRIP_LOWER = 120;
 const TRIP_CAMERA = { ...DAY_CAMERA, zoomInMax: 1.0 };
 
+/**
+ * A day with *Normal*: the turned camera (T-367, built for the lead to watch,
+ * 15 Dec 2026, not decided). It frames the road the pen drew in the last
+ * `TURNED_WINDOW.backMs` and will draw in the next `aheadMs`, as a square so
+ * it holds at any bearing, and faces from the sea in to the island's middle
+ * (`videoCamera.turnedBearings`), tilted further than the north-up day was.
+ * The lead's aims: always see where the line is and where it is going; not a
+ * camera tight behind the pen, not flat.
+ */
+export const TURNED_WINDOW = { backMs: 1500, aheadMs: 2000 };
+export const TURNED_PITCH = 55;
+export const TURNED_LOWER = 120;
+export const TURNED_TURN = { smoothMs: 1500, maxDegPerS: 30 };
+const TURNED_CAMERA = { zoomInMax: 2.2, smoothMs: 700, zoomRateMax: 0.45, zoomInRateMax: 0.3, panMaxKmPerS: 0 };
+
 /** The camera's tilt, lowering and pacing for these choices; `days`: the days drawn. */
-export function cameraSetup(camera: CameraChoice, days: number): { pitch: number; lower: number; options: typeof DAY_CAMERA } {
-  if (camera === 'close') return { pitch: PITCH.close, lower: LOWER.close, options: CLOSE_CAMERA };
-  if (days > 1) return { pitch: TRIP_PITCH, lower: TRIP_LOWER, options: TRIP_CAMERA };
-  return { pitch: PITCH.normal, lower: LOWER.normal, options: DAY_CAMERA };
+export function cameraSetup(camera: CameraChoice, days: number): { pitch: number; lower: number; options: typeof DAY_CAMERA; turned: boolean } {
+  if (camera === 'close') return { pitch: PITCH.close, lower: LOWER.close, options: CLOSE_CAMERA, turned: false };
+  if (days > 1) return { pitch: TRIP_PITCH, lower: TRIP_LOWER, options: TRIP_CAMERA, turned: false };
+  return { pitch: TURNED_PITCH, lower: TURNED_LOWER, options: TURNED_CAMERA, turned: true };
 }
 
 /**
@@ -291,25 +306,31 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
       stepMs,
       options: setup.options,
       follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
+      frame: setup.turned ? (t) => (t < finaleAtMs ? penWindowBounds(paced, t, TURNED_WINDOW.backMs, TURNED_WINDOW.aheadMs) : null) : undefined,
       // The day's road stays on screen: below the title, above the card, clear of the sides.
+      // (Not for the turned camera: the hold is worked out north up; its square framing holds instead.)
       keep:
-        choices.camera === 'close'
+        choices.camera === 'close' || setup.turned
           ? undefined
           : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier), pitch: setup.pitch, lower: setup.lower },
     });
     const restPadding = { top: 120, bottom: bottom + 20, left: SIDE, right: SIDE };
-    const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: restPadding });
+    const rest = fitBounds(setup.turned ? squareBox(whole) : whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: restPadding });
     if (rest === null) return path;
     // Opens on the whole trip, centred, as it closes: the smoothed path was
     // already leaning toward the first day under the title, the island's far
     // end cut off (25 Nov). It joins the path as the pen starts. Fitted as seen
     // tilted: from straight above, the near corners went to the frame's edge (T-339).
     const centre = { lon: rest.coordinates.longitude, lat: rest.coordinates.latitude, zoom: rest.zoom };
-    const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
+    const held = setup.turned ? rest.zoom + DRIFT_ZOOM : zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
     // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
     const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
     return easePath(settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500), EASE[choices.camera]);
   }
+
+  // The turned camera's bearing, a sample per frame of the path (same step).
+  const bearings = setup.turned ? turnedBearings(camera, islandCentre(input.islandOutlines, whole), stepMs, TURNED_TURN) : null;
+  const bearingAt = (t: number) => (bearings === null ? 0 : bearings[Math.min(bearings.length - 1, Math.max(0, Math.round(t / stepMs)))]);
 
   const durationMs = videoDurationMs(plan);
   const breath = { openMs: drawStartMs + 400, driftFromMs: finaleAtMs + 900, endMs: durationMs };
@@ -319,7 +340,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     const t = i * stepMs;
     const cam = videoCameraAt(camera, Math.min(t, film.durationMs));
     if (cam === null) break;
-    frames.push([Math.round(t), cam.lon, cam.lat, cam.zoom + cameraBreath(t, breath) - 1, 0, setup.pitch, setup.lower]);
+    frames.push([Math.round(t), cam.lon, cam.lat, cam.zoom + cameraBreath(t, breath) - 1, bearingAt(Math.min(t, film.durationMs)), setup.pitch, setup.lower]);
     overlays.push(overlayAt(plan, t));
   }
 
@@ -335,6 +356,30 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     strokes: prepared.strokes,
     glyph: prepared.glyph,
   };
+}
+
+/**
+ * The middle of the island the trip is on: the outlines (municipalities)
+ * whose boxes meet the trip's box, grown by those that meet them in turn, so
+ * a whole island joins up and one across the sea (Porto Santo) does not.
+ * What the turned camera faces. From the content's outlines (D-017).
+ */
+export function islandCentre(outlines: VideoJobInput['islandOutlines'], trip: [number, number, number, number]): { lon: number; lat: number } {
+  const boxes = outlines.filter((ring) => ring.length > 0).map((ring) => boundsOf(ring));
+  const meets = (a: readonly number[], b: readonly number[]) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
+  let island: [number, number, number, number] | null = null;
+  const taken = boxes.map(() => false);
+  for (let grew = true; grew; ) {
+    grew = false;
+    boxes.forEach((box, i) => {
+      if (taken[i] || !meets(box, island ?? trip)) return;
+      taken[i] = true;
+      grew = true;
+      island = island === null ? box : [Math.min(island[0], box[0]), Math.min(island[1], box[1]), Math.max(island[2], box[2]), Math.max(island[3], box[3])];
+    });
+  }
+  const [w, s, e, n] = island ?? trip;
+  return { lon: (w + e) / 2, lat: (s + n) / 2 };
 }
 
 /**

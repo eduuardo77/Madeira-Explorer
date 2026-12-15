@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { DAY_EASE_FLOOR, MIN_PIECE_M, dayDrawnBoundsAt, easeDayProgress, easeDays, headAt, planPacedFilm, type TimedRoad } from './pacedFilm.ts';
+import { DAY_EASE_FLOOR, MIN_PIECE_M, dayDrawnBoundsAt, easeDayProgress, easeDays, headAt, penWindowBounds, planPacedFilm, type TimedRoad } from './pacedFilm.ts';
 
 const DAY = 86_400_000;
 const T0 = Date.parse('2026-10-01T09:00:00Z');
@@ -140,4 +140,16 @@ test('the pen eases into each day and out of it, the day keeping its time (T-367
   }
   for (const stroke of eased.strokes) for (let k = 1; k < stroke.timesMs.length; k += 1) assert.ok(stroke.timesMs[k] >= stroke.timesMs[k - 1]);
   assert.equal(eased.drawnKm[eased.drawnKm.length - 1][1], film.drawnKm[film.drawnKm.length - 1][1]);
+});
+
+test('the pen\'s window holds the road either side of it in time, and the head (T-367)', () => {
+  const film = plan([eastward(32.7, -16.9, 6000, T0)]);
+  const stroke = film.strokes.find((s) => !s.quiet)!;
+  const mid = (stroke.timesMs[0] + stroke.timesMs[stroke.timesMs.length - 1]) / 2;
+  const box = penWindowBounds(film, mid, 500, 1000)!;
+  const head = headAt(film, mid)!;
+  assert.ok(box[0] <= head.lon && head.lon <= box[2]);
+  const whole = penWindowBounds(film, mid, 1e9, 1e9)!;
+  assert.ok(box[2] - box[0] < whole[2] - whole[0]);
+  assert.equal(penWindowBounds(film, -1e7, 10, 10), null);
 });

@@ -72,6 +72,11 @@ export function videoCameraPath(input: {
   options: VideoCameraOptions;
   follow?: (atMs: number) => { lon: number; lat: number } | null;
   /**
+   * The box to frame at each moment, or null for the whole (the turned day
+   * camera, T-367). Fitted as a square, so it holds at any bearing.
+   */
+  frame?: (atMs: number) => Bounds | null;
+  /**
    * What has to be on screen at each moment (the day's road drawn so far),
    * inside `padding`. Without it a smoothed camera cropped the day's own road
    * in 8% of frames on the lead's trip, a third of it at worst (T-329, 25 Nov 2026).
@@ -103,7 +108,11 @@ export function videoCameraPath(input: {
     const t = i * stepMs;
     let day = -1;
     for (let d = 0; d < input.days.length; d += 1) if (input.days[d].startMs <= t) day = d;
-    if (input.follow) {
+    if (input.frame) {
+      const box = day < 0 ? null : input.frame(t);
+      const fit = box === null ? null : fitBounds(squareBox(box), viewport);
+      raw.push(fit === null ? whole : { lon: fit.coordinates.longitude, lat: fit.coordinates.latitude, zoom: clamp(fit.zoom, whole.zoom, whole.zoom + options.zoomInMax) });
+    } else if (input.follow) {
       const pen = day < 0 ? null : input.follow(t);
       raw.push(pen === null ? whole : { lon: pen.lon, lat: pen.lat, zoom: whole.zoom + options.zoomInMax });
     } else {
@@ -394,4 +403,54 @@ function easeInOut(u: number): number {
 
 function clamp(value: number, low: number, high: number): number {
   return Math.min(high, Math.max(low, value));
+}
+
+/** `box` grown to a square on the ground, about its middle: fitted so, it holds at any bearing. */
+export function squareBox([west, south, east, north]: [number, number, number, number]): [number, number, number, number] {
+  const k = Math.cos((((south + north) / 2) * Math.PI) / 180);
+  const halfDeg = Math.max((east - west) * k, north - south) / 2;
+  const midLon = (west + east) / 2;
+  const midLat = (south + north) / 2;
+  return [midLon - halfDeg / k, midLat - halfDeg, midLon + halfDeg / k, midLat + halfDeg];
+}
+
+/**
+ * Which way the turned camera faces along `path`, degrees clockwise from north
+ * (T-367; the lead, 15 Dec 2026, on a view turned to the north coast: "the
+ * turn view is nice"). It looks from the sea in towards `centre` (the island's
+ * middle), so the coast being drawn is in front and the mountains behind it,
+ * and the line is not lost behind a ridge. The way to the centre is averaged
+ * as a vector, so a camera near the middle, where that way is unsure, counts
+ * for little; smoothed `smoothMs` wide and turned at most `maxDegPerS`.
+ */
+export function turnedBearings(
+  path: readonly VideoCamera[],
+  centre: { lon: number; lat: number },
+  stepMs: number,
+  options: { smoothMs: number; maxDegPerS: number }
+): number[] {
+  const k = Math.cos((centre.lat * Math.PI) / 180);
+  const vx = path.map((c) => (centre.lon - c.lon) * k);
+  const vy = path.map((c) => centre.lat - c.lat);
+  const sigma = Math.max(1e-6, options.smoothMs / stepMs);
+  const reach = Math.ceil(sigma * 3);
+  const n = path.length;
+  const raw: number[] = [];
+  for (let i = 0; i < n; i += 1) {
+    let sx = 0;
+    let sy = 0;
+    for (let j = -reach; j <= reach; j += 1) {
+      const w = Math.exp(-(j * j) / (2 * sigma * sigma));
+      const m = clamp(i + j, 0, n - 1);
+      sx += vx[m] * w;
+      sy += vy[m] * w;
+    }
+    raw.push((Math.atan2(sx, sy) * 180) / Math.PI);
+  }
+  // Unwrapped, so a turn through north is not a spin the long way round.
+  for (let i = 1; i < n; i += 1) raw[i] = raw[i - 1] + ((((raw[i] - raw[i - 1]) % 360) + 540) % 360) - 180;
+  const step = (options.maxDegPerS * stepMs) / 1000;
+  for (let i = 1; i < n; i += 1) raw[i] = clamp(raw[i], raw[i - 1] - step, raw[i - 1] + step);
+  for (let i = n - 2; i >= 0; i -= 1) raw[i] = clamp(raw[i], raw[i + 1] - step, raw[i + 1] + step);
+  return raw;
 }

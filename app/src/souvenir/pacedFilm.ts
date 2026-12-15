@@ -380,3 +380,33 @@ export function easeDays(film: PacedFilm, floor: number = DAY_EASE_FLOOR): Paced
     drawnKm: film.drawnKm.map(([t, km]) => [warp(t), km] as [number, number]),
   };
 }
+
+/**
+ * The road the pen draws from `backMs` before `atMs` to `aheadMs` after it, as
+ * [west, south, east, north], the pen's head included; null when the pen has
+ * nothing in that span. What the turned day camera frames (T-367): where the
+ * line has just been and where it is going.
+ */
+export function penWindowBounds(film: PacedFilm, atMs: number, backMs: number, aheadMs: number): [number, number, number, number] | null {
+  const from = atMs - backMs;
+  const to = atMs + aheadMs;
+  let west = Infinity;
+  let south = Infinity;
+  let east = -Infinity;
+  let north = -Infinity;
+  const take = (lon: number, lat: number) => {
+    west = Math.min(west, lon);
+    east = Math.max(east, lon);
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
+  };
+  for (const stroke of film.strokes) {
+    if (stroke.quiet) continue;
+    const { timesMs, coordinates } = stroke;
+    if (timesMs[timesMs.length - 1] < from || timesMs[0] > to) continue;
+    for (let i = 0; i < timesMs.length; i += 1) if (timesMs[i] >= from && timesMs[i] <= to) take(coordinates[i][0], coordinates[i][1]);
+  }
+  const head = headAt(film, Math.min(Math.max(atMs, from), to));
+  if (head !== null) take(head.lon, head.lat);
+  return west === Infinity ? null : [west, south, east, north];
+}

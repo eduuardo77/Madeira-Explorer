@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { cameraSetup, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, islandCentre, TURNED_LOWER, TURNED_PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -145,7 +145,7 @@ test('the close holds the whole trip clear of the sides as seen tilted, the drif
 test('the whole trip is framed flatter and lower (option C, T-340); a day and the close camera are lowered their own way', () => {
   const trip = buildVideoJob(input());
   assert.ok(trip.frames.every((f) => f[5] === 35 && f[6] === 120));
-  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 200 });
+  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: TURNED_PITCH, lower: TURNED_LOWER, turned: true });
   const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
   assert.ok(close.frames.every((f) => f[5] === 60 && f[6] === 150));
 });
@@ -169,4 +169,24 @@ test('a quiet road sweeps in over QUIET_SWEEP_MS from when its day closes, by di
   const times = sweepTimes([[0, 0], [1, 0], [3, 0]], 1000, 600);
   assert.deepEqual(times.map(Math.round), [1000, 1200, 1600]);
   assert.deepEqual(sweepTimes([[5, 5], [5, 5]], 70, 600), [70, 70]);
+});
+
+test('a day on Normal: the turned camera faces in from the sea, turning slowly (T-367)', () => {
+  // One day: the first road only, on the south side of an island whose middle is north of it.
+  const day = buildVideoJob(input({ roads: [roads[0]], lastTs: T0 + 3_600_000, islandOutlines: [[[9.9, 39.95], [10.3, 39.95], [10.3, 40.3], [9.9, 40.3]]] }));
+  assert.ok(day.frames.every((f) => f[5] === TURNED_PITCH && f[6] === TURNED_LOWER));
+  // The road is south of the middle, so the camera looks north, in from the sea.
+  const mid = day.frames[Math.floor(day.frames.length / 2)];
+  assert.ok(Math.abs(((mid[4] % 360) + 360) % 360) < 30 || Math.abs(((mid[4] % 360) + 360) % 360 - 360) < 30, String(mid[4]));
+  for (let i = 1; i < day.frames.length; i += 1) assert.ok(Math.abs(day.frames[i][4] - day.frames[i - 1][4]) <= 30 / VIDEO_FPS + 1e-6);
+  // The whole trip stays north up.
+  assert.ok(buildVideoJob(input()).frames.every((f) => f[4] === 0));
+});
+
+test('the island the trip is on joins up from its outlines; one across the sea does not (T-367)', () => {
+  const west = [[0, 0], [1, 0], [1, 1], [0, 1]] as [number, number][];
+  const east = [[0.9, 0], [2, 0], [2, 1], [0.9, 1]] as [number, number][];
+  const far = [[5, 5], [6, 5], [6, 6], [5, 6]] as [number, number][];
+  assert.deepEqual(islandCentre([west, east, far], [0.2, 0.2, 0.4, 0.4]), { lon: 1, lat: 0.5 });
+  assert.deepEqual(islandCentre([], [0, 0, 2, 2]), { lon: 1, lat: 1 });
 });

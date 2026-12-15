@@ -166,9 +166,10 @@ permission, L3 privacy contact.
       map) feels better: "the camera movement... feels smoother. The line being drawn feels smoother too"; then,
       watching the P30: you must always see where the line is (it went behind mountains, the camera was too far, the
       pen too fast to tell the region); but "flat terrain, a camera tight behind the pen, and a slower pen are not
-      necessarily the answer". **Decided by the lead:** the view may turn to face the part of the island being drawn
-      (north up no longer required; `ref-turned-view.jpg`); no line shown through ridges (`ref-line-through-ridge.jpg`,
-      rejected); no mini map: the view itself must keep you oriented (`ref-mini-map.jpg`, idea not bad, not the goal).
+      necessarily the answer". **The lead's reactions so far, not decisions** ("those are not fixed decisions. I'm
+      still trying figure out what's best"): a view turned to face the part of the island being drawn is nice
+      (`ref-turned-view.jpg`); the line shown through ridges, not liked (`ref-line-through-ridge.jpg`); a mini map,
+      not bad but the aim is a view that keeps you oriented by itself (`ref-mini-map.jpg`).
       Measured, not the cause: the P30 plays the 60 fps video at 60 with no frame over 34 ms; by
       `video-motion-check` (now also the pen on screen against the in-app film's) the video's camera pans less and
       more gently than the app's. Done: the pen eases into and out of each day (`pacedFilm.easeDays`), worst pen
@@ -179,6 +180,15 @@ permission, L3 privacy contact.
       ground, climbs the cliff (flat it runs smooth). Thinner halves it (`line-porto-moniz.jpg`); the real fix would
       be carving the roads into the relief at build time, not done. Satellite (`satellite-try.jpg`) liked: "looks
       nicer... more animated"; not in the app yet (tiles to ship).
+      **Turned day camera, built to watch (15 Dec, the lead: "Yes build it"), not decided:** a day on *Normal*
+      frames the road the pen drew in the last 1.5 s and draws in the next 2 s (`pacedFilm.penWindowBounds`, as a
+      square so it holds at any bearing), faces from the sea in to the island's middle (`videoCamera.turnedBearings`,
+      smoothed 1.5 s, at most 30°/s; the middle from the municipality outlines that join up, `islandCentre`), tilted
+      55°. Whole trip and *Mais perto* unchanged. Field build `bruma-field-t367d.apk`; the 8 Dec day on the P30 and
+      `day-turned.mp4`, sheet `day-turned-sheet.jpg`. ⚠ At a day's distance the thinner line is faint.
+      **Better terrain, asked 15 Dec:** the Madeira regional government lists a terrain model of the island (10 m
+      on dados.gov.pt, its metadata elsewhere says 5 m, 2018/2019), licence not stated: ask DROTe before any use.
+      Copernicus GLO-30 is free with "© DLR e.V." (30 m, as SRTM, but cleaner at coasts and voids).
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { fitBounds } from '../map/cameraFit.ts';
-import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, squareBox, turnedBearings, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, type CameraDay } from './videoCamera.ts';
+import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, type CameraDay } from './videoCamera.ts';
 
 const viewport = { width: 360, height: 640, padding: { top: 100, bottom: 130, left: 20, right: 20 } };
 const whole: [number, number, number, number] = [-17.25, 32.63, -16.65, 32.87];
@@ -158,24 +158,4 @@ test('easePath: never slides faster than asked, never closer than it was, and ea
   // Pulled back mid-move, and back in by the end.
   assert.ok(eased[180].zoom < 12);
   assert.ok(eased[0].zoom > 12.9 && eased[359].zoom > 12.9);
-});
-
-test('the turned camera faces the island\'s middle from where it is, and turns no faster than asked (T-367)', () => {
-  const centre = { lon: 0, lat: 0 };
-  // North of the middle, then sweeping round to its east.
-  const path = Array.from({ length: 300 }, (_, i) => {
-    const a = (Math.PI / 2) * (i / 299);
-    return { lon: Math.sin(a) * 0.1, lat: Math.cos(a) * 0.1, zoom: 10 };
-  });
-  const b = turnedBearings(path, centre, 1000 / 60, { smoothMs: 300, maxDegPerS: 30 });
-  const off = (deg: number, want: number) => Math.abs(((deg - want) % 360 + 540) % 360 - 180);
-  assert.ok(off(b[0], 180) < 10, String(b[0]));
-  assert.ok(off(b[b.length - 1], 270) < 10, String(b[b.length - 1]));
-  for (let i = 1; i < b.length; i += 1) assert.ok(Math.abs(b[i] - b[i - 1]) <= 0.5 + 1e-9);
-});
-
-test('a box grows to a square on the ground about its middle (T-367)', () => {
-  const [w, s, e, n] = squareBox([0, 0, 2, 0.5]);
-  assert.ok(Math.abs((e - w) - 2) < 1e-3 && Math.abs((w + e) / 2 - 1) < 1e-9);
-  assert.ok(Math.abs((n - s) - 2) < 1e-3 && Math.abs((s + n) / 2 - 0.25) < 1e-9);
 });

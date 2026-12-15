@@ -52,8 +52,6 @@ export type TraceFix = {
   lat: number;
   lon: number;
   accuracy_m: number | null;
-  /** A matched road's stretch ending here is a town street (`roadTrace.TimedPoint`); absent otherwise. */
-  street?: true;
 };
 
 /**

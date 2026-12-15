@@ -392,7 +392,7 @@ export async function exportRoadSegments(
   const segments: TraceSegment[] = [];
   for (const chain of chains) {
     // Run by run, so the film can fade tunnels and cable cars.
-    for (const run of chainTimedRuns(network, chain, { streets: true })) {
+    for (const run of chainTimedRuns(network, chain)) {
       const pieces: TimedPoint[][] =
         mask === null ? [run.points] : clipOutsideCircle(run.points, mask, maskRadiusM);
       for (const piece of pieces) {
@@ -403,7 +403,6 @@ export async function exportRoadSegments(
               lat: point.lat,
               lon: point.lon,
               accuracy_m: null,
-              ...(point.street ? { street: true as const } : {}),
             })),
             faded: run.faded,
           });

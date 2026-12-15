@@ -94,3 +94,32 @@ export function applyVideoPalette<T extends { layers: Layer[] }>(style: T): T {
     }),
   };
 }
+
+/**
+ * The video on satellite ground (T-367; the lead, 15 Dec 2026, chose the frame
+ * with it, `tools/out/t367/satellite-try.jpg`): Sentinel-2 cloudless 2016 by
+ * EOX, under the relief's shading. As tried on the P30: the land's own fills
+ * and every map line hidden (the faint main roads laid a white web over the
+ * photo), the shading eased to 0.3 so the photo's own shadows lead, the photo
+ * a little warmer and brighter, and the sea kept the video's blue over it.
+ *
+ * Pure: a style and the pack's `pmtiles://` URL in, a copy out.
+ */
+export function applyVideoSatellite<T extends { layers: Layer[]; sources: Record<string, unknown> }>(style: T, satelliteUrl: string): T {
+  const fills = new Set(['landcover', 'landuse_park', 'landuse_urban_green', 'landuse_beach']);
+  const layers: Layer[] = [];
+  for (const layer of style.layers) {
+    if (layer.id === 'terrain_hillshade') {
+      layers.push({
+        id: 'satellite', type: 'raster', source: 'satellite',
+        paint: { 'raster-saturation': 0.25, 'raster-contrast': 0.12, 'raster-brightness-min': 0.1 },
+      } as Layer);
+      layers.push({ ...layer, paint: { ...(layer.paint ?? {}), 'hillshade-exaggeration': 0.3 } });
+    } else if (fills.has(layer.id) || (layer as { type?: string }).type === 'line') {
+      layers.push({ ...layer, layout: { ...((layer as { layout?: Record<string, unknown> }).layout ?? {}), visibility: 'none' } } as Layer);
+    } else {
+      layers.push(layer);
+    }
+  }
+  return { ...style, sources: { ...style.sources, satellite: { type: 'raster', url: satelliteUrl, tileSize: 256 } }, layers };
+}

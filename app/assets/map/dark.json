@@ -42,7 +42,8 @@
    -16.65,
    32.9
   ],
-  "madeira:relief": "Governo Regional da Madeira"
+  "madeira:relief": "Governo Regional da Madeira",
+  "madeira:imagery": "Sentinel-2 cloudless 2016, EOX"
  },
  "glyphs": "{{GLYPHS}}/{fontstack}/{range}.pbf",
  "sources": {

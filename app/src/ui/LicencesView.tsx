@@ -20,7 +20,7 @@
  * Laid out like `PrivacyPolicyView`, which it sits beside in *Sobre*.
  */
 
-import { RELIEF_CREDIT } from '../map/reliefCredit';
+import { IMAGERY_CREDIT, RELIEF_CREDIT } from '../map/reliefCredit';
 import { useState } from 'react';
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { t } from '../i18n';
@@ -93,6 +93,7 @@ export default function LicencesView({ onClose }: { onClose: () => void }) {
             <Text style={styles.note}>{t('licences.note', { count: OPEN_SOURCE_COUNT })}</Text>
             <Text style={styles.note}>{t('licences.osm')}</Text>
             <Text style={styles.note}>{t('licences.terrain', { relief: RELIEF_CREDIT ?? t('video.reliefFallback') })}</Text>
+            {IMAGERY_CREDIT === null ? null : <Text style={styles.note}>{t('licences.imagery')}</Text>}
           </View>
         }
         renderSectionHeader={({ section }) => (

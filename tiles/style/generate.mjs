@@ -564,6 +564,8 @@ const HOME_BOUNDS = [-17.28, 32.61, -16.65, 32.9];
 
 /** The regional terrain model's maker (tiles/pipeline/build-terrain-regional.py). */
 const RELIEF_CREDIT = 'Governo Regional da Madeira';
+// The video's satellite ground (T-367, `tiles/pipeline/build-satellite.py`), named short in its credit.
+const IMAGERY_CREDIT = 'Sentinel-2 cloudless 2016, EOX';
 
 function toAppStyle(style) {
   return {
@@ -577,6 +579,7 @@ function toAppStyle(style) {
       'madeira:home': HOME_BOUNDS,
       // Who made the terrain, for the video's credit and the licences screen (T-367).
       'madeira:relief': RELIEF_CREDIT,
+      'madeira:imagery': IMAGERY_CREDIT,
     },
     glyphs: '{{GLYPHS}}/{fontstack}/{range}.pbf',
     sources: {

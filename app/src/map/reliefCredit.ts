@@ -12,3 +12,8 @@ const fromStyle = (lightTemplate.metadata as Record<string, unknown>)['madeira:r
 
 /** The terrain's maker, or null if the style names none (the credit then names the old pack's source). */
 export const RELIEF_CREDIT: string | null = typeof fromStyle === 'string' && fromStyle.length > 0 ? fromStyle : null;
+
+const imageryFromStyle = (lightTemplate.metadata as Record<string, unknown>)['madeira:imagery'];
+
+/** Who made the satellite ground the video lies on, or null if the style names none (no satellite then). */
+export const IMAGERY_CREDIT: string | null = typeof imageryFromStyle === 'string' && imageryFromStyle.length > 0 ? imageryFromStyle : null;

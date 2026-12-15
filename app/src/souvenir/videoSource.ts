@@ -16,7 +16,7 @@ import type { Language } from '../i18n/languages';
 import { prepareMapAssets } from '../map/mapAssets';
 import { buildMapStyle } from '../map/mapStyle';
 import { keepSimplified } from '../map/simplifyLine';
-import { applyVideoPalette } from '../map/videoPalette';
+import { applyVideoPalette, applyVideoSatellite } from '../map/videoPalette';
 import { exportRoadSegments } from '../matching/roadNetwork';
 import { getIslandByRegion } from '../progress/islandGateStore';
 import * as appStateDao from '../storage/dao/appStateDao';
@@ -29,19 +29,14 @@ import type { Film } from './frame';
 import { getSouvenirComposition } from './souvenirPlan';
 import { loadTripView } from './tripViewerData';
 import type { Tier } from './videoOverlay';
-import { RELIEF_CREDIT } from '../map/reliefCredit';
-import { buildVideoJob, prepareVideo, streetPairs, type PreparedVideo, type VideoChoices, type VideoJobInput } from './videoJob';
+import { IMAGERY_CREDIT, RELIEF_CREDIT } from '../map/reliefCredit';
+import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoChoices, type VideoJobInput } from './videoJob';
 
 export type VideoSource =
   | { ok: true; tripId: number; input: Omit<VideoJobInput, 'choices'>; mapStyle: string }
   | { ok: false; refusal: ExportRefusal | null };
 
-/**
- * The video's look, no longer chosen (T-367; the lead, 15 Dec 2026: "I only
- * like the videos which have a close camera", and less text): the close
- * camera, and the quiet overlay, whose one figure is the road lit at the close.
- */
-export const DEFAULT_CHOICES: VideoChoices = { info: 'discreet', camera: 'close' };
+export const DEFAULT_CHOICES: VideoChoices = { info: 'discreet', camera: 'normal' };
 
 /** One day of a trip (the trip viewer's "this day"), or the whole trip when absent. */
 export type VideoRange = { fromTs: number; toTs: number };
@@ -68,8 +63,6 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   const segments = (await exportRoadSegments(trace.fixes, trace.accommodation, MASK_RADIUS_M))
     .map((segment) => segment.fixes.filter((fix) => inRange(fix.ts)))
     .filter((fixes) => fixes.length >= 2);
-  // Fewer points, the same line, as the film draws them (`souvenirPlan.ts`).
-  const roads = segments.map((fixes) => ({ points: keepSimplified(fixes) }));
   const pack = getContentPack();
   const places = new Map(pack.places.map((place) => [place.id, place.name]));
   const awards = allAwards
@@ -79,7 +72,10 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   // The figure the trip viewer shows: the trip's lit road, or the day's.
   const litM = range === undefined ? view?.litM : view?.days.find((day) => day.startTs === range.fromTs)?.litM;
 
-  const mapStyle = applyVideoPalette(JSON.parse(buildMapStyle('light', await prepareMapAssets())));
+  const assets = await prepareMapAssets();
+  const painted = applyVideoPalette(JSON.parse(buildMapStyle('light', assets)));
+  // On satellite ground when the style names its maker (T-367, the lead's choice).
+  const mapStyle = IMAGERY_CREDIT === null ? painted : applyVideoSatellite(painted, assets.satelliteUrl);
 
   return {
     ok: true,
@@ -87,9 +83,8 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     mapStyle: JSON.stringify(mapStyle),
     input: {
       film,
-      roads,
-      // Town streets drawn finer than main roads, so a city's grid does not knot (T-367).
-      streets: streetPairs(roads),
+      // Fewer points, the same line, as the film draws them (`souvenirPlan.ts`).
+      roads: segments.map((fixes) => ({ points: keepSimplified(fixes) })),
       awards,
       placeNames: places,
       totalKm: (litM ?? 0) / 1000,
@@ -99,14 +94,13 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       dayKey: localDayKey,
       language,
       title: pack.destination ?? '',
-      relief: RELIEF_CREDIT ?? undefined,
       // The main island: each municipality's largest outline, the islands
       // shown on their own passports left out, as the unlock sheet draws it.
       islandOutlines: getRegions()
         .filter((region) => region.outline !== null && !hidden.has(region.id))
         .map((region) => region.outline ?? []),
-      // Named as the pen stays in one (T-367), every island's.
-      regions: getRegions().flatMap((region) => (region.outline === null ? [] : [{ name: region.name, outline: region.outline }])),
+      relief: RELIEF_CREDIT ?? undefined,
+      imagery: IMAGERY_CREDIT ?? undefined,
       tier: paid,
     },
   };
@@ -116,9 +110,17 @@ export async function tier(): Promise<Tier> {
   return (await isUnlocked()) ? 'paid' : 'free';
 }
 
-/** The video's look: one now (`DEFAULT_CHOICES`); a choice stored before is no longer read. */
+/** The person's last choices, or the defaults. */
 export async function loadChoices(): Promise<VideoChoices> {
-  return DEFAULT_CHOICES;
+  const stored = await appStateDao.getJson<Partial<VideoChoices>>(AppStateKey.VideoChoices);
+  return {
+    info: stored?.info === 'full' || stored?.info === 'none' || stored?.info === 'discreet' ? stored.info : DEFAULT_CHOICES.info,
+    camera: stored?.camera === 'close' || stored?.camera === 'normal' ? stored.camera : DEFAULT_CHOICES.camera,
+  };
+}
+
+export async function saveChoices(choices: VideoChoices): Promise<void> {
+  await appStateDao.setJson(AppStateKey.VideoChoices, choices);
 }
 
 /** The trip's (or the day's) video saved before, if any: the next save writes over it. */

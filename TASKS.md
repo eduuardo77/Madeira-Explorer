@@ -229,6 +229,19 @@ permission, L3 privacy contact.
       now sky and fog are the sea's colour and the sea is painted under each frame. Close pan 26 to 36 km/s
       for the faster pen. ⚠ The whole trip in 10 s is still pulled back over the island much of the time: a
       day reads far better. Field build `bruma-field-t367i.apk`; `trip-quiet.mp4`, `day-quiet.mp4`.
+      **Back to the morning's video, on satellite ground, 15 Dec evening (the lead: "we are overcomplicating it",
+      "I prefer this old version", pointing at `satellite-try.jpg`'s right frame; "Yes, do both"):** the video
+      code is back to 44febb3 (north-up day camera, title wash with date and figures, the white-edged line, the
+      Information and Camera choices), undoing line D, the animated version, the quiet close-camera version and
+      the turned and orbit cameras (the orbit work is in `git stash`, never committed). Kept: 60 fps, the regional
+      terrain and its credit. New: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0; later years are non-commercial)
+      as the video's ground, z7 to 13, 2.46 MB (`tiles/pipeline/build-satellite.py`, tiles cached in
+      `../Madeira-fieldwork/satellite/`), styled as tried (`videoPalette.applyVideoSatellite`); credit on its own
+      line in the video and in full on the licences screen. Map revision 4. ⚠ Two traps found: a tile missing
+      inside a raster pack's bounds hangs the P30's WebView for good (the gaps between the islands are filled with
+      one plain sea tile); and `ensureCopied` never replaced a stale copy of the same revision (now deletes it
+      first). Gradle also kept the old pack bundled until `app/build/generated/res/react/release` was deleted.
+      Field build `bruma-field-t367j.apk`; `trip-satellite.mp4`, `day-satellite.mp4`, sheet `satellite-in-video.jpg`.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

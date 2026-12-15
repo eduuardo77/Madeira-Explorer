@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { DAY_EASE_FLOOR, MIN_PIECE_M, dayDrawnBoundsAt, easeDayProgress, easeDays, headAt, penWindowBounds, planPacedFilm, type TimedRoad } from './pacedFilm.ts';
+import { MIN_PIECE_M, dayDrawnBoundsAt, headAt, planPacedFilm, type TimedRoad } from './pacedFilm.ts';
 
 const DAY = 86_400_000;
 const T0 = Date.parse('2026-10-01T09:00:00Z');
@@ -116,40 +116,4 @@ test('dayDrawnBoundsAt: only the day under way, only what the pen has reached', 
   const head = headAt(film, mid)!;
   assert.ok(Math.abs(box[2] - head.lon) < 1e-9, 'the box ends at the pen');
   assert.ok(box[2] < second.bounds[2], 'the road ahead is not in it');
-});
-
-test('the pen eases into each day and out of it, the day keeping its time (T-367)', () => {
-  assert.equal(easeDayProgress(0), 0);
-  assert.equal(easeDayProgress(1), 1);
-  assert.ok(Math.abs(easeDayProgress(0.5) - 0.5) < 1e-9);
-  // Slowest at the ends, at DAY_EASE_FLOOR of the fastest, in the middle.
-  const speed = (u: number) => (easeDayProgress(u + 1e-4) - easeDayProgress(u)) / 1e-4;
-  assert.ok(Math.abs(speed(0) / speed(0.5) - DAY_EASE_FLOOR) < 0.01);
-  for (let u = 0; u < 1; u += 0.05) assert.ok(easeDayProgress(u + 0.05) > easeDayProgress(u));
-
-  const film = plan([eastward(32.7, -16.9, 3000, T0), eastward(32.75, -16.8, 2000, T0 + DAY)]);
-  const eased = easeDays(film);
-  assert.deepEqual(eased.days, film.days);
-  for (const day of film.days) {
-    // The first and last pen times of each day are where they were.
-    const inDay = (t: number) => t >= day.startMs && t <= day.endMs;
-    const before = film.strokes.flatMap((s) => s.timesMs).filter(inDay);
-    const after = eased.strokes.flatMap((s) => s.timesMs).filter(inDay);
-    assert.equal(after.length, before.length);
-    assert.ok(Math.abs(Math.min(...after) - Math.min(...before)) < 1e-6 || Math.min(...before) > day.startMs);
-  }
-  for (const stroke of eased.strokes) for (let k = 1; k < stroke.timesMs.length; k += 1) assert.ok(stroke.timesMs[k] >= stroke.timesMs[k - 1]);
-  assert.equal(eased.drawnKm[eased.drawnKm.length - 1][1], film.drawnKm[film.drawnKm.length - 1][1]);
-});
-
-test('the pen\'s window holds the road either side of it in time, and the head (T-367)', () => {
-  const film = plan([eastward(32.7, -16.9, 6000, T0)]);
-  const stroke = film.strokes.find((s) => !s.quiet)!;
-  const mid = (stroke.timesMs[0] + stroke.timesMs[stroke.timesMs.length - 1]) / 2;
-  const box = penWindowBounds(film, mid, 500, 1000)!;
-  const head = headAt(film, mid)!;
-  assert.ok(box[0] <= head.lon && head.lon <= box[2]);
-  const whole = penWindowBounds(film, mid, 1e9, 1e9)!;
-  assert.ok(box[2] - box[0] < whole[2] - whole[0]);
-  assert.equal(penWindowBounds(film, -1e7, 10, 10), null);
 });

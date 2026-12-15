@@ -184,23 +184,3 @@ test('the route since a moment is what the camera frames on return, and nothing 
   assert.deepEqual(pointsSince(net.graph, chains, latest!), []);
   assert.equal(latestMatchedTs([]), null);
 });
-
-test('timed runs mark a town street\'s stretches when asked, and only then (T-367)', () => {
-  const net = network(
-    { w: [0, 0], j: [400, 0], e: [800, 0] },
-    [
-      { from: 'w', to: 'j', kind: 'p' },
-      { from: 'j', to: 'e', kind: 'r' },
-    ]
-  );
-  const fixes = Array.from({ length: 20 }, (_, i) => fixAt(i * 5, 20 + i * 40, 2, 8));
-  const { chains } = matchTrace(net.graph, fixes);
-  assert.equal(chains.length, 1);
-  const points = chainTimedRuns(net.graph, chains[0], { streets: true }).flatMap((run) => run.points);
-  const street = points.filter((p) => p.street);
-  assert.ok(street.length > 0 && street.length < points.length);
-  // Every marked point lies past the junction, on the street.
-  const junctionLon = points.reduce((lon, p) => (p.street ? lon : Math.max(lon, p.lon)), -Infinity);
-  assert.ok(street.every((p) => p.lon > junctionLon - 1e-9));
-  assert.ok(chainTimedRuns(net.graph, chains[0]).flatMap((run) => run.points).every((p) => p.street === undefined));
-});

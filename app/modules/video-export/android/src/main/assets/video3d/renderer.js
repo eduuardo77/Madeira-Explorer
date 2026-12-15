@@ -28,12 +28,6 @@ const FRESH_MS = 900;
 const SETTLED = [0xb3, 0x3a, 0x0a];
 const LIT = [0xe8, 0x55, 0x14];
 const FRESH = [0xff, 0x7a, 0x33];
-/** The close's wave front (T-367): warm and bright as it passes, settling to lit. */
-const FLASH = [0xff, 0xf1, 0xb8];
-const FRONT_GLOW = [0xff, 0xc0, 0x40];
-/** The sea, when the style names none (`map/videoPalette.ts` gives #2687C2). */
-const SEA = '#2687C2';
-let seaColour = SEA;
 const INK = '#14202B';
 const SUB = '#4A5560';
 const MUTED = '#5A646D';
@@ -126,33 +120,19 @@ async function makeMap(styleIn) {
     style.sources.relief = { ...dem[1] };
     style.terrain = { source: 'relief', exaggeration: EXAGGERATION };
   }
-  // Past the horizon, the sea (T-367): tilted at 60 with the centre set low, the
-  // close camera shows the horizon when it pulls back, and MapLibre drew its
-  // default sky in stripes over a band it left undrawn, which saved as dark grey
-  // (the lead's "grey sky band"). The sky, the fog and what lies under the map
-  // are the sea's colour: the sea runs on to the top of the frame.
-  const water = style.layers.find((l) => l.type === 'fill' && /water/.test(l.id) && typeof l.paint?.['fill-color'] === 'string');
-  seaColour = water ? water.paint['fill-color'] : SEA;
-  style.sky = { 'sky-color': seaColour, 'horizon-color': seaColour, 'fog-color': seaColour,
-    'sky-horizon-blend': 1, 'horizon-fog-blend': 1, 'fog-ground-blend': 1, 'atmosphere-blend': 0 };
-  document.body.style.background = seaColour;
   // The trip's roads, under the names.
   style.sources.trip = { type: 'geojson', data: roadData };
   const firstLabel = style.layers.findIndex((l) => l.type === 'symbol');
   const at = firstLabel < 0 ? style.layers.length : firstLabel;
-  // The line, D of four tried at Funchal on the P30 (T-367; the lead, 15 Dec 2026: "D for
-  // now"). No white edge: the expressway's two carriageways are two roads on the map, and
-  // edged they read as two or three lines with white between them, "a spaghetti mess";
-  // unedged they fuse into one road. Thinner around zoom 10, where Funchal's main roads,
-  // 100 to 300 m apart, ran together; as before from zoom 12 in. Not thinner below 10:
-  // D as first built took it to 1.2 at zoom 8 and the whole trip's line (zoom 8.6) all
-  // but vanished on the island. Town streets at half weight (`s`, from the road graph).
+  const width = (k) => ['interpolate', ['linear'], ['zoom'], 8, 2.2 * k, 10, 3.2 * k, 12, 4.6 * k];
   const on = ['boolean', ['feature-state', 'on'], false];
   style.layers.splice(at, 0,
     { id: 'trip-glow', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': rgb(LIT), 'line-width': width(2.2), 'line-blur': 4, 'line-opacity': 0 } },
+      paint: { 'line-color': rgb(LIT), 'line-width': width(3.4), 'line-blur': 4, 'line-opacity': 0 } },
+    { id: 'trip-casing', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#ffffff', 'line-width': width(1.9), 'line-opacity': ['case', on, 0.85, 0] } },
     { id: 'trip', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': coreColor(0), 'line-width': width(0.6), 'line-opacity': ['case', on, 1, 0] } },
+      paint: { 'line-color': coreColor(0), 'line-width': width(1), 'line-opacity': ['case', on, 1, 0] } },
   );
   const m = new maplibregl.Map({
     container: 'map', style, interactive: false, attributionControl: false, fadeDuration: 0,
@@ -175,8 +155,6 @@ function settled(m, ms) {
 // --- the roads: one feature per segment, shown by time -------------------------
 
 let roadData = null;
-/** A town street's line against a main road's, as a share of its width (T-367). */
-const STREET_WIDTH = 0.5;
 /** [endMs, id] in the order the pen reaches them. */
 let segments = [];
 /** Each segment's two ends, [lon, lat], by id: which terrain tiles to redraw when it changes. */
@@ -187,15 +165,11 @@ function buildRoads() {
   segments = [];
   segmentEnds = [];
   let id = 0;
-  // `r`: when the pen drew the piece, 0 to 1 over the trip; the close's wave runs by it.
-  const lastMs = Math.max(1, ...job.strokes.map((stroke) => stroke.t[stroke.t.length - 1] || 0));
   for (const stroke of job.strokes) {
     for (let k = 1; k < stroke.c.length; k += 1) {
       const a = stroke.c[k - 1];
       const b = stroke.c[k];
-      const properties = { r: Math.round((stroke.t[k] / lastMs) * 1e4) / 1e4 };
-      if (stroke.s && stroke.s[k - 1] === 1) properties.s = 1;
-      features.push({ type: 'Feature', id, properties, geometry: { type: 'LineString', coordinates: [[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]] } });
+      features.push({ type: 'Feature', id, properties: {}, geometry: { type: 'LineString', coordinates: [[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]] } });
       segments.push([stroke.t[k], id]);
       segmentEnds.push([[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]]);
       id += 1;
@@ -294,48 +268,13 @@ function coreColor(glow) {
   return ['interpolate', ['linear'], ['coalesce', ['feature-state', 'age'], 1], 0, rgb(FRESH), 1, rgb(settledNow)];
 }
 
-/**
- * The line's width by zoom, times `k`; `bump`, an expression, widens it (the wave's front).
- * D of four tried at Funchal (see `makeMap`).
- */
-function width(k, bump) {
-  const byKind = (w) => {
-    const base = ['case', ['==', ['get', 's'], 1], w * STREET_WIDTH, w];
-    return bump ? ['*', base, bump] : base;
-  };
-  return ['interpolate', ['linear'], ['zoom'], 8, byKind(2.6 * k), 10, byKind(2.6 * k), 11, byKind(3.0 * k), 12, byKind(4.6 * k)];
-}
-
-/**
- * The close (T-367): a wave runs through the roads in the order they were
- * driven (`roadWave`), a warm bright front, wider and glowing, that leaves
- * them lit behind it. The glow is the front's alone: on every road at once it
- * piled up over a town into one red patch (Funchal, the whole trip, 15 Dec).
- */
 let shownGlow = -1;
-let shownWave = -1;
-function glowAt(g, wave) {
+function glowAt(g) {
   const q = Math.round(g * 50) / 50;
-  const w = Math.round(wave * 240) / 240;
-  if (q === shownGlow && w === shownWave) return;
+  if (q === shownGlow) return;
   shownGlow = q;
-  shownWave = w;
-  const on = ['boolean', ['feature-state', 'on'], false];
-  if (w <= 0) {
-    map.setPaintProperty('trip', 'line-color', coreColor(q));
-    map.setPaintProperty('trip', 'line-width', width(0.6));
-    map.setPaintProperty('trip-glow', 'line-opacity', 0);
-    return;
-  }
-  const behind = ['-', w, ['get', 'r']];
-  // Bold enough to see from the whole island (a first, gentler front did not show on the P30).
-  const front = ['interpolate', ['linear'], behind, -0.02, 0, 0, 1, 0.09, 0];
-  map.setPaintProperty('trip', 'line-color', ['case', ['<', behind, 0], coreColor(0),
-    ['interpolate', ['linear'], behind, 0, rgb(FLASH), 0.1, rgb(mix(SETTLED, LIT, q))]]);
-  map.setPaintProperty('trip', 'line-width', width(0.6, ['+', 1, ['*', 1.6, front]]));
-  map.setPaintProperty('trip-glow', 'line-color', rgb(FRONT_GLOW));
-  map.setPaintProperty('trip-glow', 'line-width', width(2.2, ['+', 1, ['*', 0.6, front]]));
-  map.setPaintProperty('trip-glow', 'line-opacity', ['case', on, ['*', 0.7, front], 0]);
+  map.setPaintProperty('trip', 'line-color', coreColor(q));
+  map.setPaintProperty('trip-glow', 'line-opacity', ['case', ['boolean', ['feature-state', 'on'], false], 0.3 * q, 0]);
 }
 
 // --- one frame -----------------------------------------------------------------
@@ -344,7 +283,7 @@ function showFrame(i) {
   const f = job.frames[i];
   map.jumpTo({ center: [f[1], f[2]], zoom: f[3], bearing: f[4] || 0, pitch: f[5] || 0, padding: { top: f[6] || 0, bottom: 0, left: 0, right: 0 } });
   roadsAt(f[0]);
-  glowAt(job.overlays[i].roadGlow || 0, job.overlays[i].roadWave || 0);
+  glowAt(job.overlays[i].roadGlow || 0);
 }
 
 // --- preview -------------------------------------------------------------------
@@ -416,9 +355,6 @@ async function exportVideo() {
       showFrame(i);
       await settled(map, 3000);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      // Under the map, the sea: what the map leaves undrawn past its far edge (see `makeMap`).
-      ctx.fillStyle = seaColour;
-      ctx.fillRect(0, 0, outW, outH);
       ctx.drawImage(map.getCanvas(), 0, 0, outW, outH);
       ctx.scale(ratio, ratio);
       paintOverlay(ctx, job.overlays[i]);
@@ -549,15 +485,16 @@ function base64(bytes) {
 
 function paintOverlay(ctx, o) {
   head(ctx, o.head);
-  if (o.place) placeTag(ctx, o.place);
-  const below = titleCard(ctx, o.title, o.day, o.line);
-  if (o.pill) pill(ctx, o.pill, below);
+  titleBlock(ctx, o.title, o.line);
+  if (o.day) day(ctx, o.day);
+  if (o.pill) pill(ctx, o.pill, o.line !== null);
   if (o.card) card(ctx, o.card);
   if (o.finale) finale(ctx, o.finale);
   watermark(ctx, o.watermark);
   if (o.endCard) endCard(ctx, o.endCard);
   // White since the deeper sea (T-367): the grey was lost on it.
-  text(ctx, o.credit, 12, H - 7, 8.5, 'rgba(255,255,255,0.78)', 400);
+  // A line each, the last at the foot (the satellite's maker has its own, T-367).
+  o.credit.split('\n').reverse().forEach((line, k) => text(ctx, line, 12, H - 7 - k * 11, 8.5, 'rgba(255,255,255,0.78)', 400));
 }
 
 /** Screen point of (lon, lat) on the map, the relief included. */
@@ -588,109 +525,35 @@ function head(ctx, h) {
   ctx.beginPath(); ctx.arc(x, y, 3.6 * (0.6 + 0.4 * h.scale), 0, Math.PI * 2); ctx.fill();
 }
 
-/**
- * The title's card (T-367; the lead: "an animated kind of video, it must be
- * fun"): a white card that pops in, the destination and the dates, then, as
- * the pen draws, the day on a red badge that pops at each new day, and the
- * line (*Discreta*), each row growing the card as it comes. It replaced a white
- * wash down from the top that read, over the sea, as a grey band of sky.
- * Returns the card's foot, points: the stamp's pill goes under it.
- */
-function titleCard(ctx, title, d, line) {
+function titleBlock(ctx, title, line) {
   const o = title.opacity;
-  if (o <= 0.01) return 14;
-  const left = 14;
-  const top = 14 + title.offsetY;
-  const pad = 13;
-  const dayO = d ? d.opacity : 0;
-  const lineO = line ? line.opacity : 0;
-  const titleW = measure(ctx, title.text, 24, 700);
-  const datesW = measure(ctx, title.dates, 12, 500);
-  const badgeW = d ? measure(ctx, d.text, 11.5, 700) + 16 : 0;
-  const dayW = d ? badgeW + 7 + measure(ctx, d.date, 12, 500) : 0;
-  const lineW = line ? measure(ctx, line.text, 13, 700) : 0;
-  const base = Math.max(titleW, datesW);
-  const inner = Math.max(base, base + (dayW - base) * dayO, base + (lineW - base) * lineO);
-  const w = Math.min(W - 28, inner + pad * 2);
-  let y = top + (title.dates ? 54 : 41); // under the dates, or the title alone
-  const dayTop = y + 3;
-  y += 25 * dayO;
-  const lineBase = y + 14;
-  y += 19 * lineO;
-  const bottom = y + 10;
-
-  ctx.save();
-  // The pop: scaled about the card's corner.
-  ctx.translate(left, top); ctx.scale(title.scale, title.scale); ctx.translate(-left, -top);
-  ctx.save();
-  ctx.shadowColor = `rgba(0,0,0,${0.16 * o})`; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
-  ctx.fillStyle = `rgba(255,255,255,${0.95 * o})`;
-  roundRect(ctx, left, top, w, bottom - top, 18); ctx.fill();
-  ctx.restore();
-  text(ctx, title.text, left + pad, top + 33, 24, alpha(INK, o), 700);
-  if (title.dates) text(ctx, title.dates, left + pad, top + 50, 12, alpha(SUB, o), 500);
-  if (d && dayO > 0.01) {
-    const a = o * dayO;
-    const bx = left + pad;
-    ctx.save();
-    ctx.translate(bx + badgeW / 2, dayTop + 9); ctx.scale(d.scale, d.scale); ctx.translate(-(bx + badgeW / 2), -(dayTop + 9));
-    ctx.fillStyle = alpha(RED, a);
-    roundRect(ctx, bx, dayTop, badgeW, 18, 9); ctx.fill();
-    text(ctx, d.text, bx + badgeW / 2, dayTop + 13, 11.5, `rgba(255,255,255,${a})`, 700, 'center');
-    ctx.restore();
-    text(ctx, d.date, bx + badgeW + 7, dayTop + 13.5, 12, alpha(SUB, a), 500);
+  if (o > 0.01) {
+    const g = ctx.createLinearGradient(0, 0, 0, 120);
+    g.addColorStop(0, `rgba(255,255,255,${0.9 * o})`);
+    g.addColorStop(0.55, `rgba(255,255,255,${0.5 * o})`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 120);
+    text(ctx, title.text, 20, 48 + title.offsetY, 28, alpha(INK, o), 700);
+    text(ctx, title.dates, 20, 66 + title.offsetY, 12.5, alpha(SUB, o), 500);
   }
-  if (line && lineO > 0.01) text(ctx, line.text, left + pad, lineBase, 13, alpha(RED, o * lineO), 700);
-  ctx.restore();
-  return top + (bottom - top) * title.scale;
+  if (line && line.opacity > 0.01) text(ctx, line.text, 20, 84, 13, alpha(RED, line.opacity), 700);
 }
 
-/**
- * The municipality the pen stays in (T-367): a white tag on a stem over the
- * spot, popping up out of it and shrinking back. Kept inside the frame.
- */
-function placeTag(ctx, p) {
-  if (p.opacity <= 0.01 || p.scale <= 0.01) return;
-  const [x, y] = project(p.lon, p.lat);
-  if (!Number.isFinite(x) || !Number.isFinite(y) || y < 120 || y > H - 40) return;
-  const o = p.opacity;
-  const h = 26;
-  const w = measure(ctx, p.name, 13, 700) + 34;
-  const stem = 16;
-  const top = y - stem - h;
-  const left = Math.max(10, Math.min(W - 10 - w, x - w / 2));
-  ctx.save();
-  ctx.translate(x, y); ctx.scale(p.scale, p.scale); ctx.translate(-x, -y);
-  // The spot: a ring on the ground.
-  ctx.strokeStyle = `rgba(255,255,255,${0.95 * o})`; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = `rgba(255,255,255,${0.9 * o})`; ctx.lineWidth = 2; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x, top + h); ctx.stroke();
-  ctx.save();
-  ctx.shadowColor = `rgba(0,0,0,${0.2 * o})`; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
-  ctx.fillStyle = `rgba(255,255,255,${0.97 * o})`;
-  roundRect(ctx, left, top, w, h, h / 2); ctx.fill();
-  ctx.restore();
-  // A pin: a red disc, white in its middle.
-  ctx.fillStyle = alpha(RED, o);
-  ctx.beginPath(); ctx.arc(left + 14, top + h / 2, 6.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = `rgba(255,255,255,${o})`;
-  ctx.beginPath(); ctx.arc(left + 14, top + h / 2, 2.4, 0, Math.PI * 2); ctx.fill();
-  text(ctx, p.name, left + 25, top + h / 2 + 4.5, 13, alpha(INK, o), 700);
-  ctx.restore();
+function day(ctx, d) {
+  if (d.opacity <= 0.01) return;
+  text(ctx, d.text, W - 16, 46, 15, alpha(INK, d.opacity), 700, 'right');
+  text(ctx, d.date, W - 16, 84, 12, alpha(SUB, d.opacity), 500, 'right');
 }
 
-function pill(ctx, p, below) {
+function pill(ctx, p, underLine) {
   const o = p.opacity;
   if (o <= 0.01) return;
   const nameW = measure(ctx, p.name, 13, 700);
   const moreW = p.more ? 8 + measure(ctx, p.more, 12, 500) : 0;
   const w = 34 + nameW + moreW + 13;
-  const left = 14 + p.offsetX;
-  const top = below + 8;
+  const left = 20 + p.offsetX;
+  const top = underLine ? 96 : 84;
   const h = 30;
-  ctx.save();
-  ctx.translate(left + 16, top + h / 2); ctx.scale(p.scale, p.scale); ctx.translate(-(left + 16), -(top + h / 2));
   ctx.save();
   ctx.shadowColor = `rgba(0,0,0,${0.14 * o})`; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1;
   ctx.fillStyle = `rgba(255,255,255,${0.96 * o})`;
@@ -705,7 +568,6 @@ function pill(ctx, p, below) {
   const baseline = top + h / 2 + 4.5;
   text(ctx, p.name, left + 34, baseline, 13, alpha(INK, o), 700);
   if (p.more) text(ctx, p.more, left + 34 + nameW + 8, baseline, 12, alpha(MUTED, o), 500);
-  ctx.restore();
 }
 
 function card(ctx, c) {

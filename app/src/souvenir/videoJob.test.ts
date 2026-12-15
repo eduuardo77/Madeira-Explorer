@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { cameraSetup, islandCentre, TURNED_LOWER, TURNED_PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, streetKey, streetPairs, sweepTimes, VIDEO_TIMING, videoFilm, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -55,16 +55,16 @@ const input = (overrides: Partial<VideoJobInput> = {}): VideoJobInput => ({
 
 test('a frame for every 1/VIDEO_FPS s of the video, the free end card included, each with its overlay', () => {
   const job = buildVideoJob(input());
-  assert.equal(job.durationMs, videoFilm(film).durationMs + END_CARD_MS);
+  assert.equal(job.durationMs, film.durationMs + END_CARD_MS);
   assert.equal(job.frames.length, Math.floor(job.durationMs / (1000 / VIDEO_FPS)) + 1);
   assert.equal(job.overlays.length, job.frames.length);
   for (let i = 1; i < job.frames.length; i += 1) assert.ok(job.frames[i][0] > job.frames[i - 1][0]);
   for (const [, lon, lat, zoom] of job.frames) assert.ok(Number.isFinite(lon) && Number.isFinite(lat) && Number.isFinite(zoom));
 });
 
-test('paid: no end card, so the video is the film as the video times it', () => {
+test('paid: no end card, so the video is the film', () => {
   const job = buildVideoJob(input({ tier: 'paid' }));
-  assert.equal(job.durationMs, videoFilm(film).durationMs);
+  assert.equal(job.durationMs, film.durationMs);
   assert.ok(job.overlays.every((o) => o.endCard === null));
 });
 
@@ -145,7 +145,7 @@ test('the close holds the whole trip clear of the sides as seen tilted, the drif
 test('the whole trip is framed flatter and lower (option C, T-340); a day and the close camera are lowered their own way', () => {
   const trip = buildVideoJob(input());
   assert.ok(trip.frames.every((f) => f[5] === 35 && f[6] === 120));
-  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: TURNED_PITCH, lower: TURNED_LOWER, turned: true });
+  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 200 });
   const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
   assert.ok(close.frames.every((f) => f[5] === 60 && f[6] === 150));
 });
@@ -171,56 +171,10 @@ test('a quiet road sweeps in over QUIET_SWEEP_MS from when its day closes, by di
   assert.deepEqual(sweepTimes([[5, 5], [5, 5]], 70, 600), [70, 70]);
 });
 
-test('a day on Normal: the turned camera faces in from the sea, turning slowly (T-367)', () => {
-  // One day: the first road only, on the south side of an island whose middle is north of it.
-  const day = buildVideoJob(input({ roads: [roads[0]], lastTs: T0 + 3_600_000, islandOutlines: [[[9.9, 39.95], [10.3, 39.95], [10.3, 40.3], [9.9, 40.3]]] }));
-  assert.ok(day.frames.every((f) => f[5] === TURNED_PITCH && f[6] === TURNED_LOWER));
-  // The road is south of the middle, so the camera looks north, in from the sea.
-  const mid = day.frames[Math.floor(day.frames.length / 2)];
-  assert.ok(Math.abs(((mid[4] % 360) + 360) % 360) < 30 || Math.abs(((mid[4] % 360) + 360) % 360 - 360) < 30, String(mid[4]));
-  for (let i = 1; i < day.frames.length; i += 1) assert.ok(Math.abs(day.frames[i][4] - day.frames[i - 1][4]) <= 30 / VIDEO_FPS + 1e-6);
-  // The whole trip stays north up.
-  assert.ok(buildVideoJob(input()).frames.every((f) => f[4] === 0));
-});
-
-test('the island the trip is on joins up from its outlines; one across the sea does not (T-367)', () => {
-  const west = [[0, 0], [1, 0], [1, 1], [0, 1]] as [number, number][];
-  const east = [[0.9, 0], [2, 0], [2, 1], [0.9, 1]] as [number, number][];
-  const far = [[5, 5], [6, 5], [6, 6], [5, 6]] as [number, number][];
-  assert.deepEqual(islandCentre([west, east, far], [0.2, 0.2, 0.4, 0.4]), { lon: 1, lat: 0.5 });
-  assert.deepEqual(islandCentre([], [0, 0, 2, 2]), { lon: 1, lat: 1 });
-});
-
-test('the credit names who made the terrain, from the caller; the old pack\'s source when none is given (T-367)', () => {
-  assert.match(buildVideoJob(input({ relief: 'Someone' })).overlays[0].credit, /Someone/);
-  assert.match(buildVideoJob(input()).overlays[0].credit, /NASA SRTM/);
-});
-
-test('a town street\'s stretches reach the job as `s`, kept through the cut by time (T-367)', () => {
-  const cut = splitByTime([[0, 0], [1, 0], [2, 0]], [0, 100, 110], 30, [1, 0]);
-  assert.deepEqual(cut.flags, [1, 1, 1, 1, 0]);
-  assert.equal(cut.coordinates.length, cut.flags!.length + 1);
-  // The first road's second half a street: its stretches carry s = 1, the rest 0.
-  const pts = roads[0].points.map((p, i) => (i > roads[0].points.length / 2 ? { ...p, street: true as const } : p));
-  const keys = streetPairs([{ points: pts }, roads[1]]);
-  assert.ok(keys.has(streetKey([pts[pts.length - 2].lon, pts[pts.length - 2].lat], [pts[pts.length - 1].lon, pts[pts.length - 1].lat])));
-  const job = buildVideoJob(input({ roads: [{ points: pts }, roads[1]], streets: keys }));
-  const flags = job.strokes.flatMap((s) => s.s ?? []);
-  assert.ok(flags.includes(1) && flags.includes(0));
-  assert.ok(job.strokes.every((s) => s.s === undefined || s.s.length === s.c.length - 1));
-  assert.ok(buildVideoJob(input()).strokes.every((s) => s.s === undefined));
-});
-
-test('the video is its own length: opens on the pen, draws in 10 s at most, closes in 3.2 s (T-367)', () => {
-  const long = { ...film, scenes: film.scenes.map((s) => (s.kind === 'draw' ? { ...s, durationMs: 14_000 } : s)) };
-  const timed = videoFilm(long);
-  const [open, draw, close] = timed.scenes;
-  assert.equal(open.durationMs, VIDEO_TIMING.openMs);
-  assert.equal(draw.startMs, VIDEO_TIMING.openMs);
-  assert.equal(draw.durationMs, VIDEO_TIMING.drawMaxMs);
-  assert.equal(close.startMs, VIDEO_TIMING.openMs + VIDEO_TIMING.drawMaxMs);
-  assert.equal(timed.durationMs, VIDEO_TIMING.openMs + VIDEO_TIMING.drawMaxMs + VIDEO_TIMING.closeMs);
-  // A short one keeps its drawing.
-  const shortDraw = film.scenes.find((s) => s.kind === 'draw')!.durationMs;
-  assert.equal(videoFilm(film).scenes[1].durationMs, Math.min(shortDraw, VIDEO_TIMING.drawMaxMs));
+test('the credit names who made the terrain and the satellite ground (T-367)', () => {
+  const credit = buildVideoJob(input({ relief: 'Someone', imagery: 'Sentinel-2 cloudless 2016, EOX' })).overlays[0].credit;
+  assert.match(credit, /Someone/);
+  assert.match(credit, /\nSentinel-2 cloudless 2016, EOX$/);
+  const bare = buildVideoJob(input()).overlays[0].credit;
+  assert.match(bare, /NASA SRTM$/);
 });

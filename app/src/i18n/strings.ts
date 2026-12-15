@@ -1148,6 +1148,11 @@ export const STRINGS = {
     'Relevo: Modelo Digital do Terreno 2018, {relief}; no resto, NASA SRTM, através dos Mapzen Terrain Tiles.',
     'Relief: Modelo Digital do Terreno 2018, {relief}; sonst NASA SRTM, über Mapzen Terrain Tiles.'
   ),
+  'licences.imagery': s(
+    'Satellite ground in the video: Sentinel-2 cloudless (s2maps.eu) by EOX IT Services GmbH, containing modified Copernicus Sentinel data 2016, CC BY 4.0.',
+    'Fundo de satélite no vídeo: Sentinel-2 cloudless (s2maps.eu), da EOX IT Services GmbH, com dados Copernicus Sentinel 2016 modificados, CC BY 4.0.',
+    'Satellitenbild im Video: Sentinel-2 cloudless (s2maps.eu) von EOX IT Services GmbH, mit veränderten Copernicus-Sentinel-Daten 2016, CC BY 4.0.'
+  ),
   'licences.noText': s(
     'Released under {license}. The package ships no licence file of its own.',
     'Publicado sob {license}. O pacote não traz ficheiro de licença próprio.',

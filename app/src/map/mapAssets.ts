@@ -53,7 +53,9 @@ import { Directory, File, Paths } from 'expo-file-system';
 // (`tools/cut-video-tiles.mjs`); a phone holding revision 1's copies drops them.
 // 3 (T-367, 15 Dec 2026): the relief rebuilt from the regional 5 m terrain model, to zoom 12
 // (about 32 m a point; `tiles/pipeline/build-terrain-regional.py`), 4.8 MB to 6.7 MB.
-export const MAP_CONTENT_REVISION = 3;
+// 4 (T-367, 15 Dec 2026): the video's satellite ground, Sentinel-2 cloudless 2016 by EOX, z7 to 13,
+// 2.5 MB (`tiles/pipeline/build-satellite.py`).
+export const MAP_CONTENT_REVISION = 4;
 
 /**
  * Every bundled map file, spelled out one `require` at a time.
@@ -67,6 +69,11 @@ const PACK_MODULES: { name: string; module: number }[] = [
   {
     name: 'madeira-terrain.pmtiles',
     module: require('../../assets/map/madeira-terrain.pmtiles'),
+  },
+  // The video's ground only; the app's own map stays drawn.
+  {
+    name: 'madeira-satellite.pmtiles',
+    module: require('../../assets/map/madeira-satellite.pmtiles'),
   },
 ];
 
@@ -89,6 +96,8 @@ export type MapAssetUris = {
   /** `pmtiles://file://...` — ready to substitute into the style template. */
   tilesUrl: string;
   terrainUrl: string;
+  /** The video's satellite ground (`videoPalette.applyVideoSatellite`). */
+  satelliteUrl: string;
   /** `file://.../fonts` — the glyph template root, no trailing slash. */
   glyphsRoot: string;
 };
@@ -114,6 +123,9 @@ async function ensureCopied(module: number, destination: File): Promise<void> {
   if (destination.exists && destination.size === source.size) {
     return;
   }
+  // A stale copy is removed first: copying onto it left the old file in place
+  // (the satellite pack rebuilt within revision 4, T-367, 15 Dec 2026).
+  if (destination.exists) destination.delete();
   source.copy(destination);
 }
 
@@ -160,6 +172,7 @@ export async function prepareMapAssets(): Promise<MapAssetUris> {
     // MapLibre Native wants the inner URL fully specified: pmtiles://file://…
     tilesUrl: `pmtiles://${new File(revisionDir, 'madeira.pmtiles').uri}`,
     terrainUrl: `pmtiles://${new File(revisionDir, 'madeira-terrain.pmtiles').uri}`,
+    satelliteUrl: `pmtiles://${new File(revisionDir, 'madeira-satellite.pmtiles').uri}`,
     glyphsRoot: fontsDir.uri,
   };
   return prepared;

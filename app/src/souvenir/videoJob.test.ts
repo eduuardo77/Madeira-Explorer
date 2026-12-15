@@ -53,7 +53,7 @@ const input = (overrides: Partial<VideoJobInput> = {}): VideoJobInput => ({
   ...overrides,
 });
 
-test('a frame for every 1/30 s of the video, the free end card included, each with its overlay', () => {
+test('a frame for every 1/VIDEO_FPS s of the video, the free end card included, each with its overlay', () => {
   const job = buildVideoJob(input());
   assert.equal(job.durationMs, film.durationMs + END_CARD_MS);
   assert.equal(job.frames.length, Math.floor(job.durationMs / (1000 / VIDEO_FPS)) + 1);
@@ -142,16 +142,16 @@ test('the close holds the whole trip clear of the sides as seen tilted, the drif
   }
 });
 
-test('the whole trip is framed flatter and lower (option C, T-340); a day and the close camera keep theirs', () => {
+test('the whole trip is framed flatter and lower (option C, T-340); a day and the close camera are lowered their own way', () => {
   const trip = buildVideoJob(input());
   assert.ok(trip.frames.every((f) => f[5] === 35 && f[6] === 120));
-  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 0 });
+  assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 200 });
   const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
   assert.ok(close.frames.every((f) => f[5] === 60 && f[6] === 150));
 });
 
 test('a stroke is cut so no piece takes the pen longer than a frame (T-367)', () => {
-  const step = 1000 / VIDEO_FPS;
+  const step = 30;
   const out = splitByTime([[0, 0], [10, 0], [10, 10]], [0, 120, 120], step);
   // 120 ms is four pieces of 30 ms; the second piece, drawn at once, stays whole.
   assert.deepEqual(out.timesMs, [0, 30, 60, 90, 120, 120]);

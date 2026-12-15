@@ -28,7 +28,12 @@ export const VIDEO_WIDTH = 360;
 export const VIDEO_HEIGHT = 640;
 /** Points to pixels: 1080 x 1920. */
 export const VIDEO_PIXEL_RATIO = 3;
-export const VIDEO_FPS = 30;
+/**
+ * Frames a second. 60 since T-367 (15 Dec 2026; the lead: "the video movement is
+ * still a bit choppy"): a rendered map has no motion blur, so at 30 a moving
+ * camera steps, plainly, on phones whose screens run at 60 or more.
+ */
+export const VIDEO_FPS = 60;
 
 export type CameraChoice = 'normal' | 'close';
 
@@ -85,11 +90,14 @@ const MS_PER_DAY = 86_400_000;
 export const PITCH: Record<CameraChoice, number> = { normal: 50, close: 60 };
 
 /**
- * Points the camera's centre sits below the frame's middle, by camera. The close
- * camera's centre is the pen, mostly on the south coast: in the middle of a
- * tilted frame, it left the lower half to the sea in front (25 Nov).
+ * The camera's top padding, points, by camera: its centre sits half this below
+ * the frame's middle. The close camera's centre is the pen, mostly on the south
+ * coast: in the middle of a tilted frame, it left the lower half to the sea in
+ * front (25 Nov). A day with *Normal* likewise (T-367, the lead's yes, 15 Dec
+ * 2026): the island sat under the title with half the frame sea below it;
+ * lowered, the title stands over open sea and the island fills the middle.
  */
-export const LOWER: Record<CameraChoice, number> = { normal: 0, close: 150 };
+export const LOWER: Record<CameraChoice, number> = { normal: 200, close: 150 };
 
 /**
  * The whole trip with *Câmara normal* (the lead chose option C, 5 Dec 2026,

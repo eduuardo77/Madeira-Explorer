@@ -388,8 +388,10 @@ function cancel() { if (exporting) exporting.cancelled = true; }
 
 /** The best H.264 the phone's encoder takes at this size. */
 async function encoderConfig(width, height, framerate) {
-  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42002a']) {
-    const config = { codec, width, height, framerate, bitrate: 9_000_000, avc: { format: 'avc' }, hardwareAcceleration: 'prefer-hardware' };
+  // 1080 x 1920 at 60 needs level 4.2 (2a); 4.0 (28) holds 30 at most.
+  const codecs = framerate > 30 ? ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a'] : ['avc1.640028', 'avc1.4d0028', 'avc1.42002a'];
+  for (const codec of codecs) {
+    const config = { codec, width, height, framerate, bitrate: framerate > 30 ? 14_000_000 : 9_000_000, avc: { format: 'avc' }, hardwareAcceleration: 'prefer-hardware' };
     const { supported } = await VideoEncoder.isConfigSupported(config);
     if (supported) return config;
   }

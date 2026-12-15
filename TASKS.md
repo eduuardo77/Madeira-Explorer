@@ -144,10 +144,19 @@ permission, L3 privacy contact.
       150 pt/s (220 for *Mais perto*) and smooths 450 ms, never closer than before. Whole trip, *Normal*: zoom jolt
       max 14.9 to 0.5 lv/s². *Mais perto*: pan p95 408 to 190 pt/s, frames with a pan jolt over 1 pt 41 to 0, its
       zoom kept (median 9.42). Videos on the P30's gallery and in `tools/out/t367/` (sheets: `day-compare.png`,
-      `close-compare.png`, old above new). Still 30 fps.
-      **For the lead:** watch the three videos; the look; whether a day video's centre should sit lower so the whole
-      island shows with the title over sea (`day-centre-lowered.png`, not built). The phone counts as unlocked, so
-      these videos carry the small mark, not the free one.
+      `close-compare.png`, old above new).
+      **Second pass, 15 Dec** (the lead: "an improvement... still a lot more things to improve. Keep working"; and
+      yes to the lowered day centre). Field build `bruma-field-t367b.apk` on the P30 since 10:52. (4) **60 fps**
+      (`VIDEO_FPS`): a rendered map has no motion blur, so at 30 a moving camera stepped. Encoded at H.264 level 4.2,
+      14 Mbit/s. Cost on the P30: the 8 Dec day 657 frames in 32 s; the whole trip on *Mais perto* 1093 frames in
+      67 s (about twice the 30 fps time). No frame mid-draw without new road. (5) a day on *Normal* lowered
+      (`LOWER.normal` 200): the title over sea, the island in the middle. (6) place names: towns only
+      (`VIDEO_FILTERS`), the island's own italic name hidden. Tried and dropped: a lighter shallow-water band along
+      the coast (tile seams showed as straight lines in the sea), distance haze (MapLibre fogs only near the
+      horizon, which these tilts never show). Sheet `t367b-sheet.png`. ⚠ A town at the frame's very edge can
+      still be cut mid-word (MapLibre places a label that is half off screen).
+      **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
+      phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*
       closes the captured view in `TrophyCard.tsx`, from `APP_NAME`, set like the video's mark
       (capitals, spaced 3, 14 px, muted text at 70%), so a repost without the caption still says

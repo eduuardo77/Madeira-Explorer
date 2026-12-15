@@ -51,6 +51,8 @@ export const VIDEO_PALETTE: Readonly<Record<string, unknown>> = {
   'terrain_hillshade|hillshade-accent-color': '#24402C',
   'terrain_hillshade|hillshade-highlight-color': '#F1F5D8',
   'terrain_hillshade|hillshade-illumination-direction': 315,
+  // The island's own name, italic across its middle: odd over the island it names (T-367).
+  'earth_label_islands|text-opacity': 0,
   'places_locality|text-color': '#404040',
   'places_locality|text-halo-color': '#FFFFFF',
   // The names stand over the trip's roads, which the 3D map drapes under them.
@@ -59,9 +61,23 @@ export const VIDEO_PALETTE: Readonly<Record<string, unknown>> = {
   ...Object.fromEntries(MAIN_ROADS.map((id) => [`${id}|line-opacity`, 0.38])),
 };
 
-type Layer = { id: string; paint?: Record<string, unknown> };
+/**
+ * Layer filters for the video. Place names: towns only (shown from zoom 8, or
+ * ranked 5 and up by population). The villages crowded the frame and, near
+ * its sides, were cut mid-word ("rral das Freiras"); the trip's roads and the
+ * towns are what the frame is for (T-367).
+ */
+export const VIDEO_FILTERS: Readonly<Record<string, unknown>> = {
+  places_locality: [
+    'all',
+    ['==', ['get', 'kind'], 'locality'],
+    ['any', ['<=', ['get', 'min_zoom'], 8], ['>=', ['get', 'population_rank'], 5]],
+  ],
+};
 
-/** The style with the video's colours; layers the palette does not name are untouched. */
+type Layer = { id: string; paint?: Record<string, unknown>; filter?: unknown };
+
+/** The style with the video's colours and filters; layers neither names are untouched. */
 export function applyVideoPalette<T extends { layers: Layer[] }>(style: T): T {
   const byLayer = new Map<string, Record<string, unknown>>();
   for (const [key, value] of Object.entries(VIDEO_PALETTE)) {
@@ -72,7 +88,9 @@ export function applyVideoPalette<T extends { layers: Layer[] }>(style: T): T {
     ...style,
     layers: style.layers.map((layer) => {
       const paint = byLayer.get(layer.id);
-      return paint === undefined ? layer : { ...layer, paint: { ...(layer.paint ?? {}), ...paint } };
+      const filter = VIDEO_FILTERS[layer.id];
+      const painted = paint === undefined ? layer : { ...layer, paint: { ...(layer.paint ?? {}), ...paint } };
+      return filter === undefined ? painted : { ...painted, filter };
     }),
   };
 }

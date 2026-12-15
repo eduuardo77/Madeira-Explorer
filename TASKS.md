@@ -155,6 +155,13 @@ permission, L3 privacy contact.
       the coast (tile seams showed as straight lines in the sea), distance haze (MapLibre fogs only near the
       horizon, which these tilts never show). Sheet `t367b-sheet.png`. ⚠ A town at the frame's very edge can
       still be cut mid-word (MapLibre places a label that is half off screen).
+      **Satellite, tried 15 Dec** (the lead: "Yes, try it"): Sentinel-2 cloudless **2016** by EOX is CC BY 4.0
+      (commercial use with the credit; 2018 on is non-commercial). Loaded live from EOX's tile server into the
+      P30's renderer under the relief (hillshade 0.3, land fills and all map lines hidden, sea kept blue):
+      `tools/out/t367/satellite-try.jpg` (current look, then satellite twice). Reads as the real island. Not in the
+      app: it would ship the tiles (size not measured) and put the EOX credit in every frame.
+      The lead also asked why the in-app film (Google's map) and *Fazer o vídeo* differ: Google's terms (D-112).
+      They find the in-app film better than the saved one.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

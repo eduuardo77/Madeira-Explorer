@@ -19,7 +19,7 @@ import { APP_NAME } from '../brand.ts';
 import { fitBounds } from '../map/cameraFit.ts';
 import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
-import { dayDrawnBoundsAt, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
+import { dayDrawnBoundsAt, easeDays, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
 import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
@@ -171,7 +171,8 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
   const { film } = input;
   const drawStartMs = film.scenes.find((scene) => scene.kind === 'draw')?.startMs ?? 0;
   const finaleAtMs = film.scenes.find((scene) => scene.kind === 'finale')?.startMs ?? film.durationMs;
-  const paced = planPacedFilm({
+  // Eased through each day: one steady speed a day changed pace in a frame (T-367).
+  const paced = easeDays(planPacedFilm({
     roads: input.roads,
     awards: input.awards,
     drawFromMs: drawStartMs,
@@ -179,7 +180,7 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
     dayKey: input.dayKey,
     tripStartKey: input.dayKey(input.firstTs),
     totalKm: input.totalKm,
-  });
+  }));
   return {
     paced,
     drawStartMs,

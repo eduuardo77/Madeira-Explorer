@@ -162,6 +162,23 @@ permission, L3 privacy contact.
       app: it would ship the tiles (size not measured) and put the EOX credit in every frame.
       The lead also asked why the in-app film (Google's map) and *Fazer o vídeo* differ: Google's terms (D-112).
       They find the in-app film better than the saved one.
+      **Third pass, 15 Dec: what the lead wants from the camera and the line.** The lead: the in-app film (Google's
+      map) feels better: "the camera movement... feels smoother. The line being drawn feels smoother too"; then,
+      watching the P30: you must always see where the line is (it went behind mountains, the camera was too far, the
+      pen too fast to tell the region); but "flat terrain, a camera tight behind the pen, and a slower pen are not
+      necessarily the answer". **Decided by the lead:** the view may turn to face the part of the island being drawn
+      (north up no longer required; `ref-turned-view.jpg`); no line shown through ridges (`ref-line-through-ridge.jpg`,
+      rejected); no mini map: the view itself must keep you oriented (`ref-mini-map.jpg`, idea not bad, not the goal).
+      Measured, not the cause: the P30 plays the 60 fps video at 60 with no frame over 34 ms; by
+      `video-motion-check` (now also the pen on screen against the in-app film's) the video's camera pans less and
+      more gently than the app's. Done: the pen eases into and out of each day (`pacedFilm.easeDays`), worst pen
+      speed change on the trip p95 21.8 to 19.5 pt a frame (most lurches are hops between new stretches, which the
+      app's film has more of). **The line** ("in Funchal a spaghetti mess", "the road to Porto Moniz a bit crooked"):
+      four tenths thinner (`renderer.js`), so Funchal's streets separate (`line-funchal.jpg`). The crooked coast is
+      the relief: SRTM is coarse where cliffs meet the sea and is raised 1.8 times, so the road, painted on the
+      ground, climbs the cliff (flat it runs smooth). Thinner halves it (`line-porto-moniz.jpg`); the real fix would
+      be carving the roads into the relief at build time, not done. Satellite (`satellite-try.jpg`) liked: "looks
+      nicer... more animated"; not in the app yet (tiles to ship).
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

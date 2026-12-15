@@ -124,15 +124,18 @@ async function makeMap(styleIn) {
   style.sources.trip = { type: 'geojson', data: roadData };
   const firstLabel = style.layers.findIndex((l) => l.type === 'symbol');
   const at = firstLabel < 0 ? style.layers.length : firstLabel;
+  // Thinned by four tenths (T-367, the lead, 15 Dec: Funchal "a spaghetti mess", the
+  // road to Porto Moniz "crooked"). The line is painted on the ground, so a wide one
+  // ran over neighbouring streets, and on a cliff seen face on it stood tall and looped.
   const width = (k) => ['interpolate', ['linear'], ['zoom'], 8, 2.2 * k, 10, 3.2 * k, 12, 4.6 * k];
   const on = ['boolean', ['feature-state', 'on'], false];
   style.layers.splice(at, 0,
     { id: 'trip-glow', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': rgb(LIT), 'line-width': width(3.4), 'line-blur': 4, 'line-opacity': 0 } },
+      paint: { 'line-color': rgb(LIT), 'line-width': width(2.2), 'line-blur': 4, 'line-opacity': 0 } },
     { id: 'trip-casing', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#ffffff', 'line-width': width(1.9), 'line-opacity': ['case', on, 0.85, 0] } },
+      paint: { 'line-color': '#ffffff', 'line-width': width(1.15), 'line-opacity': ['case', on, 0.85, 0] } },
     { id: 'trip', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': coreColor(0), 'line-width': width(1), 'line-opacity': ['case', on, 1, 0] } },
+      paint: { 'line-color': coreColor(0), 'line-width': width(0.6), 'line-opacity': ['case', on, 1, 0] } },
   );
   const m = new maplibregl.Map({
     container: 'map', style, interactive: false, attributionControl: false, fadeDuration: 0,

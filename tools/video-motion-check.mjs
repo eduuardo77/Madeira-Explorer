@@ -32,7 +32,10 @@ const { chainTimedRuns } = await load('matching/roadTrace.ts');
 const { activitiesAt } = await load('recording/activityTimeline.ts');
 const { keepSimplified } = await load('map/simplifyLine.ts');
 const { composeSouvenir } = await load('souvenir/composition.ts');
-const { buildVideoJob, EASE } = await load('souvenir/videoJob.ts');
+const { buildVideoJob, prepareVideo, EASE } = await load('souvenir/videoJob.ts');
+const { headAt } = await load('souvenir/pacedFilm.ts');
+const { frameAt } = await load('souvenir/frame.ts');
+const { cameraPath } = await load('souvenir/replayMap.ts');
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -66,11 +69,13 @@ const film = composeSouvenir({
 if (!film.renderable) throw new Error(`no film: ${film.reason}`);
 const dayKey = (ts) => new Date(ts).toISOString().slice(0, 10);
 const inside = fixes.filter((f) => inRange(f.ts));
-const job = buildVideoJob({
+const jobInput = {
   film, roads: runs.map((points) => ({ points })), awards: [], placeNames: new Map(), totalKm: 0,
   firstTs: inside[0].ts, lastTs: inside[inside.length - 1].ts, dayKey, language: 'pt', title: 'Madeira',
   islandOutlines: [], tier: 'free', choices: { info: 'discreet', camera },
-});
+};
+const prepared = prepareVideo(jobInput);
+const job = buildVideoJob(jobInput, prepared);
 
 // MapLibre zoom (512 px tiles): the world is 512 * 2^z points wide.
 const mx = (lon) => (lon + 180) / 360;
@@ -101,3 +106,52 @@ console.log(`  zoom jolt lv/s² p95 ${f(pct(zoomJolt, 95))}  max ${f(Math.max(..
 let gap = 0;
 for (const s of job.strokes) for (let k = 1; k < s.t.length; k += 1) gap = Math.max(gap, s.t[k] - s.t[k - 1]);
 console.log(`  road reveal: longest piece ${gap} ms (a frame is ${f(1000 / fps)})`);
+
+// The pen as the viewer sees it: its head's motion on screen, the camera's taken out (flat; the tilt ignored).
+// The video against the in-app film (Google's map, 256 px tiles, the P30's 360 x 780 window), both at 60 fps.
+function penOnScreen(label, heads, cams, tileSize) {
+  const pos = heads.map((h, i) => {
+    if (h === null) return null;
+    const c = cams[i];
+    const world = tileSize * 2 ** c.zoom;
+    return [(mx(h.lon) - mx(c.lon)) * world, (my(h.lat) - my(c.lat)) * world];
+  });
+  const step = [];
+  for (let i = 1; i < pos.length; i += 1) if (pos[i] && pos[i - 1]) step.push(Math.hypot(pos[i][0] - pos[i - 1][0], pos[i][1] - pos[i - 1][1]));
+  const moving = step.filter((s) => s > 0.05);
+  const change = [];
+  for (let i = 1; i < step.length; i += 1) change.push(Math.abs(step[i] - step[i - 1]));
+  console.log(`  ${label}: pen on screen pt/frame median ${f(pct(moving, 50))} p95 ${f(pct(moving, 95))}; hops over 15 pt ${step.filter((s) => s > 15).length}; speed change pt/frame p95 ${f(pct(change, 95))}, over 2: ${change.filter((c) => c > 2).length}`);
+}
+{
+  const ms = (i) => i * (1000 / 60);
+  const n = Math.floor(film.durationMs / (1000 / 60));
+  const vHeads = []; const vCams = [];
+  for (let i = 0; i < n; i += 1) {
+    const fi = Math.min(job.frames.length - 1, Math.round((ms(i) / 1000) * fps));
+    const fr = job.frames[fi];
+    vHeads.push(ms(i) < prepared.finaleAtMs ? headAt(prepared.paced, ms(i)) : null);
+    vCams.push({ lon: fr[1], lat: fr[2], zoom: fr[3] });
+  }
+  penOnScreen('video  ', vHeads, vCams, 512);
+  const path = cameraPath(film, { width: 360, height: 780, padding: { top: 64, bottom: 160, left: 24, right: 24 } });
+  const camAt = (t) => {
+    let k = 0; while (k + 1 < path.length && path[k + 1].atMs <= t) k += 1;
+    const a = path[k], b = path[Math.min(k + 1, path.length - 1)];
+    const u = b.atMs > a.atMs ? Math.min(1, Math.max(0, (t - a.atMs) / (b.atMs - a.atMs))) : 0;
+    return { lon: a.camera.coordinates.longitude + (b.camera.coordinates.longitude - a.camera.coordinates.longitude) * u,
+      lat: a.camera.coordinates.latitude + (b.camera.coordinates.latitude - a.camera.coordinates.latitude) * u,
+      zoom: a.camera.zoom + (b.camera.zoom - a.camera.zoom) * u };
+  };
+  const aHeads = []; const aCams = [];
+  for (let i = 0; i < n; i += 1) {
+    const fr = frameAt(film, ms(i));
+    const last = fr.kind === 'draw' && fr.strokes.length ? fr.strokes[fr.strokes.length - 1] : null;
+    aHeads.push(last && last.length ? { lon: last[last.length - 1][0], lat: last[last.length - 1][1] } : null);
+    aCams.push(camAt(ms(i)));
+  }
+  penOnScreen('in-app ', aHeads, aCams, 256);
+  const aSpeed = []; for (let i = 1; i < n; i += 1) { const w = 256 * 2 ** aCams[i].zoom; aSpeed.push(Math.hypot(mx(aCams[i].lon) - mx(aCams[i - 1].lon), my(aCams[i].lat) - my(aCams[i - 1].lat)) * w * 60); }
+  const aJolt = []; for (let i = 1; i < aSpeed.length; i += 1) aJolt.push(Math.abs(aSpeed[i] - aSpeed[i - 1]) / 60);
+  console.log(`  in-app camera: pan pt/s median ${f(pct(aSpeed, 50))} p95 ${f(pct(aSpeed, 95))}; jolt pt/f² p95 ${f(pct(aJolt, 95))} max ${f(Math.max(...aJolt))}; zoom median ${f(pct(aCams.map((c) => c.zoom - 1), 50))} (as MapLibre)`);
+}

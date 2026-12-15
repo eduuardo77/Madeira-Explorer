@@ -2237,7 +2237,7 @@ Nothing that depends on one of these starts until it is made. Each becomes a D-e
       (`EXPO_PUBLIC_PROA_BETA`, `PROA_UPLOAD_*`, `proaFieldBuild`, the logcat tag): no user reads them.
       ⚠ **Not yet seen on the phone:** the name under the icon needs a new build.
       ✅ **Store copy 2026-09-26:** title, short description (chosen) and full description (approved
-      as is "for now") in `docs/marketing-plan.md` §4. Portuguese (Portugal) listing ✅ approved 2026-09-26; German translated, Provisional (unreviewed:
+      as is "for now") in `marketing/archive/marketing-plan.md` §4. Portuguese (Portugal) listing ✅ approved 2026-09-26; German translated, Provisional (unreviewed:
       nobody on the project speaks it).
 
 ### ⚠⚠ Found 2026-09-26: the recorder stalled and said nothing (T-242 and T-243 fixed)
@@ -2777,7 +2777,7 @@ but eight (below). N9 is T-197's; N11 is T-222.
       review missed: "two notifications, ever", "sharing is the one time your trip leaves" (the
       D-069 walk report can reach us, and now says so), a map "left out of the backup" that
       D-057 deleted, and a "video" that is not built. Each retired phrase fails
-      `privacyPolicy.test.ts`. `marketing-plan.md` quoted the old wording and follows it.
+      `privacyPolicy.test.ts`. `marketing/archive/marketing-plan.md` quoted the old wording and follows it.
       ⚠ **Open:** controller and contact wait on T-187; the Portuguese wants the project lead's
       eye (T-160b); the walk report may change the Data Safety answer (T-122's "shared or not").
 - [~] **T-217** **The replay without a stamp (N2).** ✅ Code: *Watch* whenever the trip on show has
@@ -4567,7 +4567,7 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       — Reached from the passport, **under the hero**, where the app already puts its one
       invitation — mutually exclusive with it by construction, verified both ways.
       — ⚠ **Never called "video" in any string.** The video does not exist; a button promising one
-      is the store-copy mismatch `docs/marketing-plan.md` §2 says produces an uninstall.
+      is the store-copy mismatch `marketing/archive/marketing-plan.md` §2 says produces an uninstall.
 - [x] **T-165** ✅ **The visual reference, 2026-08-18 — `tools/preview-tour.mjs`.**
       — **The project lead, and it was the most useful thing said all day:** *"It's hard to imagine
       it without a visual reference of what is becoming."* Everything in this repository that can be
@@ -5567,7 +5567,7 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       T-094
 - [ ] **T-132** Collect and act on beta feedback ⇠ T-129
 - [ ] **T-133** Store listing — screenshots, copy, preview video ⇠ M6
-      ✅ **Copy revised 2026-10-07 (T-269), pending the lead:** `docs/marketing-plan.md` §4. The
+      ✅ **Copy revised 2026-10-07 (T-269), pending the lead:** `marketing/archive/marketing-plan.md` §4. The
       Portuguese in *tu* (D-098), with a 30-character title (*Bruma: Madeira por onde passei*) and a
       79-character short line; the privacy paragraph no longer claims "nothing measuring how you use
       the app", which the Data safety form's *Analytics* row (the Maps SDK) contradicts; the picture

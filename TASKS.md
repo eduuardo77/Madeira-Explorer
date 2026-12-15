@@ -128,6 +128,26 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
+- [ ] **T-367** **The trip video: a map with life in it, and motion that eases (15 Dec, the lead: "the map looks
+      really bland... it should be something appealing to the eye"; "the video movement is still a bit choppy, you
+      can easily tell it's AI").** Field build on the P30 since 10:30 (`Madeira-fieldwork/apks/bruma-field-t367.apk`,
+      debuggable), not in Play. **Look** (`map/videoPalette.ts`, **Provisional**): chosen live on the P30's own
+      renderer through the WebView's debug port against three others (`tools/out/t367/looks-compared.png`): deep
+      Atlantic blue, lush greens, relief shaded 0.9 with dark green shadows lit from the north-west, minor roads
+      hidden (they laid a white web over the island), main roads faint; the credit line white on the deeper sea.
+      **Motion, measured** (`node tools/video-motion-check.mjs --db <copy>`, the lead's trip 31): three causes found.
+      (1) the road was switched on one simplified piece at a time, when the pen reached its far end, so long straight
+      pieces popped in behind a gliding pen: now cut to a frame each (`splitByTime`); frames mid-draw with no new road
+      on the 8 Dec day video 98 to 48. (2) a day's quiet roads landed in one frame as it closed (146 px at once): now
+      swept in over 0.6 s (`sweepTimes`). (3) the camera's speed limits are clamps, so it started and stopped in a
+      frame and *Mais perto* slid at its cap: a last pass (`videoCamera.easePath`) pulls back rather than slide past
+      150 pt/s (220 for *Mais perto*) and smooths 450 ms, never closer than before. Whole trip, *Normal*: zoom jolt
+      max 14.9 to 0.5 lv/s². *Mais perto*: pan p95 408 to 190 pt/s, frames with a pan jolt over 1 pt 41 to 0, its
+      zoom kept (median 9.42). Videos on the P30's gallery and in `tools/out/t367/` (sheets: `day-compare.png`,
+      `close-compare.png`, old above new). Still 30 fps.
+      **For the lead:** watch the three videos; the look; whether a day video's centre should sit lower so the whole
+      island shows with the title over sea (`day-centre-lowered.png`, not built). The phone counts as unlocked, so
+      these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*
       closes the captured view in `TrophyCard.tsx`, from `APP_NAME`, set like the video's mark
       (capitals, spaced 3, 14 px, muted text at 70%), so a repost without the caption still says

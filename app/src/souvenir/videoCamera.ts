@@ -221,6 +221,65 @@ export function openCamera(path: readonly CameraSample[], target: VideoCamera, u
   });
 }
 
+/**
+ * The last pass over a finished path, so it moves like a camera operator's and
+ * not a program's (T-367; the lead, 15 Dec 2026: "still a bit choppy, you can
+ * easily tell it's AI").
+ *
+ * Every limit above is a clamp, and a clamp turns a smooth curve into straight
+ * runs with corners: the zoom went from still to its limit in one frame (jolts
+ * of 15 levels/s² on the lead's trip), and the close camera slid at its pan cap
+ * for whole seconds, 408 points a second, more than a frame's width. Here:
+ *
+ *   1. where the map would slide faster than `panMaxPtPerS` on screen, the
+ *      camera pulls back instead, as a drone climbs to cross a valley;
+ *   2. the zoom is eased so it only ever ends wider than it was: a moving
+ *      minimum over the smoothing's reach, then the smoothing, which never
+ *      rises above the minimum it smooths, so nothing kept in frame leaves it;
+ *   3. the centre is smoothed the same width.
+ *
+ * Zoom is Google's (256 px tiles).
+ */
+export function easePath(path: readonly CameraSample[], options: { smoothMs: number; panMaxPtPerS: number }): CameraSample[] {
+  const n = path.length;
+  if (n < 3) return path.map((s) => ({ ...s }));
+  const stepMs = path[1].atMs - path[0].atMs;
+  const sigma = Math.max(1e-6, options.smoothMs / stepMs);
+  const reach = Math.ceil(sigma * 3);
+  const weights: number[] = [];
+  for (let j = -reach; j <= reach; j += 1) weights.push(Math.exp(-(j * j) / (2 * sigma * sigma)));
+  const smooth = (values: readonly number[]) =>
+    values.map((_, i) => {
+      let sum = 0;
+      let w = 0;
+      for (let j = -reach; j <= reach; j += 1) {
+        const k = weights[j + reach];
+        sum += values[clamp(i + j, 0, n - 1)] * k;
+        w += k;
+      }
+      return sum / w;
+    });
+
+  const lon = smooth(path.map((s) => s.lon));
+  const lat = smooth(path.map((s) => s.lat));
+  // 1. Pulled back where the slide would be too fast, from the smoothed centre's speed.
+  const perStep = (options.panMaxPtPerS * stepMs) / 1000;
+  const cap = path.map((s, i) => {
+    const a = Math.max(0, i - 1);
+    const b = Math.min(n - 1, i + 1);
+    const world = Math.hypot(mercX(lon[b]) - mercX(lon[a]), mercY(lat[b]) - mercY(lat[a])) / (b - a);
+    return world > 0 ? Math.min(s.zoom, Math.log2(perStep / (256 * world))) : s.zoom;
+  });
+  // 2. Eased, never closer than the path or the cap: a moving minimum, then the smoothing.
+  const floor = cap.map((_, i) => {
+    let m = Infinity;
+    for (let j = -reach; j <= reach; j += 1) m = Math.min(m, cap[clamp(i + j, 0, n - 1)]);
+    return m;
+  });
+  const zoom = smooth(floor);
+  return path.map((s, i) => ({ atMs: s.atMs, lon: lon[i], lat: lat[i], zoom: zoom[i] }));
+}
+
 /** The camera at `atMs`, between samples. */
 export function videoCameraAt(path: readonly CameraSample[], atMs: number): VideoCamera | null {
   if (path.length === 0) return null;

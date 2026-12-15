@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { cameraSetup, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -80,8 +80,10 @@ test('the camera is MapLibre zoom (one less than the film planner\'s) holds its 
 test('the close camera is a different, closer path', () => {
   const normal = buildVideoJob(input());
   const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
-  const mid = Math.floor(normal.frames.length / 2);
-  assert.ok(close.frames[mid][3] > normal.frames[mid][3]);
+  // Closest where the pen is slow; where it races, it pulls back rather than slide (T-367).
+  const closest = (job: typeof normal) => Math.max(...job.frames.map((f) => f[3]));
+  assert.ok(closest(close) > closest(normal));
+  assert.ok(close.frames.some((f, i) => Math.abs(f[1] - normal.frames[i][1]) > 1e-4));
 });
 
 test('strokes are whole 1e-5 degrees, times whole milliseconds', () => {
@@ -146,4 +148,25 @@ test('the whole trip is framed flatter and lower (option C, T-340); a day and th
   assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 0 });
   const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
   assert.ok(close.frames.every((f) => f[5] === 60 && f[6] === 150));
+});
+
+test('a stroke is cut so no piece takes the pen longer than a frame (T-367)', () => {
+  const step = 1000 / VIDEO_FPS;
+  const out = splitByTime([[0, 0], [10, 0], [10, 10]], [0, 120, 120], step);
+  // 120 ms is four pieces of 30 ms; the second piece, drawn at once, stays whole.
+  assert.deepEqual(out.timesMs, [0, 30, 60, 90, 120, 120]);
+  assert.deepEqual(out.coordinates, [[0, 0], [2.5, 0], [5, 0], [7.5, 0], [10, 0], [10, 10]]);
+  for (let k = 1; k < out.timesMs.length; k += 1) assert.ok(out.timesMs[k] - out.timesMs[k - 1] <= step);
+});
+
+test('every piece the renderer switches on lasts a frame at most (T-367)', () => {
+  const job = buildVideoJob(input());
+  const step = 1000 / VIDEO_FPS;
+  for (const stroke of job.strokes) for (let k = 1; k < stroke.t.length; k += 1) assert.ok(stroke.t[k] - stroke.t[k - 1] <= step + 1);
+});
+
+test('a quiet road sweeps in over QUIET_SWEEP_MS from when its day closes, by distance (T-367)', () => {
+  const times = sweepTimes([[0, 0], [1, 0], [3, 0]], 1000, 600);
+  assert.deepEqual(times.map(Math.round), [1000, 1200, 1600]);
+  assert.deepEqual(sweepTimes([[5, 5], [5, 5]], 70, 600), [70, 70]);
 });

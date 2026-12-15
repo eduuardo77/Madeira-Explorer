@@ -1,7 +1,7 @@
 /**
- * The exported video's map colours (T-329, D-112): near the Google map the app
- * shows (its pale cyan sea, near-white land, soft greens, gentle relief), laid
- * over the August MapLibre light style (`assets/map/light.json`).
+ * The exported video's map colours (T-329, D-112), laid over the August
+ * MapLibre light style (`assets/map/light.json`). Until T-367 they copied the
+ * Google map the app shows; now a landscape of their own (below).
  *
  * August's colours were muted on purpose, to keep the trace first on a map in
  * use (D-026); a video is looked at, not used. Chosen in the sketch
@@ -10,26 +10,53 @@
  * Pure: a style document in, a recoloured copy out.
  */
 
-/** `layer id|paint property` to its value. */
+/** Minor roads: hidden. At the video's distance they laid a white web over the island. */
+const MINOR_ROADS = [
+  'roads_other', 'roads_minor_service', 'roads_minor', 'roads_minor_service_casing', 'roads_minor_casing',
+  'roads_link', 'roads_link_casing', 'roads_pier', 'roads_bridges_other', 'roads_bridges_minor',
+  'roads_bridges_other_casing', 'roads_bridges_minor_casing', 'roads_bridges_link', 'roads_bridges_link_casing',
+];
+/** Main roads: kept faint, so the lit road is the one that reads. */
+const MAIN_ROADS = [
+  'roads_major', 'roads_major_casing_early', 'roads_major_casing_late', 'roads_highway', 'roads_highway_casing_early',
+  'roads_highway_casing_late', 'roads_bridges_major', 'roads_bridges_major_casing', 'roads_bridges_highway',
+  'roads_bridges_highway_casing',
+];
+
+/**
+ * `layer id|paint property` to its value.
+ *
+ * ⚠ **Redrawn 15 Dec 2026 (T-367; the lead: "it looks really bland... it
+ * should be something appealing to the eye").** The near-Google colours (pale
+ * cyan sea, near-white land, hillshade 0.42) read as a washed-out copy of the
+ * app's map. Now a landscape: a deep Atlantic blue, lush greens, the relief
+ * shaded at 0.9 with dark green shadows lit from the north-west, and the road
+ * web gone but for faint main roads. Chosen live on the P30's renderer against
+ * three other looks (`tools/out/t367/`).
+ */
 export const VIDEO_PALETTE: Readonly<Record<string, unknown>> = {
-  'background|background-color': '#91D8EE',
-  'water|fill-color': '#91D8EE',
-  'earth|fill-color': '#F3F1EB',
+  'background|background-color': '#2687C2',
+  'water|fill-color': '#2687C2',
+  'earth|fill-color': '#D3E0B8',
   'landcover|fill-color': [
     'match', ['get', 'kind'],
-    'grassland', '#DDEFD3', 'barren', '#EDE8DC', 'urban_area', '#EEECE6', 'farmland', '#E5F0D8',
-    'glacier', '#F7F7F5', 'scrub', '#D5EBCB', '#C8E6C0',
+    'grassland', '#AED08A', 'barren', '#D6C9A2', 'urban_area', '#E4DECB', 'farmland', '#B6D88A',
+    'glacier', '#F7F7F5', 'scrub', '#8CC170', '#62A853',
   ],
-  'landuse_park|fill-color': ['case', ['==', ['get', 'kind'], 'wood'], '#C3E3BA', '#CDE8C4'],
-  'landuse_urban_green|fill-color': '#CDE8C4',
-  'landuse_beach|fill-color': '#FAF0CF',
-  'terrain_hillshade|hillshade-exaggeration': 0.42,
-  'terrain_hillshade|hillshade-shadow-color': '#6B7B67',
-  'terrain_hillshade|hillshade-accent-color': '#6B7B67',
+  'landuse_park|fill-color': ['case', ['==', ['get', 'kind'], 'wood'], '#579E4B', '#7FBC69'],
+  'landuse_urban_green|fill-color': '#7FBC69',
+  'landuse_beach|fill-color': '#F4DE9E',
+  'terrain_hillshade|hillshade-exaggeration': 0.9,
+  'terrain_hillshade|hillshade-shadow-color': '#183020',
+  'terrain_hillshade|hillshade-accent-color': '#24402C',
+  'terrain_hillshade|hillshade-highlight-color': '#F1F5D8',
+  'terrain_hillshade|hillshade-illumination-direction': 315,
   'places_locality|text-color': '#404040',
   'places_locality|text-halo-color': '#FFFFFF',
   // The names stand over the trip's roads, which the 3D map drapes under them.
   'places_locality|text-halo-width': 1.6,
+  ...Object.fromEntries(MINOR_ROADS.map((id) => [`${id}|line-opacity`, 0])),
+  ...Object.fromEntries(MAIN_ROADS.map((id) => [`${id}|line-opacity`, 0.38])),
 };
 
 type Layer = { id: string; paint?: Record<string, unknown> };

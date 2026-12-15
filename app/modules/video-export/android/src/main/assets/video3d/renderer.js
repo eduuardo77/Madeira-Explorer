@@ -490,7 +490,8 @@ function paintOverlay(ctx, o) {
   if (o.finale) finale(ctx, o.finale);
   watermark(ctx, o.watermark);
   if (o.endCard) endCard(ctx, o.endCard);
-  text(ctx, o.credit, 12, H - 7, 8.5, 'rgba(62,74,84,0.8)', 400);
+  // White since the deeper sea (T-367): the grey was lost on it.
+  text(ctx, o.credit, 12, H - 7, 8.5, 'rgba(255,255,255,0.78)', 400);
 }
 
 /** Screen point of (lon, lat) on the map, the relief included. */

@@ -20,7 +20,7 @@ import { fitBounds } from '../map/cameraFit.ts';
 import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
 import { dayDrawnBoundsAt, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
+import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
 import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -98,6 +98,18 @@ export const LOWER: Record<CameraChoice, number> = { normal: 0, close: 150 };
  * reads; closer on each day, and set lower, between the title and the mark.
  * A day's video keeps the 50° frame.
  */
+/**
+ * The camera's last easing (`easePath`, T-367): smoothed this wide, ms, and the
+ * map never sliding faster than this on screen, points a second (the frame is
+ * 360 wide): faster, the camera pulls back instead. *Mais perto* slides faster:
+ * held to 150 it pulled back so far on the lead's trip that it was hardly
+ * closer than *Normal*; at 220 it keeps its zoom (median 9.42 against 9.44
+ * unheld) and its pan jolt stays under 0.5 points a frame.
+ */
+export const EASE: Record<CameraChoice, { smoothMs: number; panMaxPtPerS: number }> = {
+  normal: { smoothMs: 450, panMaxPtPerS: 150 },
+  close: { smoothMs: 450, panMaxPtPerS: 220 },
+};
 export const TRIP_PITCH = 35;
 export const TRIP_LOWER = 120;
 const TRIP_CAMERA = { ...DAY_CAMERA, zoomInMax: 1.0 };
@@ -164,12 +176,70 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
     paced,
     drawStartMs,
     finaleAtMs,
-    strokes: paced.strokes.map((stroke) => ({
-      c: stroke.coordinates.map(([lon, lat]) => [Math.round(lon * 1e5), Math.round(lat * 1e5)]),
-      t: stroke.timesMs.map(Math.round),
-    })),
+    strokes: paced.strokes.map((stroke) => {
+      const times = stroke.quiet ? sweepTimes(stroke.coordinates, stroke.timesMs[0], QUIET_SWEEP_MS) : stroke.timesMs;
+      const split = splitByTime(stroke.coordinates, times, 1000 / VIDEO_FPS);
+      return {
+        c: split.coordinates.map(([lon, lat]) => [Math.round(lon * 1e5), Math.round(lat * 1e5)]),
+        t: split.timesMs.map(Math.round),
+      };
+    }),
     glyph: islandGlyph(input.islandOutlines),
   };
+}
+
+/**
+ * How long a day's quiet roads take to sweep in, ms (T-367). They used to land
+ * in one frame as the day closed, the one burst left once the pen's road was
+ * cut to frames: 150 points of road at once on the lead's 8 Dec video.
+ */
+export const QUIET_SWEEP_MS = 600;
+
+/** Times along a line, from `fromMs`, spread by distance over `overMs`. */
+export function sweepTimes(coordinates: readonly (readonly [number, number])[], fromMs: number, overMs: number): number[] {
+  const along = [0];
+  for (let k = 1; k < coordinates.length; k += 1) {
+    const [ax, ay] = coordinates[k - 1];
+    const [bx, by] = coordinates[k];
+    along.push(along[k - 1] + Math.hypot((bx - ax) * Math.cos((ay * Math.PI) / 180), by - ay));
+  }
+  const total = along[along.length - 1];
+  return along.map((a) => fromMs + (total > 0 ? (a / total) * overMs : 0));
+}
+
+/**
+ * A stroke with points added so no piece takes the pen longer than `maxMs`.
+ *
+ * The renderer switches a piece on whole once the pen reaches its far end. A
+ * simplified road is long straight pieces, so the road arrived in bursts behind
+ * a pen that glided: on the 8 Dec day video, frames alternated between no new
+ * road and 30 to 54 new pixels (T-367, 15 Dec 2026). Cut to a frame each, the
+ * road keeps up with the pen. Pieces drawn at once (equal times) are left whole.
+ */
+export function splitByTime(
+  coordinates: readonly (readonly [number, number])[],
+  timesMs: readonly number[],
+  maxMs: number,
+): { coordinates: [number, number][]; timesMs: number[] } {
+  const outC: [number, number][] = [];
+  const outT: number[] = [];
+  for (let k = 0; k < coordinates.length; k += 1) {
+    if (k > 0) {
+      const [ax, ay] = coordinates[k - 1];
+      const [bx, by] = coordinates[k];
+      const ta = timesMs[k - 1];
+      const tb = timesMs[k];
+      const pieces = Math.ceil((tb - ta) / maxMs);
+      for (let j = 1; j < pieces; j += 1) {
+        const u = j / pieces;
+        outC.push([ax + (bx - ax) * u, ay + (by - ay) * u]);
+        outT.push(ta + (tb - ta) * u);
+      }
+    }
+    outC.push([coordinates[k][0], coordinates[k][1]]);
+    outT.push(timesMs[k]);
+  }
+  return { coordinates: outC, timesMs: outT };
 }
 
 /** The job for these choices; pass `prepared` (`prepareVideo`) to skip redoing the pacing. */
@@ -229,7 +299,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
     // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
     const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
-    return settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500);
+    return easePath(settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500), EASE[choices.camera]);
   }
 
   const durationMs = videoDurationMs(plan);

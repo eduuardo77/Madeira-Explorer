@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { fitBounds } from '../map/cameraFit.ts';
-import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, type CameraDay } from './videoCamera.ts';
+import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, type CameraDay } from './videoCamera.ts';
 
 const viewport = { width: 360, height: 640, padding: { top: 100, bottom: 130, left: 20, right: 20 } };
 const whole: [number, number, number, number] = [-17.25, 32.63, -16.65, 32.87];
@@ -142,3 +142,20 @@ test('openCamera: held on the target, then the path itself', () => {
   assert.deepEqual(at(5000), p[Math.round(5000 / STEP)]);
 });
 
+
+test('easePath: never slides faster than asked, never closer than it was, and eases (T-367)', () => {
+  // A camera that jumps 20 km east in one step, holding zoom 13, then holds.
+  const path = Array.from({ length: 360 }, (_, i) => ({ atMs: i * 33.3, lon: i < 180 ? -16.9 : -16.7, lat: 32.65, zoom: 13 }));
+  const eased = easePath(path, { smoothMs: 450, panMaxPtPerS: 150 });
+  const mx = (lon: number) => (lon + 180) / 360;
+  let worst = 0;
+  for (let i = 1; i < eased.length; i += 1) {
+    const world = 256 * 2 ** ((eased[i].zoom + eased[i - 1].zoom) / 2);
+    worst = Math.max(worst, (Math.abs(mx(eased[i].lon) - mx(eased[i - 1].lon)) * world * 1000) / 33.3);
+    assert.ok(eased[i].zoom <= path[i].zoom + 1e-9);
+  }
+  assert.ok(worst <= 150 * 1.15, `slid at ${worst.toFixed(0)} pt/s`);
+  // Pulled back mid-move, and back in by the end.
+  assert.ok(eased[180].zoom < 12);
+  assert.ok(eased[0].zoom > 12.9 && eased[359].zoom > 12.9);
+});

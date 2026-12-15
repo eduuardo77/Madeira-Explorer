@@ -214,8 +214,8 @@ permission, L3 privacy contact.
       a stay of 0.6 s, one at a time, not the same one twice in 5 s); the pen's speed is unchanged. (3) The
       "grey sky" on the turned day was not sky (the map has none at 55°): it was the title's white wash over the
       sea. The wash is gone; the title, dates, day and line sit on a white card that pops in, the day on a red
-      badge that pops at each new day; the stamp pill pops too, the closing card bounces. (4) Satellite not
-      started: photographic ground goes against an animated look, and it needs a download. Field build
+      badge that pops at each new day; the stamp pill pops too, the closing card bounces. (4) Satellite dropped
+      (the lead, 15 Dec: "Ok, drop satellite"): photographic ground goes against an animated look. Field build
       `bruma-field-t367h.apk`; `trip-fun.mp4`, `day-fun.mp4`, sheet `fun-in-video.jpg`.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.

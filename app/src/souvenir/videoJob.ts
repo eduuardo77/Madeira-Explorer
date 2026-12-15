@@ -55,6 +55,8 @@ export type VideoJobInput = {
   /** The destination's name, from content (D-017). */
   title: string;
   /** Each municipality's outline on the main island, [lon, lat], for the watermark. */
+  /** Who made the terrain, for the credit (`map/reliefCredit`); NASA SRTM when not given. */
+  relief?: string;
   islandOutlines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
   tier: Tier;
   choices: VideoChoices;
@@ -275,6 +277,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
   const plan = planOverlay({
     language: input.language,
     title: input.title,
+    relief: input.relief,
     firstTs: input.firstTs,
     lastTs: input.lastTs,
     tripDays: Math.round((Date.parse(`${input.dayKey(input.lastTs)}T00:00:00Z`) - Date.parse(`${input.dayKey(input.firstTs)}T00:00:00Z`)) / MS_PER_DAY) + 1,

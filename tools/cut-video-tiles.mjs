@@ -1,7 +1,7 @@
 /**
  * Cut the map files the video ships down to the zooms it uses (T-329).
  *
- *     node tools/cut-video-tiles.mjs [--map-max 11] [--terrain-max 11] [--source tiles/out] [--out app/assets/map]
+ *     node tools/cut-video-tiles.mjs [--map-max 11] [--terrain-max 12] [--source tiles/out] [--out app/assets/map]
  *
  * Reads the full archives from `tiles/out/` (the tile pipeline's output:
  * `tiles/pipeline/build.sh`, `build-terrain.py`) and writes `madeira.pmtiles`
@@ -30,7 +30,9 @@ const arg = (name, fallback) => {
 
 const source = path.resolve(root, arg('source', 'tiles/out'));
 const out = path.resolve(root, arg('out', 'app/assets/map'));
-const ceilings = { 'madeira.pmtiles': Number(arg('map-max', 11)), 'madeira-terrain.pmtiles': Number(arg('terrain-max', 11)) };
+// The relief's ceiling is 12 since T-367: built from the regional 5 m model at about 32 m a point
+// (`tiles/pipeline/build-terrain-regional.py`), the lead's choice after seeing 64, 32, 16 and 5 m.
+const ceilings = { 'madeira.pmtiles': Number(arg('map-max', 11)), 'madeira-terrain.pmtiles': Number(arg('terrain-max', 12)) };
 
 mkdirSync(out, { recursive: true });
 for (const [name, maxZoom] of Object.entries(ceilings)) {

@@ -804,7 +804,10 @@ export const STRINGS = {
   'video.more': s('and {count} more', 'e mais {count}', 'und {count} weitere'),
   // T-341: under the icon and the name, so the name once: it said Bruma twice.
   'video.endCard': s('Get it on Google Play', 'Disponível no Google Play', 'Jetzt bei Google Play'),
-  'video.credit': s('© OpenStreetMap · relief NASA SRTM', '© OpenStreetMap · relevo NASA SRTM', '© OpenStreetMap · Relief NASA SRTM'),
+  // T-367: {relief} is who made the terrain, from the map style's metadata (D-017).
+  // Who made the terrain when the style names no one: the old pack's source.
+  'video.reliefFallback': s('NASA SRTM', 'NASA SRTM', 'NASA SRTM'),
+  'video.credit': s('© OpenStreetMap · relief {relief}', '© OpenStreetMap · relevo {relief}', '© OpenStreetMap · Relief {relief}'),
   // T-329: the screen where the video is seen, chosen and saved (D-112).
   'video.make': s('Make the video', 'Fazer o vídeo', 'Video erstellen'),
   'video.screen.title': s('Your video', 'O teu vídeo', 'Ihr Video'),
@@ -1138,6 +1141,12 @@ export const STRINGS = {
     'Roads, paths, levadas and regions: © OpenStreetMap contributors, under the Open Database License (ODbL).',
     'Estradas, caminhos, levadas e regiões: © colaboradores do OpenStreetMap, sob a Open Database License (ODbL).',
     'Straßen, Wege, Levadas und Regionen: © OpenStreetMap-Mitwirkende, unter der Open Database License (ODbL).'
+  ),
+  // T-367: the terrain under the map and the video.
+  'licences.terrain': s(
+    'Relief: Modelo Digital do Terreno 2018, {relief}; elsewhere NASA SRTM, through Mapzen Terrain Tiles.',
+    'Relevo: Modelo Digital do Terreno 2018, {relief}; no resto, NASA SRTM, através dos Mapzen Terrain Tiles.',
+    'Relief: Modelo Digital do Terreno 2018, {relief}; sonst NASA SRTM, über Mapzen Terrain Tiles.'
   ),
   'licences.noText': s(
     'Released under {license}. The package ships no licence file of its own.',

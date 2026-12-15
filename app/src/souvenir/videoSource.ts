@@ -29,6 +29,7 @@ import type { Film } from './frame';
 import { getSouvenirComposition } from './souvenirPlan';
 import { loadTripView } from './tripViewerData';
 import type { Tier } from './videoOverlay';
+import { RELIEF_CREDIT } from '../map/reliefCredit';
 import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoChoices, type VideoJobInput } from './videoJob';
 
 export type VideoSource =
@@ -90,6 +91,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       dayKey: localDayKey,
       language,
       title: pack.destination ?? '',
+      relief: RELIEF_CREDIT ?? undefined,
       // The main island: each municipality's largest outline, the islands
       // shown on their own passports left out, as the unlock sheet draws it.
       islandOutlines: getRegions()

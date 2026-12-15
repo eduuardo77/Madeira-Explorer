@@ -515,7 +515,7 @@ function buildStyle(name, flavor, hillshadePaint, purpose) {
         // dimension mismatch" error. With bounds declared, no such request is
         // ever made.
         bounds: [-17.32, 32.4, -16.2, 33.2],
-        attribution: 'Elevation: Mapzen Terrain Tiles, NASA SRTM',
+        attribution: 'Elevation: Regional Government of Madeira (MDT 2018); Mapzen Terrain Tiles, NASA SRTM',
       },
     },
     layers: generated,
@@ -562,6 +562,9 @@ function buildStyle(name, flavor, hillshadePaint, purpose) {
  */
 const HOME_BOUNDS = [-17.28, 32.61, -16.65, 32.9];
 
+/** The regional terrain model's maker (tiles/pipeline/build-terrain-regional.py). */
+const RELIEF_CREDIT = 'Governo Regional da Madeira';
+
 function toAppStyle(style) {
   return {
     ...style,
@@ -572,6 +575,8 @@ function toAppStyle(style) {
       // rule (D-017) — the app reads them from the style it was shipped with.
       'madeira:bounds': style.sources.madeira.bounds,
       'madeira:home': HOME_BOUNDS,
+      // Who made the terrain, for the video's credit and the licences screen (T-367).
+      'madeira:relief': RELIEF_CREDIT,
     },
     glyphs: '{{GLYPHS}}/{fontstack}/{range}.pbf',
     sources: {

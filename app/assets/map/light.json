@@ -41,7 +41,8 @@
    32.61,
    -16.65,
    32.9
-  ]
+  ],
+  "madeira:relief": "Governo Regional da Madeira"
  },
  "glyphs": "{{GLYPHS}}/{fontstack}/{range}.pbf",
  "sources": {
@@ -55,7 +56,7 @@
    "url": "{{TERRAIN_PMTILES}}",
    "encoding": "terrarium",
    "tileSize": 256,
-   "attribution": "Elevation: Mapzen Terrain Tiles, NASA SRTM"
+   "attribution": "Elevation: Regional Government of Madeira (MDT 2018); Mapzen Terrain Tiles, NASA SRTM"
   }
  },
  "layers": [

@@ -190,3 +190,8 @@ test('the island the trip is on joins up from its outlines; one across the sea d
   assert.deepEqual(islandCentre([west, east, far], [0.2, 0.2, 0.4, 0.4]), { lon: 1, lat: 0.5 });
   assert.deepEqual(islandCentre([], [0, 0, 2, 2]), { lon: 1, lat: 1 });
 });
+
+test('the credit names who made the terrain, from the caller; the old pack\'s source when none is given (T-367)', () => {
+  assert.match(buildVideoJob(input({ relief: 'Someone' })).overlays[0].credit, /Someone/);
+  assert.match(buildVideoJob(input()).overlays[0].credit, /NASA SRTM/);
+});

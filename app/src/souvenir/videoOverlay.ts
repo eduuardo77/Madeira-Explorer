@@ -64,6 +64,8 @@ export type OverlayInput = {
   language: Language;
   /** The destination's name, from content (D-017). */
   title: string;
+  /** Who made the terrain, for the credit: from the map style (D-017); NASA SRTM when not given. */
+  relief?: string;
   firstTs: number;
   lastTs: number;
   /** Days in the trip, for "Dia 17 de 62". */
@@ -253,7 +255,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     endCard: ending
       ? { text: translate(STRINGS['video.endCard'], language, { app: APP_NAME }), opacity: fadeIn(t, durationMs, 450), scale: 0.96 + 0.04 * fadeIn(t, durationMs, 450) }
       : null,
-    credit: translate(STRINGS['video.credit'], language),
+    credit: translate(STRINGS['video.credit'], language, { relief: plan.relief ?? translate(STRINGS['video.reliefFallback'], language) }),
   };
 }
 

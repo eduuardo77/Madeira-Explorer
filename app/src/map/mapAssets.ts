@@ -51,7 +51,9 @@ import { Directory, File, Paths } from 'expo-file-system';
 /** Bump when any bundled map asset changes. Keep in step with an app release. */
 // 2 (T-329, 25 Nov 2026): the tiles cut to zoom 11 for the video, 19.1 MB to 5.6 MB
 // (`tools/cut-video-tiles.mjs`); a phone holding revision 1's copies drops them.
-export const MAP_CONTENT_REVISION = 2;
+// 3 (T-367, 15 Dec 2026): the relief rebuilt from the regional 5 m terrain model, to zoom 12
+// (about 32 m a point; `tiles/pipeline/build-terrain-regional.py`), 4.8 MB to 6.7 MB.
+export const MAP_CONTENT_REVISION = 3;
 
 /**
  * Every bundled map file, spelled out one `require` at a time.

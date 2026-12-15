@@ -196,6 +196,10 @@ permission, L3 privacy contact.
       The same piece cut to 32 m and 16 m (`terrain-levels-seixal.jpg`): 32 m already shows the ravines and the
       shelf (most of the gain, about +14 MB estimated); 16 m is hard to tell from 5 m at a day's distance. The flat
       patch top left of the 32 m far view is this test's fallback failing on a tile, not the model.
+      **Chosen 15 Dec (the lead: "let's go with 32m"), D-118:** `tiles/pipeline/build-terrain-regional.py`, pack
+      4.8 to 6.7 MB, APK +1.9 MB (measured). Credit from the style's `madeira:relief`. Field build
+      `bruma-field-t367e.apk`; on the P30, `day-regional.mp4` and `trip-regional.mp4`, sheet `regional-in-video.jpg`:
+      plain on a day, slight on the whole trip. ⚠ Field only until DROTe answers on the licence.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

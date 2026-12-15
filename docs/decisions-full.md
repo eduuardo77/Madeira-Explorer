@@ -1506,6 +1506,8 @@ cannot start until the file it produces has a defined shape.
 
 ## D-035 — Terrain ships as raw elevation, shaded at render time. AWS Terrain Tiles, z12 ceiling.
 
+*Source and ceiling amended by D-118 (15 Dec 2026): the regional 5 m model at zoom 12; the shipped SRTM pack had been cut to zoom 11 by T-329.*
+
 **Status:** Provisional — implemented 2026-08-10 (T-058a). Confirmed or killed by two events:
 hillshade rendering correctly in `maplibre-react-native` on a real device (T-056), and the
 outdoor look test (T-065).
@@ -6247,4 +6249,33 @@ its film; nothing on screen empties.
 trip, so no migration. The other trips' roads come from `matched_chain` as stored, merged with
 the trip on show edge by edge so a road driven twice is one line; a trip never matched in the
 current matcher version is matched once when the map first needs it.
+
+---
+
+## D-118 — The relief is the regional government's 5 m terrain model, cut to 32 m
+
+**Status: Accepted 2026-12-15** (the project lead, after a four-way comparison at Seixal: "Ok,
+let's go with 32m"). Amends D-035's source and zoom ceiling. ⚠ **Field builds only** until the
+licence is confirmed: the publisher states none (its server: fees and access constraints NONE),
+asked of DROTe.
+
+**The decision.** `madeira-terrain.pmtiles` is built by `tiles/pipeline/build-terrain-regional.py`
+from the *Modelo Digital do Terreno* 2018 of Madeira and of Porto Santo (5 m, EPSG:5016, Governo
+Regional, served by WCS at `geoservices.madeira.gov.pt`), averaged per pixel to zoom 12, about
+32 m a point, over the previous SRTM pack, which still fills the sea and the Desertas. The files
+fetched (about 104 MB) stay outside the repository in `../Madeira-fieldwork/dem/`. The maker's
+name lives in the style's metadata (`madeira:relief`, D-017) and fills the video's credit and the
+licences screen.
+
+**Why.** Raised 1.8 times under the trip video, SRTM's smeared cliffs made the coast road loop
+(the lead: the road to Porto Moniz "a bit crooked") and its ravines read as soft folds. Rendered
+on the P30 at Seixal at 64 m (SRTM, as shipped), 32, 16 and 5 m
+(`tools/out/t367/terrain-levels-seixal.jpg`): 32 m carried most of the gain.
+
+**Cost, measured:** the pack 4.8 MB to 6.7 MB, the APK 39.3 MB to 41.2 MB. The estimate given
+the lead beforehand was +14 MB: it priced the sea as land, and the sea's tiles are one repeated
+tile. The shipped SRTM pack also turned out to stop at zoom 11 (T-329), not 12 as D-035 says.
+
+**Rejected:** 16 m (hard to tell from 5 m at a video's distance; not measured, estimated larger);
+5 m (no visible gain in a video); Copernicus GLO-30 (free with credit, but 30 m like SRTM).
 

@@ -18,7 +18,8 @@
  *     land together (not with *Nenhuma*);
  *   - the pen's head: a comet that grows in, fades in after a long move, and
  *     shrinks away as the camera pulls back;
- *   - how lit the roads are: at the close they all light up together;
+ *   - the municipality the pen stays in, a tag on the map (`regionTags.ts`);
+ *   - how lit the roads are: at the close a wave lights them in the order driven;
  *   - the watermark (free: large; paid: small) and, free only, the end card.
  *
  * Pure: the plan, the strings and a language in; numbers and words out. Every
@@ -31,6 +32,7 @@ import { DATE_LOCALES, type Language } from '../i18n/languages.ts';
 import { PLURALS, STRINGS } from '../i18n/strings.ts';
 import { plural, translate } from '../i18n/translate.ts';
 import { headAt, type PacedFilm } from './pacedFilm.ts';
+import { planRegionTags, TAG_MS, type RegionOutline, type RegionTag } from './regionTags.ts';
 import { formatDateRange } from './shareCard.ts';
 
 export type InfoMode = 'full' | 'discreet' | 'none';
@@ -82,6 +84,8 @@ export type OverlayInput = {
   durationMs: number;
   info: InfoMode;
   tier: Tier;
+  /** The municipalities, named as the pen stays in one (`regionTags.ts`); none when absent. */
+  regions?: readonly RegionOutline[];
 };
 
 export type OverlayPlan = OverlayInput & {
@@ -89,14 +93,19 @@ export type OverlayPlan = OverlayInput & {
   /** For each stroke, whether the head arrives at it from far away. */
   arrivesFar: boolean[];
   dates: string;
+  regionTags: RegionTag[];
 };
 
 export type OverlayFrame = {
-  title: { text: string; dates: string; opacity: number; offsetY: number };
+  /** `scale`: the title's card pops in, past full size and back (T-367, "fun, animated"). */
+  title: { text: string; dates: string; opacity: number; offsetY: number; scale: number };
   line: { text: string; opacity: number } | null;
   card: { opacity: number; offsetY: number; km: string; kmLabel: string; stamps: string; stampsLabel: string; progress: number } | null;
-  day: { text: string; date: string; opacity: number } | null;
-  pill: { name: string; more: string; opacity: number; offsetX: number } | null;
+  /** `scale`: the day's badge pops at each new day. */
+  day: { text: string; date: string; opacity: number; scale: number } | null;
+  pill: { name: string; more: string; opacity: number; offsetX: number; scale: number } | null;
+  /** The municipality the pen is staying in, a tag on the map at (lon, lat) that pops up and away. */
+  place: { name: string; lon: number; lat: number; opacity: number; scale: number } | null;
   finale: { opacity: number; offsetY: number; count: string; total: string; placesLabel: string; km: string } | null;
   head: { lon: number; lat: number; opacity: number; scale: number; tail: [number, number][] } | null;
   /**
@@ -105,6 +114,13 @@ export type OverlayFrame = {
    * road lights up at once, peaks, and stays lit to the end.
    */
   roadGlow: number;
+  /**
+   * The close's wave, 0 before it: every road lights up in the order it was
+   * driven, a bright front running through the trip from its first road
+   * (0) past its last (1) in `WAVE_MS`. The glow is the front's alone now: a
+   * glow on every road at once piled up over a town into one red patch.
+   */
+  roadWave: number;
   /** `centreY`: points from the top; the paid mark sits in a corner and ignores it. */
   watermark: { tier: Tier; opacity: number; centreY: number };
   endCard: { text: string; opacity: number; scale: number } | null;
@@ -139,7 +155,9 @@ export function planOverlay(input: OverlayInput): OverlayPlan {
     return far;
   });
 
-  return { ...input, pills, arrivesFar, dates: formatDateRange(input.firstTs, input.lastTs, input.language) };
+  const regionTags = input.info === 'none' || input.regions === undefined ? [] : planRegionTags(input.paced, input.regions, input.drawStartMs, input.finaleAtMs - 200);
+
+  return { ...input, pills, arrivesFar, regionTags, dates: formatDateRange(input.firstTs, input.lastTs, input.language) };
 }
 
 export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
@@ -164,7 +182,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
   // Title: rises in; with *Nenhuma*, leaves after a beat; gone under the end card.
   const titleIn = fadeIn(t, 150, 600);
   const titleOut = info === 'none' ? 1 - fadeIn(t, TITLE_HOLD_MS, 500) : 1;
-  const title = { text: plan.title, dates: plan.dates, opacity: ending ? 0 : titleIn * titleOut, offsetY: (1 - titleIn) * 10 };
+  const title = { text: plan.title, dates: plan.dates, opacity: ending ? 0 : titleIn * titleOut, offsetY: (1 - titleIn) * 10, scale: 0.8 + 0.2 * popIn(t, 150, 650) };
 
   const line =
     info === 'discreet' && !ending
@@ -206,7 +224,8 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     info === 'full' && !ending
       ? {
           opacity: heroIn,
-          offsetY: (1 - heroIn) * 22,
+          // Up past its place and settling back: a bounce.
+          offsetY: (1 - popIn(t, finaleAtMs + 150, 750)) * 28,
           count: String(countUp),
           total: plan.total === null ? '' : ` / ${plan.total}`,
           placesLabel:
@@ -225,6 +244,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
           text: translate(STRINGS['video.day'], language, { day: dayNow.dayNumber, days: plan.tripDays }),
           date: new Date(`${dayNow.key}T12:00:00Z`).toLocaleDateString(DATE_LOCALES[language], { day: 'numeric', month: 'long', timeZone: 'UTC' }),
           opacity: fadeIn(t, drawStartMs, 400) * (1 - fadeIn(t, finaleAtMs - 200, 300)),
+          scale: 0.7 + 0.3 * popIn(t, dayNow.startMs, 450),
         }
       : null;
 
@@ -238,7 +258,23 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
             name: current.name,
             more: current.more > 0 ? translate(STRINGS['video.more'], language, { count: current.more }) : '',
             opacity: Math.min(easeOut(u / 0.2), 1 - easeOut((u - 0.8) / 0.2)),
-            offsetX: (easeOut(u / 0.25) - 1) * 14,
+            offsetX: (easeOut(u / 0.25) - 1) * 8,
+            scale: u < 0.8 ? 0.6 + 0.4 * easeOutBack(u / 0.3) : 1 - 0.2 * easeOut((u - 0.8) / 0.2),
+          };
+        })();
+
+  const tag = finale ? undefined : plan.regionTags.find((p) => t >= p.startMs && t < p.endMs);
+  const place =
+    tag === undefined
+      ? null
+      : (() => {
+          const u = (t - tag.startMs) / TAG_MS;
+          return {
+            name: tag.name,
+            lon: tag.lon,
+            lat: tag.lat,
+            opacity: Math.min(clamp01(u / 0.08), 1 - easeOut((u - 0.82) / 0.18)),
+            scale: u < 0.8 ? easeOutBack(u / 0.25) : 1 - 0.6 * easeIn((u - 0.8) / 0.2),
           };
         })();
 
@@ -248,9 +284,11 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     card,
     day,
     pill,
+    place,
     finale: finaleCard,
     head: finale ? null : headFrame(plan, t),
     roadGlow: roadGlowAt(t - finaleAtMs),
+    roadWave: roadWaveAt(t - finaleAtMs),
     watermark: { tier, opacity: ending ? 0 : 1, centreY: FREE_MARK_Y[info] },
     endCard: ending
       ? { text: translate(STRINGS['video.endCard'], language, { app: APP_NAME }), opacity: fadeIn(t, durationMs, 450), scale: 0.96 + 0.04 * fadeIn(t, durationMs, 450) }
@@ -281,6 +319,17 @@ export function roadGlowAt(sinceFinaleMs: number): number {
   if (sinceFinaleMs < GLOW_RISE_MS) return easeOut(sinceFinaleMs / GLOW_RISE_MS);
   return 1 - (1 - GLOW_REST) * easeOut((sinceFinaleMs - GLOW_RISE_MS) / GLOW_SETTLE_MS);
 }
+
+/** The close's wave (`OverlayFrame.roadWave`): past the last road by `WAVE_PAST`, so its front leaves. */
+export function roadWaveAt(sinceFinaleMs: number): number {
+  if (sinceFinaleMs <= 0) return 0;
+  // Mostly even: eased in and out alone, it rushed through the middle of the trip.
+  const u = clamp01(sinceFinaleMs / WAVE_MS);
+  return (1 + WAVE_PAST) * (0.7 * u + 0.3 * easeInOut(u));
+}
+
+export const WAVE_MS = 2200;
+const WAVE_PAST = 0.2;
 
 const GLOW_RISE_MS = 450;
 const GLOW_SETTLE_MS = 1200;
@@ -321,6 +370,25 @@ function clamp01(value: number): number {
 
 function easeOut(u: number): number {
   return 1 - Math.pow(1 - clamp01(u), 3);
+}
+
+function easeIn(u: number): number {
+  return Math.pow(clamp01(u), 3);
+}
+
+function easeInOut(u: number): number {
+  const v = clamp01(u);
+  return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+}
+
+/** Eases out past 1 and back: a pop. */
+function easeOutBack(u: number): number {
+  const v = clamp01(u) - 1;
+  return 1 + 2.70158 * v * v * v + 1.70158 * v * v;
+}
+
+function popIn(t: number, startMs: number, ms: number): number {
+  return easeOutBack((t - startMs) / ms);
 }
 
 function fadeIn(t: number, startMs: number, ms: number): number {

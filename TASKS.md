@@ -207,6 +207,16 @@ permission, L3 privacy contact.
       holds 2.6 there, near the old weight; town streets (OSM residential, unclassified, service; `TimedPoint.street`) at half weight, a small
       help. Options sheet `line-options-funchal.jpg`; field build `bruma-field-t367g.apk`, `trip-lineD.mp4`,
       `day-lineD.mp4`. ⚠ Close up, no edge costs contrast on pale ground: the lead to judge on the P30.
+      **Fun and animated, 15 Dec (the lead: "I'm looking for an animated kind of video. It must be fun"; all
+      provisional, to be judged):** (1) the close is a wave that lights the roads in the order driven, a pale
+      gold front running through the trip in 2.2 s (`roadWaveAt`); the glow is the front's alone, which ends the
+      red patch over Funchal. (2) The municipality the pen stays in pops up as a tag on the map (`regionTags.ts`:
+      a stay of 0.6 s, one at a time, not the same one twice in 5 s); the pen's speed is unchanged. (3) The
+      "grey sky" on the turned day was not sky (the map has none at 55°): it was the title's white wash over the
+      sea. The wash is gone; the title, dates, day and line sit on a white card that pops in, the day on a red
+      badge that pops at each new day; the stamp pill pops too, the closing card bounces. (4) Satellite not
+      started: photographic ground goes against an animated look, and it needs a download. Field build
+      `bruma-field-t367h.apk`; `trip-fun.mp4`, `day-fun.mp4`, sheet `fun-in-video.jpg`.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

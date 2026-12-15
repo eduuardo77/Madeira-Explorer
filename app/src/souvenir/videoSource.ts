@@ -100,6 +100,8 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       islandOutlines: getRegions()
         .filter((region) => region.outline !== null && !hidden.has(region.id))
         .map((region) => region.outline ?? []),
+      // Named as the pen stays in one (T-367), every island's.
+      regions: getRegions().flatMap((region) => (region.outline === null ? [] : [{ name: region.name, outline: region.outline }])),
       tier: paid,
     },
   };

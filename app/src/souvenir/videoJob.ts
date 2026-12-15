@@ -21,6 +21,7 @@ import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
 import { dayDrawnBoundsAt, easeDays, headAt, penWindowBounds, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, squareBox, turnedBearings, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
+import type { RegionOutline } from './regionTags.ts';
 import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -63,6 +64,8 @@ export type VideoJobInput = {
   /** Who made the terrain, for the credit (`map/reliefCredit`); NASA SRTM when not given. */
   relief?: string;
   islandOutlines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
+  /** Each municipality's name and outline, from content (D-017): named as the pen stays in one. */
+  regions?: readonly RegionOutline[];
   tier: Tier;
   choices: VideoChoices;
 };
@@ -322,6 +325,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     durationMs: film.durationMs,
     info: choices.info,
     tier: input.tier,
+    regions: input.regions,
   });
 
   // The camera: the frame without the info card is the whole height but for the title.

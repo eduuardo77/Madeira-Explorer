@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 
 import { APP_NAME } from '../brand.ts';
 import { planPacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y, GLOW_REST, PILL_MS, TITLE_HOLD_MS, overlayAt, roadGlowAt, planOverlay, videoDurationMs, type InfoMode, type Tier } from './videoOverlay.ts';
+import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y, GLOW_REST, PILL_MS, TITLE_HOLD_MS, overlayAt, roadGlowAt, roadWaveAt, WAVE_MS, planOverlay, videoDurationMs, type InfoMode, type Tier } from './videoOverlay.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -183,4 +183,17 @@ test('a close with no stamp says the road alone, not "0 of 10 places"', () => {
   const p = planOverlay({ ...plan('discreet'), collected: 0 });
   const text = overlayAt(p, FINALE + 2000).line!.text;
   assert.ok(!/places/.test(text) && /km of roads lit/.test(text), text);
+});
+
+test('the close wave runs through the roads in order and leaves past the last (T-367)', () => {
+  assert.equal(roadWaveAt(-1), 0);
+  assert.equal(roadWaveAt(0), 0);
+  let last = 0;
+  for (let ms = 50; ms <= WAVE_MS; ms += 50) {
+    const w = roadWaveAt(ms);
+    assert.ok(w >= last);
+    last = w;
+  }
+  assert.ok(roadWaveAt(WAVE_MS) > 1.1, 'the front passes the last road');
+  assert.equal(roadWaveAt(WAVE_MS * 3), roadWaveAt(WAVE_MS));
 });

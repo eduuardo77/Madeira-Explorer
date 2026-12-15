@@ -8,8 +8,9 @@ in another document. If this contradicts a decision, the decision wins and this 
 
 ## Read this first
 
-**`HANDOFF.md`** — state, what blocks v1, the traps, and the verification commands. Short on
-purpose; read it fully.
+**`HANDOFF.md`**: current state, what waits on the lead, the traps, and the verification commands.
+Short on purpose; read it fully, and keep it short (replace stale lines, do not stack dated
+sections; the old log is `docs/handoff-history.md`, grep only).
 
 Then **look things up rather than reading them.** The reference documents are large, and reading
 them whole is the main reason a session gets expensive.
@@ -19,7 +20,7 @@ grep -A40 "^## D-032" docs/decisions-full.md   # a decision in full
 grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the way it did
 ```
 
-- `DECISIONS.md` — a one-line index of 60 decisions; full text in `docs/decisions-full.md`.
+- `DECISIONS.md` — a one-line index of the decisions; full text in `docs/decisions-full.md`.
   **Read D-032 before starting anything large**: it defines v1 scope and deletes work you might
   otherwise begin.
 - `TASKS.md` — the checklist. Open tasks carry their notes inline; post-mortems on finished ones
@@ -51,39 +52,26 @@ The documents cost more to read than the code does. In order of impact:
 
 ## The two things that are not yours to do
 
-1. **Getting a physical device.** No Mac, and no Android phone of this project's own.
-   ⚠ **CHANGED 2026-08-21, and still true on 2026-10-18: the project lead has an Android**, one
-   handset, a Huawei P30 on EMUI 12, which they take out on real trips with an iPhone running
-   SensorLogger alongside (`docs/field-test-log.md`). Battery (T-054), background survival and OEM
-   killers (T-051/T-053), GPS under canopy (T-076–T-080) and real trips are **answerable**: ask
-   for the measurement rather than recording it as impossible. The emulator
-   (`bash tools/run-emulator.sh`) is still legitimate for rendering, storage, UI, permissions and
-   replayed routes — and **worthless for battery, background survival and GPS realism**
-   (CONTEXT §6.6). See `docs/dev-build.md`.
-2. ~~**Curating `content/pois.json`.**~~ **CHANGED 2026-08-16 — the arrangement is now
-   *draft-and-veto* (D-064).** Selection was deliberately theirs (T-066) and the project lead has
-   now overridden that twice; on 2026-08-16 they set the standing method: **you produce a
-   defended draft — one line per place saying why it earns a stamp, unsure ones flagged — and
-   they veto down it.** The final say is still theirs and the judgement calls are still to be
-   surfaced, not buried.
-   ⚠ **The selection principle, LOOSENED 2026-08-19 (D-078).** It read *"greatest hits, no
-   filler — fixed"*. The project lead: *"podes mudar o D-002, eu estava a jogar demasiado seguro
-   para ter um MVP."* **The canvas may grow, and levadas especially** — eleven of sixty is thin
-   for what the island is. What has **not** changed: a place still has to be worth going to.
-   Adding a mediocre one to round a number out is still the failure D-002 exists to prevent.
-   ⚠ **CURATED 2026-08-16 (T-066a): 60 places**, drafted and vetoed by that method; **80 since
-   2026-09-22 (T-066b/c), 81 since 2026-10-17** (Miradouro da Ribeira da Janela), **84 since 2026-11-23** (T-322: the two PR8 beaches out, five real beaches in), **83 since 2026-12-09** (T-322: Forte de São João Baptista out) — 20 viewpoints · 18 levadas · 19 villages · 11 beaches · 15 landmarks.
-   **Plus 9 on Porto Santo since 2026-10-26**, its own passport (D-109): 4 viewpoints, 2 beaches,
-   1 village, 2 landmarks. It is no longer scaffolding. Before editing
-   it, run `node tools/validate-content.mjs`; after editing it, run that plus
-   `build-regions.mjs --assign` and `build-levadas.mjs`.
+1. **Getting a physical device.** No Mac, and no Android phone of this project's own. The lead
+   has one Android, a Huawei P30 (EMUI 12), which they take on real trips with an iPhone running
+   SensorLogger alongside (`docs/field-test-log.md`). Battery, background survival, GPS under
+   canopy and real trips are **answerable: ask for the measurement**. The emulator is for
+   rendering, storage, UI, permissions and replayed routes, and **worthless for battery,
+   background survival and GPS realism** (CONTEXT §6.6).
+2. **The final say on `content/pois.json`.** The method is *draft and veto* (D-064): you write a
+   defended draft, one line per place saying why it earns a stamp, unsure ones flagged, and the
+   lead vetoes down it. The canvas may grow, levadas especially (D-078), but a place still has to
+   be worth going to: never add a mediocre one to round a number out (D-002). Counts are in
+   `content/`; Porto Santo has its own passport (D-109). Before editing, run
+   `node tools/validate-content.mjs`; after, that plus `build-regions.mjs --assign` and
+   `build-levadas.mjs`.
 
 ## Honesty rules, each of which cost something here
 
 - **Be precise about which half you mean.** Recording, battery and background survival have been
   measured on **one phone**, the lead's P30 (EMUI 12), against an iPhone's SensorLogger track; every
   other Android and every iPhone is unverified, and no emulator can answer for them. Two carried
-  days are the whole battery evidence (16 and 17 Oct 2026). Unit tests (1,257) and a browser workbench are
+  days are the whole battery evidence (16 and 17 Oct 2026). Unit tests and a browser workbench are
   the rest of the verification.
 - **Never state a measured-sounding number that was not measured.** The battery figure is `null`
   on purpose and a test keeps it that way (D-041). A plausible guess is a promise the app has not

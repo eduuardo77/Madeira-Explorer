@@ -36,7 +36,12 @@ export type VideoSource =
   | { ok: true; tripId: number; input: Omit<VideoJobInput, 'choices'>; mapStyle: string }
   | { ok: false; refusal: ExportRefusal | null };
 
-export const DEFAULT_CHOICES: VideoChoices = { info: 'discreet', camera: 'normal' };
+/**
+ * The video's look, no longer chosen (T-367; the lead, 15 Dec 2026: "I only
+ * like the videos which have a close camera", and less text): the close
+ * camera, and the quiet overlay, whose one figure is the road lit at the close.
+ */
+export const DEFAULT_CHOICES: VideoChoices = { info: 'discreet', camera: 'close' };
 
 /** One day of a trip (the trip viewer's "this day"), or the whole trip when absent. */
 export type VideoRange = { fromTs: number; toTs: number };
@@ -111,17 +116,9 @@ export async function tier(): Promise<Tier> {
   return (await isUnlocked()) ? 'paid' : 'free';
 }
 
-/** The person's last choices, or the defaults. */
+/** The video's look: one now (`DEFAULT_CHOICES`); a choice stored before is no longer read. */
 export async function loadChoices(): Promise<VideoChoices> {
-  const stored = await appStateDao.getJson<Partial<VideoChoices>>(AppStateKey.VideoChoices);
-  return {
-    info: stored?.info === 'full' || stored?.info === 'none' || stored?.info === 'discreet' ? stored.info : DEFAULT_CHOICES.info,
-    camera: stored?.camera === 'close' || stored?.camera === 'normal' ? stored.camera : DEFAULT_CHOICES.camera,
-  };
-}
-
-export async function saveChoices(choices: VideoChoices): Promise<void> {
-  await appStateDao.setJson(AppStateKey.VideoChoices, choices);
+  return DEFAULT_CHOICES;
 }
 
 /** The trip's (or the day's) video saved before, if any: the next save writes over it. */

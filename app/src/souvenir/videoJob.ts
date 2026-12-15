@@ -188,6 +188,8 @@ export function keepPadding(info: InfoMode, tier: Tier): { top: number; bottom: 
  * only redoes the camera and the overlay.
  */
 export type PreparedVideo = {
+  /** The film as the video times it (`videoFilm`). */
+  film: Film;
   paced: PacedFilm;
   drawStartMs: number;
   finaleAtMs: number;
@@ -195,8 +197,32 @@ export type PreparedVideo = {
   glyph: VideoJob['glyph'];
 };
 
+/**
+ * The video's own timing (T-367; the lead, 15 Dec 2026: shorter, a strong
+ * opening). The film's (`composition.ts`) is the in-app replay's and stays: a
+ * beat on the whole island, up to 14 s of drawing, a 3 s close. The video
+ * opens already low on the pen, draws in at most `drawMaxMs` (the trip was
+ * 18 s), and closes on the whole island with the wave and one card.
+ */
+export const VIDEO_TIMING = { openMs: 250, drawMaxMs: 10_000, closeMs: 3_200 };
+
+/** The film retimed for the video: its scenes' starts and lengths, nothing else. */
+export function videoFilm(film: Film): Film {
+  const draw = film.scenes.find((scene) => scene.kind === 'draw');
+  const drawMs = Math.min(draw?.durationMs ?? 0, VIDEO_TIMING.drawMaxMs);
+  const { openMs, closeMs } = VIDEO_TIMING;
+  const scenes = film.scenes.map((scene) =>
+    scene.kind === 'establish'
+      ? { ...scene, startMs: 0, durationMs: openMs }
+      : scene.kind === 'draw'
+        ? { ...scene, startMs: openMs, durationMs: drawMs }
+        : { ...scene, startMs: openMs + drawMs, durationMs: closeMs },
+  );
+  return { ...film, scenes, durationMs: openMs + drawMs + closeMs };
+}
+
 export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): PreparedVideo {
-  const { film } = input;
+  const film = videoFilm(input.film);
   const drawStartMs = film.scenes.find((scene) => scene.kind === 'draw')?.startMs ?? 0;
   const finaleAtMs = film.scenes.find((scene) => scene.kind === 'finale')?.startMs ?? film.durationMs;
   // Eased through each day: one steady speed a day changed pace in a frame (T-367).
@@ -210,6 +236,7 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
     totalKm: input.totalKm,
   }));
   return {
+    film,
     paced,
     drawStartMs,
     finaleAtMs,
@@ -305,8 +332,8 @@ export function streetPairs(roads: readonly { points: ReadonlyArray<{ lat: numbe
 
 /** The job for these choices; pass `prepared` (`prepareVideo`) to skip redoing the pacing. */
 export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = prepareVideo(input)): VideoJob {
-  const { film, choices } = input;
-  const { paced, drawStartMs, finaleAtMs } = prepared;
+  const { choices } = input;
+  const { film, paced, drawStartMs, finaleAtMs } = prepared;
   const finale = film.scenes.find((scene) => scene.kind === 'finale');
 
   const plan = planOverlay({
@@ -344,7 +371,8 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
       durationMs: film.durationMs,
       stepMs,
       options: setup.options,
-      follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
+      // From the first frame (T-367: it opens on the pen, low, not on the island).
+      follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, Math.max(t, drawStartMs + 1)) : null) : undefined,
       frame: setup.turned ? (t) => (t < finaleAtMs ? penWindowBounds(paced, t, TURNED_WINDOW.backMs, TURNED_WINDOW.aheadMs) : null) : undefined,
       // The day's road stays on screen: below the title, above the card, clear of the sides.
       // (Not for the turned camera: the hold is worked out north up; its square framing holds instead.)
@@ -364,7 +392,9 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     const held = setup.turned ? rest.zoom + DRIFT_ZOOM : zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
     // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
     const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
-    return easePath(settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500), EASE[choices.camera]);
+    // The close camera opens already low on the pen (T-367): the whole island is the ending's.
+    const opened = choices.camera === 'close' ? path : openCamera(path, centred, drawStartMs + 300, 1200);
+    return easePath(settleCamera(opened, centred, finaleAtMs - 600, 1500), EASE[choices.camera]);
   }
 
   // The turned camera's bearing, a sample per frame of the path (same step).

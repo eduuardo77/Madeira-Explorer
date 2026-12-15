@@ -7,9 +7,9 @@
  * never fills the gallery; **one video per trip**, a second save of the same
  * trip writing over the first (`Gallery.kt`).
  *
- *   1. The preview plays, the choices under it (*Informação*, *Câmara*),
- *      opened as the person last left them. Free: a line about the mark, and
- *      *Tirar a marca* opens the unlock sheet; buying removes it at once.
+ *   1. The preview plays. No choices since T-367 (the lead, 15 Dec 2026: only
+ *      the close camera, and less text): one look. Free: a line about the
+ *      mark, and *Tirar a marca* opens the unlock sheet; buying removes it at once.
  *   2. *Guardar na Galeria*: the same view makes the MP4, frame by frame,
  *      with a true percentage (frames done). No time is promised: it has been
  *      measured on one phone only.
@@ -28,12 +28,11 @@ import { formatDateRange } from './shareCard';
 import { shareMessage } from './shareLink';
 import { REFUSAL_KEYS } from './shareTrip';
 import { BrumaVideoView, openVideo, shareVideo, type BrumaVideoHandle, type ExportResult } from './videoExport';
-import { buildVideoJob, type CameraChoice, type VideoChoices } from './videoJob';
-import type { InfoMode, Tier } from './videoOverlay';
+import { buildVideoJob, type VideoChoices } from './videoJob';
+import type { Tier } from './videoOverlay';
 import {
   readyVideo,
   rememberSavedVideo,
-  saveChoices,
   savedVideoUri,
   tier as currentTier,
   videoFileName,
@@ -42,9 +41,6 @@ import {
   type VideoSource,
 } from './videoSource';
 
-/** A segment is shorter than a tap target; its slop makes up the rest, above and below. */
-const SEGMENT_HEIGHT = 44;
-const SEGMENT_SLOP = { top: (MIN_TAP_TARGET - SEGMENT_HEIGHT) / 2, bottom: (MIN_TAP_TARGET - SEGMENT_HEIGHT) / 2, left: 0, right: 0 };
 /** *Tirar a marca* is one line of small text: grown to a tap target. */
 const LINK_SLOP = { top: 20, bottom: 20, left: spacing.sm, right: spacing.sm };
 
@@ -102,15 +98,10 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
     return JSON.stringify(buildVideoJob({ ...source.input, tier, choices }, prepared));
   }, [made, source, prepared, choices, tier]);
 
-  const choose = useCallback((next: Partial<VideoChoices>) => {
-    setChoices((current) => (current === null ? current : { ...current, ...next }));
-  }, []);
-
   const save = useCallback(async () => {
     if (!source?.ok || choices === null || view.current === null) return;
     setPhase({ kind: 'saving', done: 0, total: 1 });
     try {
-      await saveChoices(choices);
       const dates = formatDateRange(source.input.firstTs, source.input.lastTs, language);
       const result = await view.current.exportVideo({
         displayName: videoFileName(source.input.title, dates),
@@ -213,25 +204,6 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         </View>
       ) : (
         <View style={styles.choices}>
-          <Segmented<InfoMode>
-            label={t('video.choice.info')}
-            value={choices?.info ?? 'discreet'}
-            options={[
-              ['full', t('video.choice.info.full')],
-              ['discreet', t('video.choice.info.discreet')],
-              ['none', t('video.choice.info.none')],
-            ]}
-            onChange={(info) => choose({ info })}
-          />
-          <Segmented<CameraChoice>
-            label={t('video.choice.camera')}
-            value={choices?.camera ?? 'normal'}
-            options={[
-              ['normal', t('video.choice.camera.normal')],
-              ['close', t('video.choice.camera.close')],
-            ]}
-            onChange={(camera) => choose({ camera })}
-          />
           {phase.kind === 'failed' ? <Text style={styles.failed}>{t('video.failed')}</Text> : null}
         </View>
       )}
@@ -258,38 +230,6 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
           onUnlocked={() => void currentTier().then(setTier)}
         />
       ) : null}
-    </View>
-  );
-}
-
-function Segmented<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: T;
-  options: [T, string][];
-  onChange: (value: T) => void;
-}) {
-  return (
-    <View style={styles.segmentBlock}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.segment} accessibilityRole="radiogroup">
-        {options.map(([key, text]) => (
-          <Pressable
-            key={key}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: key === value }}
-            onPress={() => onChange(key)}
-            hitSlop={SEGMENT_SLOP}
-            style={[styles.segmentItem, key === value && styles.segmentOn]}
-          >
-            <Text style={[styles.segmentText, key === value && styles.segmentTextOn]}>{text}</Text>
-          </Pressable>
-        ))}
-      </View>
     </View>
   );
 }
@@ -335,13 +275,6 @@ const styles = StyleSheet.create({
   percent: { color: colors.text, fontSize: fontSize.hero, fontWeight: '700', fontVariant: ['tabular-nums'] },
   savingTitle: { color: colors.text, fontSize: fontSize.body, fontWeight: '600' },
   choices: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.sm },
-  segmentBlock: { gap: spacing.xs },
-  label: { color: colors.textMuted, fontSize: fontSize.small, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5 },
-  segment: { flexDirection: 'row', backgroundColor: colors.surfaceRaised, borderRadius: radius.card, padding: 3 },
-  segmentItem: { flex: 1, minHeight: SEGMENT_HEIGHT, alignItems: 'center', justifyContent: 'center', borderRadius: radius.control },
-  segmentOn: { backgroundColor: colors.surface, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, elevation: 1 },
-  segmentText: { color: colors.text, fontSize: fontSize.small },
-  segmentTextOn: { fontWeight: '700' },
   failed: { color: colors.text, fontSize: fontSize.small, textAlign: 'center' },
   room: { flex: 1, minHeight: 0 },
   foot: { padding: spacing.lg, gap: spacing.sm },

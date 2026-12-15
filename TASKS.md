@@ -217,6 +217,18 @@ permission, L3 privacy contact.
       badge that pops at each new day; the stamp pill pops too, the closing card bounces. (4) Satellite dropped
       (the lead, 15 Dec: "Ok, drop satellite"): photographic ground goes against an animated look. Field build
       `bruma-field-t367h.apk`; `trip-fun.mp4`, `day-fun.mp4`, sheet `fun-in-video.jpg`.
+      **Then quieter, 15 Dec (the lead was "not really a fan" and would not post it; chose 1, 3 and 4 of five
+      ideas, then "delete the date information and the stamps information too"; photos and sound not wanted
+      now):** close camera only, no choices on the screen (`DEFAULT_CHOICES`, `loadChoices` no longer reads a
+      stored choice; the camera and information strings are now unused, left in `strings.ts`, which holds
+      other sessions' edits). The video has its own timing (`videoFilm`: opens in 0.25 s already low on the
+      pen, draws in 10 s at most, closes in 3.2 s; the in-app film is unchanged): the whole trip 18.2 s to
+      13.5 s. While drawing only the municipality tags; the close is the wave and one card, the destination
+      and the road lit (none with *Nenhuma*). The grey band was real after all with the close camera: pulled
+      back at 60°, the horizon shows, MapLibre drew a striped sky over a band left undrawn, saved dark grey;
+      now sky and fog are the sea's colour and the sea is painted under each frame. Close pan 26 to 36 km/s
+      for the faster pen. ⚠ The whole trip in 10 s is still pulled back over the island much of the time: a
+      day reads far better. Field build `bruma-field-t367i.apk`; `trip-quiet.mp4`, `day-quiet.mp4`.
       **For the lead:** watch the three videos (*Normal* day, whole trip *Normal* and *Mais perto*); the look. The
       phone counts as unlocked, so these videos carry the small mark, not the free one.
 - [ ] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*

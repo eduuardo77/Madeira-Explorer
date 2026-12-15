@@ -31,6 +31,9 @@ const FRESH = [0xff, 0x7a, 0x33];
 /** The close's wave front (T-367): warm and bright as it passes, settling to lit. */
 const FLASH = [0xff, 0xf1, 0xb8];
 const FRONT_GLOW = [0xff, 0xc0, 0x40];
+/** The sea, when the style names none (`map/videoPalette.ts` gives #2687C2). */
+const SEA = '#2687C2';
+let seaColour = SEA;
 const INK = '#14202B';
 const SUB = '#4A5560';
 const MUTED = '#5A646D';
@@ -123,6 +126,16 @@ async function makeMap(styleIn) {
     style.sources.relief = { ...dem[1] };
     style.terrain = { source: 'relief', exaggeration: EXAGGERATION };
   }
+  // Past the horizon, the sea (T-367): tilted at 60 with the centre set low, the
+  // close camera shows the horizon when it pulls back, and MapLibre drew its
+  // default sky in stripes over a band it left undrawn, which saved as dark grey
+  // (the lead's "grey sky band"). The sky, the fog and what lies under the map
+  // are the sea's colour: the sea runs on to the top of the frame.
+  const water = style.layers.find((l) => l.type === 'fill' && /water/.test(l.id) && typeof l.paint?.['fill-color'] === 'string');
+  seaColour = water ? water.paint['fill-color'] : SEA;
+  style.sky = { 'sky-color': seaColour, 'horizon-color': seaColour, 'fog-color': seaColour,
+    'sky-horizon-blend': 1, 'horizon-fog-blend': 1, 'fog-ground-blend': 1, 'atmosphere-blend': 0 };
+  document.body.style.background = seaColour;
   // The trip's roads, under the names.
   style.sources.trip = { type: 'geojson', data: roadData };
   const firstLabel = style.layers.findIndex((l) => l.type === 'symbol');
@@ -403,6 +416,9 @@ async function exportVideo() {
       showFrame(i);
       await settled(map, 3000);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      // Under the map, the sea: what the map leaves undrawn past its far edge (see `makeMap`).
+      ctx.fillStyle = seaColour;
+      ctx.fillRect(0, 0, outW, outH);
       ctx.drawImage(map.getCanvas(), 0, 0, outW, outH);
       ctx.scale(ratio, ratio);
       paintOverlay(ctx, job.overlays[i]);
@@ -596,7 +612,7 @@ function titleCard(ctx, title, d, line) {
   const base = Math.max(titleW, datesW);
   const inner = Math.max(base, base + (dayW - base) * dayO, base + (lineW - base) * lineO);
   const w = Math.min(W - 28, inner + pad * 2);
-  let y = top + 54; // under the dates
+  let y = top + (title.dates ? 54 : 41); // under the dates, or the title alone
   const dayTop = y + 3;
   y += 25 * dayO;
   const lineBase = y + 14;
@@ -612,7 +628,7 @@ function titleCard(ctx, title, d, line) {
   roundRect(ctx, left, top, w, bottom - top, 18); ctx.fill();
   ctx.restore();
   text(ctx, title.text, left + pad, top + 33, 24, alpha(INK, o), 700);
-  text(ctx, title.dates, left + pad, top + 50, 12, alpha(SUB, o), 500);
+  if (title.dates) text(ctx, title.dates, left + pad, top + 50, 12, alpha(SUB, o), 500);
   if (d && dayO > 0.01) {
     const a = o * dayO;
     const bx = left + pad;

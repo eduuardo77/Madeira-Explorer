@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { cameraSetup, islandCentre, TURNED_LOWER, TURNED_PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, streetKey, streetPairs, sweepTimes, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, islandCentre, TURNED_LOWER, TURNED_PITCH, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, streetKey, streetPairs, sweepTimes, VIDEO_TIMING, videoFilm, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -55,16 +55,16 @@ const input = (overrides: Partial<VideoJobInput> = {}): VideoJobInput => ({
 
 test('a frame for every 1/VIDEO_FPS s of the video, the free end card included, each with its overlay', () => {
   const job = buildVideoJob(input());
-  assert.equal(job.durationMs, film.durationMs + END_CARD_MS);
+  assert.equal(job.durationMs, videoFilm(film).durationMs + END_CARD_MS);
   assert.equal(job.frames.length, Math.floor(job.durationMs / (1000 / VIDEO_FPS)) + 1);
   assert.equal(job.overlays.length, job.frames.length);
   for (let i = 1; i < job.frames.length; i += 1) assert.ok(job.frames[i][0] > job.frames[i - 1][0]);
   for (const [, lon, lat, zoom] of job.frames) assert.ok(Number.isFinite(lon) && Number.isFinite(lat) && Number.isFinite(zoom));
 });
 
-test('paid: no end card, so the video is the film', () => {
+test('paid: no end card, so the video is the film as the video times it', () => {
   const job = buildVideoJob(input({ tier: 'paid' }));
-  assert.equal(job.durationMs, film.durationMs);
+  assert.equal(job.durationMs, videoFilm(film).durationMs);
   assert.ok(job.overlays.every((o) => o.endCard === null));
 });
 
@@ -209,4 +209,18 @@ test('a town street\'s stretches reach the job as `s`, kept through the cut by t
   assert.ok(flags.includes(1) && flags.includes(0));
   assert.ok(job.strokes.every((s) => s.s === undefined || s.s.length === s.c.length - 1));
   assert.ok(buildVideoJob(input()).strokes.every((s) => s.s === undefined));
+});
+
+test('the video is its own length: opens on the pen, draws in 10 s at most, closes in 3.2 s (T-367)', () => {
+  const long = { ...film, scenes: film.scenes.map((s) => (s.kind === 'draw' ? { ...s, durationMs: 14_000 } : s)) };
+  const timed = videoFilm(long);
+  const [open, draw, close] = timed.scenes;
+  assert.equal(open.durationMs, VIDEO_TIMING.openMs);
+  assert.equal(draw.startMs, VIDEO_TIMING.openMs);
+  assert.equal(draw.durationMs, VIDEO_TIMING.drawMaxMs);
+  assert.equal(close.startMs, VIDEO_TIMING.openMs + VIDEO_TIMING.drawMaxMs);
+  assert.equal(timed.durationMs, VIDEO_TIMING.openMs + VIDEO_TIMING.drawMaxMs + VIDEO_TIMING.closeMs);
+  // A short one keeps its drawing.
+  const shortDraw = film.scenes.find((s) => s.kind === 'draw')!.durationMs;
+  assert.equal(videoFilm(film).scenes[1].durationMs, Math.min(shortDraw, VIDEO_TIMING.drawMaxMs));
 });

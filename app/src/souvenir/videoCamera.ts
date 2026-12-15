@@ -52,7 +52,9 @@ export type VideoCameraOptions = {
  */
 export const DAY_CAMERA: VideoCameraOptions = { zoomInMax: 0.5, smoothMs: 700, zoomRateMax: 0.45, zoomInRateMax: 0.12, panMaxKmPerS: 0 };
 /** *Câmara mais perto*: it follows the pen, so it smooths less and holds its pan. */
-export const CLOSE_CAMERA: VideoCameraOptions = { zoomInMax: 1.3, smoothMs: 350, zoomRateMax: 0.45, zoomInRateMax: 0.45, panMaxKmPerS: 26 };
+// Pans to 36 km/s since the video draws in 10 s at most, not 14 (T-367): held to 26, the
+// faster pen left it pulled back over the whole island for much of the trip.
+export const CLOSE_CAMERA: VideoCameraOptions = { zoomInMax: 1.3, smoothMs: 350, zoomRateMax: 0.45, zoomInRateMax: 0.45, panMaxKmPerS: 36 };
 
 const KM_PER_DEG = 111.32;
 
@@ -113,7 +115,8 @@ export function videoCameraPath(input: {
       const fit = box === null ? null : fitBounds(squareBox(box), viewport);
       raw.push(fit === null ? whole : { lon: fit.coordinates.longitude, lat: fit.coordinates.latitude, zoom: clamp(fit.zoom, whole.zoom, whole.zoom + options.zoomInMax) });
     } else if (input.follow) {
-      const pen = day < 0 ? null : input.follow(t);
+      // From the first frame: the caller says where the pen will start (T-367, the video opens on it).
+      const pen = input.follow(t);
       raw.push(pen === null ? whole : { lon: pen.lon, lat: pen.lat, zoom: whole.zoom + options.zoomInMax });
     } else {
       raw.push(day < 0 ? whole : dayCams[day]);

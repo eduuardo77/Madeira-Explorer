@@ -20,6 +20,7 @@
  * recorder added since (`chainStore.ts`).
  */
 
+import { carRoadShare, type Box as CarShareBox } from './carRoadShare';
 import type { TraceSegment } from '../map/traceGeoJson';
 import * as activityEventDao from '../storage/dao/activityEventDao';
 import * as matchedChainDao from '../storage/dao/matchedChainDao';
@@ -327,6 +328,17 @@ export async function storedRoadsFor(tripIds: readonly number[]): Promise<Stored
     all.push(...chains);
   }
   return { runs, litM, totalLitM: visitedLengthM(visitedEdges(graph, all)) };
+}
+
+/**
+ * The share of an island's roads for cars a trip lit (T-369, D-119): the trip
+ * video's percentage. From what matching stored, as `storedRoadsFor` reads it;
+ * 0 for a trip never matched. `box` is the trip's island, from content.
+ */
+export async function carRoadShareFor(tripId: number, box: CarShareBox): Promise<number> {
+  const graph = await loadRoadGraph();
+  const chains = (await matchedChainDao.getChains(tripId, chainVersion(graph.version))).map(fromStored);
+  return carRoadShare(graph, visitedEdges(graph, chains), box);
 }
 
 /** Local midnight, on the phone's clock. */

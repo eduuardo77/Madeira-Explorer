@@ -8,35 +8,36 @@
  * found. The same refusal, worded the same way, as the film (`REFUSAL_KEYS`).
  */
 
-import { APP_NAME } from '../brand';
 import { getContentPack } from '../content/poiCatalogue';
 import { getRegions } from '../content/regionCatalogue';
-import { isUnlocked } from '../entitlement/entitlementStore';
+import * as appStateDao from '../storage/dao/appStateDao';
+import { AppStateKey } from '../storage/dao/appStateDao';
 import type { Language } from '../i18n/languages';
 import { prepareMapAssets } from '../map/mapAssets';
 import { buildMapStyle } from '../map/mapStyle';
-import { keepSimplified } from '../map/simplifyLine';
 import { applyTripLook, applyVideoPalette, applyVideoSatellite } from '../map/videoPalette';
-import { exportRoadSegments } from '../matching/roadNetwork';
-import { getIslandByRegion } from '../progress/islandGateStore';
-import * as appStateDao from '../storage/dao/appStateDao';
-import { AppStateKey } from '../storage/dao/appStateDao';
+import { sharePercent } from '../matching/carRoadShare';
+import { carRoadShareFor, exportRoadSegments } from '../matching/roadNetwork';
+import { stampSvg } from '../passport/stampSvg';
+import { placeDesign } from '../ui/placeDesign';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import { MASK_RADIUS_M } from './accommodation';
 import type { ExportRefusal } from './exportTrace';
 import { exportedTrip, getExportableTrace } from './exportTrace';
-import type { Film } from './frame';
 import { getSouvenirComposition } from './souvenirPlan';
 import { loadTripView } from './tripViewerData';
-import type { Tier } from './videoOverlay';
 import { IMAGERY_CREDIT, RELIEF_CREDIT } from '../map/reliefCredit';
-import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoChoices, type VideoJobInput } from './videoJob';
+import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoJobInput, type VideoPlace } from './videoJob';
+import { islandBox, type Box } from './videoMist';
+import { videoRoads } from './videoRoads';
+export { videoFileName } from './videoFileName';
 
 export type VideoSource =
-  | { ok: true; tripId: number; input: Omit<VideoJobInput, 'choices'>; mapStyle: string }
+  | { ok: true; tripId: number; input: VideoJobInput; mapStyle: string }
   | { ok: false; refusal: ExportRefusal | null };
 
-export const DEFAULT_CHOICES: VideoChoices = { info: 'discreet', camera: 'normal' };
+/** A stamp's image size, pixels: the design system's 452 px stamp on the 1080 px frame. */
+const STAMP_PX = 452;
 
 /** One day of a trip (the trip viewer's "this day"), or the whole trip when absent. */
 export type VideoRange = { fromTs: number; toTs: number };
@@ -47,16 +48,14 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
 
   // The trace and the trip's figures read side by side; the trace is handed to
   // the film planner so it is not read twice (0.4 s on the P30, T-329).
-  const [trace, view, allAwards, paid] = await Promise.all([
+  const [trace, view, allAwards] = await Promise.all([
     getExportableTrace({ quiet: true, tripId: trip.id }),
     loadTripView(trip.id, 'stored'),
     stampAwardDao.getAwards(trip.id),
-    tier(),
   ]);
   if (!trace.safeToShare) return { ok: false, refusal: trace.refusal ?? null };
   const composition = await getSouvenirComposition({ quiet: true, tripId: trip.id, range, trace });
   if (!composition.renderable) return { ok: false, refusal: composition.refusal ?? null };
-  const film = composition as Film;
 
   // A day is cut out of the whole trip's masked roads, as its film is (`souvenirPlan.ts`).
   const inRange = (ts: number) => range === undefined || (ts >= range.fromTs && ts < range.toTs);
@@ -64,11 +63,25 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     .map((segment) => segment.fixes.filter((fix) => inRange(fix.ts)))
     .filter((fixes) => fixes.length >= 2);
   const pack = getContentPack();
-  const places = new Map(pack.places.map((place) => [place.id, place.name]));
+  const byId = new Map(pack.places.map((place) => [place.id, place]));
   const awards = allAwards
-    .filter((award) => places.has(award.place_id) && inRange(award.awarded_ts))
+    .filter((award) => byId.has(award.place_id) && inRange(award.awarded_ts))
     .map((award) => ({ placeId: award.place_id, awardedTs: award.awarded_ts }));
-  const hidden = getIslandByRegion();
+  // The stamps as images, drawn from the passport's own design (D-119: never
+  // redrawn), with no postmark: the video carries no dates.
+  const places = new Map<string, VideoPlace>();
+  for (const { placeId } of awards) {
+    const place = byId.get(placeId);
+    if (place === undefined || places.has(placeId)) continue;
+    const design = placeDesign(place.id, place.category);
+    // Where the stamp lands: the place's first geofence (a levada's start).
+    const at = place.geofences[0];
+    if (at === undefined) continue;
+    places.set(placeId, { name: place.name, lon: at.lon, lat: at.lat, svg: stampSvg(place.id, design, place.name, true, STAMP_PX), tiltDeg: design.tiltDeg });
+  }
+  // The trip's island, for the percentage: the one holding most of its road.
+  const island = tripIsland(segments.flat());
+  const share = range === undefined && island !== null ? await carRoadShareFor(trip.id, island) : null;
   // The figure the trip viewer shows: the trip's lit road, or the day's.
   const litM = range === undefined ? view?.litM : view?.days.find((day) => day.startTs === range.fromTs)?.litM;
 
@@ -83,48 +96,25 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     tripId: trip.id,
     mapStyle: JSON.stringify(mapStyle),
     input: {
-      film,
-      // Fewer points, the same line, as the film draws them (`souvenirPlan.ts`).
-      roads: segments.map((fixes) => ({ points: keepSimplified(fixes) })),
+      // Fewer points, the same line, and clipped again: simplifying can cut a bend back into the mask.
+      roads: videoRoads(segments, trace.accommodation, MASK_RADIUS_M),
       awards,
-      placeNames: places,
+      places,
       totalKm: (litM ?? 0) / 1000,
-      // A day's video is dated that day alone, as its film's caption is.
+      // Only to count the days: the video names none (D-119).
       firstTs: range?.fromTs ?? trip.started_ts,
       lastTs: range?.fromTs ?? trip.ended_ts ?? Date.now(),
       dayKey: localDayKey,
       language,
       title: pack.destination ?? '',
-      // The main island: each municipality's largest outline, the islands
-      // shown on their own passports left out, as the unlock sheet draws it.
-      islandOutlines: getRegions()
-        .filter((region) => region.outline !== null && !hidden.has(region.id))
-        .map((region) => region.outline ?? []),
+      // A day's video leaves the percentage out: a day lights too little of an island to say.
+      sharePercent: sharePercent(share),
       relief: RELIEF_CREDIT ?? undefined,
       imagery: IMAGERY_CREDIT ?? undefined,
-      tier: paid,
     },
   };
 }
 
-export async function tier(): Promise<Tier> {
-  return (await isUnlocked()) ? 'paid' : 'free';
-}
-
-/** The person's last choices, or the defaults. */
-export async function loadChoices(): Promise<VideoChoices> {
-  const stored = await appStateDao.getJson<Partial<VideoChoices>>(AppStateKey.VideoChoices);
-  return {
-    info: stored?.info === 'full' || stored?.info === 'none' || stored?.info === 'discreet' ? stored.info : DEFAULT_CHOICES.info,
-    camera: stored?.camera === 'close' || stored?.camera === 'normal' ? stored.camera : DEFAULT_CHOICES.camera,
-  };
-}
-
-export async function saveChoices(choices: VideoChoices): Promise<void> {
-  await appStateDao.setJson(AppStateKey.VideoChoices, choices);
-}
-
-/** The trip's (or the day's) video saved before, if any: the next save writes over it. */
 export async function savedVideoUri(tripId: number, range?: VideoRange): Promise<string | null> {
   const uris = await appStateDao.getJson<Record<string, string>>(AppStateKey.VideoUris);
   return uris?.[savedKey(tripId, range)] ?? null;
@@ -152,10 +142,10 @@ export function readyVideo(tripId: number | undefined, language: Language, range
   const now = Date.now();
   if (ready !== null && ready.key === key && now - ready.atMs < READY_FOR_MS) return ready.value;
   const value = (async (): Promise<ReadyVideo> => {
-    const [source, choices] = await Promise.all([loadVideoSource(tripId, language, range), loadChoices()]);
-    if (!source.ok) return { source, choices, prepared: null, job: null };
+    const source = await loadVideoSource(tripId, language, range);
+    if (!source.ok) return { source, prepared: null, job: null };
     const prepared = prepareVideo(source.input);
-    return { source, choices, prepared, job: JSON.stringify(buildVideoJob({ ...source.input, choices }, prepared)) };
+    return { source, prepared, job: JSON.stringify(buildVideoJob(source.input, prepared)) };
   })();
   ready = { key, atMs: now, value };
   // A failure is not kept: the screen asks again and reports it.
@@ -165,14 +155,29 @@ export function readyVideo(tripId: number | undefined, language: Language, range
   return value;
 }
 
-export type ReadyVideo = { source: VideoSource; choices: VideoChoices; prepared: PreparedVideo | null; job: string | null };
+export type ReadyVideo = { source: VideoSource; prepared: PreparedVideo | null; job: string | null };
 
 const READY_FOR_MS = 5 * 60_000;
 let ready: { key: string; atMs: number; value: Promise<ReadyVideo> } | null = null;
 
-/** The file's name in the gallery: the app, the destination, the dates. */
-export function videoFileName(destination: string, dates: string): string {
-  return `${[APP_NAME, destination, dates].filter((part) => part !== '').join(' ')}.mp4`.replace(/[\\/:*?"<>|]/g, '');
+/**
+ * The island most of the trip's road is on, as a box from content: each
+ * island's municipalities' outlines (D-017). Null when none holds any of it.
+ */
+function tripIsland(points: ReadonlyArray<{ lat: number; lon: number }>): Box | null {
+  const byIsland = new Map<string, Array<ReadonlyArray<readonly [number, number]>>>();
+  for (const region of getRegions()) {
+    if (region.outline === null) continue;
+    const key = region.islandId ?? '';
+    byIsland.set(key, [...(byIsland.get(key) ?? []), region.outline]);
+  }
+  let best: { box: Box; count: number } | null = null;
+  for (const outlines of byIsland.values()) {
+    const box = islandBox(outlines);
+    const count = points.filter((p) => p.lon >= box.west && p.lon <= box.east && p.lat >= box.south && p.lat <= box.north).length;
+    if (count > 0 && (best === null || count > best.count)) best = { box, count };
+  }
+  return best?.box ?? null;
 }
 
 /** A fix's local day, `YYYY-MM-DD`, as the trip viewer counts days. */

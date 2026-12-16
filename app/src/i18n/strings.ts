@@ -792,18 +792,19 @@ export const STRINGS = {
   'replay.a11y.pause': s('Pause', 'Pausa', 'Pause'),
   'replay.a11y.watchAgain': s('Watch again', 'Ver outra vez', 'Noch einmal ansehen'),
   'replay.a11y.close': s('Close and go back', 'Fechar e voltar', 'Schließen und zurück'),
-  // T-329, D-112: the words written into the video you keep. Drawn on the frames,
-  // so short: they sit over a moving map at phone size.
-  'video.line.drawing': s('{km} km · {stamps}', '{km} km · {stamps}', '{km} km · {stamps}'),
-  'video.line.close': s('{places} · {km} km of roads lit', '{places} · {km} km de estradas acesas', '{places} · {km} km Straßen beleuchtet'),
-  // T-329: the close of a video with no stamp in it (often a day's): the road alone, not "0 of 84 places".
-  'video.line.closeKm': s('{km} km of roads lit', '{km} km de estradas acesas', '{km} km Straßen beleuchtet'),
-  'video.card.km': s('km of roads lit', 'km de estradas acesas', 'km Straßen beleuchtet'),
-  'video.hero.km': s('{km} km of roads lit', '{km} km de estradas acesas', '{km} km Straßen beleuchtet'),
-  'video.day': s('Day {day} of {days}', 'Dia {day} de {days}', 'Tag {day} von {days}'),
-  'video.more': s('and {count} more', 'e mais {count}', 'und {count} weitere'),
-  // T-341: under the icon and the name, so the name once: it said Bruma twice.
-  'video.endCard': s('Get it on Google Play', 'Disponível no Google Play', 'Jetzt bei Google Play'),
+  // T-369, D-119: the words written into the trip video, the look the lead approved
+  // on 16 Dec 2026. Drawn over the map in Inter, so short; no dates anywhere.
+  // The opening: "{days}. {km} km. One island." The days come from `video.days`.
+  'video.opening.km': s('{km} km.', '{km} km.', '{km} km.'),
+  'video.opening.island': s('One island.', 'Uma ilha.', 'Eine Insel.'),
+  'video.unit.km': s('km', 'km', 'km'),
+  // D-119: the share of the island's roads for cars the trip lit, never rounded up.
+  'video.share.of': s("of the island's roads", 'das estradas da ilha', 'der Straßen der Insel'),
+  // The last card, two lines: the title is split at the line break.
+  'video.keepsake.title': s('Where I\nhave been', 'Por onde\nandei', 'Wo ich\nwar'),
+  'video.keepsake.made': s('Made with {app}', 'Feito com {app}', 'Gemacht mit {app}'),
+  // OSMF attribution guidelines: a credit given in closing credits carries the copyright URL.
+  'video.credit.url': s('openstreetmap.org/copyright', 'openstreetmap.org/copyright', 'openstreetmap.org/copyright'),
   // T-367: {relief} is who made the terrain, from the map style's metadata (D-017).
   // Who made the terrain when the style names no one: the old pack's source.
   'video.reliefFallback': s('NASA SRTM', 'NASA SRTM', 'NASA SRTM'),
@@ -812,15 +813,6 @@ export const STRINGS = {
   'video.make': s('Make the video', 'Fazer o vídeo', 'Video erstellen'),
   'video.screen.title': s('Your video', 'O teu vídeo', 'Ihr Video'),
   'video.cancel': s('Cancel', 'Cancelar', 'Abbrechen'),
-  'video.choice.info': s('Information', 'Informação', 'Informationen'),
-  'video.choice.info.full': s('Full', 'Completa', 'Vollständig'),
-  'video.choice.info.discreet': s('Discreet', 'Discreta', 'Dezent'),
-  'video.choice.info.none': s('None', 'Nenhuma', 'Keine'),
-  'video.choice.camera': s('Camera', 'Câmara', 'Kamera'),
-  'video.choice.camera.normal': s('Normal', 'Normal', 'Normal'),
-  'video.choice.camera.close': s('Closer', 'Mais perto', 'Näher'),
-  'video.free.note': s('Free: with the {app} mark.', 'Grátis: com a marca {app}.', 'Kostenlos: mit dem {app}-Zeichen.'),
-  'video.free.remove': s('Remove the mark', 'Tirar a marca', 'Zeichen entfernen'),
   'video.save': s('Save to Gallery', 'Guardar na Galeria', 'In der Galerie speichern'),
   'video.saving.title': s('Making your video', 'A criar o teu vídeo', 'Ihr Video wird erstellt'),
   'video.saving.hint': s('Keep {app} open until it is done.', 'Mantém a {app} aberta até acabar.', 'Lassen Sie {app} geöffnet, bis es fertig ist.'),
@@ -1791,22 +1783,18 @@ export const PLURALS = {
     one: s('{collected} of {count} place', '{collected} de {count} lugar', '{collected} von {count} Ort'),
     other: s('{collected} of {count} places', '{collected} de {count} lugares', '{collected} von {count} Orten'),
   },
-  // T-329: the video's counts.
+  // T-329: the video's counts; T-369: the days, said but never dated.
+  'video.days': {
+    one: s('{count} day', '{count} dia', '{count} Tag'),
+    other: s('{count} days', '{count} dias', '{count} Tage'),
+  },
   'video.stamps': {
     one: s('{count} stamp', '{count} carimbo', '{count} Stempel'),
     other: s('{count} stamps', '{count} carimbos', '{count} Stempel'),
   },
-  'video.places': {
-    one: s('{collected} of {count} place', '{collected} de {count} lugar', '{collected} von {count} Ort'),
-    other: s('{collected} of {count} places', '{collected} de {count} lugares', '{collected} von {count} Orten'),
-  },
   'video.card.stamps': {
     one: s('stamp', 'carimbo', 'Stempel'),
     other: s('stamps', 'carimbos', 'Stempel'),
-  },
-  'video.hero.places': {
-    one: s('place visited', 'lugar visitado', 'Ort besucht'),
-    other: s('places visited', 'lugares visitados', 'Orte besucht'),
   },
   'passport.collected': {
     one: s('place collected', 'lugar visitado', 'Ort gesammelt'),

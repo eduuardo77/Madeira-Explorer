@@ -17,6 +17,8 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **1,414 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Field builds on the P30, not in Play beyond 20:** the T-367 video (b2beeca's, satellite ground),
   reinstalled 16 Dec after T-368 was reverted. Everything from T-313 to T-364 is in version 20.
+- **The trip video (T-369, D-119)** is rebuilt in the browser through phase 3 (words, stamps,
+  credits, privacy tests, camera); nothing of it is on the P30 yet. Phase 4 is the field build.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead

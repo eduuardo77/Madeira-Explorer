@@ -216,6 +216,12 @@ test('orbitBearings: a trip on the north coast is seen from the north while it d
   assert.ok(Math.abs(last / 360 - Math.round(last / 360)) < 1e-6);
 });
 
+test('orbitBearings: a trip told not to turn only swings, even where the pen asks to be seen from the north', () => {
+  const b = orbitBearings({ centre: { lon: -17, lat: 32.75 }, radiusDeg: 0.3, penAt: ring(-20, 20), ...ORBIT, turns: false });
+  assert.ok(Math.max(...b.map(Math.abs)) <= 30 + 1e-9, `reached ${Math.max(...b.map(Math.abs))}`);
+  assert.ok(Math.abs(b[b.length - 1]) < 1e-9);
+});
+
 test('orbitBearings: no road, no turn; the same input gives the same turn', () => {
   assert.ok(orbit(() => null).every((v) => v === 0));
   assert.deepEqual(orbit(ring(180, 540)), orbit(ring(180, 540)));

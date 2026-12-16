@@ -147,7 +147,12 @@ permission, L3 privacy contact.
       Old words off but the credit; the save screen's choices still there (phase 3). Not wired on the phone:
       the app does not pass the mist textures yet. Open: the close holds the trip, not the whole island
       (a south trip's close crops the west); the ridge rule is not checked; mist PNG 1 MB.
-      Next: the lead looks at the sheets, then phase 3.
+      **Phase 3 done 16 Dec, browser only:** overlay (`videoOverlay.ts`, Inter in the renderer, words
+      in three languages, EN/DE drafts), stamps as SVG from `stampSvg.ts`, safe area checked per frame
+      by the preview, no dates (file name `videoFileName.ts`), credits (OSM corner plus last card, see
+      D-119), road share `carRoadShare.ts`, privacy tests incl. the mist (`videoPrivacy.test.ts`, found
+      a 0.9 m leak). Camera changed for the day and small trips (D-119). All 7 trip types:
+      `node tools/preview-trip-video.mjs`. Next: phase 4 (P30 build, mist textures wired).
 - [ ] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
       the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the
       video back to T-367 (b2beeca). The lead's reactions, not decisions: the island must be the biggest

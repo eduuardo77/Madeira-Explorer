@@ -6,7 +6,7 @@
  *     the close and held through the end card), in MapLibre zoom;
  *   - what is drawn over the map on each frame (`videoOverlay.ts`);
  *   - the pen's strokes (`pacedFilm.ts`), in 1e-5 degrees, and their times;
- *   - the watermark's island and the app's name.
+ *   - the stamps it shows, as images drawn by `passport/stampSvg.ts`, and the app's name.
  *
  * The native side (`modules/video-export`) decides how things look and nothing
  * else: what shows and when is all here, tested, and the same output the
@@ -17,11 +17,10 @@
 
 import { APP_NAME } from '../brand.ts';
 import type { Language } from '../i18n/languages.ts';
-import type { Film } from './frame.ts';
 import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { orbitBearings, zoomToHoldPoints } from './videoCamera.ts';
 import { drapePieces, type Box } from './videoMist.ts';
-import { overlayAt, planOverlay, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
+import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace } from './videoOverlay.ts';
 import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -36,39 +35,35 @@ export const VIDEO_PIXEL_RATIO = 3;
  */
 export const VIDEO_FPS = 60;
 
-export type CameraChoice = 'normal' | 'close';
-
-export type VideoChoices = { info: InfoMode; camera: CameraChoice };
+/** A place the trip earned a stamp at: its name, where it is, and its stamp as SVG markup (`stampSvg.ts`). */
+export type VideoPlace = OverlayPlace & { svg: string; tiltDeg: number };
 
 export type VideoJobInput = {
-  film: Film;
   /** The trip's roads as the masked export gives them (`exportRoadSegments`). */
   roads: readonly TimedRoad[];
   awards: readonly PacedAward[];
-  placeNames: ReadonlyMap<string, string>;
+  /** The awarded places; an award whose place is missing is counted but not shown. */
+  places: ReadonlyMap<string, VideoPlace>;
   /** The trip's lit road, km, each road once (the passport's figure, D-101). */
   totalKm: number;
   firstTs: number;
   lastTs: number;
-  /** A fix's local day, `YYYY-MM-DD`. */
+  /** A fix's local day, `YYYY-MM-DD`: only to count the days, never shown (D-119). */
   dayKey: (ts: number) => string;
   language: Language;
-  /** The destination's name, from content (D-017). */
+  /** The destination's name, from content (D-017): the file's name, not the video's words. */
   title: string;
+  /** The share of the island's roads for cars lit, as `carRoadShare.sharePercent` gives it; null leaves the scene out. */
+  sharePercent: number | null;
   /** Who made the terrain, for the credit (`map/reliefCredit`); NASA SRTM when not given. */
   relief?: string;
   /** Who made the satellite ground, for the credit (`map/reliefCredit`); none when absent. */
   imagery?: string;
-  /** Each municipality's outline on the main island, [lon, lat], for the watermark. */
-  islandOutlines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
   /**
    * The baked mist of the trip's island (`tools/bake-mist.mjs`): its box and
    * size, which the textures were drawn to. Absent, no mist.
    */
   mist?: { box: Box; width: number; height: number };
-  tier: Tier;
-  /** Still asked by the save screen; D-119 removes both choices (phase 3). The camera is the orbit. */
-  choices: VideoChoices;
 };
 
 export type VideoJob = {
@@ -91,27 +86,24 @@ export type VideoJob = {
   overlays: OverlayFrame[];
   /** The pen's strokes: points in 1e-5 degrees, [lon, lat], and when the pen reaches each. */
   strokes: { c: [number, number][]; t: number[] }[];
-  /** The main island in a 100-wide box, as rings of [x, y]. */
-  glyph: { width: number; height: number; rings: [number, number][][] };
+  /** The stamps the overlay names (`OverlayFrame.stamp`, `keepsake.stamps`), as SVG markup, untilted. */
+  stamps: { id: string; svg: string; tiltDeg: number }[];
 };
 
 const MS_PER_DAY = 86_400_000;
 
 /**
- * The part of a job that the choices do not change: the pen's pacing (most of
- * the work, 0.8 s on the P30 for the lead's trip), its strokes as sent, the
- * watermark. Made once per trip, so a change of *Informação* or *Câmara*
- * only redoes the camera and the overlay.
+ * The pen's pacing (most of the work, 0.8 s on the P30 for the lead's trip)
+ * and its strokes as sent: made once per trip and kept.
  */
 export type PreparedVideo = {
   paced: PacedFilm;
   drawStartMs: number;
   finaleAtMs: number;
   strokes: VideoJob['strokes'];
-  glyph: VideoJob['glyph'];
 };
 
-export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): PreparedVideo {
+export function prepareVideo(input: VideoJobInput): PreparedVideo {
   // The pen keeps the trip video's own time (T-369), whatever the film's length.
   const drawStartMs = DRAW_FROM_MS;
   const finaleAtMs = DRAW_TO_MS;
@@ -136,7 +128,6 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
         t: split.timesMs.map(Math.round),
       };
     }),
-    glyph: islandGlyph(input.islandOutlines),
   };
 }
 
@@ -199,34 +190,24 @@ export function splitByTime(
  * pen draws it under the mist. Pass `prepared` (`prepareVideo`) to skip redoing the pacing.
  */
 export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = prepareVideo(input)): VideoJob {
-  const { film } = input;
-  const { paced, drawStartMs, finaleAtMs } = prepared;
-  const finale = film.scenes.find((scene) => scene.kind === 'finale');
+  const { paced } = prepared;
   const durationMs = TRIP_VIDEO_MS;
-
-  // The old overlay is kept for the pen's head and the credit only; the new words come in phase 3.
+  const firstDay = Date.parse(`${input.dayKey(input.firstTs)}T00:00:00Z`);
+  const lastDay = Date.parse(`${input.dayKey(input.lastTs)}T00:00:00Z`);
   const plan = planOverlay({
     language: input.language,
-    title: input.title,
-    firstTs: input.firstTs,
-    lastTs: input.lastTs,
-    tripDays: Math.round((Date.parse(`${input.dayKey(input.lastTs)}T00:00:00Z`) - Date.parse(`${input.dayKey(input.firstTs)}T00:00:00Z`)) / MS_PER_DAY) + 1,
     paced,
-    placeNames: input.placeNames,
-    collected: finale?.kind === 'finale' ? finale.collected : input.awards.length,
-    total: finale?.kind === 'finale' ? finale.total : input.awards.length,
-    drawStartMs,
-    finaleAtMs,
-    durationMs,
-    info: input.choices.info,
-    // D-119: everyone gets the same video, no end card.
-    tier: 'paid',
+    tripDays: Math.max(1, Math.round((lastDay - firstDay) / MS_PER_DAY) + 1),
+    totalKm: input.totalKm,
+    stampCount: input.awards.length,
+    sharePercent: input.sharePercent,
+    places: input.places,
     relief: input.relief,
     imagery: input.imagery,
   });
 
   const stepMs = 1000 / VIDEO_FPS;
-  const cameras = orbitCamera(paced, durationMs, stepMs);
+  const cameras = orbitCamera(paced, durationMs, stepMs, input.mist?.box);
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
   for (let i = 0; i < cameras.length; i += 1) {
@@ -246,7 +227,10 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     frames,
     overlays,
     strokes: prepared.strokes,
-    glyph: prepared.glyph,
+    stamps: [...new Set([...plan.stamps.map((s) => s.placeId), ...plan.keepsakeStamps])].map((id) => {
+      const place = input.places.get(id)!;
+      return { id, svg: place.svg, tiltDeg: place.tiltDeg };
+    }),
     mist: input.mist ? { ...input.mist, pieces: drapePieces(input.mist.box, input.mist) } : null,
   };
 }
@@ -264,6 +248,17 @@ export const HOLD_PADDING = { top: 210, bottom: 170, left: 6, right: 6 };
  * The prototype's per-scene lowering fought the hold and sank the island.
  */
 export const LOWER = HOLD_PADDING.top - HOLD_PADDING.bottom;
+/**
+ * The least the camera holds, km from the trip's middle: a walk of a few km is
+ * still seen as a place on the island, not a slope filling the frame up to the
+ * words (T-369 phase 3: the levada and Funchal trips framed only mountainside).
+ */
+export const MIN_HOLD_KM = 5;
+/**
+ * A trip reaching less than this share of its island's half-width swings and
+ * never turns: a walk inland turned the whole island round for 9 km.
+ */
+export const SMALL_TRIP_SHARE = 0.25;
 /** How far the camera's centre leans toward the pen while it draws, a share of the way. */
 export const LEAN = 0.35;
 /** The zoom's easing, ms, and the most it changes, Google levels a second. */
@@ -276,19 +271,28 @@ export type OrbitFrame = { lon: number; lat: number; zoom: number; bearing: numb
 
 /**
  * The camera of every frame (zoom Google's): the orbit's bearing, the scene's
- * tilt, and the closest zoom that holds the whole trip so turned, closer while
- * the pen draws, the centre leaning toward the pen.
+ * tilt, and the closest zoom that holds the whole trip so turned (and at least
+ * `MIN_HOLD_KM` round its middle), closer while the pen draws, the centre
+ * leaning toward the pen.
+ *
+ * The turn is judged against the island's middle when its box is given: "which
+ * side of the island" is the island's, not the trip's. Against the trip's own
+ * middle, a day along one coast had its two ends on opposite sides and turned
+ * a whole circle (T-369 phase 3).
  */
-export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number): OrbitFrame[] {
+export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number, island?: Box): OrbitFrame[] {
   const points = thin(paced.strokes.flatMap((stroke) => stroke.coordinates), 400);
   if (points.length === 0) return [];
   const [west, south, east, north] = boundsOf(points);
   const centre = { lon: (west + east) / 2, lat: (south + north) / 2 };
   const k = Math.cos((centre.lat * Math.PI) / 180);
   const radiusDeg = Math.max(1e-4, ...points.map(([lon, lat]) => Math.hypot((lon - centre.lon) * k, lat - centre.lat)));
+  const islandRadiusDeg = island ? Math.hypot((island.east - island.west) * k, island.north - island.south) / 2 : radiusDeg;
+  const islandCentre = island ? { lon: (island.west + island.east) / 2, lat: (island.south + island.north) / 2 } : null;
   const bearings = orbitBearings({
-    centre,
-    radiusDeg,
+    centre: islandCentre ?? centre,
+    radiusDeg: Math.max(radiusDeg, islandRadiusDeg),
+    turns: radiusDeg >= SMALL_TRIP_SHARE * islandRadiusDeg,
     penAt: (t) => headAt(paced, t),
     durationMs,
     stepMs,
@@ -316,6 +320,11 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   const lat = gaussian(rawLat, CENTRE_SMOOTH_MS / stepMs);
 
   // The zoom: the whole trip held as turned and tilted, then closer by the scene's closeness.
+  const minDeg = MIN_HOLD_KM / 111.32;
+  for (let a = 0; a < 16; a += 1) {
+    const r = (a / 16) * 2 * Math.PI;
+    points.push([centre.lon + (Math.cos(r) * minDeg) / k, centre.lat + Math.sin(r) * minDeg]);
+  }
   const tilts = Array.from({ length: count }, (_, i) => tiltAt(i * stepMs));
   const target = tilts.map((tilt, i) => {
     const fit = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, points, viewport, HOLD_PADDING, tilt.pitch, LOWER, bearings[i]);
@@ -351,33 +360,6 @@ function thin<T>(points: readonly T[], max: number): T[] {
   if (points.length <= max) return [...points];
   const every = points.length / max;
   return Array.from({ length: max }, (_, i) => points[Math.floor(i * every)]);
-}
-
-/**
- * The main island in a 100-wide box: each outline thinned to every sixth
- * point, projected with longitude squeezed by the island's latitude.
- */
-export function islandGlyph(outlines: VideoJobInput['islandOutlines']): VideoJob['glyph'] {
-  const points = outlines.flat();
-  if (points.length === 0) return { width: 100, height: 0, rings: [] };
-  const midLat = (Math.min(...points.map((p) => p[1])) + Math.max(...points.map((p) => p[1]))) / 2;
-  const k = Math.cos((midLat * Math.PI) / 180);
-  const project = ([lon, lat]: readonly [number, number]): [number, number] => [lon * k, -lat];
-  // The box from every point, before thinning: a thinned small outline can be one point.
-  const all = points.map(project);
-  const x0 = Math.min(...all.map((p) => p[0]));
-  const x1 = Math.max(...all.map((p) => p[0]));
-  const y0 = Math.min(...all.map((p) => p[1]));
-  const y1 = Math.max(...all.map((p) => p[1]));
-  if (!(x1 > x0)) return { width: 100, height: 0, rings: [] };
-  const rings = outlines.map((ring) => ring.filter((_, i) => i % 6 === 0).map(project));
-  const scale = 100 / (x1 - x0);
-  const round = (v: number) => Math.round(v * 10) / 10;
-  return {
-    width: 100,
-    height: round((y1 - y0) * scale),
-    rings: rings.map((ring) => ring.map(([x, y]) => [round((x - x0) * scale), round((y - y0) * scale)])),
-  };
 }
 
 function boundsOf(points: ReadonlyArray<readonly [number, number]>): [number, number, number, number] {

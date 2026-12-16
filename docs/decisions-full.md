@@ -6329,8 +6329,28 @@ inside the safe area, all three makers from the style's metadata (OpenStreetMap,
 satellite imagery; the mock-up left EOX out). Amends D-112's credit in every frame. Rejected: every
 frame inside the safe area (the island fills that band, so the text lay across the roads); every
 frame at the bottom edge, as today (under Instagram's caption, unreadable). Cost: a viewer who stops
-before 13 s, or a trimmed video, loses them. ⚠ Before phase 3, check the current OpenStreetMap
-attribution guidelines accept closing credits for a video (remembered, not read).
+before 13 s, or a trimmed video, loses them.
+
+**Amended in phase 3 (16 Dec), for the lead to confirm:** the OSMF attribution guidelines (read
+16 Dec, page of 10 Sep 2026) ask, for a video where an OSM map is a major part, for the credit "in
+a corner of the map, in addition to" the end credits, and for openstreetmap.org/copyright in the end
+credits or description. So a small "© OpenStreetMap" sits under the top right mark on every frame
+before the last card, inside the safe area, and the last card keeps all three makers plus the URL.
+Rejected: last card only (what the lead chose, but the guidelines ask for both).
+
+**Phase 3 (16 Dec), the words and what was found:**
+- The save screen's two choices (words, camera) and "Remove the mark" are gone: every video is the
+  approved one. The paywall and store text that still sell "a clean video" are not changed yet.
+- The file name is `Bruma <destination>.mp4`, no date; the gallery replaces by URI.
+- Privacy: the line was simplified after the 300 m clip, so a chord could cut 0.9 m inside the
+  circle (measured, a lane hugging it). Fixed by clipping again after simplifying (`videoRoads.ts`);
+  `videoPrivacy.test.ts` checks the line, the job's strokes, the pen and the mist's cleared pieces.
+- The camera: the turn was judged against the trip's own middle, so a day out along one coast and
+  back turned a whole circle. Now against the island's middle (the mist box), and a trip under a
+  quarter of its island's half-width only swings. Every trip is held at least 5 km round its middle,
+  or a walk filled the frame with slope up into the words. A sea coloured halo under the words.
+- Still weak, for the lead: a levada walk clears little mist, so most of its frame is cloud; on a
+  south coast trip the island's middle rises behind the words.
 
 **Found in the spec when checked against the code (16 Dec):**
 - The scene table's bearings are not one turn in one direction: 8 to 35 turns one way, 35 to 215

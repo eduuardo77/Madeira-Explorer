@@ -442,6 +442,8 @@ export function orbitBearings(input: {
   maxDegPerS?: number;
   smoothMs?: number;
   lookAheadMs?: number;
+  /** False for a trip that stayed in one small part of its island: it swings, never turns. */
+  turns?: boolean;
 }): number[] {
   const { stepMs } = input;
   const maxDegPerS = input.maxDegPerS ?? ORBIT_MAX_DEG_PER_S;
@@ -529,7 +531,7 @@ export function orbitBearings(input: {
   };
   let raw = swing();
   let best = cost(raw);
-  for (const [dir, turns] of [[1, 0], [-1, 0], [1, 1], [-1, 1]] as const) {
+  for (const [dir, turns] of input.turns === false ? [] : ([[1, 0], [-1, 0], [1, 1], [-1, 1]] as const)) {
     const b = candidate(dir, turns);
     const c = cost(b);
     if (c < best) {

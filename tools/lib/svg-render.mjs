@@ -25,52 +25,10 @@ import { RIM_PAD_UNITS, rimElements } from '../../app/src/passport/stampRim.ts';
 import { sheenStops } from '../../app/src/passport/stampSheen.ts';
 import { projector } from '../../app/src/souvenir/frame.ts';
 
-export function escapeXml(text) {
-  return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function attrs(element) {
-  const out = [];
-  for (const [key, value] of Object.entries(element)) {
-    if (key === 'kind' || key === 'text' || key === 'clip' || value === undefined) continue;
-    // camelCase → kebab-case: strokeWidth becomes stroke-width. Both SVG in a
-    // browser and react-native-svg accept their own spelling; only this side
-    // needs the conversion.
-    out.push(`${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${value}"`);
-  }
-  return out.join(' ');
-}
-
-/**
- * The elements of a drawing as SVG markup, the way both art modules describe
- * them (`stampArt.ts`, `medalArt.ts`). `clipId` names the clip path an element
- * with `clip: true` uses; a drawing without one passes null.
- */
-export function elementsBody(elements, clipId) {
-  return elements
-    .map((element) => {
-      if (element.kind === 'text') {
-        const { text, textLength, ...rest } = element;
-        // `textLength` and `lengthAdjust` are camelCase in SVG itself, so they
-        // bypass the kebab-case conversion above.
-        const fit =
-          textLength === null || textLength === undefined
-            ? ''
-            : ` textLength="${textLength}" lengthAdjust="spacingAndGlyphs"`;
-        return `<text ${attrs(rest)}${fit} text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="0.6">${escapeXml(text)}</text>`;
-      }
-      // Which elements clip is the art module's decision, not this file's: the
-      // band and the sunburst both need it, and guessing from the kind would
-      // have let the sunburst paint over the borders.
-      const clip = element.clip === true && clipId !== null ? ` clip-path="url(#${clipId})"` : '';
-      return `<${element.kind} ${attrs(element)}${clip} />`;
-    })
-    .join('\n      ');
-}
+// The markup itself lives in the app since T-369 (the trip video carries stamps
+// as images): one drawing of the element list, shared.
+export { escapeXml, elementsBody } from '../../app/src/passport/stampSvg.ts';
+import { elementsBody } from '../../app/src/passport/stampSvg.ts';
 
 /** A medal or the founder stamp (`medalArt.ts`), as a standalone `<svg>`. */
 export function medalSvg(elements, extraStyle = '') {

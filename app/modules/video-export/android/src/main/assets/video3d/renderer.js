@@ -18,7 +18,8 @@
  * Since T-369 (D-119, the look the lead approved on 16 Dec 2026): a dark sea,
  * mist over what the trip has not reached, cleared by the road as the pen draws
  * it, the road glowing from its first metre, and the camera turning round the
- * island (the job's bearing). The words are off until phase 3 but for the credit.
+ * island (the job's bearing). The words (phase 3): Inter, white and 72%, inside
+ * the Reels safe area, as the design system's `bruma-trip*` lays them out.
  */
 'use strict';
 
@@ -35,15 +36,28 @@ const SEA = '#0a375c';
 const MIST_CLEAR = [{ widthM: 4400, blurM: 950 }, { widthM: 2900, blurM: 670 }];
 const DIM_CLEAR = { widthM: 5400, blurM: 1100 };
 const DIM_COLOUR = 'rgba(30,42,56,0.42)';
-const INK = '#14202B';
-const SUB = '#4A5560';
-const MUTED = '#5A646D';
-const RED = '#B33A0A';
-const FONT = 'Roboto, "Noto Sans", sans-serif';
+/** The design system's `on-field` and `on-field-soft`. */
+const ON = 'rgba(255,255,255,1)';
+const SOFT = 'rgba(255,255,255,0.72)';
+const FONT = 'Inter, sans-serif';
+/** The words' halo: the sea, `--trip-sea`, mostly opaque. */
+const WORD_HALO = 'rgba(10, 55, 92, 0.75)';
+/**
+ * The Reels safe area, points of the 360 x 640 frame: the design system's
+ * `reel-safe-*` (270, 670, 65 and 120 of 1080 x 1920) over 3. Everything
+ * readable but the place names and the stamps stays inside it. Text starts at
+ * `card-margin`, 86 / 3.
+ */
+const SAFE = { top: 90, bottom: H - 670 / 3, left: 65 / 3, right: W - 40 };
+const MARGIN = 86 / 3;
+/** Where this file is served from: the fonts sit beside it. */
+const BASE = document.currentScript ? new URL('.', document.currentScript.src).href : location.href;
 
 let job = null;
 let map = null;
 let icon = null;
+/** The job's stamps as images, by place id. */
+let stampImages = new Map();
 let playing = false;
 let exporting = null;
 let startedAt = 0;
@@ -85,6 +99,13 @@ async function load(jobData, style, iconUrl, mistUrls) {
   try {
     job = jobData;
     icon = iconUrl ? await image(iconUrl) : null;
+    // Inter before the first overlay is painted: a canvas draws with whatever is loaded.
+    await loadFonts();
+    stampImages = new Map();
+    await Promise.all((job.stamps || []).map(async (s) => {
+      const img = await image(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(s.svg)}`);
+      if (img) stampImages.set(s.id, { img, tiltDeg: s.tiltDeg }); else app.log(`stamp ${s.id}: did not load`);
+    }));
     await buildMist(mistUrls);
     buildRoads();
     if (map) { map.remove(); map = null; }
@@ -98,6 +119,18 @@ async function load(jobData, style, iconUrl, mistUrls) {
   } catch (e) {
     app.failed(`load: ${e && e.message || e}`);
   }
+}
+
+let fontsLoaded = null;
+function loadFonts() {
+  if (fontsLoaded === null) {
+    fontsLoaded = Promise.all([['600', 'Inter-SemiBold.woff2'], ['800', 'Inter-ExtraBold.woff2']].map(async ([weight, file]) => {
+      const face = new FontFace('Inter', `url(${BASE}fonts/${file})`, { weight });
+      await face.load();
+      document.fonts.add(face);
+    })).then(() => document.fonts.load(`800 20px Inter`)).catch((e) => app.log(`fonts: ${e && e.message || e}`));
+  }
+  return fontsLoaded;
 }
 
 function image(url) {
@@ -463,7 +496,7 @@ function loop() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, overlay.width, overlay.height);
     ctx.scale(overlay.width / W, overlay.height / H);
-    paintOverlay(ctx, job.overlays[i]);
+    paintOverlay(ctx, job.overlays[i], job.frames[i]);
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -512,7 +545,7 @@ async function exportVideo() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(map.getCanvas(), 0, 0, outW, outH);
       ctx.scale(ratio, ratio);
-      paintOverlay(ctx, job.overlays[i]);
+      paintOverlay(ctx, job.overlays[i], job.frames[i]);
       if (range) squeezeRange(ctx, outW, outH, range);
       const vf = new VideoFrame(frame, { timestamp: Math.round((i * 1e6) / job.fps), duration: Math.round(1e6 / job.fps) });
       encoder.encode(vf, { keyFrame: i % job.fps === 0 });
@@ -636,16 +669,159 @@ function base64(bytes) {
 }
 
 // --- the overlay ---------------------------------------------------------------
-// The sketch's measures, in points; the caller has scaled the context.
+// The design system's TripVideo (`bruma-trip*` in its bundle.css), measured on
+// 1080 x 1920 and drawn here in points, a third of that. Baselines are where CSS
+// puts them for Inter at each line height (ascent 0.969, descent 0.242).
 
-function paintOverlay(ctx, o) {
+/** Baseline below a line box's top, for Inter at `lineHeight`. */
+const baseline = (top, size, lineHeight) => top + ((lineHeight - 1.211) / 2 + 0.969) * size;
+
+function paintOverlay(ctx, o, f) {
   head(ctx, o.head);
-  // T-369 phase 2: the look without words. The old title, day, stamp pill,
-  // cards, mark and end card are off (D-119 retires them); the new words come
-  // in phase 3. The credit stays, as D-112 asks, until then.
-  // White since the deeper sea (T-367): the grey was lost on it.
-  // A line each, the last at the foot (the satellite's maker has its own, T-367).
-  o.credit.split('\n').reverse().forEach((line, k) => text(ctx, line, 12, H - 7 - k * 11, 8.5, 'rgba(255,255,255,0.78)', 400));
+  for (const l of o.labels) placeLabel(ctx, l);
+  if (o.stamp) landingStamp(ctx, o.stamp);
+  if (o.mark) mark(ctx, o.mark);
+  if (o.compass) compass(ctx, f ? f[4] || 0 : 0);
+  if (o.opening) opening(ctx, o.opening);
+  if (o.line) fitText(ctx, o.line, MARGIN, baseline(SAFE.top, 52 / 3, 1), 52 / 3, 600, SOFT, 0, SAFE.right - MARGIN);
+  if (o.number) bigNumber(ctx, o.number);
+  if (o.sub) fitText(ctx, o.sub, MARGIN, baseline(580 / 3, 76 / 3, 1.05), 76 / 3, 800, SOFT, -2 / 3, SAFE.right - MARGIN);
+  if (o.keepsake) keepsake(ctx, o.keepsake);
+}
+
+/** "20 dias. / 354 km. / Uma ilha.": the trip title, the last line soft; shrunk as one if a line is too wide. */
+function opening(ctx, lines) {
+  const size = fitSize(ctx, lines, 160 / 3, 800, -4.8 / 3, SAFE.right - MARGIN);
+  const step = size * 1.08;
+  lines.forEach((line, k) => text(ctx, line, MARGIN, baseline(352 / 3, size, 1.08) + k * step, size, k === 2 ? SOFT : ON, 800, 'left', (-4.8 / 3) * (size / (160 / 3))));
+}
+
+/** The one number of the scene, `trip-number`, its unit beside it, `trip-unit`. */
+function bigNumber(ctx, n) {
+  const maxW = SAFE.right - 80 / 3;
+  let size = 224 / 3;
+  let unitSize = 76 / 3;
+  const widthAt = (k) => measure(ctx, n.value, size * k, 800, (-8 / 3) * k) + (n.unit ? 6 * k + measure(ctx, n.unit, unitSize * k, 800, (-2 / 3) * k) : 0);
+  const k = Math.min(1, maxW / widthAt(1));
+  size *= k;
+  unitSize *= k;
+  const y = baseline(334 / 3, 224 / 3, 1);
+  const w = measure(ctx, n.value, size, 800, (-8 / 3) * k);
+  text(ctx, n.value, 80 / 3, y, size, ON, 800, 'left', (-8 / 3) * k);
+  if (n.unit) text(ctx, n.unit, 80 / 3 + w + 6 * k, y, unitSize, SOFT, 800, 'left', (-2 / 3) * k);
+}
+
+/** The small mark top right, `bruma-trip-mark`, and the OpenStreetMap credit under it. */
+function mark(ctx, m) {
+  const size = 40 / 3;
+  const iconS = 64 / 3;
+  const nameW = measure(ctx, job.appName, size, 800, -0.5 / 3);
+  const left = SAFE.right - nameW - (icon ? iconS + 6 : 0);
+  const top = SAFE.top;
+  if (icon) {
+    ctx.save();
+    roundRect(ctx, left, top, iconS, iconS, 16 / 3); ctx.clip();
+    ctx.drawImage(icon, left, top, iconS, iconS);
+    ctx.restore();
+  }
+  text(ctx, job.appName, SAFE.right, baseline(top + (iconS - size * 1.2) / 2, size, 1.2), size, ON, 800, 'right', -0.5 / 3);
+  text(ctx, m.credit, SAFE.right, baseline(top + iconS + 3, 28 / 3, 1.2), 28 / 3, SOFT, 600, 'right');
+}
+
+/** The compass, `bruma-trip-compass`: north as the camera has it, inside the safe area. */
+function compass(ctx, bearing) {
+  const s = 160 / 3;
+  const cx = SAFE.right - s / 2;
+  const cy = 136 + s / 2;
+  const u = s / 80;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2 * u;
+  ctx.beginPath(); ctx.arc(0, 0, 21 * u, 0, Math.PI * 2); ctx.stroke();
+  const a = (-bearing * Math.PI) / 180;
+  ctx.save();
+  ctx.rotate(a);
+  ctx.fillStyle = ON;
+  ctx.beginPath(); ctx.moveTo(0, -17 * u); ctx.lineTo(5 * u, 0); ctx.lineTo(-5 * u, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.beginPath(); ctx.moveTo(0, 17 * u); ctx.lineTo(5 * u, 0); ctx.lineTo(-5 * u, 0); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // The N outside the ring, where the needle points.
+  const r = 30 * u;
+  ctx.font = `800 ${16 * u}px ${FONT}`;
+  ctx.letterSpacing = '0px';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = ON;
+  ctx.fillText('N', Math.sin(a) * r, -Math.cos(a) * r);
+  record('N', cx + Math.sin(a) * r - 6 * u, cy - Math.cos(a) * r - 6 * u, 12 * u, 12 * u, true);
+  ctx.restore();
+}
+
+/** A stamp landing on its place: the ring on the place, the stamp above it, `bruma-trip-stamp` and `-ring`. */
+function landingStamp(ctx, s) {
+  const art = stampImages.get(s.placeId);
+  const [px, py] = project(s.lon, s.lat);
+  if (!art || !(px > 0 && px < W && py > 0 && py < H)) return;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, s.opacity));
+  ctx.strokeStyle = ON; ctx.lineWidth = 8 / 3;
+  ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.stroke();
+  const size = (452 / 3) * s.scale;
+  // Above its place, clear of the words above and of the frame's edges.
+  const cx = Math.min(W - 60, Math.max(60, px));
+  const cy = Math.min(H - 70, Math.max(265, py - 82));
+  drawStamp(ctx, art, cx, cy, size);
+  ctx.restore();
+}
+
+function drawStamp(ctx, art, cx, cy, size) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((art.tiltDeg * Math.PI) / 180);
+  ctx.drawImage(art.img, -size / 2, -size / 2, size, size);
+  ctx.restore();
+}
+
+/** A place's name beside the road, `bruma-trip-label`: centred over it, kept off the words at the top. */
+function placeLabel(ctx, l) {
+  const [px, py] = project(l.lon, l.lat);
+  const y = py - 12;
+  if (!(px > 0 && px < W && y > 240 && y < H - 8) || l.opacity <= 0.01) return;
+  const size = 44 / 3;
+  const w = measure(ctx, l.text, size, 600, 0);
+  const x = Math.min(W - 8 - w / 2, Math.max(8 + w / 2, px));
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, l.opacity));
+  ctx.shadowColor = SEA; ctx.shadowBlur = 8 / 3; ctx.shadowOffsetY = 2 / 3;
+  text(ctx, l.text, x, y, size, ON, 600, 'center', 0, true);
+  ctx.restore();
+}
+
+/** The last card: "Por onde / andei", the figures, made with, the credits, two stamps below the safe area. */
+function keepsake(ctx, k) {
+  const titleSize = fitSize(ctx, k.title, 160 / 3, 800, -4.8 / 3, SAFE.right - MARGIN);
+  k.title.forEach((line, i) => text(ctx, line, MARGIN, baseline(264 / 3, titleSize, 1) + i * titleSize, titleSize, ON, 800, 'left', (-4.8 / 3) * (titleSize / (160 / 3))));
+  fitText(ctx, k.stats, MARGIN, baseline(622 / 3, 52 / 3, 1), 52 / 3, 600, SOFT, 0, SAFE.right - MARGIN);
+  // Made with: the icon and the words, `bruma-trip-mark.is-keepsake`.
+  const madeTop = 370;
+  const iconS = 56 / 3;
+  let x = MARGIN;
+  if (icon) {
+    ctx.save();
+    roundRect(ctx, x, madeTop, iconS, iconS, 14 / 3); ctx.clip();
+    ctx.drawImage(icon, x, madeTop, iconS, iconS);
+    ctx.restore();
+    x += iconS + 16 / 3;
+  }
+  fitText(ctx, k.made, x, baseline(madeTop + (iconS - (38 / 3) * 1.2) / 2, 38 / 3, 1.2), 38 / 3, 800, ON, -0.5 / 3, SAFE.right - x);
+  // The credits, `bruma-trip-credit`: always readable, never below the safe area.
+  const creditSize = 28 / 3;
+  k.credits.forEach((line, i) => fitText(ctx, line, MARGIN, baseline(madeTop + iconS + 4 + i * creditSize * 1.2, creditSize, 1.2), creditSize, 600, SOFT, 0, SAFE.right - MARGIN, 8));
+  // Two stamps earned, under the island, as the approved last frame has them.
+  const spots = [[-20 / 3 + 452 / 6, 1440 / 3 + 452 / 6], [560 / 3 + 452 / 6, 1420 / 3 + 452 / 6]];
+  k.stamps.forEach((id, i) => {
+    const art = stampImages.get(id);
+    if (art) drawStamp(ctx, art, spots[i][0], spots[i][1], 452 / 3);
+  });
 }
 
 /** Screen point of (lon, lat) on the map, the relief included. */
@@ -676,167 +852,49 @@ function head(ctx, h) {
   ctx.beginPath(); ctx.arc(x, y, 3.6 * (0.6 + 0.4 * h.scale), 0, Math.PI * 2); ctx.fill();
 }
 
-function titleBlock(ctx, title, line) {
-  const o = title.opacity;
-  if (o > 0.01) {
-    const g = ctx.createLinearGradient(0, 0, 0, 120);
-    g.addColorStop(0, `rgba(255,255,255,${0.9 * o})`);
-    g.addColorStop(0.55, `rgba(255,255,255,${0.5 * o})`);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 120);
-    text(ctx, title.text, 20, 48 + title.offsetY, 28, alpha(INK, o), 700);
-    text(ctx, title.dates, 20, 66 + title.offsetY, 12.5, alpha(SUB, o), 500);
-  }
-  if (line && line.opacity > 0.01) text(ctx, line.text, 20, 84, 13, alpha(RED, line.opacity), 700);
-}
+// --- measuring what is drawn (the preview checks the safe area with it) ----------
 
-function day(ctx, d) {
-  if (d.opacity <= 0.01) return;
-  text(ctx, d.text, W - 16, 46, 15, alpha(INK, d.opacity), 700, 'right');
-  text(ctx, d.date, W - 16, 84, 12, alpha(SUB, d.opacity), 500, 'right');
-}
-
-function pill(ctx, p, underLine) {
-  const o = p.opacity;
-  if (o <= 0.01) return;
-  const nameW = measure(ctx, p.name, 13, 700);
-  const moreW = p.more ? 8 + measure(ctx, p.more, 12, 500) : 0;
-  const w = 34 + nameW + moreW + 13;
-  const left = 20 + p.offsetX;
-  const top = underLine ? 96 : 84;
-  const h = 30;
-  ctx.save();
-  ctx.shadowColor = `rgba(0,0,0,${0.14 * o})`; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1;
-  ctx.fillStyle = `rgba(255,255,255,${0.96 * o})`;
-  roundRect(ctx, left, top, w, h, h / 2); ctx.fill();
-  ctx.restore();
-  ctx.fillStyle = alpha(RED, o);
-  ctx.beginPath(); ctx.arc(left + 16, top + h / 2, 10, 0, Math.PI * 2); ctx.fill();
-  ctx.save();
-  ctx.strokeStyle = `rgba(255,255,255,${o})`; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(left + 11.5, top + h / 2); ctx.lineTo(left + 15, top + h / 2 + 3.5); ctx.lineTo(left + 21, top + h / 2 - 3.5); ctx.stroke();
-  ctx.restore();
-  const baseline = top + h / 2 + 4.5;
-  text(ctx, p.name, left + 34, baseline, 13, alpha(INK, o), 700);
-  if (p.more) text(ctx, p.more, left + 34 + nameW + 8, baseline, 12, alpha(MUTED, o), 500);
-}
-
-function card(ctx, c) {
-  const o = c.opacity;
-  if (o <= 0.01) return;
-  const top = H - 26 - 84 + c.offsetY;
-  const r = { left: 14, top, right: W - 14, bottom: top + 84 };
-  panel(ctx, r, o);
-  const half = (r.right - r.left - 36) / 2;
-  const x1 = r.left + 18;
-  const x2 = x1 + half + 18;
-  text(ctx, c.km, x1, r.top + 42, 30, alpha(RED, o), 700);
-  text(ctx, c.kmLabel, x1, r.top + 60, 12, alpha(MUTED, o), 500);
-  text(ctx, c.stamps, x2, r.top + 42, 30, alpha(RED, o), 700);
-  text(ctx, c.stampsLabel, x2, r.top + 60, 12, alpha(MUTED, o), 500);
-  const barW = r.right - 18 - x1;
-  ctx.fillStyle = `rgba(236,232,223,${o})`; roundRect(ctx, x1, r.bottom - 15, barW, 3, 2); ctx.fill();
-  ctx.fillStyle = alpha(RED, o); roundRect(ctx, x1, r.bottom - 15, barW * c.progress, 3, 2); ctx.fill();
-}
-
-function finale(ctx, f) {
-  const o = f.opacity;
-  if (o <= 0.01) return;
-  const top = H - 26 - 130 + f.offsetY;
-  const r = { left: 14, top, right: W - 14, bottom: top + 130 };
-  panel(ctx, r, o);
-  const cx = W / 2;
-  const countW = measure(ctx, f.count, 60, 700);
-  const totalW = measure(ctx, f.total, 26, 500);
-  const x = cx - (countW + totalW) / 2;
-  text(ctx, f.count, x, r.top + 66, 60, alpha(INK, o), 700);
-  text(ctx, f.total, x + countW, r.top + 66, 26, alpha(MUTED, o), 500);
-  text(ctx, f.placesLabel, cx, r.top + 90, 14, alpha(INK, o), 700, 'center');
-  text(ctx, f.km, cx, r.top + 110, 13, alpha(MUTED, o), 400, 'center');
-}
-
-function panel(ctx, r, o) {
-  ctx.save();
-  ctx.shadowColor = `rgba(0,0,0,${0.12 * o})`; ctx.shadowBlur = 9; ctx.shadowOffsetY = 2;
-  ctx.fillStyle = `rgba(255,255,255,${0.87 * o})`;
-  roundRect(ctx, r.left, r.top, r.right - r.left, r.bottom - r.top, 20); ctx.fill();
-  ctx.restore();
-}
-
-/**
- * The white signature: the island, a hairline, the name. Free: large, in its
- * own band low in the frame (`w.centreY`, T-338: at two thirds it sat on the
- * day's road); paid: small, in a corner.
- */
-function watermark(ctx, w) {
-  const o = w.opacity;
-  if (o <= 0.01) return;
-  const free = w.tier === 'free';
-  const size = free ? 42 : 10;
-  const glyphW = free ? 78 : 17;
-  const gap = free ? 18 : 5;
-  const label = job.appName.toUpperCase();
-  const strength = (free ? 0.93 : 0.85) * o;
-  ctx.save();
-  ctx.font = `700 ${size}px ${FONT}`;
-  ctx.textAlign = 'left';
-  ctx.letterSpacing = `${(free ? 0.12 : 0.08) * size}px`;
-  const nameW = ctx.measureText(label).width;
-  const glyphH = glyphW * (job.glyph.height / job.glyph.width);
-  const total = glyphW + gap * 2 + 2 + nameW;
-  const left = free ? (W - total) / 2 : W - 12 - total;
-  const cy = free ? w.centreY : H - 11;
-  ctx.shadowColor = 'rgba(0,0,0,0.47)'; ctx.shadowBlur = free ? 3 : 1.5; ctx.shadowOffsetY = 1;
-  ctx.fillStyle = `rgba(255,255,255,${strength})`;
-  const k = glyphW / job.glyph.width;
-  ctx.beginPath();
-  for (const ring of job.glyph.rings) {
-    ring.forEach(([x, y], j) => (j ? ctx.lineTo(left + x * k, cy - glyphH / 2 + y * k) : ctx.moveTo(left + x * k, cy - glyphH / 2 + y * k)));
-    ctx.closePath();
-  }
-  ctx.fill();
-  if (free) ctx.fillRect(left + glyphW + gap, cy - 15, 2, 30);
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillText(label, left + glyphW + (free ? gap * 2 + 2 : gap), cy + size * 0.36);
-  ctx.restore();
-}
-
-function endCard(ctx, e) {
-  const o = e.opacity;
-  if (o <= 0.01) return;
-  ctx.fillStyle = `rgba(250,248,243,${0.86 * o})`;
-  ctx.fillRect(0, 0, W, H);
-  ctx.save();
-  ctx.translate(W / 2, H / 2); ctx.scale(e.scale, e.scale); ctx.translate(-W / 2, -H / 2);
-  const cy = H / 2;
-  if (icon) {
-    const s = 72;
-    ctx.save();
-    ctx.globalAlpha = o;
-    roundRect(ctx, W / 2 - s / 2, cy - 110, s, s, 18); ctx.clip();
-    ctx.drawImage(icon, W / 2 - s / 2, cy - 110, s, s);
-    ctx.restore();
-  }
-  text(ctx, job.appName, W / 2, cy + 12, 44, alpha(INK, o), 700, 'center');
-  text(ctx, e.text, W / 2, cy + 40, 14, alpha(MUTED, o), 400, 'center');
-  ctx.restore();
+/** Set `window.brumaDrawn = []` to collect every readable thing's box; `free` marks a place name or the compass's N. */
+function record(s, x, y, w, h, free = false) {
+  if (Array.isArray(window.brumaDrawn)) window.brumaDrawn.push({ s, x0: x, y0: y, x1: x + w, y1: y + h, free });
 }
 
 // --- drawing helpers -------------------------------------------------------------
 
-function text(ctx, s, x, y, size, color, weight, align = 'left') {
+function text(ctx, s, x, y, size, color, weight, align = 'left', spacing = 0, free = false) {
   ctx.font = `${weight} ${size}px ${FONT}`;
-  ctx.letterSpacing = '0px';
+  ctx.letterSpacing = `${spacing}px`;
   ctx.textAlign = align;
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = color;
+  // A soft halo of the sea's colour, so the words read where mist or bright
+  // land rises behind them (T-369 phase 3). Shadows ignore the transform: device pixels.
+  ctx.save();
+  ctx.shadowColor = WORD_HALO;
+  ctx.shadowBlur = 10 * ctx.getTransform().a;
   ctx.fillText(s, x, y);
+  ctx.restore();
+  const m = ctx.measureText(s);
+  const left = align === 'right' ? x - m.width : align === 'center' ? x - m.width / 2 : x;
+  record(s, left, y - m.actualBoundingBoxAscent, m.width, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, free);
 }
 
-function measure(ctx, s, size, weight) {
+function measure(ctx, s, size, weight, spacing = 0) {
   ctx.font = `${weight} ${size}px ${FONT}`;
-  ctx.letterSpacing = '0px';
+  ctx.letterSpacing = `${spacing}px`;
   return ctx.measureText(s).width;
+}
+
+/** The largest size up to `size` at which every line fits `maxW`. */
+function fitSize(ctx, lines, size, weight, spacing, maxW) {
+  const widest = Math.max(...lines.map((l) => measure(ctx, l, size, weight, spacing)));
+  return widest > maxW ? size * (maxW / widest) : size;
+}
+
+/** One line, shrunk to fit `maxW`, never below `minSize`. */
+function fitText(ctx, s, x, y, size, weight, color, spacing, maxW, minSize = 0) {
+  const fitted = Math.max(minSize, fitSize(ctx, [s], size, weight, spacing, maxW));
+  text(ctx, s, x, y, fitted, color, weight, 'left', spacing * (fitted / size));
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -844,10 +902,6 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.roundRect(x, y, Math.max(0, w), h, Math.min(r, h / 2, Math.max(0, w) / 2));
 }
 
-function alpha(hex, o) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, o))})`;
-}
 
 
 window.bruma = { load, play, exportVideo, cancel };

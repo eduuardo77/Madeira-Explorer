@@ -54,20 +54,32 @@ The app is **in English only**.
 
 If you understand only five things about this project, make them these.
 
-### 2.1 Stamps are the score. Highlighted roads are decoration.
+### 2.1 The lit roads are the product. Stamps never depend on them.
 
-Map matching noisy GPS to individual road segments is the fragile part of the system. Madeira
-is close to the worst case for it. So the user's *reward* deliberately does not depend on it:
-stamps are collected by geofence at curated places, and those work even when matching fails
-completely. This is what makes the system degrade gracefully instead of catastrophically.
+The project lead's own statement of the core value (2026-09-25): **knowing where you have been
+on the island, with the roads you travelled lit up.** Since D-093 the map draws the roads and
+paths travelled, matched on the phone against OpenStreetMap's network (`content/roads.json`,
+`app/src/matching/`), and nothing where the phone lay still or no road matched. That map is free
+and unlimited (D-089). Stamps are the second layer: collected at curated places, they are what
+the one purchase unlocks (D-072, D-089), so they carry the revenue, not the identity.
 
-**Implication:** never let road coverage become the headline metric, and never let a matching
-improvement be prioritised over stamp reliability.
+Matching noisy GPS to roads is still the fragile part, and Madeira (canopy, gorges, tunnels,
+switchbacks) is close to the worst case for it. So the two are kept apart on purpose:
+**stamps are awarded by geofence and fixes, never by matched roads.** The award pass must stay
+that way, so a matcher fault can leave a road dark but can never cost a stamp. That separation
+is what lets the system degrade gracefully.
 
-⚠ **Since D-071 and D-093 the lit roads are not decoration: they are the product's core value**
-(*where you have been*), and since 2026-09-27 the map draws the roads and paths matched on the
-phone (`app/src/matching/`). What still holds from this section: **stamps never depend on
-matching.** The award pass reads geofences and fixes, not matched roads, and must stay that way.
+**Implications:**
+- Lead with the lit-roads map in naming, store copy and priorities; the passport comes second.
+- Matcher quality is product quality: a driven road left dark (T-313) or lit beside the road
+  is a real defect, not cosmetics. Every matcher threshold stays Provisional until measured on
+  real outings (T-246).
+- Any change to how the roads are drawn must hold the map's frame rate, measured on the P30 at
+  island and street zoom, before it is proposed (T-351 was undone for this).
+- Stamp reliability is still never traded for a matching improvement.
+
+*Rewritten 2026-12-16. Until then this section read "Stamps are the score. Highlighted roads are
+decoration", the August position that D-071 and D-093 reversed.*
 
 ### 2.2 Geofences are the backbone.
 

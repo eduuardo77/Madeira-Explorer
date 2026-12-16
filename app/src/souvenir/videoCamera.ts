@@ -309,9 +309,20 @@ const CAMERA_FOV = 0.6435011087932844;
  * `lower`: the frame's top padding as sent to MapLibre (the job's frames), which
  * puts the centre half that far below the frame's middle.
  */
-export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport: Viewport, padding: Padding, pitchDeg = 0, lower = 0): number {
+export function zoomToHold(
+  camera: VideoCamera,
+  bounds: Bounds | null,
+  viewport: Viewport,
+  padding: Padding,
+  pitchDeg = 0,
+  lower = 0,
+  bearingDeg = 0,
+): number {
   if (bounds === null) return Infinity;
-  if (pitchDeg > 0) return zoomToHoldTilted(camera, bounds, viewport, padding, pitchDeg, lower);
+  if (pitchDeg > 0 || bearingDeg % 360 !== 0) {
+    const [west, south, east, north] = bounds;
+    return zoomToHoldPoints(camera, [[west, north], [east, north], [west, south], [east, south]], viewport, padding, pitchDeg, lower, bearingDeg);
+  }
   const [west, south, east, north] = bounds;
   const halfW = viewport.width / 2;
   const halfH = viewport.height / 2;
@@ -330,27 +341,45 @@ export function zoomToHold(camera: VideoCamera, bounds: Bounds | null, viewport:
   return world === Infinity ? Infinity : Math.log2(world / 256);
 }
 
-function zoomToHoldTilted(camera: VideoCamera, bounds: Bounds, viewport: Viewport, padding: Padding, pitchDeg: number, lower: number): number {
+/**
+ * The closest zoom (Google's) at which every point, [lon, lat], sits inside the
+ * padded frame, the camera's centre unmoved, tilted `pitchDeg` and turned to
+ * face `bearingDeg` (MapLibre's: the direction the camera looks, clockwise from
+ * north). T-369: the trip video turns, so a box's corners no longer stand for
+ * what is in it; a turned box's corners lie out in the sea and held the island
+ * small. The relief's height is left out.
+ */
+export function zoomToHoldPoints(
+  camera: VideoCamera,
+  points: ReadonlyArray<readonly [number, number]>,
+  viewport: Viewport,
+  padding: Padding,
+  pitchDeg = 0,
+  lower = 0,
+  bearingDeg = 0,
+): number {
+  if (points.length === 0) return Infinity;
   const below = lower / 2;
-  const [west, south, east, north] = bounds;
   const halfW = viewport.width / 2;
   const halfH = viewport.height / 2;
   const distance = (0.5 / Math.tan(CAMERA_FOV / 2)) * viewport.height;
   const sin = Math.sin((pitchDeg * Math.PI) / 180);
   const cos = Math.cos((pitchDeg * Math.PI) / 180);
+  const b = (bearingDeg * Math.PI) / 180;
+  const bs = Math.sin(b);
+  const bc = Math.cos(b);
   const cx = mercX(camera.lon);
   const cy = mercY(camera.lat);
-  // Offsets from the centre in world units, y toward the viewer (south).
-  const corners = [
-    [mercX(west) - cx, mercY(north) - cy],
-    [mercX(east) - cx, mercY(north) - cy],
-    [mercX(west) - cx, mercY(south) - cy],
-    [mercX(east) - cx, mercY(south) - cy],
-  ];
+  // Offsets from the centre in world units, turned to the screen: x right, y toward the viewer.
+  const offsets = points.map(([lon, lat]) => {
+    const dx = mercX(lon) - cx;
+    const dy = mercY(lat) - cy;
+    return [dx * bc + dy * bs, -dx * bs + dy * bc];
+  });
   // Every point moves out from the centre as the zoom grows, so the fit is a threshold.
   const fits = (zoom: number) => {
     const world = 256 * 2 ** zoom;
-    for (const [dx, dy] of corners) {
+    for (const [dx, dy] of offsets) {
       const gx = dx * world;
       const gy = dy * world;
       const depth = distance - gy * sin;
@@ -372,6 +401,175 @@ function zoomToHoldTilted(camera: VideoCamera, bounds: Bounds, viewport: Viewpor
     else high = mid;
   }
   return low;
+}
+
+// --- the turn (T-369) -----------------------------------------------------------
+
+/**
+ * The trip video's bearing, degrees, for every `stepMs` from 0 to `durationMs`
+ * (T-369, D-119; the lead approved the look on 16 Dec 2026: the island turns).
+ *
+ * It opens north up, the whole trip lit as the close will show it. Then the
+ * camera follows the person, not a fixed tour: while the pen draws, it
+ * looks from the pen's side of the trip toward its middle, so the road being
+ * drawn is on the near side, seen in from the sea. Then:
+ *
+ *   - one turn in one direction, from where the pen starts to north up at the
+ *     close (none, or one whole turn, either way round), or, for a trip that
+ *     stayed on one side, a gentle swing of at most `SWING_DEG` and back:
+ *     whichever strays least from where the pen asks to be seen from, each
+ *     degree turned counted against it; in a turn, where the pen asks for the
+ *     way back, the camera waits;
+ *   - never faster than `maxDegPerS`, held from both ends, so it reaches north up
+ *     (a whole number of turns: 0, 360 or -360) by `northUpMs` and holds it;
+ *   - eased: smoothed `smoothMs` wide, which keeps both the one direction and
+ *     the speed limit.
+ *
+ * A trip that stayed on one coast swings gently; one round the island turns
+ * once. Pure: the pen's position by time in, bearings out (unwrapped: never
+ * reduce them mod 360, or a turn through north jumps).
+ */
+export function orbitBearings(input: {
+  centre: { lon: number; lat: number };
+  /** How far the trip reaches from its centre, degrees of latitude: below a share of it, the pen is "in the middle". */
+  radiusDeg: number;
+  penAt: (atMs: number) => { lon: number; lat: number } | null;
+  durationMs: number;
+  stepMs: number;
+  drawFromMs: number;
+  drawToMs: number;
+  northUpMs: number;
+  maxDegPerS?: number;
+  smoothMs?: number;
+  lookAheadMs?: number;
+}): number[] {
+  const { stepMs } = input;
+  const maxDegPerS = input.maxDegPerS ?? ORBIT_MAX_DEG_PER_S;
+  const smoothMs = input.smoothMs ?? ORBIT_SMOOTH_MS;
+  const lookAheadMs = input.lookAheadMs ?? ORBIT_LOOK_AHEAD_MS;
+  const count = Math.max(1, Math.floor(input.durationMs / stepMs) + 1);
+  const k = Math.cos((input.centre.lat * Math.PI) / 180);
+
+  // Where the pen asks to be seen from, as a unit vector (summed, so it can be smoothed), per frame.
+  const wish: ([number, number] | null)[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = i * stepMs;
+    // The opening shows the whole trip as the close will: from the south, north up.
+    if (t < input.drawFromMs) { wish.push([0, 1]); continue; }
+    if (t > input.drawToMs) { wish.push(null); continue; }
+    const pen = input.penAt(Math.min(input.drawToMs, t + lookAheadMs));
+    if (pen === null) { wish.push(null); continue; }
+    // Facing from the pen toward the centre.
+    const east = (input.centre.lon - pen.lon) * k;
+    const north = input.centre.lat - pen.lat;
+    const d = Math.hypot(east, north);
+    // Near the middle the direction means little: weighed by how far out the pen is.
+    const w = Math.min(1, d / Math.max(1e-9, input.radiusDeg * 0.6));
+    wish.push(d < 1e-12 ? null : [(east / d) * w, (north / d) * w]);
+  }
+  // Smoothed over a wide window, so short days do not swing the camera about.
+  const sigma = Math.max(1e-6, WISH_SMOOTH_MS / stepMs);
+  const reach = Math.ceil(sigma * 3);
+  const desired: (number | null)[] = wish.map((_, i) => {
+    let e = 0;
+    let n = 0;
+    for (let j = -reach; j <= reach; j += 1) {
+      const v = wish[i + j];
+      if (!v) continue;
+      const g = Math.exp(-(j * j) / (2 * sigma * sigma));
+      e += v[0] * g;
+      n += v[1] * g;
+    }
+    return Math.hypot(e, n) < 1e-9 ? null : (Math.atan2(e, n) * 180) / Math.PI;
+  });
+  // Frames with no wish hold the nearest one; a trip with none faces north.
+  const firstWish = desired.find((d) => d !== null) ?? 0;
+  let held = firstWish;
+  const want = desired.map((d) => (d === null ? held : (held = d)));
+  const start = wrap180(want[0]);
+  const step = (maxDegPerS * stepMs) / 1000;
+  const closeFrom = Math.floor(input.northUpMs / stepMs);
+
+  // Each way round, ending north up at the next whole turn or the one after.
+  const candidate = (dir: 1 | -1, turns: 0 | 1): number[] => {
+    const end = dir > 0 ? Math.ceil(start / 360 - 1e-9) * 360 + 360 * turns : Math.floor(start / 360 + 1e-9) * 360 - 360 * turns;
+    const low = Math.min(start, end);
+    const high = Math.max(start, end);
+    const b: number[] = [start];
+    for (let i = 1; i < count; i += 1) {
+      const prev = b[i - 1];
+      const d = clamp(prev + wrap180(want[i] - prev), low, high);
+      b.push(dir > 0 ? Math.max(prev, d) : Math.min(prev, d));
+    }
+    for (let i = Math.floor(input.drawToMs / stepMs) + 1; i < count; i += 1) b[i] = end;
+    // The speed limit from the start, then from the end, which pins north up.
+    for (let i = 1; i < count; i += 1) b[i] = clamp(b[i], b[i - 1] - step, b[i - 1] + step);
+    for (let i = closeFrom; i < count; i += 1) b[i] = end;
+    for (let i = count - 2; i >= 0; i -= 1) b[i] = clamp(b[i], b[i + 1] - step, b[i + 1] + step);
+    return b;
+  };
+  // A trip on one side of the island: a gentle swing out and back, no turn at all.
+  const swing = (): number[] => {
+    const b = want.map((w, i) => (wish[i] === null && i * stepMs > input.drawToMs ? 0 : clamp(wrap180(w), -SWING_DEG, SWING_DEG)));
+    for (let i = closeFrom; i < count; i += 1) b[i] = 0;
+    for (let i = 1; i < count; i += 1) b[i] = clamp(b[i], b[i - 1] - step, b[i - 1] + step);
+    for (let i = closeFrom; i < count; i += 1) b[i] = 0;
+    for (let i = count - 2; i >= 0; i -= 1) b[i] = clamp(b[i], b[i + 1] - step, b[i + 1] + step);
+    return b;
+  };
+  // What a camera costs: each frame, how far it is from where the pen asks to be
+  // seen from, plus every degree it turns, so it does not turn for little.
+  const cost = (b: readonly number[]): number => {
+    let c = 0;
+    for (let i = 0; i < count; i += 1) {
+      if (wish[i] !== null) c += Math.abs(wrap180(b[i] - want[i]));
+      if (i > 0) c += TURN_COST * count * Math.abs(b[i] - b[i - 1]);
+    }
+    return c;
+  };
+  let raw = swing();
+  let best = cost(raw);
+  for (const [dir, turns] of [[1, 0], [-1, 0], [1, 1], [-1, 1]] as const) {
+    const b = candidate(dir, turns);
+    const c = cost(b);
+    if (c < best) {
+      best = c;
+      raw = b;
+    }
+  }
+
+  // Eased: smoothing a sequence that only moves one way, at most `step` a frame, keeps both.
+  const s = Math.max(1e-6, smoothMs / stepMs);
+  const r = Math.ceil(s * 3);
+  const weights: number[] = [];
+  for (let j = -r; j <= r; j += 1) weights.push(Math.exp(-(j * j) / (2 * s * s)));
+  return raw.map((_, i) => {
+    let sum = 0;
+    let w = 0;
+    for (let j = -r; j <= r; j += 1) {
+      const g = weights[j + r];
+      sum += raw[clamp(i + j, 0, count - 1)] * g;
+      w += g;
+    }
+    return sum / w;
+  });
+}
+
+/** About 60 degrees a second at most (the spec), kept a little under. */
+export const ORBIT_MAX_DEG_PER_S = 55;
+/** The easing's width, ms. */
+export const ORBIT_SMOOTH_MS = 220;
+/** The camera turns toward where the pen is going, this far ahead, ms. */
+export const ORBIT_LOOK_AHEAD_MS = 900;
+/** How widely the pen's wish is averaged, ms: a day's few hundred ms do not swing it. */
+const WISH_SMOOTH_MS = 700;
+/** A degree turned, weighed against a degree of the pen's wish missed for the whole video, as a share. */
+const TURN_COST = 0.04;
+/** The gentle swing's reach either side of north up, degrees, for a trip that stayed on one side. */
+export const SWING_DEG = 30;
+
+export function wrap180(deg: number): number {
+  return ((((deg + 180) % 360) + 360) % 360) - 180;
 }
 
 function mercX(lon: number): number {

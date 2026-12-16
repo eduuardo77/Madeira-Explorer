@@ -15,7 +15,10 @@
  * What shows and when is all in the job (`app/src/souvenir/videoJob.ts`); this
  * file decides how it looks. Measures are points of the 360 x 640 frame.
  *
- * The map is always north up (the lead, 25 Nov); the job tilts it.
+ * Since T-369 (D-119, the look the lead approved on 16 Dec 2026): a dark sea,
+ * mist over what the trip has not reached, cleared by the road as the pen draws
+ * it, the road glowing from its first metre, and the camera turning round the
+ * island (the job's bearing). The words are off until phase 3 but for the credit.
  */
 'use strict';
 
@@ -23,11 +26,15 @@ const W = 360;
 const H = 640;
 /** How far the relief is raised: Madeira's 1,862 m read at the whole island's distance. */
 const EXAGGERATION = 1.8;
-/** New road stays bright this long, ms, then settles to the deep red. */
-const FRESH_MS = 900;
-const SETTLED = [0xb3, 0x3a, 0x0a];
-const LIT = [0xe8, 0x55, 0x14];
-const FRESH = [0xff, 0x7a, 0x33];
+/** The design system's `trip-*` colours (`map/videoPalette.ts`, TRIP_COLOURS). */
+const TRACE = '#ff6216';
+const TRACE_CORE = '#ffe8b0';
+const TRACE_CASING = '#6e260c';
+const SEA = '#0a375c';
+/** What the road clears, metres (`souvenir/videoMist.ts`: MIST_CLEAR, DIM_CLEAR, DIM_COLOUR). */
+const MIST_CLEAR = [{ widthM: 4400, blurM: 950 }, { widthM: 2900, blurM: 670 }];
+const DIM_CLEAR = { widthM: 5400, blurM: 1100 };
+const DIM_COLOUR = 'rgba(30,42,56,0.42)';
 const INK = '#14202B';
 const SUB = '#4A5560';
 const MUTED = '#5A646D';
@@ -70,11 +77,15 @@ function setPreviewRatio() {
 
 // --- loading -----------------------------------------------------------------
 
-/** Called by the app with the job, the map style and the app's icon (a data URL). */
-async function load(jobData, style, iconUrl) {
+/**
+ * Called by the app with the job, the map style, the app's icon (a data URL)
+ * and, when the job has a mist, its baked textures' URLs: { mist, coast, land }.
+ */
+async function load(jobData, style, iconUrl, mistUrls) {
   try {
     job = jobData;
     icon = iconUrl ? await image(iconUrl) : null;
+    await buildMist(mistUrls);
     buildRoads();
     if (map) { map.remove(); map = null; }
     map = await makeMap(style);
@@ -120,25 +131,47 @@ async function makeMap(styleIn) {
     style.sources.relief = { ...dem[1] };
     style.terrain = { source: 'relief', exaggeration: EXAGGERATION };
   }
-  // The trip's roads, under the names.
+  // The mist, the dark on the land not yet reached, and the coast's light:
+  // canvases draped over the relief, one source per tile they cross (`drapePieces`).
+  if (mist) {
+    for (const layer of ['coast', 'dim', 'mist']) {
+      mist.pieces.forEach((piece, k) => {
+        const id = `${layer}-${k}`;
+        style.sources[id] = {
+          type: 'canvas', canvas: piece.canvases[layer], animate: false,
+          coordinates: [[piece.west, piece.north], [piece.east, piece.north], [piece.east, piece.south], [piece.west, piece.south]],
+        };
+        style.layers.push({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-opacity': layer === 'coast' ? 0.8 : 1 } });
+      });
+    }
+    // The other islands in view: the sea's colour, so the trip's island stands alone.
+    const { west, south, east, north } = job.mist.box;
+    style.sources.away = { type: 'geojson', data: { type: 'Polygon', coordinates: [
+      [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]],
+      [[west, south], [west, north], [east, north], [east, south], [west, south]],
+    ] } };
+    style.layers.push({ id: 'away', type: 'fill', source: 'away', paint: { 'fill-color': SEA } });
+  }
+  // The trip's road on top: a glow from its first metre, a dark casing, the orange, a light core.
   style.sources.trip = { type: 'geojson', data: roadData };
-  const firstLabel = style.layers.findIndex((l) => l.type === 'symbol');
-  const at = firstLabel < 0 ? style.layers.length : firstLabel;
   const width = (k) => ['interpolate', ['linear'], ['zoom'], 8, 2.2 * k, 10, 3.2 * k, 12, 4.6 * k];
   const on = ['boolean', ['feature-state', 'on'], false];
-  style.layers.splice(at, 0,
-    { id: 'trip-glow', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': rgb(LIT), 'line-width': width(3.4), 'line-blur': 4, 'line-opacity': 0 } },
-    { id: 'trip-casing', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#ffffff', 'line-width': width(1.9), 'line-opacity': ['case', on, 0.85, 0] } },
-    { id: 'trip', type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': coreColor(0), 'line-width': width(1), 'line-opacity': ['case', on, 1, 0] } },
+  const line = (id, color, k, opacity, extra = {}) => ({
+    id, type: 'line', source: 'trip', layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': color, 'line-width': width(k), 'line-opacity': ['case', on, opacity, 0], ...extra },
+  });
+  style.layers.push(
+    line('trip-glow', TRACE, 4.2, 0.6, { 'line-blur': 7 }),
+    line('trip-casing', TRACE_CASING, 1.35, 0.55),
+    line('trip', TRACE, 0.85, 1),
+    line('trip-core', TRACE_CORE, 0.28, 1),
   );
   const m = new maplibregl.Map({
     container: 'map', style, interactive: false, attributionControl: false, fadeDuration: 0,
     preserveDrawingBuffer: true, maxPitch: 85, center: [job.frames[0][1], job.frames[0][2]], zoom: job.frames[0][3],
   });
   await new Promise((resolve, reject) => { m.once('load', resolve); m.once('error', (e) => reject(e.error || e)); });
+  mistSources = mist ? Object.keys(style.sources).filter((id) => /^(coast|dim|mist)-\d+$/.test(id)).map((id) => m.getSource(id)) : [];
   await settled(m, 8000);
   return m;
 }
@@ -180,15 +213,14 @@ function buildRoads() {
 }
 
 let shownTo = 0; // segments[0, shownTo) are on
-let fresh = new Map(); // id -> endMs, while fresh
 let lastT = -1;
 
 function resetRoads() {
   if (map) map.removeFeatureState({ source: 'trip' });
   shownTo = 0;
-  fresh = new Map();
   lastT = -1;
   pendingRedrape = new Set();
+  resetMist();
   redrapeRoads();
 }
 
@@ -236,45 +268,169 @@ const REDRAPE_MS = 100;
 let pendingRedrape = new Set();
 let lastRedrape = 0;
 
-/** The roads as the pen has them at `t`: new ones switched on, fresh ones fading. */
+/**
+ * The roads as the pen has them at `t`, the road's clock (the job's frames): new
+ * ones switched on, and the mist cleared along them. A clock that runs back is
+ * the cut to mist: everything starts over.
+ */
 function roadsAt(t) {
   if (t < lastT) resetRoads();
   lastT = t;
+  const from = shownTo;
   while (shownTo < segments.length && segments[shownTo][0] <= t) {
-    const [end, id] = segments[shownTo];
-    fresh.set(id, end);
+    const id = segments[shownTo][1];
+    map.setFeatureState({ source: 'trip', id }, { on: true });
+    pendingRedrape.add(id);
     shownTo += 1;
   }
-  for (const id of fresh.keys()) pendingRedrape.add(id);
-  for (const [id, end] of fresh) {
-    const age = Math.min(1, (t - end) / FRESH_MS);
-    map.setFeatureState({ source: 'trip', id }, { on: true, age });
-    if (age >= 1) fresh.delete(id);
-  }
+  if (shownTo > from) clearMist(from, shownTo);
   // Saving redraws every frame; the preview at most every REDRAPE_MS, which is
   // what keeps it smooth on the P30. The pen's head is on the overlay, so the
   // road catching up behind it a beat later does not show.
   const now = performance.now();
-  if (pendingRedrape.size > 0 && (exporting || now - lastRedrape >= REDRAPE_MS)) {
-    redrapeRoads([...pendingRedrape]);
+  if ((pendingRedrape.size > 0 || mistDirty) && (exporting || now - lastRedrape >= REDRAPE_MS)) {
+    if (mistDirty) drapeMist();
+    else redrapeRoads([...pendingRedrape]);
     pendingRedrape.clear();
     lastRedrape = now;
   }
 }
 
-/** The road's colour: fresh orange settling to red; at the close, red warming toward lit. */
-function coreColor(glow) {
-  const settledNow = mix(SETTLED, LIT, glow);
-  return ['interpolate', ['linear'], ['coalesce', ['feature-state', 'age'], 1], 0, rgb(FRESH), 1, rgb(settledNow)];
+// --- the mist (T-369): baked textures, cleared along the road ---------------------
+
+/** null, or the working canvases, the bases, the whole trip cleared, and one set of canvases per tile piece. */
+let mist = null;
+let mistSources = [];
+let mistDirty = false;
+
+async function buildMist(urls) {
+  mist = null;
+  if (!job.mist || !urls) return;
+  const [mistImg, coastImg, landImg] = await Promise.all([image(urls.mist), image(urls.coast), image(urls.land)]);
+  if (!mistImg || !coastImg || !landImg) { app.log('mist: a texture did not load; no mist'); return; }
+  const { width, height } = job.mist;
+  const canvas = () => { const c = document.createElement('canvas'); c.width = width; c.height = height; return c; };
+  const work = { mist: canvas(), dim: canvas(), coast: canvas() };
+  work.coast.getContext('2d').drawImage(coastImg, 0, 0, width, height);
+  // The land not yet reached: the island's shape in the dark colour.
+  const dimBase = canvas();
+  const dc = dimBase.getContext('2d');
+  dc.drawImage(landImg, 0, 0, width, height);
+  dc.globalCompositeOperation = 'source-in';
+  dc.fillStyle = DIM_COLOUR;
+  dc.fillRect(0, 0, width, height);
+  const mistBase = canvas();
+  mistBase.getContext('2d').drawImage(mistImg, 0, 0, width, height);
+  mist = { width, height, work, mistBase, dimBase, all: null, pieces: [] };
+  // One canvas per tile piece: MapLibre drapes one tile per source.
+  for (const piece of job.mist.pieces) {
+    const canvases = {};
+    for (const layer of ['coast', 'dim', 'mist']) {
+      const c = document.createElement('canvas');
+      c.width = piece.x1 - piece.x0;
+      c.height = piece.y1 - piece.y0;
+      c.style.display = 'none';
+      document.body.append(c);
+      canvases[layer] = c;
+    }
+    mist.pieces.push({ ...piece, canvases });
+  }
+  // The opening shows the whole trip lit: cleared once here, not on every loop.
+  mist.all = { mist: canvas(), dim: canvas() };
+  mist.all.mist.getContext('2d').drawImage(mistBase, 0, 0);
+  mist.all.dim.getContext('2d').drawImage(dimBase, 0, 0);
+  const everything = [];
+  for (const stroke of job.strokes) {
+    for (let k = 1; k < stroke.c.length; k += 1) {
+      everything.push([[stroke.c[k - 1][0] / 1e5, stroke.c[k - 1][1] / 1e5], [stroke.c[k][0] / 1e5, stroke.c[k][1] / 1e5]]);
+    }
+  }
+  erase(mist.all.mist.getContext('2d'), mist.all.dim.getContext('2d'), everything);
+  for (const p of mist.pieces) copyPiece(p, 'coast', work.coast);
+  resetMist();
 }
 
-let shownGlow = -1;
-function glowAt(g) {
-  const q = Math.round(g * 50) / 50;
-  if (q === shownGlow) return;
-  shownGlow = q;
-  map.setPaintProperty('trip', 'line-color', coreColor(q));
-  map.setPaintProperty('trip-glow', 'line-opacity', ['case', ['boolean', ['feature-state', 'on'], false], 0.3 * q, 0]);
+function resetMist() {
+  if (!mist) return;
+  for (const layer of ['mist', 'dim']) {
+    const ctx = mist.work[layer].getContext('2d');
+    ctx.globalCompositeOperation = 'copy';
+    ctx.filter = 'none';
+    ctx.drawImage(layer === 'mist' ? mist.mistBase : mist.dimBase, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  mistDirty = true;
+}
+
+/** The mist cleared along segments[from, to). */
+function clearMist(from, to) {
+  if (!mist) return;
+  // The whole trip at once (the opening): the copy made at load.
+  if (from === 0 && to === segments.length) {
+    for (const layer of ['mist', 'dim']) {
+      const ctx = mist.work[layer].getContext('2d');
+      ctx.globalCompositeOperation = 'copy';
+      ctx.drawImage(mist.all[layer], 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    mistDirty = true;
+    return;
+  }
+  const pieces = [];
+  for (let i = from; i < to; i += 1) pieces.push(segmentEnds[segments[i][1]]);
+  erase(mist.work.mist.getContext('2d'), mist.work.dim.getContext('2d'), pieces);
+  mistDirty = true;
+}
+
+/** Each piece of road, [[lon, lat], [lon, lat]], erased from the mist and the dark, soft-edged. */
+function erase(mc, dc, pieces) {
+  if (pieces.length === 0) return;
+  const { box } = job.mist;
+  const { width, height } = mist;
+  const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  const top = merc(box.north);
+  const span = top - merc(box.south);
+  const x = (lon) => ((lon - box.west) / (box.east - box.west)) * width;
+  const y = (lat) => ((top - merc(lat)) / span) * height;
+  const midLat = (box.south + box.north) / 2;
+  const px = (m) => (m / (111320 * Math.cos((midLat * Math.PI) / 180))) * (width / (box.east - box.west));
+  const stroke = (ctx, widthM, blurM) => {
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.filter = `blur(${px(blurM).toFixed(2)}px)`;
+    ctx.lineWidth = px(widthM);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#000';
+    ctx.beginPath();
+    for (const [a, b] of pieces) { ctx.moveTo(x(a[0]), y(a[1])); ctx.lineTo(x(b[0]), y(b[1])); }
+    ctx.stroke();
+    ctx.restore();
+  };
+  for (const pass of MIST_CLEAR) stroke(mc, pass.widthM, pass.blurM);
+  stroke(dc, DIM_CLEAR.widthM, DIM_CLEAR.blurM);
+}
+
+function copyPiece(p, layer, from) {
+  const ctx = p.canvases[layer].getContext('2d');
+  ctx.globalCompositeOperation = 'copy';
+  ctx.drawImage(from, p.x0, p.y0, p.x1 - p.x0, p.y1 - p.y0, 0, 0, p.x1 - p.x0, p.y1 - p.y0);
+}
+
+/**
+ * The changed mist handed to the map: each piece's canvas refreshed, the
+ * sources played for one draw and paused again (with `animate: true` the map is
+ * never idle and every saved frame would wait out `settled`), and the terrain's
+ * drape redrawn, as `redrapeRoads` must for the roads (T-337).
+ */
+function drapeMist() {
+  if (!mist || !map) { mistDirty = false; return; }
+  for (const p of mist.pieces) { copyPiece(p, 'mist', mist.work.mist); copyPiece(p, 'dim', mist.work.dim); }
+  for (const s of mistSources) s.play();
+  map.once('render', () => { for (const s of mistSources) s.pause(); });
+  if (map.terrain) map.terrain.sourceCache.freeRtt();
+  map.triggerRepaint();
+  mistDirty = false;
 }
 
 // --- one frame -----------------------------------------------------------------
@@ -282,8 +438,7 @@ function glowAt(g) {
 function showFrame(i) {
   const f = job.frames[i];
   map.jumpTo({ center: [f[1], f[2]], zoom: f[3], bearing: f[4] || 0, pitch: f[5] || 0, padding: { top: f[6] || 0, bottom: 0, left: 0, right: 0 } });
-  roadsAt(f[0]);
-  glowAt(job.overlays[i].roadGlow || 0);
+  roadsAt(f.length > 7 ? f[7] : f[0]);
 }
 
 // --- preview -------------------------------------------------------------------
@@ -485,13 +640,9 @@ function base64(bytes) {
 
 function paintOverlay(ctx, o) {
   head(ctx, o.head);
-  titleBlock(ctx, o.title, o.line);
-  if (o.day) day(ctx, o.day);
-  if (o.pill) pill(ctx, o.pill, o.line !== null);
-  if (o.card) card(ctx, o.card);
-  if (o.finale) finale(ctx, o.finale);
-  watermark(ctx, o.watermark);
-  if (o.endCard) endCard(ctx, o.endCard);
+  // T-369 phase 2: the look without words. The old title, day, stamp pill,
+  // cards, mark and end card are off (D-119 retires them); the new words come
+  // in phase 3. The credit stays, as D-112 asks, until then.
   // White since the deeper sea (T-367): the grey was lost on it.
   // A line each, the last at the foot (the satellite's maker has its own, T-367).
   o.credit.split('\n').reverse().forEach((line, k) => text(ctx, line, 12, H - 7 - k * 11, 8.5, 'rgba(255,255,255,0.78)', 400));
@@ -511,15 +662,15 @@ function head(ctx, h) {
     const a = pts[0];
     const b = pts[pts.length - 1];
     const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
-    g.addColorStop(0, 'rgba(255,140,80,0)');
-    g.addColorStop(1, `rgba(255,140,80,${0.85 * o})`);
+    g.addColorStop(0, 'rgba(255,98,22,0)');
+    g.addColorStop(1, `rgba(255,98,22,${0.85 * o})`);
     ctx.save();
     ctx.strokeStyle = g; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
     ctx.restore();
   }
   const [x, y] = project(h.lon, h.lat);
-  ctx.fillStyle = `rgba(255,154,92,${0.55 * o})`;
+  ctx.fillStyle = `rgba(255,232,176,${0.55 * o})`;
   ctx.beginPath(); ctx.arc(x, y, 11 * h.scale, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = `rgba(255,255,255,${o})`;
   ctx.beginPath(); ctx.arc(x, y, 3.6 * (0.6 + 0.4 * h.scale), 0, Math.PI * 2); ctx.fill();
@@ -698,8 +849,6 @@ function alpha(hex, o) {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, o))})`;
 }
 
-function rgb(c) { return `rgb(${c[0]},${c[1]},${c[2]})`; }
-function mix(a, b, u) { return a.map((v, i) => Math.round(v + (b[i] - v) * u)); }
 
 window.bruma = { load, play, exportVideo, cancel };
 fit();

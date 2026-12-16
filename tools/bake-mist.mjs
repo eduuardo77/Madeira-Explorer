@@ -1,0 +1,126 @@
+/**
+ * The trip video's mist, baked per island (T-369, D-119).
+ *
+ *     node tools/bake-mist.mjs
+ *     → content/mist/<islandId>.json, -mist.png, -coast.png, -land.png
+ *
+ * The spec: "Bake the mist texture at build time rather than making noise on
+ * the phone." The textures are drawn by `app/src/souvenir/videoMist.ts`
+ * (`bakeMist`), from each island's municipalities (`content/regions.json`) and
+ * the relief the app ships (`app/assets/map/madeira-terrain.pmtiles`, zoom 10,
+ * terrarium PNGs), so the peaks that stand above the mist are the real ones.
+ * The JSON keeps the box and size the textures were drawn to; the video's job
+ * drapes them by it.
+ *
+ * Re-run after the regions or the relief change. Same input, same files.
+ */
+
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import { readTiles } from './lib/pmtiles.mjs';
+
+process.removeAllListeners('warning');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(path.join(root, 'app', 'package.json'));
+const { PNG } = require('pngjs');
+const { bakeMist, canvasSize, islandBox, latOfRow, mainBody, rasterize } = await import(pathToFileURL(path.join(root, 'app/src/souvenir/videoMist.ts')).href);
+
+const RELIEF_ZOOM = 10;
+
+/** A tile's id in a PMTiles archive (spec v3: zoom by zoom, a Hilbert curve inside each). */
+function tileId(z, x, y) {
+  let acc = 0;
+  for (let t = 0; t < z; t += 1) acc += 4 ** t;
+  const xy = [x, y];
+  let d = 0;
+  for (let s = 2 ** z / 2; s > 0; s /= 2) {
+    const rx = (xy[0] & s) > 0 ? 1 : 0;
+    const ry = (xy[1] & s) > 0 ? 1 : 0;
+    d += s * s * ((3 * rx) ^ ry);
+    if (ry === 0) {
+      if (rx === 1) {
+        xy[0] = s - 1 - xy[0];
+        xy[1] = s - 1 - xy[1];
+      }
+      [xy[0], xy[1]] = [xy[1], xy[0]];
+    }
+  }
+  return acc + d;
+}
+
+const relief = readTiles(readFileSync(path.join(root, 'app/assets/map/madeira-terrain.pmtiles')));
+const byId = new Map(relief.tiles.map((t) => [t.tileId, t.bytes]));
+const decoded = new Map();
+function reliefTile(x, y) {
+  const key = `${x}/${y}`;
+  if (!decoded.has(key)) {
+    const bytes = byId.get(tileId(RELIEF_ZOOM, x, y));
+    decoded.set(key, bytes ? PNG.sync.read(Buffer.from(bytes)) : null);
+  }
+  return decoded.get(key);
+}
+/** Metres above the sea at (lon, lat), from the relief; 0 where it has no tile. */
+function elevationAt(lon, lat) {
+  const n = 2 ** RELIEF_ZOOM;
+  const fx = ((lon + 180) / 360) * n;
+  const m = Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  const fy = ((1 - m / Math.PI) / 2) * n;
+  const tile = reliefTile(Math.floor(fx), Math.floor(fy));
+  if (!tile) return 0;
+  const px = Math.min(tile.width - 1, Math.floor((fx - Math.floor(fx)) * tile.width));
+  const py = Math.min(tile.height - 1, Math.floor((fy - Math.floor(fy)) * tile.height));
+  const i = (py * tile.width + px) * 4;
+  return Math.max(0, tile.data[i] * 256 + tile.data[i + 1] + tile.data[i + 2] / 256 - 32768);
+}
+
+const regions = JSON.parse(readFileSync(path.join(root, 'content/regions.json'), 'utf8'));
+const islands = new Map();
+for (const f of regions.features) {
+  const id = f.properties.islandId;
+  const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+  islands.set(id, [...(islands.get(id) ?? []), ...polys]);
+}
+
+const out = path.join(root, 'content', 'mist');
+mkdirSync(out, { recursive: true });
+const png = (rgba, width, height) => {
+  const p = new PNG({ width, height });
+  p.data = Buffer.from(rgba.buffer, rgba.byteOffset, rgba.byteLength);
+  return PNG.sync.write(p, { colorType: 6 });
+};
+
+for (const [id, all] of islands) {
+  // The main body only: a municipality may own islands far out at sea.
+  const polygons = mainBody(all);
+  const box = islandBox(polygons.map((rings) => rings[0]));
+  const size = canvasSize(box);
+  const land = rasterize(polygons, box, size);
+  const elevation = new Float32Array(size.width * size.height);
+  let highest = 0;
+  for (let y = 0; y < size.height; y += 1) {
+    const lat = latOfRow(box, size, y + 0.5);
+    for (let x = 0; x < size.width; x += 1) {
+      const lon = box.west + ((x + 0.5) / size.width) * (box.east - box.west);
+      const e = elevationAt(lon, lat);
+      elevation[y * size.width + x] = e;
+      highest = Math.max(highest, e);
+    }
+  }
+  const t0 = Date.now();
+  const baked = bakeMist({ land, elevation, width: size.width, height: size.height });
+  const files = { mist: baked.mist, coast: baked.coast, land: baked.land };
+  const sizes = {};
+  for (const [name, rgba] of Object.entries(files)) {
+    const bytes = png(rgba, size.width, size.height);
+    writeFileSync(path.join(out, `${id}-${name}.png`), bytes);
+    sizes[name] = Math.round(bytes.length / 1024);
+  }
+  const round = (v) => Math.round(v * 1e5) / 1e5;
+  writeFileSync(
+    path.join(out, `${id}.json`),
+    `${JSON.stringify({ box: { west: round(box.west), south: round(box.south), east: round(box.east), north: round(box.north) }, width: size.width, height: size.height }, null, 1)}\n`,
+  );
+  console.log(`${id}: ${size.width} x ${size.height}, highest ${Math.round(highest)} m, baked in ${Date.now() - t0} ms, KB ${JSON.stringify(sizes)}`);
+}

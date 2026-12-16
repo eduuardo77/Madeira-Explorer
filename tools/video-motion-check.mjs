@@ -32,7 +32,7 @@ const { chainTimedRuns } = await load('matching/roadTrace.ts');
 const { activitiesAt } = await load('recording/activityTimeline.ts');
 const { keepSimplified } = await load('map/simplifyLine.ts');
 const { composeSouvenir } = await load('souvenir/composition.ts');
-const { buildVideoJob, prepareVideo, EASE } = await load('souvenir/videoJob.ts');
+const { buildVideoJob, prepareVideo } = await load('souvenir/videoJob.ts');
 const { headAt } = await load('souvenir/pacedFilm.ts');
 const { frameAt } = await load('souvenir/frame.ts');
 const { cameraPath } = await load('souvenir/replayMap.ts');
@@ -46,9 +46,7 @@ const db = new DatabaseSync(arg('db'), { readOnly: true });
 const tripId = Number(arg('trip', db.prepare('SELECT max(id) AS id FROM trip').get().id));
 const day = arg('day', null);
 const camera = arg('camera', 'normal');
-// To try other easings: --pan <pt/s> --smooth <ms> (EASE is the app's object, changed here only).
-if (arg('pan', null) !== null) EASE[camera].panMaxPtPerS = Number(arg('pan'));
-if (arg('smooth', null) !== null) EASE[camera].smoothMs = Number(arg('smooth'));
+// T-369: the camera is the orbit for every choice; --camera is kept for the old command lines.
 const fromTs = day === null ? -Infinity : new Date(`${day}T00:00:00`).getTime();
 const toTs = day === null ? Infinity : fromTs + 24 * 3600_000;
 const inRange = (ts) => ts >= fromTs && ts < toTs;

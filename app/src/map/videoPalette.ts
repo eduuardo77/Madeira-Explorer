@@ -123,3 +123,63 @@ export function applyVideoSatellite<T extends { layers: Layer[]; sources: Record
   }
   return { ...style, sources: { ...style.sources, satellite: { type: 'raster', url: satelliteUrl, tileSize: 256 } }, layers };
 }
+
+/** The trip video's colours (T-369, D-119), the design system's `trip-*` tokens. */
+export const TRIP_COLOURS = {
+  sea: '#0a375c',
+  seaShallow: '#227eb0',
+  mist: '#ecf4fa',
+  trace: '#ff6216',
+  traceCore: '#ffe8b0',
+  traceCasing: '#6e260c',
+} as const;
+
+/**
+ * The trip video's ground (T-369; the lead approved the look on 16 Dec 2026):
+ * on top of `applyVideoSatellite`, the sea dark (`trip-sea`), the photo a little
+ * richer and warmer than the bright T-367 look so it holds against the dark sea,
+ * the shading deeper with near-black shadows, and no words: the video's own
+ * words come in phase 3, and the map's names would fight them.
+ *
+ * Pure: a satellite style in, a copy out.
+ */
+export function applyTripLook<T extends { layers: Layer[] }>(style: T): T {
+  return {
+    ...style,
+    layers: style.layers.map((layer) => {
+      const type = (layer as { type?: string }).type;
+      if (layer.id === 'background') return { ...layer, paint: { ...(layer.paint ?? {}), 'background-color': TRIP_COLOURS.sea } };
+      if (layer.id === 'water') return { ...layer, paint: { 'fill-color': TRIP_COLOURS.sea } };
+      if (layer.id === 'satellite') {
+        return {
+          ...layer,
+          paint: { 'raster-saturation': 0.42, 'raster-contrast': 0.18, 'raster-brightness-max': 1, 'raster-brightness-min': 0.12, 'raster-hue-rotate': 14 },
+        };
+      }
+      if (layer.id === 'terrain_hillshade') {
+        return { ...layer, paint: { ...(layer.paint ?? {}), 'hillshade-exaggeration': 0.55, 'hillshade-shadow-color': '#06121c' } };
+      }
+      if (type === 'symbol') return { ...layer, layout: { ...((layer as { layout?: Record<string, unknown> }).layout ?? {}), visibility: 'none' } } as Layer;
+      return layer;
+    }),
+  };
+}
+
+/**
+ * Everything but the trip's island, as one polygon: painted the sea's colour,
+ * so the other islands in view do not compete with it. The world with the
+ * island's box cut out, from the box the mist was baked to (D-017: no island here).
+ */
+export function awayFromIsland(box: { west: number; south: number; east: number; north: number }): {
+  type: 'Polygon';
+  coordinates: [number, number][][];
+} {
+  const { west, south, east, north } = box;
+  return {
+    type: 'Polygon',
+    coordinates: [
+      [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]],
+      [[west, south], [west, north], [east, north], [east, south], [west, south]],
+    ],
+  };
+}

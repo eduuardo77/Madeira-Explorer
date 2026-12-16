@@ -139,7 +139,15 @@ permission, L3 privacy contact.
       modules, contact sheet beside the approved frames; (3) words in three languages, Inter, stamps,
       safe area, no dates, credits, privacy tests (line and mist), every trip type; (4) P30 field build,
       export time and APK size measured. Spec errors found: see D-119. All four spec decisions answered 16 Dec (D-119).
-      Next: phase 2 (`docs/tripvideo/PROMPT.md`).
+      **Phase 2 done 16 Dec, browser only, no APK:** timing in `tripTimeline.ts`, the turn in
+      `videoCamera.orbitBearings` (one way or a 30 degree swing, 55 deg/s cap, north up by 14.2 s) and
+      `zoomToHoldPoints` (holds turned), mist in `videoMist.ts`, baked per island by `tools/bake-mist.mjs`
+      into `content/mist/`, the dark sea in `videoPalette.applyTripLook`, the renderer drapes and clears it.
+      Contact sheets beside the approved frames: `node tools/preview-trip-video.mjs [--shape south]`.
+      Old words off but the credit; the save screen's choices still there (phase 3). Not wired on the phone:
+      the app does not pass the mist textures yet. Open: the close holds the trip, not the whole island
+      (a south trip's close crops the west); the ridge rule is not checked; mist PNG 1 MB.
+      Next: the lead looks at the sheets, then phase 3.
 - [ ] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
       the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the
       video back to T-367 (b2beeca). The lead's reactions, not decisions: the island must be the biggest

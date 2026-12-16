@@ -16,7 +16,7 @@ import type { Language } from '../i18n/languages';
 import { prepareMapAssets } from '../map/mapAssets';
 import { buildMapStyle } from '../map/mapStyle';
 import { keepSimplified } from '../map/simplifyLine';
-import { applyVideoPalette, applyVideoSatellite } from '../map/videoPalette';
+import { applyTripLook, applyVideoPalette, applyVideoSatellite } from '../map/videoPalette';
 import { exportRoadSegments } from '../matching/roadNetwork';
 import { getIslandByRegion } from '../progress/islandGateStore';
 import * as appStateDao from '../storage/dao/appStateDao';
@@ -75,7 +75,8 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   const assets = await prepareMapAssets();
   const painted = applyVideoPalette(JSON.parse(buildMapStyle('light', assets)));
   // On satellite ground when the style names its maker (T-367, the lead's choice).
-  const mapStyle = IMAGERY_CREDIT === null ? painted : applyVideoSatellite(painted, assets.satelliteUrl);
+  // The trip video's dark sea and no names (T-369) over the satellite ground.
+  const mapStyle = applyTripLook(IMAGERY_CREDIT === null ? painted : applyVideoSatellite(painted, assets.satelliteUrl));
 
   return {
     ok: true,

@@ -35,6 +35,16 @@
         "tools/out"
       ],
       "port": 8091
+    },
+    {
+      "name": "trip-video",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/preview-trip-video.mjs",
+        "--port",
+        "8124"
+      ],
+      "port": 8124
     }
   ]
 }

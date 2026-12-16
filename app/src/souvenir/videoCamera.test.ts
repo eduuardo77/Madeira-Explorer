@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { fitBounds } from '../map/cameraFit.ts';
-import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, type CameraDay } from './videoCamera.ts';
+import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, zoomToHoldPoints, orbitBearings, wrap180, ORBIT_MAX_DEG_PER_S, type CameraDay } from './videoCamera.ts';
 
 const viewport = { width: 360, height: 640, padding: { top: 100, bottom: 130, left: 20, right: 20 } };
 const whole: [number, number, number, number] = [-17.25, 32.63, -16.65, 32.87];
@@ -158,4 +158,78 @@ test('easePath: never slides faster than asked, never closer than it was, and ea
   // Pulled back mid-move, and back in by the end.
   assert.ok(eased[180].zoom < 12);
   assert.ok(eased[0].zoom > 12.9 && eased[359].zoom > 12.9);
+});
+
+// --- the turn (T-369) ---------------------------------------------------------
+
+const ORBIT = { durationMs: 15_000, stepMs: 1000 / 60, drawFromMs: 2_000, drawToMs: 12_000, northUpMs: 14_200 };
+const ring = (fromDeg: number, toDeg: number) => (t: number) => {
+  if (t < ORBIT.drawFromMs) return null;
+  const u = Math.min(1, (t - ORBIT.drawFromMs) / (ORBIT.drawToMs - ORBIT.drawFromMs));
+  // Degrees round the centre, clockwise from north, as seen on a map.
+  const a = ((fromDeg + (toDeg - fromDeg) * u) * Math.PI) / 180;
+  return { lon: -17 + 0.3 * Math.sin(a) / Math.cos((32.75 * Math.PI) / 180), lat: 32.75 + 0.3 * Math.cos(a) };
+};
+const orbit = (penAt: (t: number) => { lon: number; lat: number } | null) =>
+  orbitBearings({ centre: { lon: -17, lat: 32.75 }, radiusDeg: 0.3, penAt, ...ORBIT });
+const stepsOf = (b: number[]) => b.slice(1).map((v, i) => v - b[i]);
+
+test('orbitBearings: a trip round the island turns once, one way, never past 55 degrees a second, and ends north up', () => {
+  // From the south coast, round by the west, north and east.
+  const b = orbit(ring(180, 180 + 360));
+  const steps = stepsOf(b);
+  assert.ok(steps.every((d) => d >= -1e-9) || steps.every((d) => d <= 1e-9));
+  assert.ok(Math.max(...steps.map(Math.abs)) * 60 <= ORBIT_MAX_DEG_PER_S + 1e-6);
+  assert.ok(Math.abs(b[b.length - 1] - b[0]) > 270, `turned ${b[b.length - 1] - b[0]}`);
+  const last = b[b.length - 1];
+  assert.ok(Math.abs(last / 360 - Math.round(last / 360)) < 1e-6);
+});
+
+test('orbitBearings: the road being drawn is on the near side, seen from the sea', () => {
+  const pen = ring(180, 180 + 360);
+  const b = orbit(pen);
+  let near = 0;
+  let all = 0;
+  for (let i = 0; i < b.length; i += 1) {
+    const t = i * ORBIT.stepMs;
+    if (t < 3_000 || t > 11_000) continue;
+    const p = pen(t)!;
+    // The camera faces from the pen toward the centre.
+    const facing = (Math.atan2((-17 - p.lon) * Math.cos((32.75 * Math.PI) / 180), 32.75 - p.lat) * 180) / Math.PI;
+    all += 1;
+    if (Math.abs(wrap180(b[i] - facing)) < 60) near += 1;
+  }
+  assert.ok(near / all > 0.8, `${near} of ${all}`);
+});
+
+test('orbitBearings: a trip that stayed in the south swings gently, never round to the north', () => {
+  // Along the south coast, west to east.
+  const b = orbit(ring(225, 135));
+  assert.ok(Math.max(...b.map(Math.abs)) < 70, `reached ${Math.max(...b.map(Math.abs))}`);
+});
+
+test('orbitBearings: a trip on the north coast is seen from the north while it draws', () => {
+  const b = orbit(ring(-20, 20));
+  const mid = b[Math.round(7_000 / ORBIT.stepMs)];
+  assert.ok(Math.abs(wrap180(mid - 180)) < 45, `mid ${mid}`);
+  const last = b[b.length - 1];
+  assert.ok(Math.abs(last / 360 - Math.round(last / 360)) < 1e-6);
+});
+
+test('orbitBearings: no road, no turn; the same input gives the same turn', () => {
+  assert.ok(orbit(() => null).every((v) => v === 0));
+  assert.deepEqual(orbit(ring(180, 540)), orbit(ring(180, 540)));
+});
+
+test('zoomToHoldPoints: turned, a long island fits closer upright than across a tall frame', () => {
+  const viewport = { width: 360, height: 640 };
+  const camera = { lon: 0, lat: 0, zoom: 0 };
+  // A long east-west island: across, the width limits it; turned a quarter, the height does.
+  const island: [number, number][] = [[-0.3, 0], [0.3, 0], [0, 0.08], [0, -0.08]];
+  const across = zoomToHoldPoints(camera, island, viewport, {}, 0, 0, 0);
+  const upright = zoomToHoldPoints(camera, island, viewport, {}, 0, 0, 90);
+  assert.ok(upright > across + 0.5, `${upright} vs ${across}`);
+  // Unturned and flat it agrees with zoomToHold on the box.
+  const box: [number, number, number, number] = [-0.3, -0.08, 0.3, 0.08];
+  assert.ok(Math.abs(zoomToHold(camera, box, viewport, {}) - zoomToHoldPoints(camera, [[-0.3, -0.08], [0.3, 0.08]], viewport, {})) < 1e-3);
 });

@@ -16,12 +16,13 @@
  */
 
 import { APP_NAME } from '../brand.ts';
-import { fitBounds } from '../map/cameraFit.ts';
 import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
-import { dayDrawnBoundsAt, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
-import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
+import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
+import { orbitBearings, zoomToHoldPoints } from './videoCamera.ts';
+import { drapePieces, type Box } from './videoMist.ts';
+import { overlayAt, planOverlay, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
+import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
 export const VIDEO_WIDTH = 360;
@@ -60,7 +61,13 @@ export type VideoJobInput = {
   imagery?: string;
   /** Each municipality's outline on the main island, [lon, lat], for the watermark. */
   islandOutlines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
+  /**
+   * The baked mist of the trip's island (`tools/bake-mist.mjs`): its box and
+   * size, which the textures were drawn to. Absent, no mist.
+   */
+  mist?: { box: Box; width: number; height: number };
   tier: Tier;
+  /** Still asked by the save screen; D-119 removes both choices (phase 3). The camera is the orbit. */
   choices: VideoChoices;
 };
 
@@ -72,11 +79,15 @@ export type VideoJob = {
   appName: string;
   durationMs: number;
   /**
-   * [atMs, lon, lat, zoom (MapLibre, one less than Google's), bearing (always
-   * 0, north up), pitch (degrees), top padding (points: the centre that far
-   * below the middle, doubled)] per frame.
+   * [atMs, lon, lat, zoom (MapLibre, one less than Google's), bearing (degrees,
+   * the way the camera faces, unwrapped: it turns, T-369), pitch (degrees), top
+   * padding (points: the centre that far below the middle, doubled), the road's
+   * clock (ms: the roads and the mist as the pen had them then; a clock earlier
+   * than the frame before is the cut to mist)] per frame.
    */
-  frames: [number, number, number, number, number, number, number][];
+  frames: [number, number, number, number, number, number, number, number][];
+  /** The mist's canvas and where each piece of it is draped (`videoMist.drapePieces`); null without one. */
+  mist: { box: Box; width: number; height: number; pieces: ReturnType<typeof drapePieces> } | null;
   overlays: OverlayFrame[];
   /** The pen's strokes: points in 1e-5 degrees, [lon, lat], and when the pen reaches each. */
   strokes: { c: [number, number][]; t: number[] }[];
@@ -85,77 +96,6 @@ export type VideoJob = {
 };
 
 const MS_PER_DAY = 86_400_000;
-
-/**
- * The map's tilt, degrees, by camera: the video is a 3D map, relief raised
- * (the lead, 25 Nov 2026), always north up (bearing 0, the lead's word). The
- * close camera, nearer the ground, tilts further.
- */
-export const PITCH: Record<CameraChoice, number> = { normal: 50, close: 60 };
-
-/**
- * The camera's top padding, points, by camera: its centre sits half this below
- * the frame's middle. The close camera's centre is the pen, mostly on the south
- * coast: in the middle of a tilted frame, it left the lower half to the sea in
- * front (25 Nov). A day with *Normal* likewise (T-367, the lead's yes, 15 Dec
- * 2026): the island sat under the title with half the frame sea below it;
- * lowered, the title stands over open sea and the island fills the middle.
- */
-export const LOWER: Record<CameraChoice, number> = { normal: 200, close: 150 };
-
-/**
- * The whole trip with *Câmara normal* (the lead chose option C, 5 Dec 2026,
- * T-340): Madeira is wide and the frame tall, so at 50° the island was a thin
- * band high in a frame of sea. Tilted less it stands taller, the relief still
- * reads; closer on each day, and set lower, between the title and the mark.
- * A day's video keeps the 50° frame.
- */
-/**
- * The camera's last easing (`easePath`, T-367): smoothed this wide, ms, and the
- * map never sliding faster than this on screen, points a second (the frame is
- * 360 wide): faster, the camera pulls back instead. *Mais perto* slides faster:
- * held to 150 it pulled back so far on the lead's trip that it was hardly
- * closer than *Normal*; at 220 it keeps its zoom (median 9.42 against 9.44
- * unheld) and its pan jolt stays under 0.5 points a frame.
- */
-export const EASE: Record<CameraChoice, { smoothMs: number; panMaxPtPerS: number }> = {
-  normal: { smoothMs: 450, panMaxPtPerS: 150 },
-  close: { smoothMs: 450, panMaxPtPerS: 220 },
-};
-export const TRIP_PITCH = 35;
-export const TRIP_LOWER = 120;
-const TRIP_CAMERA = { ...DAY_CAMERA, zoomInMax: 1.0 };
-
-/** The camera's tilt, lowering and pacing for these choices; `days`: the days drawn. */
-export function cameraSetup(camera: CameraChoice, days: number): { pitch: number; lower: number; options: typeof DAY_CAMERA } {
-  if (camera === 'close') return { pitch: PITCH.close, lower: LOWER.close, options: CLOSE_CAMERA };
-  if (days > 1) return { pitch: TRIP_PITCH, lower: TRIP_LOWER, options: TRIP_CAMERA };
-  return { pitch: PITCH.normal, lower: LOWER.normal, options: DAY_CAMERA };
-}
-
-/**
- * Where the day's road must stay, points: under the title and the day, above the
- * card (*Completa*). The sides were 12, and the road's glow is 16 wide at zoom
- * 12: a day ending at the side (where the mask cuts it near home) looked cut
- * by the frame, Caniço on 5 Dec 2026 (T-339).
- */
-const SIDE = 28;
-const KEEP_PADDING: Record<InfoMode, { top: number; bottom: number; left: number; right: number }> = {
-  full: { top: 112, bottom: 214, left: SIDE, right: SIDE },
-  discreet: { top: 112, bottom: 28, left: SIDE, right: SIDE },
-  none: { top: 40, bottom: 28, left: SIDE, right: SIDE },
-};
-
-/** The gap kept between the day's road and the free mark's band, points (T-338). */
-const MARK_CLEARANCE = 16;
-
-/** Where the day's road must stay: free, also above the mark's band (T-338). */
-export function keepPadding(info: InfoMode, tier: Tier): { top: number; bottom: number; left: number; right: number } {
-  const base = KEEP_PADDING[info];
-  if (tier !== 'free') return base;
-  const markTop = FREE_MARK_Y[info] - FREE_MARK_HALF;
-  return { ...base, bottom: Math.max(base.bottom, VIDEO_HEIGHT - markTop + MARK_CLEARANCE) };
-}
 
 /**
  * The part of a job that the choices do not change: the pen's pacing (most of
@@ -172,9 +112,9 @@ export type PreparedVideo = {
 };
 
 export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): PreparedVideo {
-  const { film } = input;
-  const drawStartMs = film.scenes.find((scene) => scene.kind === 'draw')?.startMs ?? 0;
-  const finaleAtMs = film.scenes.find((scene) => scene.kind === 'finale')?.startMs ?? film.durationMs;
+  // The pen keeps the trip video's own time (T-369), whatever the film's length.
+  const drawStartMs = DRAW_FROM_MS;
+  const finaleAtMs = DRAW_TO_MS;
   const paced = planPacedFilm({
     roads: input.roads,
     awards: input.awards,
@@ -254,12 +194,17 @@ export function splitByTime(
   return { coordinates: outC, timesMs: outT };
 }
 
-/** The job for these choices; pass `prepared` (`prepareVideo`) to skip redoing the pacing. */
+/**
+ * The trip video (T-369, D-119): 15 s, the camera turning round the trip as the
+ * pen draws it under the mist. Pass `prepared` (`prepareVideo`) to skip redoing the pacing.
+ */
 export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = prepareVideo(input)): VideoJob {
-  const { film, choices } = input;
+  const { film } = input;
   const { paced, drawStartMs, finaleAtMs } = prepared;
   const finale = film.scenes.find((scene) => scene.kind === 'finale');
+  const durationMs = TRIP_VIDEO_MS;
 
+  // The old overlay is kept for the pen's head and the credit only; the new words come in phase 3.
   const plan = planOverlay({
     language: input.language,
     title: input.title,
@@ -272,59 +217,22 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     total: finale?.kind === 'finale' ? finale.total : input.awards.length,
     drawStartMs,
     finaleAtMs,
-    durationMs: film.durationMs,
-    info: choices.info,
-    tier: input.tier,
+    durationMs,
+    info: input.choices.info,
+    // D-119: everyone gets the same video, no end card.
+    tier: 'paid',
     relief: input.relief,
     imagery: input.imagery,
   });
 
-  // The camera: the frame without the info card is the whole height but for the title.
-  const bottom = choices.info === 'full' ? 230 : 130;
-  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: { top: 120, bottom, left: 24, right: 24 } };
-  const whole = boundsOf(paced.strokes.flatMap((stroke) => stroke.coordinates));
   const stepMs = 1000 / VIDEO_FPS;
-  const setup = cameraSetup(choices.camera, paced.days.length);
-  const camera = cameraPath();
-
-  function cameraPath() {
-    const path = videoCameraPath({
-      whole,
-      days: paced.days.map((day) => ({ startMs: day.startMs, bounds: day.bounds })),
-      viewport,
-      durationMs: film.durationMs,
-      stepMs,
-      options: setup.options,
-      follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
-      // The day's road stays on screen: below the title, above the card, clear of the sides.
-      keep:
-        choices.camera === 'close'
-          ? undefined
-          : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier), pitch: setup.pitch, lower: setup.lower },
-    });
-    const restPadding = { top: 120, bottom: bottom + 20, left: SIDE, right: SIDE };
-    const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: restPadding });
-    if (rest === null) return path;
-    // Opens on the whole trip, centred, as it closes: the smoothed path was
-    // already leaning toward the first day under the title, the island's far
-    // end cut off (25 Nov). It joins the path as the pen starts. Fitted as seen
-    // tilted: from straight above, the near corners went to the frame's edge (T-339).
-    const centre = { lon: rest.coordinates.longitude, lat: rest.coordinates.latitude, zoom: rest.zoom };
-    const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
-    // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
-    const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
-    return easePath(settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500), EASE[choices.camera]);
-  }
-
-  const durationMs = videoDurationMs(plan);
-  const breath = { openMs: drawStartMs + 400, driftFromMs: finaleAtMs + 900, endMs: durationMs };
+  const cameras = orbitCamera(paced, durationMs, stepMs);
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
-  for (let i = 0; i * stepMs <= durationMs; i += 1) {
+  for (let i = 0; i < cameras.length; i += 1) {
     const t = i * stepMs;
-    const cam = videoCameraAt(camera, Math.min(t, film.durationMs));
-    if (cam === null) break;
-    frames.push([Math.round(t), cam.lon, cam.lat, cam.zoom + cameraBreath(t, breath) - 1, 0, setup.pitch, setup.lower]);
+    const c = cameras[i];
+    frames.push([Math.round(t), c.lon, c.lat, c.zoom - 1, c.bearing, c.pitch, c.lower, roadClockAt(t)]);
     overlays.push(overlayAt(plan, t));
   }
 
@@ -339,7 +247,110 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     overlays,
     strokes: prepared.strokes,
     glyph: prepared.glyph,
+    mist: input.mist ? { ...input.mist, pieces: drapePieces(input.mist.box, input.mist) } : null,
   };
+}
+
+/**
+ * Where the trip has to fit, points of the 360 x 640 frame: the words stand
+ * above it (phase 3), so the top is kept; the bottom too, where the approved
+ * frames leave open sea; the sides only just, the island is meant to fill the
+ * width (T-368: about 90% of it).
+ */
+export const HOLD_PADDING = { top: 210, bottom: 170, left: 6, right: 6 };
+/**
+ * The frame's lowering (MapLibre's top padding, points): the centre sits half
+ * this below the middle, so in the middle of the room `HOLD_PADDING` leaves.
+ * The prototype's per-scene lowering fought the hold and sank the island.
+ */
+export const LOWER = HOLD_PADDING.top - HOLD_PADDING.bottom;
+/** How far the camera's centre leans toward the pen while it draws, a share of the way. */
+export const LEAN = 0.35;
+/** The zoom's easing, ms, and the most it changes, Google levels a second. */
+export const ZOOM_SMOOTH_MS = 450;
+export const ZOOM_RATE_MAX = 0.6;
+/** The centre's easing, ms. */
+export const CENTRE_SMOOTH_MS = 600;
+
+export type OrbitFrame = { lon: number; lat: number; zoom: number; bearing: number; pitch: number; lower: number };
+
+/**
+ * The camera of every frame (zoom Google's): the orbit's bearing, the scene's
+ * tilt, and the closest zoom that holds the whole trip so turned, closer while
+ * the pen draws, the centre leaning toward the pen.
+ */
+export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number): OrbitFrame[] {
+  const points = thin(paced.strokes.flatMap((stroke) => stroke.coordinates), 400);
+  if (points.length === 0) return [];
+  const [west, south, east, north] = boundsOf(points);
+  const centre = { lon: (west + east) / 2, lat: (south + north) / 2 };
+  const k = Math.cos((centre.lat * Math.PI) / 180);
+  const radiusDeg = Math.max(1e-4, ...points.map(([lon, lat]) => Math.hypot((lon - centre.lon) * k, lat - centre.lat)));
+  const bearings = orbitBearings({
+    centre,
+    radiusDeg,
+    penAt: (t) => headAt(paced, t),
+    durationMs,
+    stepMs,
+    drawFromMs: DRAW_FROM_MS,
+    drawToMs: DRAW_TO_MS,
+    northUpMs: NORTH_UP_MS,
+  });
+  const count = bearings.length;
+  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
+
+  // The centre, leaning toward where the pen is, eased.
+  const lean = (t: number) => (closenessAt(t) / Math.max(1e-9, closenessAt((DRAW_FROM_MS + DRAW_TO_MS) / 2))) * LEAN;
+  let lastPen = centre;
+  const rawLon: number[] = [];
+  const rawLat: number[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = i * stepMs;
+    const pen = headAt(paced, t);
+    if (pen !== null) lastPen = pen;
+    const u = lean(t);
+    rawLon.push(centre.lon + (lastPen.lon - centre.lon) * u);
+    rawLat.push(centre.lat + (lastPen.lat - centre.lat) * u);
+  }
+  const lon = gaussian(rawLon, CENTRE_SMOOTH_MS / stepMs);
+  const lat = gaussian(rawLat, CENTRE_SMOOTH_MS / stepMs);
+
+  // The zoom: the whole trip held as turned and tilted, then closer by the scene's closeness.
+  const tilts = Array.from({ length: count }, (_, i) => tiltAt(i * stepMs));
+  const target = tilts.map((tilt, i) => {
+    const fit = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, points, viewport, HOLD_PADDING, tilt.pitch, LOWER, bearings[i]);
+    return Math.min(fit, 18) + closenessAt(i * stepMs);
+  });
+  const zoomStep = (ZOOM_RATE_MAX * stepMs) / 1000;
+  for (let i = 1; i < count; i += 1) target[i] = Math.min(Math.max(target[i], target[i - 1] - zoomStep), target[i - 1] + zoomStep);
+  for (let i = count - 2; i >= 0; i -= 1) target[i] = Math.min(Math.max(target[i], target[i + 1] - zoomStep), target[i + 1] + zoomStep);
+  const zoom = gaussian(target, ZOOM_SMOOTH_MS / stepMs);
+
+  return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: LOWER }));
+}
+
+function gaussian(values: readonly number[], sigma: number): number[] {
+  const n = values.length;
+  const reach = Math.ceil(Math.max(1e-6, sigma) * 3);
+  const weights: number[] = [];
+  for (let j = -reach; j <= reach; j += 1) weights.push(Math.exp(-(j * j) / (2 * sigma * sigma)));
+  return values.map((_, i) => {
+    let sum = 0;
+    let w = 0;
+    for (let j = -reach; j <= reach; j += 1) {
+      const g = weights[j + reach];
+      sum += values[Math.min(n - 1, Math.max(0, i + j))] * g;
+      w += g;
+    }
+    return sum / w;
+  });
+}
+
+/** At most about `max` of the points, evenly through them. */
+function thin<T>(points: readonly T[], max: number): T[] {
+  if (points.length <= max) return [...points];
+  const every = points.length / max;
+  return Array.from({ length: max }, (_, i) => points[Math.floor(i * every)]);
 }
 
 /**

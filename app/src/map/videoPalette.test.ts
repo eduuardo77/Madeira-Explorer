@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { applyVideoPalette, applyVideoSatellite, VIDEO_FILTERS, VIDEO_PALETTE } from './videoPalette.ts';
+import { applyTripLook, applyVideoPalette, applyVideoSatellite, awayFromIsland, TRIP_COLOURS, VIDEO_FILTERS, VIDEO_PALETTE } from './videoPalette.ts';
 
 const style = JSON.parse(readFileSync(new URL('../../assets/map/light.json', import.meta.url), 'utf8')) as { layers: { id: string; paint?: Record<string, unknown>; filter?: unknown }[] };
 
@@ -38,4 +38,16 @@ test('on satellite ground: the photo under the shading, land fills and map lines
   assert.equal(byId('roads_major').layout?.visibility, 'none');
   assert.equal(byId('places_locality').layout, undefined);
   assert.equal(byId('terrain_hillshade').paint?.['hillshade-exaggeration'], 0.3);
+});
+
+test('the trip look: a dark sea, the photo kept, no names, the other islands painted out (T-369)', () => {
+  const trip = applyTripLook(applyVideoSatellite(applyVideoPalette({ ...style, sources: {} }), 'pmtiles://x'));
+  const layer = (id: string) => trip.layers.find((l) => l.id === id) as { paint?: Record<string, unknown>; layout?: Record<string, unknown> };
+  assert.equal(layer('background').paint?.['background-color'], TRIP_COLOURS.sea);
+  assert.equal(layer('water').paint?.['fill-color'], TRIP_COLOURS.sea);
+  assert.ok(layer('satellite'));
+  assert.ok(trip.layers.filter((l) => (l as { type?: string }).type === 'symbol').every((l) => (l as { layout?: Record<string, unknown> }).layout?.visibility === 'none'));
+  const away = awayFromIsland({ west: 1, south: 2, east: 3, north: 4 });
+  assert.equal(away.coordinates.length, 2);
+  assert.deepEqual(away.coordinates[1][0], [1, 2]);
 });

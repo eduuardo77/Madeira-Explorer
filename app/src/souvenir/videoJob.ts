@@ -46,6 +46,12 @@ export type VideoJobInput = {
   placeNames: ReadonlyMap<string, string>;
   /** The trip's lit road, km, each road once (the passport's figure, D-101). */
   totalKm: number;
+  /**
+   * Days on the road, as the trip viewer counts them ("Dia 26 de 26"), for the
+   * closing figures (T-368). Absent, the days the pen draws, which drops a day
+   * spent only on roads already lit or only near where the trip slept.
+   */
+  dayCount?: number;
   firstTs: number;
   lastTs: number;
   /** A fix's local day, `YYYY-MM-DD`. */
@@ -315,6 +321,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     placeNames: input.placeNames,
     collected: finale?.kind === 'finale' ? finale.collected : input.awards.length,
     total: finale?.kind === 'finale' ? finale.total : input.awards.length,
+    dayCount: input.dayCount,
     drawStartMs,
     finaleAtMs,
     durationMs: prepared.durationMs,

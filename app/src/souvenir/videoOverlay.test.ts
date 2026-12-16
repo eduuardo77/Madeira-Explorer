@@ -223,3 +223,10 @@ test('the days figure counts days on the road, as the trip viewer does, not the 
   const days = overlayAt(long, SETTLED).summary!.stats.find((s) => s.label === 'days')!;
   assert.equal(days.value, '2');
 });
+
+test('the days figure is the trip viewer\'s count when given, as the km are its figure (T-368)', () => {
+  const given = planOverlay({ ...plan('discreet'), dayCount: 26 });
+  assert.equal(overlayAt(given, SETTLED).summary!.stats.find((s) => s.label === 'days')!.value, '26');
+  const one = planOverlay({ ...plan('discreet'), dayCount: 1 });
+  assert.equal(overlayAt(one, SETTLED).summary!.stats.find((s) => s.label === 'days'), undefined, 'no "1 day" figure');
+});

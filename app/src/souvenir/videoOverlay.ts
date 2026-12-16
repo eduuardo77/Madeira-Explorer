@@ -91,6 +91,8 @@ export type OverlayInput = {
   collected: number;
   /** `null` for a day: its stamps alone, "1 carimbo", not "1 de 84 lugares" (T-338). */
   total: number | null;
+  /** Days on the road, the trip viewer's count, for the closing figures; absent, the days the pen draws. */
+  dayCount?: number;
   drawStartMs: number;
   finaleAtMs: number;
   /** The video's own length before the free end card. */
@@ -298,8 +300,9 @@ function closingFigures(plan: OverlayPlan, t: number, finalKm: number): NonNulla
     { value: Math.round(finalKm), label: () => translate(STRINGS['video.stat.km'], language) },
   ];
   // Days on the road, as the trip viewer counts them ("Dia 26 de 26"), not the calendar span:
-  // on the P30 the close said 84 days for a trip the viewer counts as 26 (16 Dec 2026).
-  const daysOut = plan.paced.days.length;
+  // on the P30 the close said 84 days for a trip the viewer counts as 26, and the days the
+  // pen draws said 20 (16 Dec 2026). The pen's days are the fallback only.
+  const daysOut = plan.dayCount ?? plan.paced.days.length;
   if (daysOut > 1) figures.push({ value: daysOut, label: (n) => plural(PLURALS['video.stat.days'], n, language) });
   if (plan.collected > 0) {
     figures.push({

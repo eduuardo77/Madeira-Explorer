@@ -18,7 +18,8 @@
  *
  * Not the app's: the roads are **unmasked** (the phone cuts them around the
  * place the trip slept, D-040), and the lit kilometres are the matched roads'
- * length, each counted once, not the trip viewer's figure. Fonts are this
+ * length, each counted once, not the trip viewer's figure; the days are the
+ * days the pen draws, not the viewer's count (`dayCount` is left out). Fonts are this
  * computer's, not Android's. `--ratio 1` (360 x 640) and `--fps 30` (every
  * other frame) only make it quicker; the phone renders 1080 x 1920 at 60.
  *

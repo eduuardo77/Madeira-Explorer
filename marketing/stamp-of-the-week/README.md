@@ -1,17 +1,17 @@
 # Stamp of the week
 
-**From 28 Dec 2026 the posts use the photo card** (`../BRAND.md` §7): orange field, *Carimbo da
-semana:* and the place as the headline, the photo and its stamp below. Weeks 4, 5 and 7 were already
-scheduled and keep the 2 Dec design. **The other nine images in this folder are still the old
-design until they are rendered again on the lead's PC**, where the photos are: do not post them
-before `bash tools/render-stamp-week.sh`. Photos 5, 6 and 7 in `../photography/` likewise, with
-`bash tools/render-photo-posts.sh`. The captions do not change.
+**From 28 Dec 2026 the posts use the photo card** (`../BRAND.md` §7): a colour field with
+*Carimbo da semana:* and the place as the headline, the photo and its stamp below. The field turns
+through orange, green, teal, blue and purple, one a week, so neighbouring weeks never match (the
+lead, 16 Dec). Weeks 4, 5 and 7 were already scheduled and keep the 2 Dec design. Every image in
+this folder is rendered and ready to post (16 Dec, on the lead's PC), and so are photos 5, 6 and 7
+in `../photography/`. The captions do not change.
 
 Prepared 2 December 2026: twelve Friday posts, each the project lead's own photo of a place with
 that place's stamp. Rendered by `bash tools/render-stamp-week.sh` (after `python tools/prep-photos.py`)
 from `tools/preview-stamp-week.mjs`; the photo and place pairs live in `marketing/photos-map.json`.
 
-The originals stay out of git (`marketing/photos/`): every one carries its GPS position. The PNGs
+The originals stay out of git (`marketing/photos/`): every one carries its GPS position. The images
 here are drawn from metadata-free copies, so they carry none. Photos with people who have not
 agreed to appear (IMG_3063, IMG_1428, IMG_2783) are not used.
 

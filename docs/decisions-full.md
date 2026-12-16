@@ -6322,9 +6322,13 @@ video's distance (zoom 10 at closest, mist over the high ground) the two differ 
 close is where they differ. Rejected: holding the video from the store until DROTe answers;
 Copernicus GLO-30 (30 m, no better than SRTM, a pack to build).
 
-**Still open:** the credits. D-112 puts them in every frame, the design system on the last card
-only; every frame until the lead says otherwise. The D-112 puts them in every
-frame, the design system on the last card only; every frame until the lead says otherwise.
+**The credits (the lead, 16 Dec: "Last card only", shown three placements).** On the last card only,
+inside the safe area, all three makers from the style's metadata (OpenStreetMap, the relief, the
+satellite imagery; the mock-up left EOX out). Amends D-112's credit in every frame. Rejected: every
+frame inside the safe area (the island fills that band, so the text lay across the roads); every
+frame at the bottom edge, as today (under Instagram's caption, unreadable). Cost: a viewer who stops
+before 13 s, or a trimmed video, loses them. ⚠ Before phase 3, check the current OpenStreetMap
+attribution guidelines accept closing credits for a video (remembered, not read).
 
 **Found in the spec when checked against the code (16 Dec):**
 - The scene table's bearings are not one turn in one direction: 8 to 35 turns one way, 35 to 215

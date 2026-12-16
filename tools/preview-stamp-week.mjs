@@ -13,6 +13,9 @@
  *
  * Two designs. Entries marked `"design": "2 Dec"` in the map were scheduled before 16 Dec 2026 and
  * keep the title over the photo; every other one is the photo card of marketing/BRAND.md §7.
+ *
+ * The field turns through five colours of the palette, one a week (the lead, 16 Dec 2026), so
+ * the grid is not one orange block and neighbouring weeks never match.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -31,14 +34,18 @@ const KIND = {
   beach: ['Praia', 'Beach'], landmark: ['Monumento', 'Landmark'],
 };
 const ICON = '../../app/assets/icon.png';
+/** The fields the weeks turn through, in order (BRAND.md §7): orange, green, teal, blue, purple. */
+const ROTATION = ['stamps', 'roads', 'levadas', 'places', 'sharing'];
 
-const post = ({ photo, place: id, design }) => {
+const post = ({ photo, place: id, design }, index) => {
   const place = places.get(id);
   if (place === undefined) throw new Error(`no place ${id}`);
   const [pt, en] = KIND[place.category];
   const svg = stampSvg(place.id, place.name, place.category, true).replace('<svg ', '<svg width="330" height="330" ');
   if (design !== '2 Dec') {
-    return photoCard({ subject: 'stamps', title: headline('Carimbo da semana:', place.name), photo: `photos/${photo}.jpg`, where: pt, stamp: svg, icon: ICON });
+    const week = index + 1;
+    const subject = ROTATION[(week - 1) % ROTATION.length];
+    return photoCard({ subject, title: headline('Carimbo da semana:', place.name), photo: `photos/${photo}.jpg`, where: pt, stamp: svg, icon: ICON });
   }
   return `<div class="post"><img class="photo" src="photos/${photo}.jpg"><div class="shade"></div>
     <div class="tag">Carimbo da semana · <span>Stamp of the week</span></div>

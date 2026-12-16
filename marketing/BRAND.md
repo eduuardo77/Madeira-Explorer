@@ -124,7 +124,7 @@ phone or a stamp, that object crosses the cut.
 | Roads, the map, the end card | `#1F6F4A` green |
 | Levadas, beaches, automatic recording | `#12807A` teal |
 | The passport, places, recording with no signal | `#1B5F8C` blue |
-| Stamps | `#B5651D` orange |
+| Stamps | `#B5651D` orange. The stamp of the week is the exception: it turns through orange, green, teal, blue and purple, one a week, so the grid is not one orange block (the lead, 16 Dec) |
 | Reliving, sharing, price | `#5B3F9E` purple |
 | Privacy | `#13202B` ink, also the text on white |
 
@@ -186,3 +186,4 @@ The lead decides. A change is made here first, dated, with one line on why.
 | 11 Dec 2026 | Instagram music Sound Collection/original/ambient only; identity truthful; CTA line; language follows audience |
 | 14 Dec 2026 | Identity only. Production rules moved to `PRODUCTION.md`, pillars and rhythm to `STRATEGY.md`. Retired: the mist dissolve as only transition, the lifted grade, thin serif subtitles, ambient at 20%, the 2.5 s end card |
 | 16 Dec 2026 | §7 rewritten: the Play Store cards are the identity of social too. The lead prefers them, and the serif look of 7 Dec had pulled Instagram away from the store. The design system holds the templates |
+| 16 Dec 2026 | The stamp of the week turns through five fields, one a week. Nine orange posts was too much orange, and orange alternating with blue still too few colours (the lead) |

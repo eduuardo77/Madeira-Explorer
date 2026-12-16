@@ -17,12 +17,14 @@ Business Suite, one a day at 21:00 (`../archive/feed-plan.md`); the lead only re
 ## From 16 Dec 2026: the Play Store identity
 
 **`marketing/BRAND.md` §7 changed on 16 Dec and wins over the section below.** Wherever this file
-says *brand look*, it now means the design system linked there. Its tools are not ported:
+says *brand look*, it now means the design system linked there. The tools draw it since the same
+day, so new pieces are made as before, with these differences:
 
-- **Make no new piece** with `tools/render-brand-reels.py` or `look: 'brand'` until §7 takes them
-  off its list. Do not fall back to an older look either.
-- **Pieces already scheduled go out as they are.** Put no other piece of a retired look in the sheet.
-- If that leaves the week short, leave the slots empty and say so in the sheet's first line.
+- **Carousels:** a new entry in `SETS` (`tools/preview-carousels.mjs`) has a `subject`, which picks the
+  colour, and either `places` (opens on their list) or `items` (opens on a photo). There is no `look`.
+- **Videos:** no drawn orange line and no rule under the hook. `line=` in an older entry is ignored.
+- **Pieces already scheduled go out as they are.** A video or carousel rendered before 16 Dec and not
+  scheduled yet is rendered again, and looked at, before it goes in the sheet.
 
 ## From 8 Dec 2026: the gate, and the rhythm
 
@@ -54,7 +56,7 @@ not posted.
   each video's time is real clips** (`trendVideos`), photos only between them. One language on
   screen (Portuguese), the English in the caption. Each subtitle says only what its shot shows.
   The hook is an idea, not a list, and never a fight: no rankings, red flags, ratings or hot takes.
-- **Carousels** are new sets with `look: 'brand'` in `tools/preview-carousels.mjs` (tiktok slides
+- **Carousels** are new sets in `tools/preview-carousels.mjs` (tiktok slides
   on, so leave out `tiktok: false`).
 - **Captions:** Portuguese first, English after; no dashes; at most one emoji; one call to action
   from BRAND.md §9, never the same twice in a row; no more than six hashtags.
@@ -114,8 +116,8 @@ rules below reject and say why in the map's `_note`. Then run `python tools/prep
 
 ## Making a new carousel
 
-A new set is a new entry in `SETS` in `tools/preview-carousels.mjs` (a flat colour cover from
-the palette there, five or six places, one photo each, a line that says only what the photo
+A new set is a new entry in `SETS` in `tools/preview-carousels.mjs` (a `subject` for
+the colour, five or six places, one photo each, a line that says only what the photo
 plainly shows), rendered with `python tools/render-carousels.py <set>`. Prefer photos not used
 as a hook elsewhere. Look at every rendered slide full size before queuing it (faces, plates,
 brands, signs of a business). Add its caption, Portuguese first, to `marketing/carousels/README.md`

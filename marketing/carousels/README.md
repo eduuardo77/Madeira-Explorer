@@ -8,10 +8,13 @@ sets of the same slides:
 
 Design: `tools/preview-carousels.mjs`. Render: `python tools/render-carousels.py [set]`.
 
-**16 Dec: new sets follow the design system** (`../BRAND.md` §7): `CarouselList` as the cover,
-`PostPhoto` per item, `EndCard` last, one colour throughout. The generator's `look: 'brand'` and
-`look: 'tips'` draw the retired serif look: make no new set with them until it is ported. The rest
-of this file is the record of what exists.
+**16 Dec: every set is drawn in the Play Store identity** (`../BRAND.md` §7, `tools/lib/cards.mjs`): one
+colour throughout, picked by `subject`, and the green end card. **The images here are still the
+earlier looks until they are rendered again on the lead's PC**, where the photos are. `costa-norte`,
+`miradouros`, `caminhar`, `../instagram/sem-rede` and `../instagram/feito-na-madeira` post from 20 Jan:
+render them first. Sets already posted or scheduled (`vilas-a-beira-mar`, `praias`, `before-you-go`,
+the two `quantos-ja-fizeste`) are marked `frozen` and keep their files. The rest of this file is the
+record of how they were made.
 
 **7 Dec: the three that post on Instagram after 18 Jan are rebuilt in the serif look** (retired 16 Dec):
 `costa-norte`, `miradouros` and `caminhar` now open on a photo with the title in Instrument Serif and

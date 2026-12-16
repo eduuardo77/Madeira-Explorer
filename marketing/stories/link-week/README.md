@@ -30,8 +30,9 @@ Made by `node tools/render-link-stories.mjs`. Change the design there, never in 
 
 ## Checked against BRAND.md
 
-Checked on 9 Dec, against the serif look retired on 16 Dec (BRAND.md §7). New Stories use
-`StoreCard` from the design system.
+Checked on 9 Dec, against the serif look retired on 16 Dec (BRAND.md §7). The generator draws the
+Play Store identity since; the seven images are the old ones until it runs again on the lead's PC.
+Then the sticker goes in the middle of the photo as before and, on Story 2, on the empty sea of the map.
 
 - Real photos by the lead (metadata-free copies) and a real app screen with demo data.
 - **No counts:** the map screen (47/84 badge) and the passport and stamp screens ("4 de 12")

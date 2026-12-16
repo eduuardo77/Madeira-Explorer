@@ -195,29 +195,6 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       either (the old card that printed it went in T-327). The trip totals (T-358) go to our
       inbox, not to friends, so they get no link. **In version 19 (1.0.2, T-360), live on Play 9 Dec.** Left: see the caption in WhatsApp on a phone that has it.
 
-### T-354
-
-- [ ] **T-354** **The home map's lit roads as one polyline (7 Dec, the lead: "build it").** From
-      T-353: the zoom over Funchal 45.6 fps with T-278's 89 packed polylines, 51 with one, 56 with
-      none; points and width no factor. `NativeMapScreen` draws `mergeTrace` of every lit piece as
-      one polyline with gaps. Price: loose ends stop square, seen only magnified on the P30.
-      Tunnels unchanged (solid). Trip viewer still packs (`TripViewerScreen`), not measured.
-      **Measured** (plain build of 18c731d, P30, three zoom runs): pan 58.7, zoom 48.5, 47.9, 49.3
-      with 1 to 2 stalls over 50 ms, against today's 44.9, 42.3, 49.7 with 2 to 5. Smaller than
-      the T-353 prototype's 51, steadier. **On the P30 7 Dec** as a field build of 18c731d (backup
-      `p30-2026-12-07-before-t354`, integrity ok): island view whole, no stray line across a gap,
-      recording on, no crash. ⚠ Not in Play. To judge: the zoom by hand, and loose ends outdoors.
-      **The lead, by hand, 7 Dec:** *"slightly smoother but some lag spikes can occur. But that's a
-      good improvement."* Kept. Open: the remaining spikes (1 to 2 stalls per zoom run; none
-      without lit roads). Untested guess: each width step crossed (`widthSteps`, four of them)
-      makes Google rebuild the whole 393 km line at once.
-      **Tested 7 Dec, the lead: "test it"** (plain builds, five zoom runs each, alternated): with
-      the four steps 49.3 fps average, 9 stalls, worst 82.8 ms in four runs of five; one fixed width
-      50.0, 7 stalls, worst 66.2 ms in every run. So the steps cost **one extra ~83 ms hitch** per
-      zoom, not the other stalls: 1 to 2 hitches of ~66 ms remain with a fixed width too, i.e. the
-      line itself. Not worth a fixed width (too heavy at island view); no app change. P30 back on
-      the field build of 18c731d (DEBUGGABLE, recording on, no crash, integrity ok).
-
 ### T-355
 
 - [ ] **T-355** **Lit roads as map tiles painted on the phone (7 Dec, the lead: "continue
@@ -413,90 +390,6 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       mapping inside the bundle by itself. **The lead promoted 17 to production on 5 Dec; live on Play the same day.** Left: a
       week of Play's crash reports (*Falhas e ANRs*), then close this task.
 
-### T-325
-
-- [ ] **T-325** **The passport's front page, and an island you can use (the lead, 23 Nov).** The
-      lead found the top of the passport too plain and too tall for what it says. Three rounds of
-      sketches (`tools/preview-passport-cover-options.mjs`, rounds 1 to 3; round 2 rejected as
-      worse), then one finished design the lead chose (`tools/preview-passport-cover-final.mjs`):
-      one left edge, the count and the trip side by side, a round play button, a five-piece
-      progress bar, the island's outline beside the title. The lead then asked for the island to
-      be usable: sketched over five rounds (`preview-island-interaction.mjs`, `-inline.mjs`,
-      `-bubble.mjs`), the lead chose **inside the page, not over it** and **a bubble, not a card**.
-      Built: `passport/islandView.ts` (pure: dot states, tap test with the *squarely on one dot*
-      rule, bubble placement, zoom fit, what is new since last opened), `passport/islandRoads.ts`
-      (every trip's lit roads in the island's box), `ui/PassportIsland.tsx`, the header in
-      `PassportView`, the data in `PassportScreen` (app state `passport_island_seen_ts`). Gold
-      dot, gold ring (locked), grey (not visited); the bubble does what tapping the stamp in its
-      row does (trophy, card with unlock, place card), so no new route. Close places list (at
-      most four) with *Zoom in*; double tap zooms; *Whole island* returns; the five chips filter;
-      the places earned since the last opening light last with a burst and a label. Every trip's
-      road is drawn unmasked: it is the owner's own page, like the trip viewer. All trips' total
-      moved from under the number to the trips list. ⚠ Captions are 14, not the sketch's 10 to
-      13: the app's floor (`accessibility.test.ts`); the bubble is 280 wide for it. ⚠ Not built
-      from the sketch: the roads drawing themselves in, the pulse, a gliding zoom, two-finger
-      pinch. Reduce motion: no fade, no lighting sequence. 1,319 tests.
-
-### T-322
-
-- [ ] **T-322** **Review stamps that sit on top of each other (the lead, 23 Nov).** The lead:
-      Praia da Baía D'Abra and Cais do Sardinha are basically the same place, which makes little
-      sense when Madeira has only 8 beach stamps. Measured from the geofence centres in
-      `content/pois.json`: Abra to Cais 1,177 m, both on the PR8, and Cais is 377 m from the
-      Ponta de São Lourenço viewpoint, so one walk to the tip awards **three** stamps, two of them
-      beaches. Cais do Sardinha is a quay, not a beach. Likely outcome: drop one of the two (or
-      move Cais out of *beach*) and spend the beach slot on a beach elsewhere (D-078 allows the
-      canvas to grow, but only with places worth going to). Other close pairs to look at while
-      there, each a stamp beside its own village or neighbour: Porto Moniz and Forte de São João
-      Baptista 128 m, Praia da Calheta and Calheta 165 m, Monte Palace and Monte 252 m, the
-      Funchal centre landmarks (Sé, Teatro, CR7, Mercado, all within ~900 m), Fanal and Levada dos
-      Cedros 357 m. Levada do Risco and Levada do Alecrim share a start geofence at Rabaçal (0 m),
-      probably on purpose, since they are two different walks. Method is D-064: a defended draft,
-      the lead vetoes.
-      — **The beach half, done 2026-11-23 (the lead chose it).** The test that decided it: would
-      anyone go there for its own sake? Closeness is fine when each place is (the Funchal
-      landmarks); Abra and Cais are stops on one walk that already has its stamp. **Both cut.
-      Five added**, coordinates from OSM's beach ways: Praia de Machico, Praia do Garajau,
-      Praia da Alagoa (Porto da Cruz), Complexo Balnear do Lido, Praia da Madalena do Mar.
-      Madeira 81 → 84 places, beaches 8 → 11. Machico and Madalena were moved ~75 m inland: OSM
-      centres a beach polygon on the waterline and `build-regions` put both in the sea. Garajau is
-      271 m from the Ponta do Garajau viewpoint, so its radius is 120 m and the top does not earn
-      the beach. **Calhau da Lapa skipped (the lead, 9 Dec):** OSM marks the only path down closed by
-      rockfall, guides say shut since 2022, reachable only by summer boat from Ribeira Brava; add
-      it if the path reopens (pier at 32.66165, -17.03751, Cais do Calhau da Lapa).
-     
-      `build-levadas` and `check-names` not re-run, Overpass again (no levada changed). ⚠ A user
-      who earned Abra or Cais since launch keeps the row in `stamp_award`: the passport ignores it
-      (it walks the pack), and since a17e393 (9 Dec) the trip list's `stamp_count` counts only places still in the pack;
-      checked 9 Dec that every other reader of `stamp_award` (trip viewer, totals, film, days,
-      medals, announcer) skips them too. Ships
-      with the next store build; not on the P30. The close pairs above are not reviewed.
-      **9 Dec:** the cut is live in version 19. The trip list now counts only stamps of places in
-      the pack (`getTripSummaries(placeIds)`); the query run on the P30's backup gives trip 31 its
-      33, as before (it never earned Abra or Cais). 1,408 tests. Not in a build yet.
-      **9 Dec: the close pairs, a draft for the lead to veto (D-064).** Every pair of geofence
-      centres under 600 m, measured from `content/pois.json`. The test is the beach half's: is each
-      worth going to for its own sake? Closeness alone is fine (the Funchal landmarks).
-      - **Cut Forte de São João Baptista** (128 m from Porto Moniz, 511 m from the pools). Porto
-        Moniz's 600 m circle holds both, so one stop there gives three stamps. People go for the
-        pools; the fort is the aquarium's building. ⚠ Unsure: kept, it could be renamed for the
-        aquarium, which some do visit.
-      - **Keep Calheta and Praia da Calheta** (165 m). One visit gives both, but the beach is a
-        destination and the town has the marina and the cane mill. ⚠ Unsure: the town's own line
-        leans on the beach.
-      - **Keep Santana and the Parque Temático** (505 m). ⚠ Unsure: the park is the weakest
-        landmark of the 16; a family day out, little else.
-      - **Keep, each earns its stamp:** Monte and Monte Palace (252 m; the garden is a trip of
-        its own), Porto da Cruz and Praia da Alagoa (273 m), Seixal and its beach (537 m).
-      - **Keep, no double stamp:** the levadas sharing a start (Risco, Alecrim and 25 Fontes at
-        Rabaçal; Nova da Calheta and Rocha Vermelha, 259 m; Fanal and Cedros, 357 m) each need
-        their own end. Garajau already done (radius 120 m).
-      **The lead, 9 Dec: "Cut the fort".** Done: Forte de São João Baptista out of
-      `content/pois.json` (Madeira 84 → 83, landmarks 16 → 15), and out of the demo month's route.
-      `validate-content` and `build-regions --assign` clean (no region changed), 1,408 tests. Its
-      `stamp_award` rows stay and are ignored like Abra's. The rest kept as drafted. Not in a build
-      yet; the next store notes should not quote a count (D-114).
-
 ### T-321
 
 - [ ] **T-321** **A slow departure on a stale *still* drops driving to walking (23 Nov trip).**
@@ -667,32 +560,6 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       lines against 1,142 before (T-313 rematched trip 31), so the gap is the build and T-313, not
       C. A phone with two real trips is still to see.
 
-### T-311
-
-- [ ] **T-311** **Play rejected version 13 for production: "Declaração em destaque inadequada".**
-      **Fixed 2026-11-21, version 14.** Play's User Data policy wants *every* runtime permission
-      request "immediately preceded" by the disclosure; the first-run card before Android's first
-      location dialog only said "needs your location", and the T-123 video showed that dialog
-      before the disclosure (12 s, then 16 s). Now: the first location card carries the three
-      facts (`onboarding.location.body1`/`body2`, `i18n.test.ts`); the map's *Permitir
-      localização* button and notice open that card standalone, not Android's dialog; on Android
-      the later "all the time" disclosure asks itself, where it used to hand over to the upgrade
-      card, a card without Play's words between disclosure and ask, and the downgrade card goes
-      through it. Found on the way: **location refused with a trip on the phone, the map did not
-      start** (*Não foi possível iniciar o mapa*: `getLastKnownPositionAsync` throws without
-      permission; T-287 was tested on a clean install, no trip, so never hit it); it now answers
-      null. **Seen 2026-11-21:** P30 (vc14 field build, `install -r`, backup
-      `p30-2026-11-21-before-vc14`, location revoked then given back through the new cards: always,
-      recording automatically, 26 stamps and 32 trips intact); Android 14 emulator, clean install:
-      disclosure, while-using dialog, disclosure, settings page. 1,276 tests.
-      **AAB built 2026-11-21:** `Madeira-fieldwork/apks/bruma-0.1.0-vc14.aab` (SHA-256
-      `cdcfad71…7435`), store build, upload key, four ABIs, **founder window from 2026-11-21**
-      (the lead: "the day it goes live, which will be today"; purchases before it count, so it
-      closes 2027-02-21). `smoke-release.mjs` **passes without `--internal`** on the P30 with a
-      field build whose JavaScript is byte-identical to the AAB's (backup
-      `p30-2026-11-21-before-vc14-smoke`). **Video filmed** (`tools/out/t311/`, see the Play doc). **Uploaded and sent for review by the lead 2026-11-21**: new video in the declaration,
-      closed track on 14. **Open:** Google's answer; record it here.
-
 ### T-279
 
 - [~] **T-279** *Ver a tua viagem*, the photo clean and the film smooth (the lead, 2026-10-19: the
@@ -727,29 +594,6 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       monotone cubic sampled at 60 points a second, and the pull-back begun 0.6 s before the last
       stroke from the moving camera. p99 0.2 to 0.4, max under 0.75; pen in frame throughout; P30
       day film 54 fps, whole trip 46.
-
-### T-187
-
-- [ ] **T-187** **The project lead's own actions:** ✅ **domain bought 2026-09-25: `bruma.lol`**, for a
-      WalkNYC-style page (walknyc.app) and to host the privacy policy (T-206); a domain to host the privacy policy, and
-      `CONTACT_EMAIL` (D-044); the TMview/INPI search on ~~"Proa" (D-074)~~ **"Bruma" (D-092,
-      2026-09-25)**, ⚠ **done 2026-09-25 and it failed**: a live app *Bruma: Fog of War City Map*
-      and EUTM 006378988 BRUMA (details in D-092); Proa screened cleanest of the fallbacks. ✅ **Bruma kept anyway** (the app looks abandoned). **Left:** an
-      attorney's view on EUTM 006378988 (recommended, not required). **Not registering Bruma** for now
-      (project lead, 2026-09-25; revisit after launch, D-092); the upload key (T-117e). **Start them on day one**: each is small, but they
-      take the longest to come back.
-      ✅ **Satisfied 2026-09-25: the search is done and Bruma is kept (D-092).** It had to precede
-      creating the app in Play Console, which fixed the package name (`com.proa.madeira`, kept).
-      Monetisation plan, Phase 0 step 0.0.
-      ✅ **App created in Play Console 2026-10-04** (project lead): *Bruma: Madeira Walk Tracker*,
-      free, `com.proa.madeira`. Play Console asked for the package name at creation, not at the
-      first upload as the docs had assumed, so it is permanent from that date.
-      ✅ **First AAB uploaded to internal testing and `passport_madeira` active, 2026-10-04**
-      (monetisation plan steps 0.3, 0.4). ⚠ **Open:** Google's app signing SHA-1 is not yet on the
-      Maps key, so a build installed from Play shows a grey map until it is (T-207).
-      ✅ **Fixed the same day:** the Maps key now carries three SHA-1s for `com.proa.madeira`:
-      debug, Google's app signing and the upload key (project lead). Not yet seen: no Play install
-      or upload-key build has drawn the map.
 
 ### T-246
 
@@ -958,60 +802,6 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       **Left:** *Partilhar* not tried on a phone; on the P30 since 2026-10-05 13:23 (cable field
       build), not yet looked at there. 981 tests.
 
-### T-241
-
-- [~] **T-241** **bruma.lol, a WalkNYC-style page** (project lead, 2026-09-26). ✅ `site/`: `index.html`
-      (name, promise, Play button marked *coming soon*, five screen slots, highlights, FAQ, about) and
-      `privacy.html`, **generated** by `node tools/build-site.mjs` from `privacyPolicy.ts`, like
-      `docs/privacy-policy.md`, so web and app cannot disagree. The script also fails on any dash in
-      a page (probe checked). Preview: the `site` entry in `.claude/launch.json`. Claims checked
-      against the policy: no battery number (D-041), no offline map claim (D-073).
-      **Left:** real screenshots (the slots are placeholders; the P30's trace is the project lead's
-      real movements, so ask before using it); a contact once `CONTACT_EMAIL` exists (T-206); the
-      real icon (T-188); hosting and DNS for `bruma.lol`.
-      **2026-10-07:** the real icon (`build-icon.mjs` writes `site/icon.png`), the policy regenerated
-      (version 2026-10-07), `site/vercel.json` (`cleanUrls`, so `/privacy` works). Hosting: Vercel, the
-      lead's steps are in HANDOFF; T-267 closes when `https://bruma.lol/privacy` loads.
-      ✅ **Live 2026-10-07 (T-267):** the lead set up Vercel and Namecheap's DNS; `https://bruma.lol/privacy`
-      redirects to `www.bruma.lol/privacy` and serves policy 2026-10-07 with the contact, as the app
-      shows. Left for T-267: `privacy@bruma.lol` forwarding (Namecheap Email Forwarding), later.
-      ✅ **Live on Play 2026-11-23:** the *coming soon* button is now a link to the listing
-      (`id=com.proa.madeira`), as are the iPhone answer and the footer; Open Graph tags added so a
-      shared link shows the name and icon. Battery answer unchanged: still no number (D-041).
-      ✅ **Screenshots 2026-10-26:** the five slots hold emulator captures (`site/screenshots/*.jpg`,
-      540 x 1170) of the fort stop, then the demo drive from it (nobody's movements, D-016): the live
-      map, the day viewer, the passport (1 / 81, the Porto Santo card), the fort's stamp page and the
-      share picture. Text brought up to date: 81 places, Porto Santo's own passport and free stamp,
-      and the battery answer no longer offers a recording choice (D-108 removed it). Not used: the
-      new-stamp pop-up (it still says *1 / 90*, T-067a) and the film, which does not play on the
-      emulator. ⚠ `replay-route.sh` crawled here (about 10 s a point with the P30 also attached);
-      a Python loop calling `adb -s emulator-5554 emu geo fix` every 2 s kept time.
-
-### T-223
-
-- [~] **T-223** **The home map cannot be lost in the ocean (N8).** ⚠ **`expo-maps` cannot fence
-      the camera**: `latLngBoundsForCameraTarget` is commented out in its `Records.kt`, and its
-      minimum zoom defaults to 3, half the planet. ✅ Code (`map/mapFence.ts`, 4 tests): a zoom
-      floor at the archipelago plus half a level, and *Centrar* offered whenever the map's centre
-      leaves the archipelago, going to the islands when the user is not on them. Nothing snaps
-      back on its own. ⚠ The review's other half, the island in 40% of the screen, is geometry:
-      the island is 0.63° wide and 0.29° tall, and `fitBounds` already fills the width.
-**✅ Seen on the P30, 2026-09-25 10:12 to 10:40** (beta release from `27d6a43` plus the fix below,
-installed over the old one, data kept; recorder back in the foreground after the update):
-`node tools/smoke-release.mjs` passes every step: map, Settings, Privacy, Licences, passport, a
-stamp's card, back. From `uiautomator`: language rows and quality options **180 px = 60 dp**, both
-report `checked` (T-215); passport cells **84 dp**, the fourth showing **36 dp of 84** at the edge
-(T-219); the invitation reads *"Vá a um deles e o carimbo aparece sozinho"* (T-224); the card reads
-*MIRADOURO / Pico do Areeiro / Ainda por visitar / Santana* with no distance (T-218, T-225); the
-progress line sits between the stamp and *Começar passeio* (D-090).
-⚠ **Found there, fixed the same hour (T-217):** *Ver a sua viagem* was offered at 0 stamps and
-opened *"Ainda não há nada para ver"*. The offer counted fixes; the project lead's trip is mostly
-at home, and D-040 masks where you sleep, so nothing drawable was left. The passport now asks
-`getSouvenirComposition({ quiet: true })` after the page shows; on the P30 it is correctly not
-offered (checked again after 6 s, so not a race). Not yet seen: a film actually moving (OD-12).
-⚠ The smoke test's first two runs failed on the test, not the app (it counted the quality
-options as language rows; it did not search plural labels). Fixed in the script.
-
 ### T-197
 
 - [ ] **T-197** **Memory doubles after sharing** — P2-9. 510 MB PSS against 275 MB at rest. Find
@@ -1156,35 +946,6 @@ options as language rows; it did not search plural labels). Fixed in the script.
       information (length, difficulty, access) for all 80 places, stored in `content/` (D-017),
       drafted and vetoed as D-064 sets out; a dimmed backdrop behind the sheet. Photos only with
       clear rights. **The biggest single job in this plan.**
-
-### T-203
-
-- [~] **T-203** **A design pass on the passport and the empty state** — P2-5, P2-6, P2-7, P2-8.
-      The grey uncollected stamps that look alike, dark panels on a light page, the placeholder
-      blob, and zero-width tap areas on stamps past the right edge.
-      — **P2-7 needs no change (checked 2026-09-24).** Each category row is a horizontal
-      `ScrollView` (`PassportView.tsx`). uiautomator reports a child scrolled off-screen with its
-      bounds clipped to the screen edge, so *Bica da Cana* at `[1032,1184][1032,1472]` is the
-      next stamp in a carousel, reached by swiping. It is not a broken tap area.
-      — **P2-8 is the project lead's call, not a fix:** the grey *"Passport"* placeholder is
-      D-083's own choice from three drawn options. The review reads it as a dark blob. That is a
-      judgement by eye on the P30, so it is asked, not changed.
-      — **P2-5 / P2-6: four options drawn and measured, for the project lead to pick (2026-09-24).**
-        `node tools/preview-passport-options.mjs` → `tools/out/passport-options.html`, using real
-        places and the shipped drawing. **A** today · **B** unvisited stamps keep their place's hue
-        (at the grey's own lightness) · **C** the whole passport is the dark album · **D** B+C. All four
-        measure an unvisited edge 3.36:1, a name 8.28:1, and an emblem ≥ 5.57:1. Two first tries failed
-        and were fixed before showing: a tinted border (2.30:1) and tinted ink (1.27:1).
-      — ✅ **The project lead chose D; built 2026-09-24.** `stampArt.uncollectedFor(colourway)` gives each
-        unvisited stamp its place's hue at 35% saturation, at each grey's own lightness. The border,
-        the name band and the emblem ink stay grey. The passport screen is one dark album
-        (`theme.album`: page and panels `#1C1C1E` with a hairline, text `#F2F2F7`, muted `#AEAEB2`,
-        link `#5AA9FF`, and a light-blue button with dark ink), with a light status bar.
-        `contrast.test.ts` measures every colourway's unvisited palette and every album pairing,
-        and fails if unvisited stamps collapse back to one colour. ⚠ The map's passport-button
-        placeholder (D-083) takes the levada hue now, too. ✅ **Seen on the P30 (one screenshot):**
-        one dark album with hairline panels and a light status bar. Unvisited viewpoints are warm
-        browns and levadas teal and olive, still muted, with grey bands.
 
 ### T-054
 

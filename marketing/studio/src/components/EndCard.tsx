@@ -1,26 +1,29 @@
-// The end card, 1.2 s, the same on every video: Paper, the island in Ink, the orange trace
-// drawing across it, then Bruma and the call to action, large enough to read on a phone.
+// The end card, 1.2 s, the same on every video (BRAND.md §7, since 16 Dec 2026): the green field,
+// the app icon, Bruma, the line and where to get it. The same card as tools/lib/cards.mjs and
+// `EndCard` in the Bruma design system. The words arrive in a third of a second: there is no time
+// for more.
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, useCurrentFrame} from 'remotion';
+import icon from '../../../../app/assets/icon.png';
 import {COLOURS} from '../lib/frame.ts';
-import island from '../lib/island.json';
 import {FONTS} from './fonts.ts';
 
-export const EndCard: React.FC<{cta: string}> = ({cta}) => {
+const LINE = {pt: 'Cada caminho que fazes, no teu mapa.', en: 'Every road you take, on your map.'} as const;
+
+export const EndCard: React.FC<{cta: string; language: 'pt' | 'en'}> = ({cta, language}) => {
   const frame = useCurrentFrame();
-  const draw = interpolate(frame, [0, 20], [1, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  const words = interpolate(frame, [8, 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const show = interpolate(frame, [0, 8], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const font = FONTS.sans.family;
   return (
-    <AbsoluteFill style={{background: COLOURS.paper, alignItems: 'center'}}>
-      <svg viewBox={island.viewBox} style={{position: 'absolute', top: 520, width: 900, left: 90}}>
-        <path d={island.outlineD} fill="none" stroke={COLOURS.ink} strokeWidth={2} strokeLinejoin="round" />
-        <path d={island.traceD} fill="none" stroke={COLOURS.trace} strokeWidth={7} strokeLinecap="round"
-          strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw} />
-      </svg>
-      <div style={{position: 'absolute', top: 1000, width: '100%', textAlign: 'center', opacity: words}}>
-        <div style={{fontFamily: FONTS.serif.family, fontSize: 132, color: COLOURS.ink, lineHeight: 1}}>Bruma</div>
-        <div style={{fontFamily: FONTS.sans.family, fontWeight: 600, fontSize: 40, color: COLOURS.ink,
-          marginTop: 28, padding: '0 140px', lineHeight: 1.3}}>{cta}</div>
+    <AbsoluteFill style={{background: COLOURS.field, color: COLOURS.white, fontFamily: font,
+      alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 110px'}}>
+      <div style={{opacity: show, transform: `translateY(${(1 - show) * 24}px)`,
+        display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <Img src={icon} style={{width: 260, height: 260, borderRadius: 60}} />
+        <div style={{marginTop: 46, fontWeight: 800, fontSize: 110, lineHeight: 1.1, letterSpacing: -3}}>Bruma</div>
+        <div style={{marginTop: 26, fontWeight: 700, fontSize: 48, lineHeight: 1.25, textWrap: 'balance'}}>{LINE[language]}</div>
+        <div style={{marginTop: 60, fontWeight: 600, fontSize: 34, lineHeight: 1.4, color: COLOURS.where,
+          textWrap: 'balance'}}>{cta}</div>
       </div>
     </AbsoluteFill>
   );

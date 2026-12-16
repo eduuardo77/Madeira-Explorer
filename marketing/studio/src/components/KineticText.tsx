@@ -70,10 +70,10 @@ export const KineticText: React.FC<Props> = ({text, slot, style, colour = 'white
       {text.split('\n').map((line, li) => (
         <div key={li} style={{
           fontFamily: font.family, fontWeight: font.weight, fontSize: layout.size,
-          lineHeight: style === 'hook' ? 1.05 : 1.2, textAlign: 'center', position: 'relative',
+          lineHeight: style === 'hook' ? 1.08 : 1.2, textAlign: 'center', position: 'relative',
           color: colour === 'ink' ? COLOURS.ink : COLOURS.white,
           opacity: style === 'note' ? 0.85 : 1,
-          letterSpacing: style === 'hook' ? '-0.01em' : '0',
+          letterSpacing: style === 'hook' ? '-0.026em' : '0',
           textShadow: colour === 'ink' ? 'none' : '0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)',
           width: '100%', textWrap: 'balance',
         }}>

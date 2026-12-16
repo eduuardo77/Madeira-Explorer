@@ -39,18 +39,16 @@ export const inside = (inner: Box, outer: Box): boolean =>
 
 // Type sizes and line limits per text style.
 export const TYPE = {
-  hook: {family: 'serif', maxSize: 104, minSize: 72, maxLines: 2},
+  hook: {family: 'display', maxSize: 92, minSize: 64, maxLines: 2},
   caption: {family: 'sans', maxSize: 58, minSize: 44, maxLines: 2},
   note: {family: 'sans', maxSize: 30, minSize: 26, maxLines: 1},
 } as const;
 
 export const COLOURS = {
-  trace: '#FF9A3C',
-  ink: '#1C1C1E',
-  paper: '#F5EEDC',
-  mist: '#E7E7EE',
+  field: '#1F6F4A', // the green field: the end card
+  ink: '#13202B', // text over light screens
   white: '#FFFFFF',
-  gold: '#F2B820',
+  where: '#F5C542', // only the line that says where to get it, on the field
 } as const;
 
 export const END_CARD_SECONDS = 1.2;

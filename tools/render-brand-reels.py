@@ -1,18 +1,17 @@
-"""Reels in the brand look of marketing/BRAND.md (7 Dec 2026): the one look from 18 Jan 2027.
+"""Reels in the Play Store identity of marketing/BRAND.md §7 (since 16 Dec 2026; the serif look before).
 
     python tools/prep-photos.py                  # clean copies (no GPS, no sound)
-    node tools/lib/brand-kit.mjs                 # the island and the palette, shared with the carousels
     python tools/render-brand-reels.py [id ...]  # → marketing/trends/<id>.mp4
 
 Every Reel here is the same machine, so they cannot drift apart:
 
 - Real clips first (`tools/out/photos/<IMG>.mp4`), photos only between them, on a slow push.
-- The hook in Instrument Serif, white, centred in the top third, on screen for the whole first
-  shot, with the orange rule drawing itself under it (the line, BRAND.md §7, way 3).
-- Subtitles in Instrument Serif like every text in a video (BRAND.md §7, 11 Dec), one or two lines, changing on cuts, never below y 1450.
+- The hook in Inter 800, white, centred in the top third, on screen for the whole first shot.
+- Subtitles in Inter 600, one or two lines, changing on cuts, never below y 1450.
 - Hard cuts. No zooms, shakes, stickers or emoji. One grade for every frame.
-- The end card, 2.5 s, identical on every Reel: Paper, the coast in Ink, the orange trace
-  drawing across it, then *Bruma*, the line and *Grátis no Google Play*.
+- No drawn orange: no rule under the hook, no line over the road. The only lit road is the app's own.
+- The end card, 1.2 s, identical on every Reel: the green field, the icon, *Bruma*, the line and
+  where to get it. The same card as tools/lib/cards.mjs.
 - Real sound of the place, quiet (BRAND.md §8, about 20% under a song): a bed cut from the lead's
   own clips, only the stretches in CLEAN_SOUND (no voices). The song is added in the app on top.
 - The hook stays readable on bright sky: the top shade is measured per Reel (hook_shade).
@@ -30,7 +29,6 @@ from (marketing/archive/content-audit-2026-12-08.md §5).
 """
 
 import hashlib
-import json
 import math
 import pathlib
 import re
@@ -50,12 +48,13 @@ OUT = ROOT / 'marketing' / 'trends'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 W, H, FPS = 1080, 1920, 30
-END_SECS = 2.5
+END_SECS = 1.2
 
-GEO = json.loads((WORK / 'geometry.json').read_text(encoding='utf-8'))
-PAL = GEO['palette']
+WORK.mkdir(parents=True, exist_ok=True)
+FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=block'
+ICON = (ROOT / 'app' / 'assets' / 'icon.png').as_uri()
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
-TRACE, PAPER = hexrgb(PAL['trace']), hexrgb(PAL['paper'])
+FIELD, DEVICE = hexrgb('#1F6F4A'), hexrgb('#111111')   # BRAND.md §7: roads and the map; the phone
 
 # The sound we may put under a Reel: stretches of the lead's own clips (marketing/photos/*.MOV) with
 # no voices, read from their spectrograms on 8 Dec 2026 (speech shows as stacked harmonics that bend
@@ -448,18 +447,20 @@ REELS = {
 CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
 .a { position: absolute; left: 90px; right: 90px; text-align: center; }
-.hook { top: 300px; font: 400 100px/1.04 'Instrument Serif', serif; color: #fff; text-wrap: balance;
-        text-shadow: 0 2px 22px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3); }
-.sub { bottom: 470px; font: 400 72px/1.1 'Instrument Serif', serif; color: #fff; text-wrap: balance;
-       text-shadow: 0 2px 12px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4); }
-.sub.ink { color: #1C1C1E; text-shadow: none; top: 150px; bottom: auto; }  /* above the phone */
-.demo { top: 92px; font: 400 34px 'Instrument Serif', serif; color: #6B604E; }
-.brand { top: 1040px; font: 400 132px/1 'Instrument Serif', serif; color: #1C1C1E; }
-.claim { top: 1205px; font: 400 54px/1.2 'Instrument Serif', serif; color: #1C1C1E; }
-.play { top: 1340px; font: 400 40px 'Instrument Serif', serif; color: #6B604E; }
-.isl { position: absolute; left: 117px; top: 497px; }
-.hook.ink { top: 190px; color: #1C1C1E; text-shadow: none; font-size: 88px; }
-.day { position: absolute; font: 400 64px/1 'Instrument Serif', serif; color: #1C1C1E; }
+.hook { top: 300px; font: 800 92px/1.08 Inter, sans-serif; letter-spacing: -2.4px; color: #fff; text-wrap: balance;
+        text-shadow: 0 4px 24px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3); }
+.sub { bottom: 470px; font: 600 58px/1.2 Inter, sans-serif; color: #fff; text-wrap: balance;
+       text-shadow: 0 2px 18px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.35); }
+.sub.field { text-shadow: none; top: 122px; bottom: auto; font-size: 54px; }  /* on the colour, above the phone */
+.demo { top: 70px; font: 600 30px/1.2 Inter, sans-serif; color: rgba(255,255,255,.78); }
+.hook.field { top: 190px; text-shadow: none; font-size: 86px; }
+.day { position: absolute; font: 800 60px/1 Inter, sans-serif; letter-spacing: -1.5px; color: #fff; }
+.end { position: absolute; inset: 0; background: #1F6F4A; color: #fff; padding: 0 110px; display: flex; flex-direction: column;
+       align-items: center; justify-content: center; text-align: center; font-family: Inter, sans-serif; }
+.end img { width: 260px; height: 260px; border-radius: 60px; }
+.end b { margin-top: 46px; font: 800 110px/1.1 Inter, sans-serif; letter-spacing: -3px; }
+.end span { margin-top: 26px; text-wrap: balance; font: 700 48px/1.25 Inter, sans-serif; }
+.end i { margin-top: 60px; font: 600 34px/1.4 Inter, sans-serif; color: #F5C542; }
 """
 
 
@@ -469,7 +470,7 @@ def layer(html):
     png = WORK / f'layer-{key}.png'
     if not png.exists():
         page = WORK / f'layer-{key}.html'
-        page.write_text(f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{GEO["fonts"]}">'
+        page.write_text(f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONTS}">'
                         f'<style>{CSS}</style></head><body>{html}</body></html>', encoding='utf-8')
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--window-size={W},{H}',
                         '--default-background-color=00000000', '--virtual-time-budget=8000',
@@ -552,7 +553,7 @@ def contrast(bg):
 
 
 # What the hook must hold over its own background, at the 360 px a feed shows it at: 4.5:1 on the
-# average under the letters, 3:1 on the brightest tenth (thin serif strokes vanish first there).
+# average under the letters, 3:1 on the brightest tenth (light strokes vanish first there).
 HOOK_MEAN, HOOK_P90 = 4.5, 3.0
 SHADE_MIN, SHADE_MAX = 0.18, 0.62   # always a touch; never so dark it reads as a box
 
@@ -701,79 +702,33 @@ def bottom_shade():
     return np.clip((y - 0.55) / 0.45, 0, 1) * 0.42
 
 
-def rule(frame, t, cy=0):
-    """The orange rule under the hook: grows from the centre to 120 px in 0.4 s, from t = 0.3."""
-    w = 120 * ease((t - 0.3) / 0.4)
-    if w < 2:
-        return frame
-    y0 = cy
-    x0, x1 = int(W / 2 - w / 2), int(W / 2 + w / 2)
-    frame[y0:y0 + 5, x0:x1] = TRACE
-    return frame
-
-
 def end_card():
-    """The end card, the same on every Reel: the coast, the trace drawing, then the words."""
-    card = GEO['card']
-    coast = layer(f'<div class="isl">{card["svg"]}</div>')
-    words = layer('<div class="a brand">Bruma</div><div class="a claim">Cada caminho que fazes, no teu mapa.</div>'
-                  '<div class="a play">Grátis no Google Play</div>')
-    ox, oy = 117 + card['stroke'], 497 + card['stroke']   # where island(840, 420)'s origin sits
-    pts = [(ox + x, oy + y) for x, y in card['trace']]
-    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
-    total = sum(seg)
-    S = 2  # draw the trace at twice the size and scale down: smooth edges
-    frames = []
-    base = np.ones((H, W, 3), dtype=np.float32) * np.array(PAPER, dtype=np.float32)
-    base = over(base, coast)
-    for i in range(round(END_SECS * FPS)):
-        t = i / FPS
-        f = base.copy()
-        upto = total * ease(t / 1.2)
-        line, run = [pts[0]], 0.0
-        for a, b, d in zip(pts, pts[1:], seg):
-            if run + d >= upto:
-                k = (upto - run) / d if d else 0
-                line.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
-                break
-            line.append(b)
-            run += d
-        if upto > 1:
-            x0, y0 = int(min(p[0] for p in line)) - 12, int(min(p[1] for p in line)) - 12
-            x1, y1 = int(max(p[0] for p in line)) + 12, int(max(p[1] for p in line)) + 12
-            im = Image.new('L', ((x1 - x0) * S, (y1 - y0) * S), 0)
-            d = ImageDraw.Draw(im)
-            scaled = [((x - x0) * S, (y - y0) * S) for x, y in line]
-            d.line(scaled, fill=255, width=9 * S, joint='curve')
-            for x, y in (scaled[0], scaled[-1]):
-                d.ellipse((x - 4.5 * S, y - 4.5 * S, x + 4.5 * S, y + 4.5 * S), fill=255)
-            a = np.asarray(im.resize((x1 - x0, y1 - y0), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
-            f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + np.array(TRACE, dtype=np.float32) * a
-        frames.append(over(f, words, ease((t - 1.2) / 0.5)))
-    return frames
+    """The end card, the same on every Reel (tools/lib/cards.mjs, `endCard`): still, fading in fast."""
+    card = layer(f'<div class="end"><img src="{ICON}"><b>Bruma</b><span>Cada caminho que fazes, no teu mapa.</span>'
+                 '<i>Mapa grátis no Google Play, para Android.<br>Link na bio.</i></div>')[..., :3]
+    return [card] * round(END_SECS * FPS)
 
 
 # ---------- a Reel ----------
 
 def shots_of(spec):
     """Every shot as (file, seconds, subtitle, start, options). Options, all optional:
-    line=[(x, y), ...]   the orange line over the road in the shot, in frame pixels at the shot's
-                         first frame (a still's slow push carries it along); at=, draw= seconds
+    line=, at=, draw=    the drawn orange line, retired on 16 Dec 2026 (BRAND.md §7): still accepted,
+                         so the older entries stay valid, and no longer drawn
     speed=               an APP: shot's recording played this many times faster
     hold=True            an APP: shot shorter than the recording left holds its last frame
-    A file 'APP:<name>' is a clean screen recording from APP_SCREENS, in a thin phone outline on
-    Paper, entered through the mist dissolve (BRAND.md §8, once per Reel at most)."""
+    A file 'APP:<name>' is a clean screen recording from APP_SCREENS, in a phone on the
+    green field, entered through the mist dissolve (BRAND.md §8, once per Reel at most)."""
     return [tuple(s) + ({},) if len(s) == 4 else tuple(s) for s in spec['shots']]
 
 
 APP_SCREENS = ROOT / 'marketing' / 'app-screens' / 'v18'
 APP_W, APP_H, APP_TOP = 600, 1300, 300     # 520 wide left the lit roads as specks at 360 px (8 Dec)
 DISSOLVE = 0.8                              # the mist dissolve, seconds, the last of the shot before
-LINE_PX, LINE_SECS = 4, 2.0                 # BRAND.md §7: 4 px, on screen no more than 2 s
 
 
 def app_frames(name, start, secs, speed, hold=False, crop=None):
-    """A screen recording in its phone outline on Paper. The recording is the emulator's, demo
+    """A screen recording in its phone on the green field. The recording is the emulator's, demo
     data only (app-screens/v18/README.md); played `speed` times faster, as float RGB frames."""
     n = round(secs * FPS)
     src = APP_SCREENS / f'{name}.mp4'
@@ -794,24 +749,22 @@ def app_frames(name, start, secs, speed, hold=False, crop=None):
     if len(shots) < n:
         raise SystemExit(f'APP:{name}: only {len(shots) / FPS:.1f} s at {speed}x from {start} s, wanted {secs} s')
     if crop:
-        label = layer(demo_label('#B8B2A6'))
+        label = layer(demo_label())
         return [over(fr, label) for fr in shots]
-    # The outline: Ink, 4 px, 22 px clear of the screen, rounded; the screen's own corners rounded.
+    # The phone: a solid body 20 px wider than the screen on each side, rounded like the store cards'.
     S = 2
     x0 = (W - APP_W) // 2
-    pad, r_out, r_in = 22, 74, 52
+    pad, r_out, r_in = 20, 72, 52
     ol = Image.new('L', (W * S, H * S), 0)
-    d = ImageDraw.Draw(ol)
-    d.rounded_rectangle(((x0 - pad) * S, (APP_TOP - pad) * S, (x0 + APP_W + pad) * S, (APP_TOP + APP_H + pad) * S),
-                        radius=r_out * S, outline=255, width=4 * S)
+    ImageDraw.Draw(ol).rounded_rectangle(((x0 - pad) * S, (APP_TOP - pad) * S, (x0 + APP_W + pad) * S, (APP_TOP + APP_H + pad) * S),
+                                         radius=r_out * S, fill=255)
     ol = np.asarray(ol.resize((W, H), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
     sm = Image.new('L', (APP_W * S, APP_H * S), 0)
     ImageDraw.Draw(sm).rounded_rectangle((0, 0, APP_W * S - 1, APP_H * S - 1), radius=r_in * S, fill=255)
     sm = np.asarray(sm.resize((APP_W, APP_H), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
-    ink = np.array(hexrgb(PAL.get('ink', '#1C1C1E')), dtype=np.float32)
-    base = np.ones((H, W, 3), np.float32) * np.array(PAPER, np.float32)
-    base = base * (1 - ol) + ink * ol
-    label = layer('<div class="a demo">Gravação do ecrã com dados de demonstração.</div>')
+    base = np.ones((H, W, 3), np.float32) * np.array(FIELD, np.float32)
+    base = base * (1 - ol) + np.array(DEVICE, np.float32) * ol
+    label = layer(demo_label())
     base = over(base, label)
     out = []
     for fr in shots:
@@ -832,74 +785,24 @@ def mist(a, b, x):
     return mix * (1 - m) + haze * m
 
 
-def push_point(x, y, p, zoom=1.08):
-    """Where a point of a still's first frame sits at push p (photo_frame's slow zoom)."""
-    k = 1 + (zoom - 1) * p
-    return W / 2 + (x - W / 2) * k, H / 2 + (y - H / 2) * k
-
-
-def road_line(f, pts, upto):
-    """The orange line along `pts` (frame pixels) up to the share `upto` of its length, 4 px,
-    smooth edges, with a faint shadow so it holds on bright road."""
-    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
-    total, want = sum(seg), sum(seg) * upto
-    line, run = [pts[0]], 0.0
-    for a, b, d in zip(pts, pts[1:], seg):
-        if run + d >= want:
-            k = (want - run) / d if d else 0
-            line.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
-            break
-        line.append(b)
-        run += d
-    if want < 2:
-        return f
-    S = 3
-    x0, y0 = max(int(min(p[0] for p in line)) - 16, 0), max(int(min(p[1] for p in line)) - 16, 0)
-    x1, y1 = min(int(max(p[0] for p in line)) + 16, W), min(int(max(p[1] for p in line)) + 16, H)
-    im = Image.new('L', ((x1 - x0) * S, (y1 - y0) * S), 0)
-    sh = Image.new('L', im.size, 0)
-    sc = [((x - x0) * S, (y - y0) * S) for x, y in line]
-    ImageDraw.Draw(sh).line(sc, fill=90, width=(LINE_PX + 4) * S, joint='curve')
-    ImageDraw.Draw(im).line(sc, fill=255, width=LINE_PX * S, joint='curve')
-    for x, y in (sc[0], sc[-1]):
-        ImageDraw.Draw(im).ellipse((x - LINE_PX / 2 * S, y - LINE_PX / 2 * S, x + LINE_PX / 2 * S, y + LINE_PX / 2 * S), fill=255)
-    a = np.asarray(im.resize((x1 - x0, y1 - y0), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
-    s = np.asarray(sh.resize((x1 - x0, y1 - y0), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
-    box = f[y0:y1, x0:x1] * (1 - s * 0.5)
-    f[y0:y1, x0:x1] = box * (1 - a) + np.array(TRACE, dtype=np.float32) * a
-    return f
-
-
 def check(spec):
     """The rules a Reel spec must keep before a frame is drawn."""
     shots = shots_of(spec)
     apps = [k for k, s in enumerate(shots) if s[0].startswith('APP:')]
-    lines = [k for k, s in enumerate(shots) if s[4].get('line')]
     assert len(apps) <= 1, 'one mist dissolve into the app at most'
     assert not apps or apps[0] > 0, 'the app comes after footage, through the mist'
-    assert len(lines) <= 1, 'the orange line once'
-    for k in lines:
-        o = shots[k][4]
-        at, dr = o.get('at', 0.3), o.get('draw', 1.2)
-        end = at + dr + 0.5
-        assert end - at <= LINE_SECS + 1e-6, f'the line is on screen {end - at:.1f} s, at most {LINE_SECS}'
-        if apps and apps[0] == k + 1:
-            assert end <= shots[k][1] - DISSOLVE, 'the line leaves before the app (two oranges, BRAND.md §7)'
-    return shots, (apps[0] if apps else None), (lines[0] if lines else None)
+    return shots, (apps[0] if apps else None)
 
 
 def render(rid):
     spec = REELS[rid]
     if spec.get('week'):
         return render_week(rid)
-    shots, app_k, line_k = check(spec)
+    shots, app_k = check(spec)
     # Hook test options (10 Dec 2026, marketing/metrics/hooks.md): hook='' opens on the footage
     # alone, end=False drops the end card so the video loops, sound_db raises the clips' own sound.
     hook = layer(f'<div class="a hook" id="h">{spec["hook"]}</div>') if spec['hook'] else None
     end = spec.get('end', True)
-    # The rule sits 34 px under the hook's last line: find where Chrome put the text.
-    rows = np.where(hook[..., 3].max(axis=1) > 0.3)[0] if hook is not None else []
-    rule_y = int(rows.max()) + 40 if len(rows) else 560
     bottom = bottom_shade()
 
     def load(k):
@@ -937,7 +840,7 @@ def render(rid):
     for k, (name, secs, sub, start, o) in enumerate(shots):
         frames, n = first if k == 0 else (app_pre if k == app_k else load(k))
         is_app = name.startswith('APP:')
-        sub_layer = layer(f'<div class="a sub{" ink" if is_app else ""}">{sub}</div>') if sub else None
+        sub_layer = layer(f'<div class="a sub{" field" if is_app else ""}">{sub}</div>') if sub else None
         nxt = app_k is not None and k + 1 == app_k
         if nxt:
             app_pre = load(app_k)
@@ -948,15 +851,6 @@ def render(rid):
             if k == 0 and hook is not None:
                 f = f * (1 - top)
                 f = over(f, hook)
-                if line_k is None:
-                    f = rule(f, t, rule_y)
-            if k == line_k:
-                at, dr = o.get('at', 0.3), o.get('draw', 1.2)
-                if at <= t <= at + dr + 0.5:
-                    pts = o['line'] if frames is not None else [push_point(x, y, i / max(1, n - 1)) for x, y in o['line']]
-                    g = road_line(f.copy(), pts, ease((t - at) / dr))
-                    fade_out = 1 - ease((t - at - dr) / 0.5) if t > at + dr else 1.0
-                    f = f * (1 - fade_out) + g * fade_out
             if sub_layer is not None and not is_app:
                 f = f * (1 - bottom)
             if sub_layer is not None:
@@ -1029,7 +923,7 @@ def week_new_roads(k):
 
 
 def map_card(f, img, x, y, w):
-    """The app's map, scaled to width w, in a rounded window with a thin Ink outline, at (x, y)."""
+    """The app's map, scaled to width w, in a rounded window with the phone's dark edge, at (x, y)."""
     h = round(img.shape[0] * w / img.shape[1])
     im = Image.fromarray((img * 255 + 0.5).astype(np.uint8)).resize((w, h), Image.LANCZOS)
     a = np.asarray(im, np.float32) / 255.0
@@ -1040,7 +934,7 @@ def map_card(f, img, x, y, w):
     o = Image.new('L', ((w + 12) * S, (h + 12) * S), 0)
     ImageDraw.Draw(o).rounded_rectangle((3 * S, 3 * S, (w + 9) * S, (h + 9) * S), radius=(r + 3) * S, outline=255, width=3 * S)
     o = np.asarray(o.resize((w + 12, h + 12), Image.LANCZOS), np.float32)[..., None] / 255.0
-    ink = np.array(hexrgb(PAL.get('ink', '#1C1C1E')), np.float32)
+    ink = np.array(DEVICE, np.float32)
     win = f[y:y + h, x:x + w]
     f[y:y + h, x:x + w] = win * (1 - m) + a * m
     ring = f[y - 6:y + h + 6, x - 6:x + w + 6]
@@ -1049,11 +943,11 @@ def map_card(f, img, x, y, w):
 
 
 def week_frame(name, a=1.0):
-    """The week on Paper: 'WEEK:1+7' the two cards of the hook, 'WEEK:k' one day. For one day,
+    """The week on the green field: 'WEEK:1+7' the two cards of the hook, 'WEEK:k' one day. For one day,
     `a` below 1 shows the day before's map with this day's new roads fading in (two real screens
     of the app, dissolved: how the app's own trip film lights a day)."""
     maps = week_maps()
-    f = np.ones((H, W, 3), np.float32) * np.array(PAPER, np.float32)
+    f = np.ones((H, W, 3), np.float32) * np.array(FIELD, np.float32)
     days = [int(d) for d in name[5:].split('+')]
     if len(days) == 2:
         w = 900
@@ -1078,21 +972,20 @@ def week_frame(name, a=1.0):
             m = maps[k] * (1 - new * (1 - a)) + maps[k - 1] * new * (1 - a)
         map_card(f, m, x, y, w)
         labels = f'<div class="day" style="left:{x}px;top:{y - 84}px">Dia {days[0]}</div>'
-    return over(f, layer(labels + '<div class="a demo">Gravação do ecrã com dados de demonstração.</div>'))
+    return over(f, layer(labels + demo_label()))
 
 
-def demo_label(color=None):
-    """The demo data line, in `color` when given (over a dark screen)."""
-    st = f'color:{color};' if color else ''
-    return f'<div class="a demo"{f" style=\"{st}\"" if st else ""}>Gravação do ecrã com dados de demonstração.</div>'
+def demo_label():
+    """The demo data line, over the colour field or a dark screen."""
+    return '<div class="a demo">Gravação do ecrã com dados de demonstração.</div>'
 
 
 def render_week(rid):
-    """dia-1-e-dia-7: the app's map stills on Paper, hard cuts to the lead's shots, the end card.
-    The hook is Ink on Paper, so no shade; the sound is the bed (no shot here has clean sound)."""
+    """dia-1-e-dia-7: the app's map stills on the green field, hard cuts to the lead's shots, the end card.
+    The hook is on the colour, so no shade; the sound is the bed (no shot here has clean sound)."""
     spec = REELS[rid]
     shots = shots_of(spec)
-    hook = layer(f'<div class="a hook ink">{spec["hook"]}</div>')
+    hook = layer(f'<div class="a hook field">{spec["hook"]}</div>')
     bottom = bottom_shade()
     length = sum(s[1] for s in shots) + END_SECS
     wav = WORK / f'{rid}-bed.f32'
@@ -1118,7 +1011,7 @@ def render_week(rid):
         else:
             frames = None if is_week or not (PHOTOS / f'{name}.mp4').exists() else clip_frames(name, start, secs)
         dark = is_app and o.get('crop')   # a full bleed app screen: the app's own dark stamp view
-        sub_layer = layer(f'<div class="a sub{" ink" if (is_week or is_app) and not dark else ""}"'
+        sub_layer = layer(f'<div class="a sub{" field" if (is_week or is_app) and not dark else ""}"'
                           f' style="{"top:auto;bottom:330px;" if is_week else ""}{"top:150px;bottom:auto;" if dark else ""}">{sub}</div>') if sub else None
         # A subtitle carried over from the shot before stays put instead of fading in again.
         held = k > 0 and sub and shots[k - 1][2] == sub and shots[k - 1][0].startswith('WEEK:') == is_week

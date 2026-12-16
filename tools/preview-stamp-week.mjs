@@ -18,7 +18,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PHOTO_CARD_CSS, headline, photoCard } from './lib/photo-card.mjs';
+import { CARD_CSS, headline, photoCard } from './lib/cards.mjs';
 import { stampSvg } from './lib/svg-render.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -47,7 +47,7 @@ const post = ({ photo, place: id, design }) => {
     <div class="mark"><img src="${ICON}">Bruma</div></div>`;
 };
 
-const CSS = `${PHOTO_CARD_CSS}
+const CSS = `${CARD_CSS}
 * { box-sizing: border-box; margin: 0; }
 body { background: #e9e9ec; font-family: Inter, system-ui, sans-serif; }
 .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #fff; background: #222; }

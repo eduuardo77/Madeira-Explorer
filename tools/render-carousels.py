@@ -5,8 +5,9 @@
 
 The design is tools/preview-carousels.mjs. Each set gets instagram-NN.jpg (1080 x 1350, the grid)
 and tiktok-NN.jpg (1080 x 1920, photo mode), drawn with headless Chrome. A set marked
-`tiktok: false` gets only the Instagram slides (7 Dec: its TikTok slides were made earlier in the
-old look and are kept). The brand posts (POSTS) go to marketing/instagram/<id>/, Instagram only.
+`tiktok: false` gets only the Instagram slides (its TikTok slides were made earlier and are kept).
+A set marked `frozen: true` is already posted or scheduled in an older look: without its name on the
+command line it is left alone. The app posts (POSTS) go to marketing/instagram/<id>/, Instagram only.
 """
 import json, pathlib, subprocess, sys, tempfile
 from PIL import Image
@@ -20,6 +21,9 @@ only = sys.argv[1:]
 tmp = pathlib.Path(tempfile.mkdtemp())
 for sid, info in counts.items():
     if only and sid not in only:
+        continue
+    if info['frozen'] and not only:
+        print(sid, 'left alone: already posted or scheduled')
         continue
     count = info['count']
     out = ROOT / info['dir']

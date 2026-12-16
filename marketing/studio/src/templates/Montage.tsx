@@ -92,7 +92,7 @@ export const Montage: React.FC<EditT> = (edit) => {
       ))}
       {edit.endCard.show && (
         <Sequence from={end}>
-          <EndCard cta={edit.endCard.cta} />
+          <EndCard cta={edit.endCard.cta} language={edit.language} />
         </Sequence>
       )}
     </AbsoluteFill>

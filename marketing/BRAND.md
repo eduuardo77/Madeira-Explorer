@@ -111,8 +111,8 @@ this section is enough to stay on brand.
 **A flat colour field on top, white or a photo below, a headline in two parts.** On cards with a
 phone or a stamp, that object crosses the cut.
 
-- The cut sits at 55.8% of the height. With a photo below, the field is 470 px of 1350. A piece
-  that is only words fills the whole canvas with the colour.
+- The cut sits at 55.8% of the height. With a photo below, the field is 470 px of 1350, or
+  580 when the headline takes four lines or carries an explanation. A piece that is only words fills the whole canvas with the colour.
 - One colour per piece. In a carousel, the same one on every slide before the end card.
 - The headline lives on the colour, left aligned, never on a photo. The exceptions are the hook
   and subtitles over video, which are centred, and the centred end card.
@@ -155,11 +155,12 @@ icon is the lead's decision.
   `instagram/feed-plan.md`, to 27 Dec, go out as they are.
 - Archivo, `#FF7A33` and `#0A375C`.
 
-**These tools still draw the retired look: make nothing new with them until they are ported.**
-`tools/preview-carousels.mjs` (`look: 'brand'` and `'tips'`), `tools/render-brand-reels.py`,
-`tools/render-link-stories.mjs`, `tools/render-host-sheet.py`, `tools/lib/brand-kit.mjs`, and the
-studio's `EndCard.tsx`, `KineticText.tsx` and `fonts.ts`. Pieces already scheduled go out as they
-are; schedule no more in the retired look.
+**Draw new pieces only with the shared cards**, `tools/lib/cards.mjs`: the carousels, the Stories, the
+stamp of the week and the photo posts all come from it, and `render-brand-reels.py` and the studio use
+the same end card. Two things keep the retired look, so make nothing new from them:
+`tools/lib/brand-kit.mjs` (read only by `render-post2.py` and `render-post3.py`, both already made) and
+`tools/render-host-sheet.py` (the printed sheet, to redo before it is printed again). Pieces already
+scheduled go out as they are; schedule no more in the retired look.
 
 ## 8. What we show
 

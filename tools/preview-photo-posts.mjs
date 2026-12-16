@@ -5,7 +5,7 @@
  *     bash tools/render-photo-posts.sh     (builds this page and renders every post)
  *
  *     photo-posts.html?post=3   one post at 1080 x 1350
- *     photo-posts.html?feed     the feed as it will look after the plan in marketing/feed-plan.md
+ *     photo-posts.html?feed     the feed as it will look after the plan in marketing/archive/feed-plan.md
  *
  * Two designs. Entries marked `"design": "2 Dec"` in the map were posted or scheduled before 16 Dec
  * 2026 and keep the full photo; every other one is the photo card of marketing/BRAND.md §7, with the
@@ -19,7 +19,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PHOTO_CARD_CSS, headline, photoCard } from './lib/photo-card.mjs';
+import { CARD_CSS, headline, photoCard } from './lib/cards.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { photography } = JSON.parse(readFileSync(path.join(here, '..', 'marketing', 'photos-map.json'), 'utf8'));
@@ -40,7 +40,7 @@ const post = ({ photo, label: [pt, en], zoom = 1 }) =>
 const draw = (entry) => (entry.design === '2 Dec' ? post(entry) : card(entry));
 
 // The feed as scheduled in Business Suite on 3 Dec, to Wed 30 Dec, newest first
-// (marketing/feed-plan.md). Posts alternate between a flat colour (app posts, reels 1 to 3) and
+// (marketing/archive/feed-plan.md). Posts alternate between a flat colour (app posts, reels 1 to 3) and
 // a photo (photography, stamps, reel 4). With three columns that makes a checkerboard.
 const FEED = [
   'ig:7', 'photo:8', 'ig:6', 'stamp:7', 'reel:3', 'photo:4', 'ig:3', 'stamp:4', 'reel:2', 'photo:3', 'ig:5', 'stamp:5', 'reel:1', 'photo:2', 'ig:4', 'reel:4', 'ig:2', 'photo:1', 'ig:1',
@@ -56,7 +56,7 @@ const tile = (entry) => {
   return `<div class="cell img${kind === 'reel' ? ' reel' : ''}"><img src="${src}"></div>`;
 };
 
-const CSS = `${PHOTO_CARD_CSS}
+const CSS = `${CARD_CSS}
 * { box-sizing: border-box; margin: 0; }
 body { background: #fff; font-family: Inter, system-ui, sans-serif; }
 .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #fff; background: #222; }

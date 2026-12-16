@@ -23,8 +23,9 @@ grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the wa
 - `DECISIONS.md` — a one-line index of the decisions; full text in `docs/decisions-full.md`.
   **Read D-032 before starting anything large**: it defines v1 scope and deletes work you might
   otherwise begin.
-- `TASKS.md` — the open tasks, with their notes inline. Finished tasks are in
-  `docs/tasks-done.md` (grep only); post-mortems on them are in `docs/task-notes.md`.
+- `TASKS.md` — the open tasks, each with its current state in a few lines. A long task's full
+  working notes are in `docs/task-history.md`; finished tasks in `docs/tasks-done.md`;
+  post-mortems in `docs/task-notes.md`. All three: grep only.
 - `CONTEXT.md` — the *why*. **§6 conventions** and **§9 the doc protocol** before writing code;
   the rest on demand.
 

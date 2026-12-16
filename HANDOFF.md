@@ -112,7 +112,7 @@ Field results and the next test: `docs/field-test-log.md`.
 
 | | |
 |---|---|
-| `TASKS.md` | The checklist, open tasks only, notes inline; finished ones are in `docs/tasks-done.md`. Grep by ID |
+| `TASKS.md` | The checklist, open tasks only, a few lines each; long histories in `docs/task-history.md`, finished tasks in `docs/tasks-done.md`. Grep by ID |
 | `DECISIONS.md` | One-line index; full text in `docs/decisions-full.md` |
 | `CONTEXT.md` | The why. §6 conventions, §9 the doc protocol |
 | `docs/field-test-log.md` | Every real trip, measured |

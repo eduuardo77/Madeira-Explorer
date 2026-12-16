@@ -4,8 +4,8 @@ The post-mortems from **completed** tasks: the defects found along the way, the
 wrong turns, and the constraints discovered. Split out of `TASKS.md` on
 2026-08-12 so a session can read the checklist for ~10k tokens instead of ~33k.
 
-Nothing was cut. Open tasks keep their notes inline in `TASKS.md`, because those
-are the working set.
+Nothing was cut. Open tasks keep a short state in `TASKS.md`; the long working notes
+of open tasks are in `docs/task-history.md`.
 
 ```bash
 grep -A30 "^### T-052a" docs/task-notes.md

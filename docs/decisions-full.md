@@ -6255,9 +6255,11 @@ current matcher version is matched once when the map first needs it.
 ## D-118 — The relief is the regional government's 5 m terrain model, cut to 32 m
 
 **Status: Accepted 2026-12-15** (the project lead, after a four-way comparison at Seixal: "Ok,
-let's go with 32m"). Amends D-035's source and zoom ceiling. ⚠ **Field builds only** until the
-licence is confirmed: the publisher states none (its server: fees and access constraints NONE),
-asked of DROTe.
+let's go with 32m"). Amends D-035's source and zoom ceiling. The publisher states no licence (its
+server: fees and access constraints NONE). Field builds only until **16 Dec 2026**, when the lead
+said to treat DROTe's answer as a yes: store builds may carry it. This is the lead's call, not a
+licence received; if DROTe ever answers no, the SRTM pack (`git show a671071:app/assets/map/madeira-terrain.pmtiles`)
+goes back in and the credit follows the style's metadata.
 
 **The decision.** `madeira-terrain.pmtiles` is built by `tiles/pipeline/build-terrain-regional.py`
 from the *Modelo Digital do Terreno* 2018 of Madeira and of Porto Santo (5 m, EPSG:5016, Governo
@@ -6316,8 +6318,8 @@ variant of every scene to keep right).
 
 **The relief (the lead, 16 Dec: "Yes, option A", after the approved look rendered on both packs).**
 Built and judged on D-118's regional relief in field builds. The video does not depend on which
-relief is loaded (the credit already comes from the style's metadata). If DROTe has not answered by
-the first store build, that build ships the old SRTM pack, checked first on one contact sheet. At the
+relief is loaded (the credit already comes from the style's metadata). The SRTM fallback for a store
+build is no longer needed: the lead said on 16 Dec to treat DROTe's answer as a yes (D-118). At the
 video's distance (zoom 10 at closest, mist over the high ground) the two differ little; Seixal up
 close is where they differ. Rejected: holding the video from the store until DROTe answers;
 Copernicus GLO-30 (30 m, no better than SRTM, a pack to build).

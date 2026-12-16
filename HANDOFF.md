@@ -22,7 +22,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 ## Open, and waiting on the project lead
 
 - Upload version 20 (T-365).
-- D-118: ask DROTe whether Bruma may use the regional terrain model. Until then the new relief is field builds only: **do not upload a release built from this checkout** without the lead's word.
 - T-331: short stamp names for the 11 cut on the band (`docs/stamp-band-names-draft.md`).
 - T-160a: a German speaker should read the German strings before a German listing.
 - Launch price: €2.99 until 28 Feb 2027, then **raise to €5.99 by hand on 1 March** (D-110).

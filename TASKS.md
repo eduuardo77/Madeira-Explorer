@@ -132,6 +132,17 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
+- [ ] **T-368** **The trip video as a short travel film (16 Dec, the lead's brief: island 65 to 75% of the
+      width, a three second opening, a subtle marker, cinematic figures, a final reveal).** **Provisional**, on
+      T-367's satellite look. Three acts in the job: `VIDEO_OPEN_MS` 2.8 s (shade lifting, the camera coming
+      down onto the whole island, the name in serif drawing together), the film's pen unchanged, `VIDEO_CLOSE_MS`
+      5.2 s (back to the island, map names faded, the name again, km, days and places rising one after another).
+      Hero framing `heroCamera`: 72% of the width, tilted 42°, north up. Stamps ring where the pen passed them
+      and stay as dots. *Completa*'s card and the white title wash are gone: white type on a darkened top and
+      foot. Free mark lighter, still large (D-089 rule 8). Seen on this computer through the phone's own
+      renderer (`tools/video-render.mjs`, headless Chrome, WebCodecs, the real job from a P30 backup).
+      **For the lead:** watch it on the P30 and judge; the earlier reactions (T-367: "overcomplicating it")
+      pull the other way.
 - [ ] **T-367** **The trip video: a map with life in it, and motion that eases (15 Dec, the lead: "the map looks
       really bland... it should be something appealing to the eye"; "the video movement is still a bit choppy, you
       can easily tell it's AI").**

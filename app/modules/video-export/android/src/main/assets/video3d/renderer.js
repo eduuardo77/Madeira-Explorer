@@ -28,10 +28,6 @@ const FRESH_MS = 900;
 const SETTLED = [0xb3, 0x3a, 0x0a];
 const LIT = [0xe8, 0x55, 0x14];
 const FRESH = [0xff, 0x7a, 0x33];
-const INK = '#14202B';
-const SUB = '#4A5560';
-const MUTED = '#5A646D';
-const RED = '#B33A0A';
 const FONT = 'Roboto, "Noto Sans", sans-serif';
 
 let job = null;
@@ -78,6 +74,9 @@ async function load(jobData, style, iconUrl) {
     buildRoads();
     if (map) { map.remove(); map = null; }
     map = await makeMap(style);
+    shownLabels = -1;
+    labelBase = null;
+    shownGlow = -1;
     setPreviewRatio();
     resetRoads();
     showFrame(0);
@@ -284,7 +283,27 @@ function showFrame(i) {
   map.jumpTo({ center: [f[1], f[2]], zoom: f[3], bearing: f[4] || 0, pitch: f[5] || 0, padding: { top: f[6] || 0, bottom: 0, left: 0, right: 0 } });
   roadsAt(f[0]);
   glowAt(job.overlays[i].roadGlow || 0);
+  labelsAt(job.overlays[i].mapLabels ?? 1);
 }
+
+/** The map's own names faded (T-368): changed only when the step changes, a twentieth at a time. */
+let shownLabels = -1;
+function labelsAt(v) {
+  const q = Math.round(v * 20) / 20;
+  if (q === shownLabels) return;
+  shownLabels = q;
+  // Each layer's own opacity scaled, never replaced: the palette hides some names outright (`videoPalette.ts`).
+  if (labelBase === null) {
+    labelBase = map.getStyle().layers.filter((l) => l.type === 'symbol').map((l) => ({
+      id: l.id, text: (l.paint && l.paint['text-opacity']) ?? 1, icon: (l.paint && l.paint['icon-opacity']) ?? 1,
+    }));
+  }
+  for (const l of labelBase) {
+    if (typeof l.text === 'number') map.setPaintProperty(l.id, 'text-opacity', l.text * q);
+    if (typeof l.icon === 'number') map.setPaintProperty(l.id, 'icon-opacity', l.icon * q);
+  }
+}
+let labelBase = null;
 
 // --- preview -------------------------------------------------------------------
 
@@ -481,20 +500,45 @@ function base64(bytes) {
 }
 
 // --- the overlay ---------------------------------------------------------------
-// The sketch's measures, in points; the caller has scaled the context.
+// The sketch's measures, in points; the caller has scaled the context. The
+// cinematic pass (T-368): white type straight on the map, darkened at the top
+// and the foot as a film's frame is, never a card; a serif for the place's
+// name, light figures, small spaced capitals for everything that labels them.
+
+/** The large title's baseline and the closing figures', as `videoOverlay.ts` (TITLE_Y, STATS_Y) keeps them clear. */
+const TITLE_Y = 172;
+const STATS_Y = 474;
+const SERIF = '"Noto Serif", Georgia, serif';
+const SHADE = '6,14,24';
 
 function paintOverlay(ctx, o) {
+  if (o.shade > 0.005) { ctx.fillStyle = `rgba(${SHADE},${o.shade})`; ctx.fillRect(0, 0, W, H); }
+  vignette(ctx, o);
+  visited(ctx, o.visited);
+  if (o.place) place(ctx, o.place);
   head(ctx, o.head);
-  titleBlock(ctx, o.title, o.line);
+  if (o.title) title(ctx, o.title);
+  if (o.header) header(ctx, o.header);
   if (o.day) day(ctx, o.day);
-  if (o.pill) pill(ctx, o.pill, o.line !== null);
-  if (o.card) card(ctx, o.card);
-  if (o.finale) finale(ctx, o.finale);
+  if (o.live) live(ctx, o.live);
+  if (o.summary) summary(ctx, o.summary);
   watermark(ctx, o.watermark);
   if (o.endCard) endCard(ctx, o.endCard);
-  // White since the deeper sea (T-367): the grey was lost on it.
   // A line each, the last at the foot (the satellite's maker has its own, T-367).
-  o.credit.split('\n').reverse().forEach((line, k) => text(ctx, line, 12, H - 7 - k * 11, 8.5, 'rgba(255,255,255,0.78)', 400));
+  o.credit.split('\n').reverse().forEach((line, k) => text(ctx, line, 12, H - 7 - k * 11, 8, 'rgba(255,255,255,0.62)', 400));
+}
+
+/** The frame's top and foot, darkened as a film's are: the type reads on sea, cloud or town. */
+function vignette(ctx, o) {
+  const top = ctx.createLinearGradient(0, 0, 0, 150);
+  top.addColorStop(0, `rgba(${SHADE},0.5)`);
+  top.addColorStop(1, `rgba(${SHADE},0)`);
+  ctx.fillStyle = top; ctx.fillRect(0, 0, W, 150);
+  const strength = 0.4 + 0.25 * (o.summary ? o.summary.opacity : 0);
+  const foot = ctx.createLinearGradient(0, H - 260, 0, H);
+  foot.addColorStop(0, `rgba(${SHADE},0)`);
+  foot.addColorStop(1, `rgba(${SHADE},${strength})`);
+  ctx.fillStyle = foot; ctx.fillRect(0, H - 260, W, 260);
 }
 
 /** Screen point of (lon, lat) on the map, the relief included. */
@@ -511,131 +555,182 @@ function head(ctx, h) {
     const a = pts[0];
     const b = pts[pts.length - 1];
     const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
-    g.addColorStop(0, 'rgba(255,140,80,0)');
-    g.addColorStop(1, `rgba(255,140,80,${0.85 * o})`);
+    g.addColorStop(0, 'rgba(255,196,140,0)');
+    g.addColorStop(1, `rgba(255,214,170,${0.8 * o})`);
     ctx.save();
-    ctx.strokeStyle = g; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = g; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
     ctx.restore();
   }
   const [x, y] = project(h.lon, h.lat);
-  ctx.fillStyle = `rgba(255,154,92,${0.55 * o})`;
-  ctx.beginPath(); ctx.arc(x, y, 11 * h.scale, 0, Math.PI * 2); ctx.fill();
+  const halo = ctx.createRadialGradient(x, y, 0, x, y, 16 * h.scale);
+  halo.addColorStop(0, `rgba(255,226,190,${0.7 * o})`);
+  halo.addColorStop(1, 'rgba(255,226,190,0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(x, y, 16 * h.scale, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = `rgba(255,255,255,${o})`;
-  ctx.beginPath(); ctx.arc(x, y, 3.6 * (0.6 + 0.4 * h.scale), 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 3.4 * (0.6 + 0.4 * h.scale), 0, Math.PI * 2); ctx.fill();
 }
 
-function titleBlock(ctx, title, line) {
-  const o = title.opacity;
-  if (o > 0.01) {
-    const g = ctx.createLinearGradient(0, 0, 0, 120);
-    g.addColorStop(0, `rgba(255,255,255,${0.9 * o})`);
-    g.addColorStop(0.55, `rgba(255,255,255,${0.5 * o})`);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 120);
-    text(ctx, title.text, 20, 48 + title.offsetY, 28, alpha(INK, o), 700);
-    text(ctx, title.dates, 20, 66 + title.offsetY, 12.5, alpha(SUB, o), 500);
+/** Every place passed so far: a small white dot on the map, ringed dark so it holds on any ground. */
+function visited(ctx, count) {
+  for (let k = 0; k < count && k < job.places.length; k += 1) {
+    const [x, y] = project(job.places[k][0], job.places[k][1]);
+    ctx.fillStyle = `rgba(${SHADE},0.45)`;
+    ctx.beginPath(); ctx.arc(x, y, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
   }
-  if (line && line.opacity > 0.01) text(ctx, line.text, 20, 84, 13, alpha(RED, line.opacity), 700);
+}
+
+/** The stamp just passed: two rings spreading from where the pen passed it, its name beside it. */
+function place(ctx, p) {
+  const o = p.opacity;
+  if (o <= 0.01) return;
+  const [x, y] = project(p.lon, p.lat);
+  ctx.save();
+  for (const lag of [0, 0.28]) {
+    const u = Math.max(0, Math.min(1, (p.pulse - lag) / (1 - lag)));
+    if (u <= 0 || u >= 1) continue;
+    ctx.strokeStyle = `rgba(255,255,255,${0.9 * (1 - u) * o})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(x, y, 5 + 26 * easeOutJs(u), 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+  // The name: beside the point, on whichever side has room, never off the frame.
+  const size = 16;
+  const nameW = measureWith(ctx, p.name, size, 400, SERIF, 'italic');
+  const moreW = p.more ? measureSpaced(ctx, p.more.toUpperCase(), 8.5, 600, 0.16) : 0;
+  const boxW = Math.max(nameW, moreW);
+  const right = x + 14 + boxW <= W - 14;
+  const lx = right ? x + 14 : Math.max(14, x - 14 - boxW);
+  const ly = Math.max(140, Math.min(H - 120, y - 2));
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1;
+  ctx.font = `italic 400 ${size}px ${SERIF}`;
+  ctx.letterSpacing = '0px'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = `rgba(255,255,255,${o})`;
+  ctx.fillText(p.name, lx + (right ? 0 : boxW - nameW), ly + 5);
+  if (p.more) spaced(ctx, p.more.toUpperCase(), lx + (right ? 0 : boxW - moreW), ly + 19, 8.5, `rgba(255,255,255,${0.8 * o})`, 600, 'left', 0.16);
+  ctx.restore();
+}
+
+/** The large name: settling in at the opening, back over the island at the close. */
+function title(ctx, t) {
+  const o = t.opacity;
+  if (o <= 0.01) return;
+  const y = TITLE_Y + t.offsetY;
+  let size = 46;
+  while (size > 24 && measureSpaced(ctx, t.text, size, 400, t.spread, SERIF) > W - 48) size -= 1;
+  ctx.save();
+  ctx.shadowColor = `rgba(0,0,0,${0.4 * o})`; ctx.shadowBlur = 14; ctx.shadowOffsetY = 2;
+  spaced(ctx, t.text, W / 2, y, size, `rgba(255,255,255,${o})`, 400, 'center', t.spread, SERIF);
+  ctx.restore();
+  const half = 22 * t.rule;
+  if (half > 0.5) { ctx.fillStyle = `rgba(255,255,255,${0.75 * o})`; ctx.fillRect(W / 2 - half, y + 17, half * 2, 1); }
+  // A long range ("24 de setembro a 11 de dezembro de 2026") spaces less, then shrinks, to stay inside the frame.
+  const dates = t.dates.toUpperCase();
+  let em = 0.22;
+  let dateSize = 10.5;
+  while (em > 0.08 && measureSpaced(ctx, dates, dateSize, 600, em) > W - 40) em -= 0.02;
+  while (dateSize > 8 && measureSpaced(ctx, dates, dateSize, 600, em) > W - 40) dateSize -= 0.25;
+  ctx.save();
+  ctx.shadowColor = `rgba(0,0,0,${0.4 * o})`; ctx.shadowBlur = 8;
+  spaced(ctx, dates, W / 2, y + 38, dateSize, `rgba(255,255,255,${0.88 * o * t.rule})`, 600, 'center', em);
+  ctx.restore();
+}
+
+function header(ctx, h) {
+  const o = h.opacity;
+  if (o <= 0.01) return;
+  spaced(ctx, h.text.toUpperCase(), 20, 40, 12, `rgba(255,255,255,${o})`, 700, 'left', 0.3);
+  text(ctx, h.dates, 20, 56, 10.5, `rgba(255,255,255,${0.78 * o})`, 400);
 }
 
 function day(ctx, d) {
   if (d.opacity <= 0.01) return;
-  text(ctx, d.text, W - 16, 46, 15, alpha(INK, d.opacity), 700, 'right');
-  text(ctx, d.date, W - 16, 84, 12, alpha(SUB, d.opacity), 500, 'right');
+  spaced(ctx, d.text.toUpperCase(), W - 20, 40, 10.5, `rgba(255,255,255,${d.opacity})`, 700, 'right', 0.2);
+  text(ctx, d.date, W - 20, 56, 10.5, `rgba(255,255,255,${0.78 * d.opacity})`, 400, 'right');
 }
 
-function pill(ctx, p, underLine) {
-  const o = p.opacity;
+/** The road lit so far, large and light, the stamps beside it in small capitals. */
+function live(ctx, l) {
+  const o = l.opacity;
   if (o <= 0.01) return;
-  const nameW = measure(ctx, p.name, 13, 700);
-  const moreW = p.more ? 8 + measure(ctx, p.more, 12, 500) : 0;
-  const w = 34 + nameW + moreW + 13;
-  const left = 20 + p.offsetX;
-  const top = underLine ? 96 : 84;
-  const h = 30;
+  const y = 98;
   ctx.save();
-  ctx.shadowColor = `rgba(0,0,0,${0.14 * o})`; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1;
-  ctx.fillStyle = `rgba(255,255,255,${0.96 * o})`;
-  roundRect(ctx, left, top, w, h, h / 2); ctx.fill();
+  ctx.shadowColor = `rgba(0,0,0,${0.35 * o})`; ctx.shadowBlur = 8;
+  text(ctx, l.km, 18, y, 32, `rgba(255,255,255,${o})`, 300);
+  const kmW = measure(ctx, l.km, 32, 300);
+  text(ctx, l.unit, 18 + kmW + 4, y, 13, `rgba(255,255,255,${0.85 * o})`, 400);
+  const unitW = measure(ctx, l.unit, 13, 400);
+  ctx.fillStyle = `rgba(255,255,255,${0.45 * o})`;
+  const sx = 18 + kmW + 4 + unitW + 12;
+  ctx.fillRect(sx, y - 11, 1, 12);
+  spaced(ctx, l.stamps.toUpperCase(), sx + 12, y - 1, 9.5, `rgba(255,255,255,${0.85 * o})`, 600, 'left', 0.16);
   ctx.restore();
-  ctx.fillStyle = alpha(RED, o);
-  ctx.beginPath(); ctx.arc(left + 16, top + h / 2, 10, 0, Math.PI * 2); ctx.fill();
-  ctx.save();
-  ctx.strokeStyle = `rgba(255,255,255,${o})`; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(left + 11.5, top + h / 2); ctx.lineTo(left + 15, top + h / 2 + 3.5); ctx.lineTo(left + 21, top + h / 2 - 3.5); ctx.stroke();
-  ctx.restore();
-  const baseline = top + h / 2 + 4.5;
-  text(ctx, p.name, left + 34, baseline, 13, alpha(INK, o), 700);
-  if (p.more) text(ctx, p.more, left + 34 + nameW + 8, baseline, 12, alpha(MUTED, o), 500);
+  if (l.progress !== null) {
+    ctx.fillStyle = `rgba(255,255,255,${0.22 * o})`; ctx.fillRect(20, y + 12, 120, 1);
+    ctx.fillStyle = `rgba(255,255,255,${0.9 * o})`; ctx.fillRect(20, y + 12, 120 * l.progress, 1);
+  }
 }
 
-function card(ctx, c) {
-  const o = c.opacity;
-  if (o <= 0.01) return;
-  const top = H - 26 - 84 + c.offsetY;
-  const r = { left: 14, top, right: W - 14, bottom: top + 84 };
-  panel(ctx, r, o);
-  const half = (r.right - r.left - 36) / 2;
-  const x1 = r.left + 18;
-  const x2 = x1 + half + 18;
-  text(ctx, c.km, x1, r.top + 42, 30, alpha(RED, o), 700);
-  text(ctx, c.kmLabel, x1, r.top + 60, 12, alpha(MUTED, o), 500);
-  text(ctx, c.stamps, x2, r.top + 42, 30, alpha(RED, o), 700);
-  text(ctx, c.stampsLabel, x2, r.top + 60, 12, alpha(MUTED, o), 500);
-  const barW = r.right - 18 - x1;
-  ctx.fillStyle = `rgba(236,232,223,${o})`; roundRect(ctx, x1, r.bottom - 15, barW, 3, 2); ctx.fill();
-  ctx.fillStyle = alpha(RED, o); roundRect(ctx, x1, r.bottom - 15, barW * c.progress, 3, 2); ctx.fill();
-}
-
-function finale(ctx, f) {
-  const o = f.opacity;
-  if (o <= 0.01) return;
-  const top = H - 26 - 130 + f.offsetY;
-  const r = { left: 14, top, right: W - 14, bottom: top + 130 };
-  panel(ctx, r, o);
-  const cx = W / 2;
-  const countW = measure(ctx, f.count, 60, 700);
-  const totalW = measure(ctx, f.total, 26, 500);
-  const x = cx - (countW + totalW) / 2;
-  text(ctx, f.count, x, r.top + 66, 60, alpha(INK, o), 700);
-  text(ctx, f.total, x + countW, r.top + 66, 26, alpha(MUTED, o), 500);
-  text(ctx, f.placesLabel, cx, r.top + 90, 14, alpha(INK, o), 700, 'center');
-  text(ctx, f.km, cx, r.top + 110, 13, alpha(MUTED, o), 400, 'center');
-}
-
-function panel(ctx, r, o) {
-  ctx.save();
-  ctx.shadowColor = `rgba(0,0,0,${0.12 * o})`; ctx.shadowBlur = 9; ctx.shadowOffsetY = 2;
-  ctx.fillStyle = `rgba(255,255,255,${0.87 * o})`;
-  roundRect(ctx, r.left, r.top, r.right - r.left, r.bottom - r.top, 20); ctx.fill();
-  ctx.restore();
+/** The trip's figures, side by side under the island: a light figure over a spaced label, hairlines between. */
+function summary(ctx, s) {
+  const n = s.stats.length;
+  if (n === 0 || s.opacity <= 0.01) return;
+  const colW = Math.min(112, (W - 32) / n);
+  const left = W / 2 - (colW * n) / 2;
+  for (let k = 0; k < n; k += 1) {
+    const st = s.stats[k];
+    const cx = left + colW * (k + 0.5);
+    const y = STATS_Y + st.offsetY;
+    let size = 42;
+    while (size > 24 && measure(ctx, st.value, size, 300) > colW - 10) size -= 1;
+    ctx.save();
+    ctx.shadowColor = `rgba(0,0,0,${0.35 * st.opacity})`; ctx.shadowBlur = 10;
+    text(ctx, st.value, cx, y, size, `rgba(255,255,255,${st.opacity})`, 300, 'center');
+    ctx.restore();
+    // A label too wide for its column goes on two lines, split at the space nearest its middle.
+    const caps = st.label.toUpperCase();
+    const fits = (line) => measureSpaced(ctx, line, 8.5, 600, 0.16) <= colW - 8;
+    let lines = [caps];
+    if (!fits(caps) && caps.includes(' ')) {
+      const spaces = [...caps].flatMap((c, i) => (c === ' ' ? [i] : []));
+      const cut = spaces.reduce((best, i) => (Math.abs(i - caps.length / 2) < Math.abs(best - caps.length / 2) ? i : best));
+      lines = [caps.slice(0, cut), caps.slice(cut + 1)];
+    }
+    let label = 8.5;
+    while (label > 6.5 && !lines.every((line) => measureSpaced(ctx, line, label, 600, 0.16) <= colW - 8)) label -= 0.25;
+    lines.forEach((line, j) => spaced(ctx, line, cx, y + 20 + j * 12, label, `rgba(255,255,255,${0.8 * st.opacity})`, 600, 'center', 0.16));
+    if (k > 0) {
+      ctx.fillStyle = `rgba(255,255,255,${0.28 * Math.min(st.opacity, s.stats[k - 1].opacity)})`;
+      ctx.fillRect(left + colW * k, STATS_Y - 30, 1, 56);
+    }
+  }
 }
 
 /**
  * The white signature: the island, a hairline, the name. Free: large, in its
- * own band low in the frame (`w.centreY`, T-338: at two thirds it sat on the
- * day's road); paid: small, in a corner.
+ * own band low in the frame (`w.centreY`, T-338); paid: small, in a corner.
  */
 function watermark(ctx, w) {
   const o = w.opacity;
   if (o <= 0.01) return;
   const free = w.tier === 'free';
-  const size = free ? 42 : 10;
-  const glyphW = free ? 78 : 17;
-  const gap = free ? 18 : 5;
+  const size = free ? 24 : 10;
+  const glyphW = free ? 50 : 17;
+  const gap = free ? 14 : 5;
   const label = job.appName.toUpperCase();
-  const strength = (free ? 0.93 : 0.85) * o;
+  const strength = (free ? 0.92 : 0.85) * o;
+  const spacing = free ? 0.34 : 0.08;
   ctx.save();
-  ctx.font = `700 ${size}px ${FONT}`;
-  ctx.textAlign = 'left';
-  ctx.letterSpacing = `${(free ? 0.12 : 0.08) * size}px`;
-  const nameW = ctx.measureText(label).width;
+  const nameW = measureSpaced(ctx, label, size, free ? 600 : 700, spacing) - spacing * size;
   const glyphH = glyphW * (job.glyph.height / job.glyph.width);
-  const total = glyphW + gap * 2 + 2 + nameW;
+  const total = glyphW + gap * 2 + 1 + nameW;
   const left = free ? (W - total) / 2 : W - 12 - total;
   const cy = free ? w.centreY : H - 11;
-  ctx.shadowColor = 'rgba(0,0,0,0.47)'; ctx.shadowBlur = free ? 3 : 1.5; ctx.shadowOffsetY = 1;
+  ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = free ? 4 : 1.5; ctx.shadowOffsetY = 1;
   ctx.fillStyle = `rgba(255,255,255,${strength})`;
   const k = glyphW / job.glyph.width;
   ctx.beginPath();
@@ -644,34 +739,67 @@ function watermark(ctx, w) {
     ctx.closePath();
   }
   ctx.fill();
-  if (free) ctx.fillRect(left + glyphW + gap, cy - 15, 2, 30);
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillText(label, left + glyphW + (free ? gap * 2 + 2 : gap), cy + size * 0.36);
+  if (free) ctx.fillRect(left + glyphW + gap, cy - 11, 1, 22);
+  spaced(ctx, label, left + glyphW + (free ? gap * 2 + 1 : gap), cy + size * 0.36, size, `rgba(255,255,255,${strength})`, free ? 600 : 700, 'left', spacing);
   ctx.restore();
 }
 
 function endCard(ctx, e) {
   const o = e.opacity;
   if (o <= 0.01) return;
-  ctx.fillStyle = `rgba(250,248,243,${0.86 * o})`;
+  ctx.fillStyle = `rgba(${SHADE},${0.9 * o})`;
   ctx.fillRect(0, 0, W, H);
   ctx.save();
   ctx.translate(W / 2, H / 2); ctx.scale(e.scale, e.scale); ctx.translate(-W / 2, -H / 2);
   const cy = H / 2;
   if (icon) {
-    const s = 72;
+    const s = 64;
     ctx.save();
     ctx.globalAlpha = o;
-    roundRect(ctx, W / 2 - s / 2, cy - 110, s, s, 18); ctx.clip();
-    ctx.drawImage(icon, W / 2 - s / 2, cy - 110, s, s);
+    roundRect(ctx, W / 2 - s / 2, cy - 104, s, s, 16); ctx.clip();
+    ctx.drawImage(icon, W / 2 - s / 2, cy - 104, s, s);
     ctx.restore();
   }
-  text(ctx, job.appName, W / 2, cy + 12, 44, alpha(INK, o), 700, 'center');
-  text(ctx, e.text, W / 2, cy + 40, 14, alpha(MUTED, o), 400, 'center');
+  spaced(ctx, job.appName, W / 2, cy + 8, 40, `rgba(255,255,255,${o})`, 400, 'center', 0.04, SERIF);
+  ctx.fillStyle = `rgba(255,255,255,${0.6 * o})`; ctx.fillRect(W / 2 - 18, cy + 26, 36, 1);
+  spaced(ctx, e.text.toUpperCase(), W / 2, cy + 48, 9.5, `rgba(255,255,255,${0.8 * o})`, 600, 'center', 0.2);
   ctx.restore();
 }
 
 // --- drawing helpers -------------------------------------------------------------
+
+/**
+ * Text with its letters spaced `em` apart. Canvas adds the spacing after the
+ * last letter too, which pushes centred and right-aligned text off its mark:
+ * drawn from the left, from the measured width without that last gap.
+ */
+function spaced(ctx, s, x, y, size, color, weight, align = 'left', em = 0, family = FONT) {
+  const w = measureSpaced(ctx, s, size, weight, em, family) - em * size;
+  const left = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+  ctx.font = `${weight} ${size}px ${family}`;
+  ctx.letterSpacing = `${em * size}px`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = color;
+  ctx.fillText(s, left, y);
+  ctx.letterSpacing = '0px';
+}
+
+function measureSpaced(ctx, s, size, weight, em, family = FONT) {
+  ctx.font = `${weight} ${size}px ${family}`;
+  ctx.letterSpacing = `${em * size}px`;
+  const w = ctx.measureText(s).width;
+  ctx.letterSpacing = '0px';
+  return w;
+}
+
+function measureWith(ctx, s, size, weight, family, style = '') {
+  ctx.font = `${style} ${weight} ${size}px ${family}`;
+  ctx.letterSpacing = '0px';
+  return ctx.measureText(s).width;
+}
+
+function easeOutJs(u) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3); }
 
 function text(ctx, s, x, y, size, color, weight, align = 'left') {
   ctx.font = `${weight} ${size}px ${FONT}`;
@@ -691,11 +819,6 @@ function measure(ctx, s, size, weight) {
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.roundRect(x, y, Math.max(0, w), h, Math.min(r, h / 2, Math.max(0, w) / 2));
-}
-
-function alpha(hex, o) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, o))})`;
 }
 
 function rgb(c) { return `rgb(${c[0]},${c[1]},${c[2]})`; }

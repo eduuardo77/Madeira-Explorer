@@ -12,7 +12,7 @@ import type { Film } from './frame.ts';
 import type { TimedRoad } from './pacedFilm.ts';
 import { DRIFT_ZOOM, zoomToHold } from './videoCamera.ts';
 import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y } from './videoOverlay.ts';
-import { cameraSetup, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
+import { cameraSetup, HERO_PITCH, HERO_WIDTH, heroCamera, REVEAL_PITCH, VIDEO_CLOSE_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_OPEN_MS, VIDEO_WIDTH, buildVideoJob, islandGlyph, keepPadding, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -47,7 +47,7 @@ const input = (overrides: Partial<VideoJobInput> = {}): VideoJobInput => ({
   dayKey,
   language: 'pt',
   title: 'Somewhere',
-  islandOutlines: [[[10, 40], [10.2, 40], [10.2, 40.1], [10, 40.1]]],
+  islandOutlines: island.map((ring) => ring.map(([lon, lat]) => [lon, lat] as [number, number])),
   tier: 'free',
   choices: { info: 'discreet', camera: 'normal' },
   ...overrides,
@@ -55,26 +55,63 @@ const input = (overrides: Partial<VideoJobInput> = {}): VideoJobInput => ({
 
 test('a frame for every 1/VIDEO_FPS s of the video, the free end card included, each with its overlay', () => {
   const job = buildVideoJob(input());
-  assert.equal(job.durationMs, film.durationMs + END_CARD_MS);
+  assert.equal(job.durationMs, prepareVideo(input()).durationMs + END_CARD_MS);
   assert.equal(job.frames.length, Math.floor(job.durationMs / (1000 / VIDEO_FPS)) + 1);
   assert.equal(job.overlays.length, job.frames.length);
   for (let i = 1; i < job.frames.length; i += 1) assert.ok(job.frames[i][0] > job.frames[i - 1][0]);
   for (const [, lon, lat, zoom] of job.frames) assert.ok(Number.isFinite(lon) && Number.isFinite(lat) && Number.isFinite(zoom));
 });
 
-test('paid: no end card, so the video is the film', () => {
+test('the video has its own opening and close around the film\'s pen (T-368)', () => {
+  const drawMs = film.scenes.find((s) => s.kind === 'finale')!.startMs - film.scenes.find((s) => s.kind === 'draw')!.startMs;
+  const prepared = prepareVideo(input());
+  assert.equal(prepared.drawStartMs, VIDEO_OPEN_MS);
+  assert.ok(Math.abs(prepared.finaleAtMs - prepared.drawStartMs - drawMs) < 1e-6, 'the pen exactly as long as the film\'s');
+  assert.equal(prepared.durationMs, prepared.finaleAtMs + VIDEO_CLOSE_MS);
+});
+
+test('paid: no end card', () => {
   const job = buildVideoJob(input({ tier: 'paid' }));
-  assert.equal(job.durationMs, film.durationMs);
+  assert.equal(job.durationMs, prepareVideo(input()).durationMs);
   assert.ok(job.overlays.every((o) => o.endCard === null));
 });
 
-test('the camera is MapLibre zoom (one less than the film planner\'s) holds its place through the end card and only drifts in', () => {
+const island = [[[10, 40], [10.2, 40], [10.2, 40.1], [10, 40.1]]] as const;
+const islandBox: [number, number, number, number] = [10, 40, 10.2, 40.1];
+
+test('the camera is MapLibre zoom (one less than the film planner\'s), holds on the island through the end card and only drifts in', () => {
   const job = buildVideoJob(input());
+  const prepared = prepareVideo(input());
   const last = job.frames[job.frames.length - 1];
-  const atFilmEnd = job.frames.find(([t]) => t >= film.durationMs)!;
-  assert.deepEqual(last.slice(1, 3), atFilmEnd.slice(1, 3));
-  assert.ok(last[3] >= atFilmEnd[3] && last[3] - atFilmEnd[3] <= DRIFT_ZOOM);
+  const settled = job.frames.find(([t]) => t >= prepared.finaleAtMs + 2000)!;
+  assert.deepEqual(last.slice(1, 3), settled.slice(1, 3));
+  assert.ok(last[3] >= settled[3] && last[3] - settled[3] <= DRIFT_ZOOM + 1e-9);
   assert.ok(job.frames.every(([, , , zoom]) => zoom > 0 && zoom < 16));
+});
+
+test('the opening comes down onto the island from above and the close returns to it, tilted HERO_PITCH (T-368)', () => {
+  const job = buildVideoJob(input());
+  const hero = heroCamera(islandBox);
+  const first = job.frames[0];
+  const last = job.frames[job.frames.length - 1];
+  assert.ok(Math.abs(first[5] - REVEAL_PITCH) < 0.01, 'nearly straight down at first');
+  assert.ok(first[3] < hero.zoom - 1 - 0.3, 'and further out');
+  assert.ok(Math.abs(last[5] - HERO_PITCH) < 0.01 && last[6] === 0);
+  assert.ok(Math.abs(last[1] - hero.lon) < 1e-9 && Math.abs(last[2] - hero.lat) < 1e-9);
+  // While the pen draws, the path's own tilt and lowering.
+  const mid = job.frames.find(([t]) => t >= (prepareVideo(input()).drawStartMs + prepareVideo(input()).finaleAtMs) / 2)!;
+  assert.equal(mid[5], cameraSetup('normal', 2).pitch);
+  assert.equal(mid[6], cameraSetup('normal', 2).lower);
+});
+
+test('the hero framing puts the island across about HERO_WIDTH of the frame, seen tilted (T-368)', () => {
+  const hero = heroCamera(islandBox);
+  const side = (VIDEO_WIDTH * (1 - HERO_WIDTH)) / 2;
+  // It fits inside the sides at that zoom, and a little closer would not.
+  const room = zoomToHold(hero, islandBox, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { left: side, right: side }, HERO_PITCH, 0);
+  assert.ok(Math.abs(hero.zoom - room) < 0.01);
+  const wider = zoomToHold(hero, islandBox, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { left: side - 18, right: side - 18 }, HERO_PITCH, 0);
+  assert.ok(wider > hero.zoom, 'a frame 10% wider would hold it closer: width, not height, sets it');
 });
 
 test('the close camera is a different, closer path', () => {
@@ -127,27 +164,21 @@ test('free: the day camera keeps the road above the mark; paid keeps the old fra
   assert.equal(keepPadding('discreet', 'paid').bottom, 28);
 });
 
-test('the close holds the whole trip clear of the sides as seen tilted, the drift included (T-339)', () => {
-  const lons = roads.flatMap((r) => r.points.map((p) => p.lon));
-  const lats = roads.flatMap((r) => r.points.map((p) => p.lat));
-  const whole: [number, number, number, number] = [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
-  for (const info of ['full', 'discreet', 'none'] as const) {
-    const job = buildVideoJob(input({ choices: { info, camera: 'normal' } }));
-    for (const [t, lon, lat, zoom] of job.frames) {
-      if (t < film.durationMs - 1) continue;
-      // MapLibre zoom is one less than Google's.
-      const room = zoomToHold({ lon, lat, zoom: zoom + 1 }, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { left: 27, right: 27 }, cameraSetup('normal', 2).pitch, cameraSetup('normal', 2).lower);
-      assert.ok(zoom + 1 <= room + 1e-6, `${info}: cut at ${t}`);
-    }
-  }
-});
-
-test('the whole trip is framed flatter and lower (option C, T-340); a day and the close camera are lowered their own way', () => {
-  const trip = buildVideoJob(input());
-  assert.ok(trip.frames.every((f) => f[5] === 35 && f[6] === 120));
+test('while the pen draws, the whole trip is framed flatter and lower (option C, T-340); a day and the close camera are lowered their own way', () => {
+  const prepared = prepareVideo(input());
+  const drawing = (job: ReturnType<typeof buildVideoJob>) =>
+    job.frames.filter(([t]) => t >= prepared.drawStartMs + 1500 && t <= prepared.finaleAtMs - 400);
+  assert.ok(drawing(buildVideoJob(input())).every((f) => f[5] === 35 && f[6] === 120));
   assert.deepEqual(cameraSetup('normal', 1), { ...cameraSetup('normal', 1), pitch: 50, lower: 200 });
   const close = buildVideoJob(input({ choices: { info: 'discreet', camera: 'close' } }));
-  assert.ok(close.frames.every((f) => f[5] === 60 && f[6] === 150));
+  assert.ok(drawing(close).every((f) => f[5] === 60 && f[6] === 150));
+});
+
+test('the job says where the pen passed each stamp, for its dots', () => {
+  const job = buildVideoJob(input());
+  assert.equal(job.places.length, 1);
+  const award = roads[0].points[40];
+  assert.ok(Math.abs(job.places[0][0] - award.lon) < 1e-3 && Math.abs(job.places[0][1] - award.lat) < 1e-3);
 });
 
 test('a stroke is cut so no piece takes the pen longer than a frame (T-367)', () => {

@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 
 import { APP_NAME } from '../brand.ts';
 import { planPacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y, GLOW_REST, PILL_MS, TITLE_HOLD_MS, overlayAt, roadGlowAt, planOverlay, videoDurationMs, type InfoMode, type Tier } from './videoOverlay.ts';
+import { COUNT_UP_MS, END_CARD_MS, FREE_MARK_HALF, FREE_MARK_Y, GLOW_REST, OPEN_SHADE, PILL_MS, STATS_AT_MS, STATS_Y, STAT_STAGGER_MS, TITLE_HOLD_MS, TITLE_Y, overlayAt, roadGlowAt, planOverlay, videoDurationMs, type InfoMode, type Tier } from './videoOverlay.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -21,9 +21,9 @@ function eastward(lat: number, lon: number, metres: number, startTs: number): Ti
   return { points };
 }
 
-const DRAW_START = 1200;
-const FINALE = 15_200;
-const DURATION = 18_200;
+const DRAW_START = 2800;
+const FINALE = 16_800;
+const DURATION = 22_000;
 const road = eastward(40, 10, 6000, T0);
 // Three awards close together (one name, "and 2 more"), one later on its own.
 const awards = [road.points[20], road.points[21], road.points[22], road.points[90]].map((p, i) => ({ placeId: `p${i}`, awardedTs: p.ts }));
@@ -36,65 +36,82 @@ const plan = (info: InfoMode, tier: Tier = 'free', language: 'en' | 'pt' | 'de' 
     collected: 4, total, drawStartMs: DRAW_START, finaleAtMs: FINALE, durationMs: DURATION, info, tier,
   });
 
-test('discreet: one line, counting while drawing and the places at the close', () => {
+/** When every closing figure has risen and counted up. */
+const SETTLED = FINALE + STATS_AT_MS + 3 * STAT_STAGGER_MS + COUNT_UP_MS + 100;
+
+test('the opening: the frame lifts out of shade, the name settles in and draws together, then leaves for the header (T-368)', () => {
   const p = plan('discreet');
-  const drawing = overlayAt(p, 9000);
-  assert.equal(drawing.card, null);
-  assert.match(drawing.line!.text, /^\d+ km · \d+ stamps?$/);
-  const close = overlayAt(p, FINALE + 2500);
-  assert.equal(close.line!.text, '4 of 10 places · 9 km of roads lit');
-  assert.equal(close.finale, null);
+  const first = overlayAt(p, 0);
+  assert.ok(Math.abs(first.shade - OPEN_SHADE) < 1e-9);
+  assert.ok(first.title!.opacity > 0.3, 'already in on the first frame');
+  assert.ok(overlayAt(p, 1800).shade < 0.01);
+  assert.ok(overlayAt(p, 1500).title!.opacity > 0.99);
+  assert.ok(overlayAt(p, 0).title!.spread > overlayAt(p, 2000).title!.spread);
+  assert.equal(overlayAt(p, 0).header, null);
+  assert.equal(overlayAt(p, DRAW_START + 600).title, null);
+  assert.ok(overlayAt(p, DRAW_START + 700).header!.opacity > 0.99);
+  assert.equal(overlayAt(p, DRAW_START + 700).header!.text, 'Somewhere');
 });
 
-test('full: the card while drawing, then the count rises to the total at the close', () => {
-  const p = plan('full');
-  assert.ok(overlayAt(p, 9000).card!.opacity > 0.99);
-  assert.equal(overlayAt(p, 9000).line, null);
-  assert.equal(overlayAt(p, FINALE + 200).finale!.count, '0');
-  assert.equal(overlayAt(p, FINALE + 2500).finale!.count, '4');
-  assert.ok(overlayAt(p, FINALE + 2500).card!.opacity < 0.01);
+test('discreet: the road and the stamps live under the header, no progress line; full adds it', () => {
+  const live = overlayAt(plan('discreet'), 9000).live!;
+  assert.match(live.km, /^\d+$/);
+  assert.equal(live.unit, 'km');
+  assert.match(live.stamps, /^\d+ stamps?$/);
+  assert.equal(live.progress, null);
+  const full = overlayAt(plan('full'), 9000).live!;
+  assert.ok(full.progress! > 0 && full.progress! < 1);
+  assert.equal(overlayAt(plan('discreet'), FINALE + 500).live, null);
+});
+
+test('the close: the name returns, the figures rise one after another and count up to the trip\'s own', () => {
+  const p = plan('discreet');
+  assert.equal(overlayAt(p, FINALE - 100).summary, null);
+  assert.ok(overlayAt(p, FINALE + 1600).title!.opacity > 0.99);
+  const early = overlayAt(p, FINALE + STATS_AT_MS + 100).summary!.stats;
+  assert.ok(early[0].opacity > early[1].opacity && early[1].opacity >= early[2].opacity, 'one after another');
+  const done = overlayAt(p, SETTLED).summary!.stats;
+  assert.deepEqual(done.map((s) => [s.value, s.label]), [['9', 'km of roads lit'], ['2', 'days'], ['4', 'places visited']]);
+  assert.ok(done.every((s) => s.opacity > 0.99 && Math.abs(s.offsetY) < 0.01));
+  assert.equal(overlayAt(plan('full'), FINALE + STATS_AT_MS).summary!.stats[0].value, '0', 'counts up from nothing');
 });
 
 test('none: no numbers, no day, no names, and the title leaves after its hold', () => {
   const p = plan('none');
-  for (const t of [3000, 9000, FINALE + 1000]) {
+  for (const t of [3000, 9000, FINALE + 1000, SETTLED]) {
     const f = overlayAt(p, t);
-    assert.equal(f.line, null);
-    assert.equal(f.card, null);
+    assert.equal(f.live, null);
+    assert.equal(f.header, null);
     assert.equal(f.day, null);
-    assert.equal(f.pill, null);
-    assert.equal(f.finale, null);
+    assert.equal(f.place, null);
+    assert.equal(f.visited, 0);
+    assert.equal(f.summary, null);
   }
-  assert.ok(overlayAt(p, 1000).title.opacity > 0.9);
-  assert.ok(overlayAt(p, TITLE_HOLD_MS + 800).title.opacity < 0.01);
+  assert.ok(overlayAt(p, 1000).title!.opacity > 0.9);
+  assert.equal(overlayAt(p, TITLE_HOLD_MS + 800).title, null);
+  assert.equal(overlayAt(p, SETTLED).title, null);
 });
 
-test('the line rises from the stamps it showed, not from 0; the big card still counts from 0 (T-341)', () => {
-  const p = plan('discreet');
-  const shown = p.paced.awards.length;
-  assert.equal(overlayAt(p, FINALE + 50).line!.text, `${shown} of 10 places · 9 km of roads lit`);
-  assert.equal(overlayAt(p, FINALE + 2500).line!.text, '4 of 10 places · 9 km of roads lit');
-  assert.equal(overlayAt(plan('full'), FINALE + 200).finale!.count, '0');
+test('a day counts its own stamps, not against every place, and has no days figure (T-338)', () => {
+  const day = planOverlay({ ...plan('discreet', 'free', 'pt', null), lastTs: T0, tripDays: 1 });
+  assert.deepEqual(overlayAt(day, SETTLED).summary!.stats.map((s) => [s.value, s.label]), [['9', 'km de estradas acesas'], ['4', 'carimbos']]);
 });
 
-test('a day counts its own stamps, not against every place (T-338)', () => {
-  assert.equal(overlayAt(plan('discreet', 'free', 'en', null), FINALE + 2500).line!.text, '4 stamps · 9 km of roads lit');
-  assert.equal(overlayAt(plan('discreet', 'free', 'pt', null), FINALE + 2500).line!.text, '4 carimbos · 9 km de estradas acesas');
-  const hero = overlayAt(plan('full', 'free', 'en', null), FINALE + 2500).finale!;
-  assert.equal(hero.total, '');
-  assert.equal(hero.placesLabel, 'stamps');
-  assert.doesNotMatch(JSON.stringify(hero), /10/);
+test('a close with no stamp says the road alone, not "0 places"', () => {
+  const p = planOverlay({ ...plan('discreet'), collected: 0 });
+  assert.deepEqual(overlayAt(p, SETTLED).summary!.stats.map((s) => s.label), ['km of roads lit', 'days']);
 });
 
-test('the free mark sits low, in a band of its own, clear of the closing card (T-338)', () => {
+test('the free mark sits low, in a band of its own, under the closing figures (T-338, T-368)', () => {
   for (const info of ['full', 'discreet', 'none'] as const) {
     const y = overlayAt(plan(info), 9000).watermark.centreY;
     assert.equal(y, FREE_MARK_Y[info]);
     assert.ok(y > 640 * 0.66, `${info}: below where it sat on the road`);
     assert.ok(y + FREE_MARK_HALF < 640 - 7 - 9, `${info}: above the credit line`);
+    // The figures' labels run two lines under their baseline.
+    assert.ok(y - FREE_MARK_HALF > STATS_Y + 20 + 12 + 8, `${info}: under the figures`);
   }
-  // The closing card (Completa) starts at 484.
-  assert.ok(FREE_MARK_Y.full + FREE_MARK_HALF < 484);
+  assert.ok(TITLE_Y < STATS_Y);
 });
 
 test('free ends on the end card, without the watermark; paid has neither', () => {
@@ -104,22 +121,42 @@ test('free ends on the end card, without the watermark; paid has neither', () =>
   assert.equal(end.endCard!.text, 'Get it on Google Play');
   assert.doesNotMatch(end.endCard!.text, new RegExp(APP_NAME));
   assert.equal(end.watermark.opacity, 0);
-  assert.equal(end.title.opacity, 0);
+  assert.equal(end.title, null);
+  assert.equal(end.summary, null);
   const paid = plan('discreet', 'paid');
   assert.equal(videoDurationMs(paid), DURATION);
   assert.equal(overlayAt(paid, DURATION).endCard, null);
   assert.equal(overlayAt(paid, DURATION).watermark.tier, 'paid');
 });
 
-test('stamp names come one at a time, for PILL_MS each, and say how many landed with them', () => {
+test('a stamp rings where the pen passed it, one at a time, for PILL_MS, saying how many landed with it', () => {
   const p = plan('discreet');
   assert.equal(p.pills[0].name, 'First');
   assert.equal(p.pills[0].more, 2);
   for (let i = 1; i < p.pills.length; i += 1) assert.ok(p.pills[i].startMs >= p.pills[i - 1].endMs);
   for (const pill of p.pills) assert.ok(Math.abs(pill.endMs - pill.startMs - PILL_MS) < 1e-6);
-  const shown = overlayAt(p, p.pills[0].startMs + PILL_MS / 2).pill!;
+  const shown = overlayAt(p, p.pills[0].startMs + PILL_MS / 2).place!;
   assert.equal(shown.more, 'and 2 more');
   assert.ok(shown.opacity > 0.99);
+  assert.ok(shown.pulse > 0 && shown.pulse < 1);
+  // On the road the trip took: the first award was passed at the road's 21st point.
+  const award = road.points[20];
+  assert.ok(Math.abs(shown.lon - award.lon) < 1e-3 && Math.abs(shown.lat - award.lat) < 1e-3);
+});
+
+test('every place passed stays a dot; all of them at the close', () => {
+  const p = plan('discreet');
+  assert.equal(p.places.length, 4);
+  assert.equal(overlayAt(p, DRAW_START - 1).visited, 0);
+  const counts = [4000, 8000, 12_000, 16_000].map((t) => overlayAt(p, t).visited);
+  for (let i = 1; i < counts.length; i += 1) assert.ok(counts[i] >= counts[i - 1]);
+  assert.equal(overlayAt(p, SETTLED).visited, 4);
+});
+
+test('the map\'s names are there while drawing and gone at the close (T-368)', () => {
+  const p = plan('discreet');
+  assert.equal(overlayAt(p, 9000).mapLabels, 1);
+  assert.ok(overlayAt(p, FINALE + 1000).mapLabels < 0.01);
 });
 
 test('the day shows while drawing, in the app language', () => {
@@ -148,7 +185,7 @@ test('no dash in anything the video writes, in any language', () => {
   for (const language of ['en', 'pt', 'de'] as const) {
     for (const info of ['full', 'discreet'] as const) {
       const p = plan(info, 'free', language);
-      for (const t of [500, 4000, 9000, FINALE + 2500, DURATION + 1500]) {
+      for (const t of [500, 4000, 9000, SETTLED, DURATION + 1500]) {
         const text = JSON.stringify(overlayAt(p, t));
         assert.ok(!/[–—]/.test(text), `${language} ${info} ${t}: ${text}`);
       }
@@ -158,8 +195,7 @@ test('no dash in anything the video writes, in any language', () => {
 
 test('the close states the trip figure exactly, not the glide short of it', () => {
   // totalKm is 9 in the plan above.
-  assert.match(overlayAt(plan('discreet'), FINALE + 50).line!.text, / 9 km of roads lit$/);
-  assert.equal(overlayAt(plan('full'), FINALE + 2000).finale!.km, '9 km of roads lit');
+  assert.equal(overlayAt(plan('discreet'), SETTLED).summary!.stats[0].value, '9');
 });
 
 test('the roads light up together at the close, peak, and stay lit', () => {
@@ -177,10 +213,4 @@ test('a one-day video has no day chip; its date is under the title', () => {
   const p = planOverlay({ ...plan('discreet'), lastTs: T0, tripDays: 1 });
   assert.equal(overlayAt(p, (DRAW_START + FINALE) / 2).day, null);
   assert.notEqual(overlayAt(plan('discreet'), (DRAW_START + FINALE) / 2).day, null);
-});
-
-test('a close with no stamp says the road alone, not "0 of 10 places"', () => {
-  const p = planOverlay({ ...plan('discreet'), collected: 0 });
-  const text = overlayAt(p, FINALE + 2000).line!.text;
-  assert.ok(!/places/.test(text) && /km of roads lit/.test(text), text);
 });

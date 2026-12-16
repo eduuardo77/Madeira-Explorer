@@ -1,25 +1,28 @@
 /**
- * What the video you keep shows over the map, frame by frame (T-329, D-112).
+ * What the video you keep shows over the map, frame by frame (T-329, D-112;
+ * the cinematic pass, T-368).
  *
- * The sketch the lead approved (`tools/lib/video-natural-page.html`) decided
- * every word, fade and moment here; this module is that decision as code, so
- * the phone draws exactly what was approved. The renderer asks `overlayAt` for
- * a frame and draws what comes back; nothing about timing lives in it.
+ * The renderer asks `overlayAt` for a frame and draws what comes back; nothing
+ * about timing lives in it. The video reads as a short travel film in three acts:
  *
- * What is on a frame:
- *   - the title (the destination) and the trip's dates, rising in at the start;
- *   - by `info`: *Discreta*, one line under the date ("152 km · 11 carimbos",
- *     at the close "32 de 84 lugares · 345 km de estradas acesas"); *Completa*,
- *     a card at the foot and at the close a card with the count rising; *Nenhuma*,
- *     nothing, and the title leaves after `TITLE_HOLD_MS`;
- *   - the day and its date, top right, while the pen draws (not with *Nenhuma*,
- *     nor in a one-day video);
- *   - each stamp's name for `PILL_MS`, one at a time, "e mais 2" when several
- *     land together (not with *Nenhuma*);
- *   - the pen's head: a comet that grows in, fades in after a long move, and
- *     shrinks away as the camera pulls back;
- *   - how lit the roads are: at the close they all light up together;
- *   - the watermark (free: large; paid: small) and, free only, the end card.
+ *   1. **The opening** (before `drawStartMs`): the frame lifts out of shade as
+ *      the camera reveals the island; the destination's name settles in large,
+ *      its letters drawing together, the dates under a hairline; then it leaves
+ *      for a small header at the top as the pen sets off.
+ *   2. **The journey**: the header and the day at the top, the live figures
+ *      under the header (*Discreta*; *Completa* adds the trip's progress as a
+ *      hairline), the pen's head moving, and at each stamp a ring that pulses
+ *      where the pen passed it, the place's name beside it. Every place passed
+ *      stays a small dot.
+ *   3. **The close** (from `finaleAtMs`): the camera pulls back to the whole
+ *      island, the roads light up, the name returns, and the trip's figures rise
+ *      one after another: road lit, days, places. Then the mark; free ends on
+ *      the end card.
+ *
+ * *Nenhuma* keeps the opening and the map, and nothing else: no figures, no
+ * day, no names, and the title leaves after `TITLE_HOLD_MS`.
+ *
+ * Every figure is the trip's own (the job's input): nothing here is invented.
  *
  * Pure: the plan, the strings and a language in; numbers and words out. Every
  * value is a function of the frame's time alone, so a video can be made frame
@@ -36,9 +39,9 @@ import { formatDateRange } from './shareCard.ts';
 export type InfoMode = 'full' | 'discreet' | 'none';
 export type Tier = 'free' | 'paid';
 
-/** A stamp's name stays this long; stamps landing meanwhile are counted into it. */
-export const PILL_MS = 1100;
-/** The closing count rises over this long. */
+/** A stamp's ring and name stay this long; stamps landing meanwhile are counted into it. */
+export const PILL_MS = 1400;
+/** Each closing figure counts up over this long. */
 export const COUNT_UP_MS = 1100;
 /** With *Nenhuma*, the title leaves after this long. */
 export const TITLE_HOLD_MS = 2200;
@@ -46,17 +49,27 @@ export const TITLE_HOLD_MS = 2200;
 export const END_CARD_MS = 2200;
 /** The head's tail: the last this-many ms of the pen's stroke. */
 export const TAIL_MS = 300;
+/** The closing figures start this long after the close, one every `STAT_STAGGER_MS`. */
+export const STATS_AT_MS = 1100;
+export const STAT_STAGGER_MS = 260;
+/** How dark the first frame is: the island comes out of it as the camera reveals it. */
+export const OPEN_SHADE = 0.45;
+/** How dark the map settles at the close, so the figures read on any ground. */
+export const CLOSE_SHADE = 0.22;
 
 /**
- * The free mark's centre, points from the top, by *Informação* (T-338). It sat
- * at two thirds of the height, on the day's road around Caniço (5 Dec 2026): it
- * now has a band of its own low in the frame, which the day camera keeps the
- * road out of (`videoJob.ts`). With *Completa* the band is between the road and
- * the card, clear of the closing card's top (484).
+ * The free mark's centre, points from the top (T-338): a band of its own low in
+ * the frame, which the day camera keeps the road out of (`videoJob.ts`), and
+ * under the closing figures. *Completa* had its card there; the card is gone
+ * (T-368), so every mode shares the band.
  */
-export const FREE_MARK_Y: Record<InfoMode, number> = { full: 462, discreet: 576, none: 576 };
+export const FREE_MARK_Y: Record<InfoMode, number> = { full: 576, discreet: 576, none: 576 };
 /** Half the free mark's height, points: the island, the hairline and the name. */
-export const FREE_MARK_HALF = 18;
+export const FREE_MARK_HALF = 16;
+/** The large title's baseline, points from the top: over the sea, above the island. */
+export const TITLE_Y = 172;
+/** The closing figures' baseline, points from the top: under the island, above the mark. */
+export const STATS_Y = 474;
 /** A move of the head longer than this fades it in rather than leaping, metres. */
 const LONG_MOVE_M = 1500;
 
@@ -70,7 +83,7 @@ export type OverlayInput = {
   imagery?: string;
   firstTs: number;
   lastTs: number;
-  /** Days in the trip, for "Dia 17 de 62". */
+  /** Days in the trip, for "Dia 17 de 62" and the closing figures. */
   tripDays: number;
   paced: PacedFilm;
   /** Award place ids to their names. */
@@ -80,26 +93,39 @@ export type OverlayInput = {
   total: number | null;
   drawStartMs: number;
   finaleAtMs: number;
-  /** The film's own length; the free end card comes after it. */
+  /** The video's own length before the free end card. */
   durationMs: number;
   info: InfoMode;
   tier: Tier;
 };
 
 export type OverlayPlan = OverlayInput & {
-  pills: { startMs: number; endMs: number; name: string; more: number }[];
+  pills: { startMs: number; endMs: number; name: string; more: number; lon: number; lat: number }[];
+  /** Where the pen was as it passed each stamp, in the order passed, and when. */
+  places: { lon: number; lat: number; atMs: number }[];
   /** For each stroke, whether the head arrives at it from far away. */
   arrivesFar: boolean[];
   dates: string;
 };
 
+export type OverlayStat = { value: string; label: string; opacity: number; offsetY: number };
+
 export type OverlayFrame = {
-  title: { text: string; dates: string; opacity: number; offsetY: number };
-  line: { text: string; opacity: number } | null;
-  card: { opacity: number; offsetY: number; km: string; kmLabel: string; stamps: string; stampsLabel: string; progress: number } | null;
+  /** How dark the map is drawn, 0 to 1: the opening lifts out of it, the close settles into a little. */
+  shade: number;
+  /** The large title. `spread`: letter spacing, ems, drawing together as it settles. */
+  title: { text: string; dates: string; opacity: number; spread: number; offsetY: number; rule: number } | null;
+  /** The small header while the pen draws: the destination and the dates. */
+  header: { text: string; dates: string; opacity: number } | null;
   day: { text: string; date: string; opacity: number } | null;
-  pill: { name: string; more: string; opacity: number; offsetX: number } | null;
-  finale: { opacity: number; offsetY: number; count: string; total: string; placesLabel: string; km: string } | null;
+  /** The figures as the pen draws (*Discreta*, *Completa*); `progress` only with *Completa*. */
+  live: { km: string; unit: string; stamps: string; opacity: number; progress: number | null } | null;
+  /** The stamp just passed: a ring pulsing where the pen passed it, the name beside it. */
+  place: { lon: number; lat: number; name: string; more: string; opacity: number; pulse: number } | null;
+  /** How many of the plan's places (`OverlayPlan.places`) show as dots. */
+  visited: number;
+  /** The closing figures, one after another. */
+  summary: { opacity: number; stats: OverlayStat[] } | null;
   head: { lon: number; lat: number; opacity: number; scale: number; tail: [number, number][] } | null;
   /**
    * How lit the whole road network is, 0 to 1: nothing while drawing (the
@@ -107,6 +133,12 @@ export type OverlayFrame = {
    * road lights up at once, peaks, and stays lit to the end.
    */
   roadGlow: number;
+  /**
+   * How visible the map's own names are, 0 to 1: there while the pen draws, to
+   * keep you oriented; gone at the close, where they sat on the route and the
+   * places (T-368), so the last shot is the island and the trip alone.
+   */
+  mapLabels: number;
   /** `centreY`: points from the top; the paid mark sits in a corner and ignores it. */
   watermark: { tier: Tier; opacity: number; centreY: number };
   endCard: { text: string; opacity: number; scale: number } | null;
@@ -119,15 +151,23 @@ export function videoDurationMs(plan: OverlayInput): number {
 }
 
 export function planOverlay(input: OverlayInput): OverlayPlan {
-  // Stamp names, queued so each is read.
   const awards = [...input.paced.awards].sort((a, b) => a.atMs - b.atMs);
+  // Where the pen was as it passed each stamp: on the road the trip took, so on the trip's own fixes.
+  const places = awards.flatMap((award) => {
+    const head = headAt(input.paced, award.atMs);
+    return head === null ? [] : [{ lon: head.lon, lat: head.lat, atMs: award.atMs }];
+  });
+  // Stamp names, queued so each is read; the ring stays where the first of them was passed.
   const pills: OverlayPlan['pills'] = [];
   for (let i = 0; i < awards.length; ) {
     const startMs = Math.max(awards[i].atMs, pills.length > 0 ? pills[pills.length - 1].endMs : 0);
     if (startMs + PILL_MS > input.finaleAtMs - 200) break;
     let j = i + 1;
     while (j < awards.length && awards[j].atMs < startMs + PILL_MS) j += 1;
-    pills.push({ startMs, endMs: startMs + PILL_MS, name: input.placeNames.get(awards[i].placeId) ?? '', more: j - i - 1 });
+    const at = headAt(input.paced, awards[i].atMs);
+    if (at !== null) {
+      pills.push({ startMs, endMs: startMs + PILL_MS, name: input.placeNames.get(awards[i].placeId) ?? '', more: j - i - 1, lon: at.lon, lat: at.lat });
+    }
     i = j;
   }
 
@@ -141,7 +181,7 @@ export function planOverlay(input: OverlayInput): OverlayPlan {
     return far;
   });
 
-  return { ...input, pills, arrivesFar, dates: formatDateRange(input.firstTs, input.lastTs, input.language) };
+  return { ...input, pills, places, arrivesFar, dates: formatDateRange(input.firstTs, input.lastTs, input.language) };
 }
 
 export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
@@ -150,72 +190,47 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
   const finale = t >= finaleAtMs;
   const ending = tier === 'free' && t > durationMs;
   const drawTo = Math.min(t, finaleAtMs);
+  const showFigures = info !== 'none' && !ending;
   // Gliding while drawn; at the close, the trip's own figure exactly (the
   // glide stopped a kilometre short on the P30: 374 against the viewer's 375).
   const finalKm = plan.paced.drawnKm.length > 0 ? plan.paced.drawnKm[plan.paced.drawnKm.length - 1][1] : 0;
   const km = Math.round(finale ? finalKm : smoothKmAt(plan.paced, drawTo));
   const stampsNow = plan.paced.awards.filter((award) => award.atMs <= drawTo).length;
-  const rise = easeOut((t - finaleAtMs - 300) / COUNT_UP_MS);
-  // The big card (*Completa*) counts up from 0: a flourish on a number that size.
-  const countUp = Math.round(plan.collected * rise);
-  // The line (*Discreta*) rises from the stamps it was just showing: from 0 on a
-  // small line it read as a reset (373 km · 32 carimbos, then 0 de 84; T-341).
-  const lineFrom = Math.min(plan.paced.awards.length, plan.collected);
-  const lineCount = Math.round(lineFrom + (plan.collected - lineFrom) * rise);
 
-  // Title: rises in; with *Nenhuma*, leaves after a beat; gone under the end card.
-  const titleIn = fadeIn(t, 150, 600);
-  const titleOut = info === 'none' ? 1 - fadeIn(t, TITLE_HOLD_MS, 500) : 1;
-  const title = { text: plan.title, dates: plan.dates, opacity: ending ? 0 : titleIn * titleOut, offsetY: (1 - titleIn) * 10 };
-
-  const line =
-    info === 'discreet' && !ending
+  // 1. The opening: shade lifting, the title settling in, then leaving for the header.
+  const openShade = OPEN_SHADE * (1 - fadeIn(t, 0, 1500));
+  const closeShade = info === 'none' ? 0 : CLOSE_SHADE * fadeIn(t, finaleAtMs + 300, 900) * (ending ? 0 : 1);
+  // Already a third in on the first frame, which is the one a feed may show still.
+  const titleIn = 0.35 + 0.65 * fadeIn(t, 0, 1000);
+  const titleOut = info === 'none' ? fadeIn(t, TITLE_HOLD_MS, 500) : fadeIn(t, drawStartMs - 500, 550);
+  const titleBack = info === 'none' || ending ? 0 : fadeIn(t, finaleAtMs + 500, 800);
+  const opening = titleIn * (1 - titleOut);
+  const titleOpacity = finale ? titleBack : opening;
+  const title =
+    titleOpacity > 0.001
       ? {
-          opacity: fadeIn(t, drawStartMs, 500),
-          text: finale
-            ? plan.collected === 0
-              ? translate(STRINGS['video.line.closeKm'], language, { km })
-              : translate(STRINGS['video.line.close'], language, {
-                  places:
-                    plan.total === null
-                      ? plural(PLURALS['video.stamps'], lineCount, language)
-                      : plural(PLURALS['video.places'], plan.total, language, { collected: lineCount }),
-                  km,
-                })
-            : translate(STRINGS['video.line.drawing'], language, {
-                km,
-                stamps: plural(PLURALS['video.stamps'], stampsNow, language),
-              }),
+          text: plan.title,
+          dates: plan.dates,
+          opacity: titleOpacity,
+          // The letters draw together as the name settles (0.55 em to 0.14 em).
+          spread: finale ? 0.14 : 0.14 + 0.41 * (1 - fadeIn(t, 0, 1800)),
+          // `0 -`, not a bare minus: -0 does not survive JSON, and the job must.
+          offsetY: finale ? (1 - titleBack) * 10 : 0 - titleOut * 14,
+          rule: finale ? titleBack : fadeIn(t, 500, 900),
         }
       : null;
+  const headerOpacity = info === 'none' || finale ? 0 : fadeIn(t, drawStartMs - 100, 600) * (1 - fadeIn(t, finaleAtMs - 300, 400));
+  const header = headerOpacity > 0.001 ? { text: plan.title, dates: plan.dates, opacity: headerOpacity } : null;
 
-  const cardIn = fadeIn(t, drawStartMs - 200, 500);
-  const card =
-    info === 'full' && !ending
+  // 2. The journey.
+  const live =
+    showFigures && headerOpacity > 0.001
       ? {
-          opacity: cardIn * (1 - fadeIn(t, finaleAtMs - 250, 350)),
-          offsetY: (1 - cardIn) * 14,
           km: String(km),
-          kmLabel: translate(STRINGS['video.card.km'], language),
-          stamps: String(stampsNow),
-          stampsLabel: plural(PLURALS['video.card.stamps'], stampsNow, language),
-          progress: clamp01((drawTo - drawStartMs) / (finaleAtMs - drawStartMs)),
-        }
-      : null;
-
-  const heroIn = fadeIn(t, finaleAtMs + 150, 650);
-  const finaleCard =
-    info === 'full' && !ending
-      ? {
-          opacity: heroIn,
-          offsetY: (1 - heroIn) * 22,
-          count: String(countUp),
-          total: plan.total === null ? '' : ` / ${plan.total}`,
-          placesLabel:
-            plan.total === null
-              ? plural(PLURALS['video.card.stamps'], plan.collected, language)
-              : plural(PLURALS['video.hero.places'], plan.total, language),
-          km: translate(STRINGS['video.hero.km'], language, { km }),
+          unit: 'km',
+          stamps: plural(PLURALS['video.stamps'], stampsNow, language),
+          opacity: headerOpacity,
+          progress: info === 'full' ? clamp01((drawTo - drawStartMs) / (finaleAtMs - drawStartMs)) : null,
         }
       : null;
 
@@ -226,33 +241,42 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
       ? {
           text: translate(STRINGS['video.day'], language, { day: dayNow.dayNumber, days: plan.tripDays }),
           date: new Date(`${dayNow.key}T12:00:00Z`).toLocaleDateString(DATE_LOCALES[language], { day: 'numeric', month: 'long', timeZone: 'UTC' }),
-          opacity: fadeIn(t, drawStartMs, 400) * (1 - fadeIn(t, finaleAtMs - 200, 300)),
+          opacity: headerOpacity,
         }
       : null;
 
   const current = info === 'none' ? undefined : plan.pills.find((p) => t >= p.startMs && t < p.endMs);
-  const pill =
+  const place =
     current === undefined
       ? null
       : (() => {
           const u = (t - current.startMs) / PILL_MS;
           return {
+            lon: current.lon,
+            lat: current.lat,
             name: current.name,
             more: current.more > 0 ? translate(STRINGS['video.more'], language, { count: current.more }) : '',
-            opacity: Math.min(easeOut(u / 0.2), 1 - easeOut((u - 0.8) / 0.2)),
-            offsetX: (easeOut(u / 0.25) - 1) * 14,
+            opacity: Math.min(easeOut(u / 0.15), 1 - easeOut((u - 0.8) / 0.2)),
+            pulse: clamp01(u / 0.7),
           };
         })();
+  const visited = info === 'none' ? 0 : plan.places.filter((p) => p.atMs <= drawTo).length;
+
+  // 3. The close: the trip's figures, one after another, each counting up.
+  const summary = showFigures && finale ? closingFigures(plan, t, finalKm) : null;
 
   return {
+    shade: Math.max(openShade, closeShade),
     title,
-    line,
-    card,
+    header,
     day,
-    pill,
-    finale: finaleCard,
+    live,
+    place,
+    visited,
+    summary,
     head: finale ? null : headFrame(plan, t),
     roadGlow: roadGlowAt(t - finaleAtMs),
+    mapLabels: 1 - fadeIn(t, finaleAtMs, 900),
     watermark: { tier, opacity: ending ? 0 : 1, centreY: FREE_MARK_Y[info] },
     endCard: ending
       ? { text: translate(STRINGS['video.endCard'], language, { app: APP_NAME }), opacity: fadeIn(t, durationMs, 450), scale: 0.96 + 0.04 * fadeIn(t, durationMs, 450) }
@@ -262,6 +286,33 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
       // The satellite's maker on a line of its own: on one line the credit ran under the mark.
       (plan.imagery ? `\n${plan.imagery}` : ''),
   };
+}
+
+/**
+ * The closing figures: the road lit, the days (a trip of more than one), the
+ * places (when any was stamped), each counting up from nothing as it rises in.
+ */
+function closingFigures(plan: OverlayPlan, t: number, finalKm: number): NonNullable<OverlayFrame['summary']> {
+  const { language } = plan;
+  const figures: { value: number; label: (n: number) => string }[] = [
+    { value: Math.round(finalKm), label: () => translate(STRINGS['video.stat.km'], language) },
+  ];
+  if (plan.tripDays > 1) figures.push({ value: plan.tripDays, label: (n) => plural(PLURALS['video.stat.days'], n, language) });
+  if (plan.collected > 0) {
+    figures.push({
+      value: plan.collected,
+      label: (n) => (plan.total === null ? plural(PLURALS['video.card.stamps'], n, language) : plural(PLURALS['video.hero.places'], n, language)),
+    });
+  }
+  const startMs = plan.finaleAtMs + STATS_AT_MS;
+  const stats = figures.map((figure, k) => {
+    const from = startMs + k * STAT_STAGGER_MS;
+    const shown = fadeIn(t, from, 700);
+    const value = Math.round(figure.value * easeOut((t - from) / COUNT_UP_MS));
+    // The label agrees with the figure the video ends on, not each number counted through.
+    return { value: String(value), label: figure.label(figure.value), opacity: shown, offsetY: (1 - shown) * 12 };
+  });
+  return { opacity: fadeIn(t, startMs - 200, 600), stats };
 }
 
 /** The pen's head: grows in as drawing starts, fades in after a long move, shrinks away before the close. */

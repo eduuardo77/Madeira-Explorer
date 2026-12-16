@@ -1,5 +1,12 @@
 # Stamp of the week
 
+**From 28 Dec 2026 the posts use the photo card** (`../BRAND.md` §7): orange field, *Carimbo da
+semana:* and the place as the headline, the photo and its stamp below. Weeks 4, 5 and 7 were already
+scheduled and keep the 2 Dec design. **The other nine images in this folder are still the old
+design until they are rendered again on the lead's PC**, where the photos are: do not post them
+before `bash tools/render-stamp-week.sh`. Photos 5, 6 and 7 in `../photography/` likewise, with
+`bash tools/render-photo-posts.sh`. The captions do not change.
+
 Prepared 2 December 2026: twelve Friday posts, each the project lead's own photo of a place with
 that place's stamp. Rendered by `bash tools/render-stamp-week.sh` (after `python tools/prep-photos.py`)
 from `tools/preview-stamp-week.mjs`; the photo and place pairs live in `marketing/photos-map.json`.

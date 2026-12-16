@@ -15,10 +15,12 @@
     },
     {
       "photo": "IMG_2785",
+      "design": "2 Dec",
       "place": "piscinas-naturais-do-porto-moniz"
     },
     {
       "photo": "IMG_4042",
+      "design": "2 Dec",
       "place": "praia-do-garajau"
     },
     {
@@ -27,6 +29,7 @@
     },
     {
       "photo": "IMG_0142",
+      "design": "2 Dec",
       "place": "vila-baleira"
     },
     {
@@ -79,6 +82,7 @@
   "photography": [
     {
       "photo": "IMG_2627",
+      "design": "2 Dec",
       "label": [
         "Vereda do Areeiro (PR1)",
         "Pico do Areeiro trail"
@@ -86,6 +90,7 @@
     },
     {
       "photo": "IMG_1219",
+      "design": "2 Dec",
       "label": [
         "Costa norte, Santana",
         "North coast, Santana"
@@ -93,6 +98,7 @@
     },
     {
       "photo": "IMG_2764",
+      "design": "2 Dec",
       "label": [
         "Rabaçal",
         "Rabaçal"
@@ -100,6 +106,7 @@
     },
     {
       "photo": "IMG_4036",
+      "design": "2 Dec",
       "label": [
         "Ponta do Rosto, Caniçal",
         "Ponta do Rosto, Caniçal"
@@ -107,6 +114,7 @@
     },
     {
       "photo": "IMG_2778",
+      "subject": "levadas",
       "label": [
         "Levada do Alecrim",
         "Levada do Alecrim"
@@ -114,6 +122,7 @@
     },
     {
       "photo": "IMG_0050",
+      "subject": "places",
       "label": [
         "Funchal",
         "Funchal"
@@ -121,6 +130,7 @@
     },
     {
       "photo": "IMG_1250",
+      "subject": "levadas",
       "label": [
         "Prainha, Caniçal",
         "Prainha, Caniçal"
@@ -128,6 +138,7 @@
     },
     {
       "photo": "IMG_4086",
+      "design": "2 Dec",
       "label": [
         "Funchal, luzes de Natal",
         "Funchal, Christmas lights"

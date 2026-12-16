@@ -150,9 +150,9 @@ icon is the lead's decision.
 
 - Instrument Serif headlines, the orange rule or line `#FF9A3C`, the Paper `#F5EEDC` background and
   the island outline end card: the "brand look" of 7 to 16 Dec.
-- A full bleed photo with the headline on top of it. **Open, for the lead:** the stamp of the week
-  and the photo posts are built that way and belong to the grid of `instagram/feed-plan.md`. They
-  keep their design until the lead says otherwise.
+- A full bleed photo with the headline on top of it. The stamp of the week and the photo posts
+  change to the photo card **from 28 Dec 2026** (the lead, 16 Dec); the ones in the grid of
+  `instagram/feed-plan.md`, to 27 Dec, go out as they are.
 - Archivo, `#FF7A33` and `#0A375C`.
 
 **These tools still draw the retired look: make nothing new with them until they are ported.**

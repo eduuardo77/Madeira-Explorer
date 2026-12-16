@@ -16,7 +16,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   on Android 13+, the canopy levada walk (T-018), and fixing the smoke gate before version 21.
 - **1,414 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Field builds on the P30, not in Play beyond 20:** T-368 (the video as a short travel film,
-  `bruma-field-t368.apk` from 1fb3274, installed 16 Dec, unseen by the lead). The video can be
+  `bruma-field-t368c.apk` from 2a844f0, installed 16 Dec; the whole trip video made on it, in its gallery). The video can be
   exported on this computer with `node tools/video-render.mjs --db <backup copy>`. Everything from T-313 to T-364 is in version 20.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 

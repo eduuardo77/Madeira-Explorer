@@ -10,11 +10,15 @@
  * The photo and place pairs come from marketing/photos-map.json; names, kinds and stamps from
  * content/pois.json and the app's own stamp renderer. Same rules as the other posts: no counts
  * (D-114), no dashes, nobody in a photo who has not agreed to be there.
+ *
+ * Two designs. Entries marked `"design": "2 Dec"` in the map were scheduled before 16 Dec 2026 and
+ * keep the title over the photo; every other one is the photo card of marketing/BRAND.md §7.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PHOTO_CARD_CSS, headline, photoCard } from './lib/photo-card.mjs';
 import { stampSvg } from './lib/svg-render.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -28,11 +32,14 @@ const KIND = {
 };
 const ICON = '../../app/assets/icon.png';
 
-const post = ({ photo, place: id }) => {
+const post = ({ photo, place: id, design }) => {
   const place = places.get(id);
   if (place === undefined) throw new Error(`no place ${id}`);
   const [pt, en] = KIND[place.category];
   const svg = stampSvg(place.id, place.name, place.category, true).replace('<svg ', '<svg width="330" height="330" ');
+  if (design !== '2 Dec') {
+    return photoCard({ subject: 'stamps', title: headline('Carimbo da semana:', place.name), photo: `photos/${photo}.jpg`, where: pt, stamp: svg, icon: ICON });
+  }
   return `<div class="post"><img class="photo" src="photos/${photo}.jpg"><div class="shade"></div>
     <div class="tag">Carimbo da semana · <span>Stamp of the week</span></div>
     <div class="stamp">${svg}</div>
@@ -40,7 +47,7 @@ const post = ({ photo, place: id }) => {
     <div class="mark"><img src="${ICON}">Bruma</div></div>`;
 };
 
-const CSS = `
+const CSS = `${PHOTO_CARD_CSS}
 * { box-sizing: border-box; margin: 0; }
 body { background: #e9e9ec; font-family: Inter, system-ui, sans-serif; }
 .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #fff; background: #222; }
@@ -59,7 +66,7 @@ body { background: #e9e9ec; font-family: Inter, system-ui, sans-serif; }
 .mark img { width: 56px; height: 56px; border-radius: 14px; }
 body.grid { padding: 24px; }
 .grid-wrap { display: grid; grid-template-columns: repeat(3, 360px); gap: 4px; }
-.cell { width: 360px; height: 450px; overflow: hidden; } .cell .post { transform: scale(.3333); transform-origin: 0 0; }
+.cell { width: 360px; height: 450px; overflow: hidden; } .cell .post, .cell .pcard { transform: scale(.3333); transform-origin: 0 0; }
 `;
 
 const html = `<!doctype html><html lang="pt"><head><meta charset="utf-8">

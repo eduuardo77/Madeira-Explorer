@@ -34,6 +34,12 @@ grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the wa
 over every other marketing file; then `STRATEGY.md` (what each post is for), `PRODUCTION.md` (how
 videos are made, the gates and QC) and `SHOOTING.md` (what to film). `marketing/archive/` is history.
 
+**Any visual design** (posts, covers, store images, the site, app screens): before drawing, read
+`project/README.md` and `project/tokens.json` of the **Bruma design system**,
+https://claude.ai/artifact/FQUeNxawnYxQeNKzGyoChF, and start from a template in its
+`project/components`. If it cannot be opened, say so and follow `marketing/BRAND.md` §7. Do not take
+the look from older pieces in this repository: several looks are retired (§7 lists them).
+
 **Mode: EXECUTION.** Do not open research threads or propose decisions unless genuinely blocked.
 
 ## Keep sessions cheap

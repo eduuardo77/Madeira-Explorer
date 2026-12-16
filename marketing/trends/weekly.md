@@ -14,7 +14,17 @@ prepares; **it never publishes**. (Since 3 Dec: a scheduled TikTok cannot be edi
 (tiktok.com/tiktokstudio, *Carregar*, *Agendar*). Instagram Reels are scheduled by Claude in Meta
 Business Suite, one a day at 21:00 (`../archive/feed-plan.md`); the lead only removes each from the grid once live. Change the procedure here, not in the task.
 
-## From 8 Dec 2026: the brand look and the gate, and nothing else
+## From 16 Dec 2026: the Play Store identity
+
+**`marketing/BRAND.md` §7 changed on 16 Dec and wins over the section below.** Wherever this file
+says *brand look*, it now means the design system linked there. Its tools are not ported:
+
+- **Make no new piece** with `tools/render-brand-reels.py` or `look: 'brand'` until §7 takes them
+  off its list. Do not fall back to an older look either.
+- **Pieces already scheduled go out as they are.** Put no other piece of a retired look in the sheet.
+- If that leaves the week short, leave the slots empty and say so in the sheet's first line.
+
+## From 8 Dec 2026: the gate, and the rhythm
 
 **Read `marketing/BRAND.md` first, every run.** It wins over anything below that disagrees. Every
 post follows it **from 8 Dec 2026** (the lead brought it forward from 18 Jan). The videos and

@@ -132,7 +132,15 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
-- [ ] **T-368** **The trip video recomposed: reverted (16 Dec).** Two passes, a "travel film" (pushed, made on
+- [ ] **T-369** **TripVideo: the island turns under the mist (16 Dec, the lead approved the look).** Spec,
+      prompts and prototype in `docs/tripvideo/` (reference frames kept out of git). Supersedes T-368;
+      decision D-119 (**Provisional**). Phase 1 done 16 Dec: spec checked against the code, plan below.
+      Plan: (2) look in the browser: sea, ground, mist, glowing route, orbit camera, timing in pure
+      modules, contact sheet beside the approved frames; (3) words in three languages, Inter, stamps,
+      safe area, no dates, credits, privacy tests (line and mist), every trip type; (4) P30 field build,
+      export time and APK size measured. Spec errors found: see D-119. All four spec decisions answered 16 Dec (D-119).
+      Next: phase 2 (`docs/tripvideo/PROMPT.md`).
+- [ ] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
       the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the
       video back to T-367 (b2beeca). The lead's reactions, not decisions: the island must be the biggest
       thing in every frame (about 90% of the width, measured on the island's body, not São Lourenço's spit);

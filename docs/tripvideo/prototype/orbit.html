@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0a375c}#map{width:360px;height:640px}</style><div id="map"></div>
+<script src="/app/modules/video-export/android/src/main/assets/video3d/lib/maplibre-gl.js"></script><script src="/app/modules/video-export/android/src/main/assets/video3d/lib/pmtiles.js"></script>
+<script type="module">
+/* Prototype: the approved TripVideo look on Bruma's own map files. Reference, not shipping code. */
+const [style,trip,regions]=await Promise.all(['style.json','trip.json','regions.json'].map(u=>fetch(u).then(r=>r.json())));
+const SEA='#0a375c',SHALLOW='#227eb0';
+class Whole{constructor(u){this.u=u;this.b=fetch(u).then(r=>r.arrayBuffer())}getKey(){return this.u}async getBytes(o,l){return{data:(await this.b).slice(o,o+l)}}}
+const proto=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',proto.tile);
+for(const s of Object.values(style.sources))if(s.url){const p=s.url.slice(10);s.url='pmtiles://'+location.origin+p;proto.add(new pmtiles.PMTiles(new Whole(location.origin+p)))}
+style.glyphs=location.origin+style.glyphs;
+// sea, ground
+const L=id=>style.layers.find(l=>l.id===id);
+L('background').paint['background-color']=SEA;L('water').paint={'fill-color':SEA};
+L('satellite').paint={'raster-saturation':.42,'raster-contrast':.18,'raster-brightness-max':1,'raster-brightness-min':.12,'raster-hue-rotate':14};
+L('terrain_hillshade').paint={...L('terrain_hillshade').paint,'hillshade-exaggeration':.55,'hillshade-shadow-color':'#06121c'};
+style.layers=style.layers.filter(l=>l.type!=='symbol');
+style.sources.relief={...style.sources.terrain};style.terrain={source:'relief',exaggeration:1.8};
+// light along the coast: wide blurred lines over the sea, under the land
+// --- mist: one canvas draped over the terrain
+const B=[-17.36,32.55,-16.57,32.95],CW=1400,CH=Math.round(CW*(32.95-32.55)/((-16.57+17.36)*Math.cos(32.75*Math.PI/180)));
+const X=lon=>(lon-B[0])/(B[2]-B[0])*CW;const my=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));const Y=la=>(my(B[3])-my(la))/(my(B[3])-my(B[1]))*CH;
+const mk=()=>Object.assign(document.createElement('canvas'),{width:CW,height:CH});
+const land=mk(),lc=land.getContext('2d');lc.fillStyle='#fff';
+for(const f of regions.features){const ps=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;for(const p of ps){lc.beginPath();for(const r of p){r.forEach(([a,b],i)=>i?lc.lineTo(X(a),Y(b)):lc.moveTo(X(a),Y(b)));lc.closePath()}lc.fill('evenodd');}}
+// value noise, five octaves, warped
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const grid=n=>Float32Array.from({length:n*n},rnd);const G=[0,1,2,3,4].map(()=>grid(256));
+const sm=t=>t*t*(3-2*t);const vn=(g,x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(x-i),v=sm(y-j),a=g[(j&255)*256+(i&255)],b=g[(j&255)*256+(i+1&255)],c=g[(j+1&255)*256+(i&255)],d=g[(j+1&255)*256+(i+1&255)];return(a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v};
+const fbm=(x,y)=>{let s=0,a=.5,t=0;for(let o=0;o<5;o++){s+=a*vn(G[o],x,y);t+=a;a*=.52;x*=2;y*=2}return s/t};
+const elev=new Float32Array(CW*CH);{const pm=new pmtiles.PMTiles(new Whole(location.origin+'/app/assets/map/madeira-terrain.pmtiles'));const z=10,n=2**z,tx=l=>(l+180)/360*n,ty=l=>(1-my(l)/Math.PI)/2*n;
+for(let x=Math.floor(tx(B[0]));x<=Math.floor(tx(B[2]));x++)for(let y=Math.floor(ty(B[3]));y<=Math.floor(ty(B[1]));y++){const t=await pm.getZxy(z,x,y);if(!t)continue;const bm=await createImageBitmap(new Blob([t.data])),c=new OffscreenCanvas(bm.width,bm.height).getContext('2d');c.drawImage(bm,0,0);const d=c.getImageData(0,0,bm.width,bm.height).data,S=bm.width;
+for(let j=0;j<CH;j++){const la=Math.atan(Math.sinh(my(B[3])-(my(B[3])-my(B[1]))*j/CH))*180/Math.PI,v=(ty(la)-y)*S;if(v<0||v>=S)continue;for(let i=0;i<CW;i++){const u=(tx(B[0]+(B[2]-B[0])*i/CW)-x)*S;if(u<0||u>=S)continue;const k=((v|0)*S+(u|0))*4;elev[j*CW+i]=d[k]*256+d[k+1]+d[k+2]/256-32768;}}}}
+const base=mk(),bc=base.getContext('2d');
+{const bl=mk(),b2=bl.getContext('2d');b2.filter='blur(10px)';b2.drawImage(land,0,0);const a=b2.getImageData(0,0,CW,CH).data,im=bc.createImageData(CW,CH),N=new Float32Array(CW*CH);
+for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){const u=x/62,v=y/62;N[y*CW+x]=fbm(u+1.6*fbm(u*.7+9,v*.7),v+1.6*fbm(u*.7,v*.7+5))}
+for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){const i=y*CW+x,n=N[i],e=(N[Math.min(CH-1,y+5)*CW+Math.min(CW-1,x+4)]-N[Math.max(0,y-5)*CW+Math.max(0,x-4)]);const near=a[i*4+3]/255;const hi=Math.max(0,Math.min(1,(elev[i]-1080)/420));let f=near*1.45+(n-.5)*3.6-.3-hi*(1.0+.7*n);f=Math.max(0,Math.min(1,f));f=f*f*(3-2*f)*Math.min(1,near*5);const t=Math.max(0,Math.min(1,.62+(n-.5)*1.5-e*2.6));im.data[i*4]=104+t*(222-104);im.data[i*4+1]=124+t*(231-124);im.data[i*4+2]=150+t*(241-150);im.data[i*4+3]=255*.84*f}
+bc.putImageData(im,0,0)}
+const mist=mk(),mc=mist.getContext('2d');mist.id='mist';
+const dim=mk(),dc=dim.getContext('2d');dim.id='dim'; // ground not yet driven: darker
+const glow=mk(),gc=glow.getContext('2d');glow.id='coast';
+gc.filter='blur(26px)';gc.globalAlpha=.95;gc.drawImage(land,0,0);gc.filter='blur(9px)';gc.globalAlpha=.8;gc.drawImage(land,0,0);gc.filter='none';gc.globalAlpha=1;gc.globalCompositeOperation='source-in';gc.fillStyle=SHALLOW;gc.fillRect(0,0,CW,CH);gc.globalCompositeOperation='destination-out';gc.filter='blur(1px)';gc.drawImage(land,0,0);
+for(const c of[mist,dim,glow]){c.style.display='none';document.body.append(c)}
+const co=[[B[0],B[3]],[B[2],B[3]],[B[2],B[1]],[B[0],B[1]]];
+// TRAP: 4.7.1 drapes an image/canvas source on ONE mercator tile. Lon -16.875 is a tile edge at every zoom from 5 up: split there.
+const EDGE=-16.875,xe=Math.round(X(EDGE));const parts=[];
+for(const [id,src] of[['coast',glow],['dim',dim],['mist',mist]])for(const [k,x0,x1,a,b] of[['w',0,xe,B[0],EDGE],['e',xe,CW,EDGE,B[2]]]){
+ const c=Object.assign(document.createElement('canvas'),{id:`${id}-${k}`,width:x1-x0,height:CH});c.style.display='none';document.body.append(c);parts.push({src,c,x0,id:c.id});
+ style.sources[c.id]={type:'canvas',canvas:c.id,coordinates:[[a,B[3]],[b,B[3]],[b,B[1]],[a,B[1]]],animate:false};}
+const push=()=>{for(const p of parts){const x=p.c.getContext('2d');x.clearRect(0,0,p.c.width,CH);x.drawImage(p.src,-p.x0,0);}};push();
+const ra=(id,o=1)=>({id:id+'-l',type:'raster',source:id,paint:{'raster-fade-duration':0,'raster-opacity':o}});
+style.layers.push(...['w','e'].flatMap(k=>[ra('coast-'+k,.8)]),...['w','e'].map(k=>ra('dim-'+k)),...['w','e'].map(k=>ra('mist-'+k)));
+// the other islands: not this trip
+const box=(a,b,c,d)=>[[[a,b],[c,b],[c,d],[a,d],[a,b]]];style.sources.away={type:'geojson',data:{type:'MultiPolygon',coordinates:[box(-16.45,32.95,-16.2,33.2),box(-16.62,32.38,-16.4,32.63)]}};style.layers.push({id:'away',type:'fill',source:'away',paint:{'fill-color':SEA}});
+const feats=trip.map((l,i)=>({type:'Feature',id:i,properties:{},geometry:{type:'LineString',coordinates:l.c}}));
+style.sources.trip={type:'geojson',data:{type:'FeatureCollection',features:[]}};
+const w=k=>['interpolate',['linear'],['zoom'],8,2.2*k,10,3.2*k,12,4.6*k];const ll={'line-cap':'round','line-join':'round'};
+style.layers.push({id:'g',type:'line',source:'trip',layout:ll,paint:{'line-color':'#ff6216','line-width':w(4.2),'line-blur':7,'line-opacity':.6}},{id:'k',type:'line',source:'trip',layout:ll,paint:{'line-color':'#6e260c','line-width':w(1.35),'line-opacity':.55}},{id:'t',type:'line',source:'trip',layout:ll,paint:{'line-color':'#ff6216','line-width':w(.85)}},{id:'c',type:'line',source:'trip',layout:ll,paint:{'line-color':'#ffe8b0','line-width':w(.28)}});
+const map=new maplibregl.Map({container:'map',style,interactive:false,attributionControl:false,fadeDuration:0,preserveDrawingBuffer:true,maxPitch:85,center:[-16.95,32.75],zoom:9,pixelRatio:3});
+await new Promise(r=>map.once('load',r));
+const cut=t=>trip.flatMap(l=>{const u=t<2?1:Math.max(0,Math.min(1,(t-l.s)/(l.t-l.s)));const n=Math.round(l.c.length*u);return n>1?[l.c.slice(0,n)]:[]});
+function ground(t){const ls=cut(t);map.getSource('trip').setData({type:'FeatureCollection',features:ls.map(c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}))});
+ const stroke=(x,wd,bl,a=1)=>{x.save();x.globalCompositeOperation='destination-out';x.filter=`blur(${bl}px)`;x.globalAlpha=a;x.lineWidth=wd;x.lineCap=x.lineJoin='round';x.strokeStyle='#000';for(const c of ls){x.beginPath();c.forEach(([a,b],i)=>i?x.lineTo(X(a),Y(b)):x.moveTo(X(a),Y(b)));x.stroke()}x.restore()};
+ mc.globalCompositeOperation='source-over';mc.clearRect(0,0,CW,CH);mc.drawImage(base,0,0);stroke(mc,78,17);stroke(mc,52,12);
+ dc.globalCompositeOperation='source-over';dc.clearRect(0,0,CW,CH);dc.drawImage(land,0,0);dc.globalCompositeOperation='source-in';dc.fillStyle='rgba(30,42,56,.42)';dc.fillRect(0,0,CW,CH);stroke(dc,96,20);}
+const drape=async()=>{push();for(const p of parts)map.getSource(p.id).play();map.terrain.sourceCache.freeRtt();map.triggerRepaint();await new Promise(r=>map.once('render',r));for(const p of parts)map.getSource(p.id).pause();};
+window.shot=async(t,c)=>{ground(t);map.jumpTo({center:c.c,zoom:c.z,bearing:c.b,pitch:c.p,padding:{top:c.top||0,bottom:0,left:0,right:0}});
+ await drape();const t0=performance.now();while(!map.areTilesLoaded()&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,60));await new Promise(r=>setTimeout(r,300));map.terrain.sourceCache.freeRtt();map.triggerRepaint();await new Promise(r=>map.once('render',r));
+ return {ms:performance.now()-t0,pts:Object.fromEntries(Object.entries({santana:[-16.881,32.805],vicente:[-17.044,32.805],moniz:[-17.17,32.866]}).map(([k,v])=>{const p=map.project(v);return[k,[Math.round(p.x),Math.round(p.y)]]}))}};
+window.ready=true;
+</script>

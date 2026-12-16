@@ -81,3 +81,6 @@ marketing/footage/online/
 # originals by one command. marketing/media/catalog.json and README.md ARE committed.
 marketing/media/clips/
 marketing/media/sheets/
+
+# Trip video handoff: reference frames and motion are private (repo is public)
+docs/tripvideo/reference/

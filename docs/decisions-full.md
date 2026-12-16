@@ -6279,3 +6279,66 @@ tile. The shipped SRTM pack also turned out to stop at zoom 11 (T-329), not 12 a
 **Rejected:** 16 m (hard to tell from 5 m at a video's distance; not measured, estimated larger);
 5 m (no visible gain in a video); Copernicus GLO-30 (free with credit, but 30 m like SRTM).
 
+---
+
+## D-119 — The trip video: the island turns under the mist
+
+**Status: Provisional 2026-12-16.** The project lead approved the look and the words on a 15 s
+mock-up (`docs/tripvideo/`, the reference frames kept out of git). Answers T-368's open question
+(crop, turn, or follow the pen): **the island turns**. Amends D-112's north-up camera, its look and
+its words. T-369.
+
+**The decision.** Dark sea (`trip-sea`), satellite ground kept, mist over what the trip has not
+reached, cleared by the road; the route glows from its first metre; one continuous turn round the
+island, eased, never faster than about 60 degrees a second, ending north up; six scenes in 15 s;
+Inter for the words; no dates in the video, its file name or its caption. The camera follows where
+the person went, not a fixed tour. The renderer, encoder, save flow and the 300 m mask stay.
+
+**The percentage (the lead, 16 Dec: "Car roads, as you say").** Distinct length of roads for cars
+(classes m, p, r and their tunnels) the trip lit, each road once, over the same length on the trip's
+island alone; always rounded down. The words say roads, not island (*das estradas da ilha* in
+Portuguese), since the number is not the area the mist shows cleared. Below 5% the scene is left out.
+Rejected: all roads and paths (smaller still, and walkers would read like drivers); the area of mist
+cleared (it moves with the width of the brush, a drawing choice, not a fact); leaving it out always.
+
+**Free and paid (the lead, 16 Dec: "A, same for all", shown mock-ups of three options).** Everyone
+gets the approved video: the small mark top right and *Feito com Bruma* on the last card. The free
+video's large signature and its Google Play end card go. Amends D-112 and D-089 rule 8: the clean
+video is no longer part of what the purchase buys, so the paywall and store text lose that line.
+Rejected: a larger *Feito com Bruma* on the free last card only (a second variant for little); the
+old large signature and Play card (a card over the map, refused in T-368, and the design system
+rules out the Play line).
+
+**The old choices (the lead, 16 Dec: "Remove both").** *Informação* and *Câmara* leave the save
+screen: the words are fixed per scene and the camera is the orbit. The screen is the preview and
+*Guardar*; the list to leave a stamp out comes later. Rejected: a single words on or off switch (a
+variant of every scene to keep right).
+
+**The relief (the lead, 16 Dec: "Yes, option A", after the approved look rendered on both packs).**
+Built and judged on D-118's regional relief in field builds. The video does not depend on which
+relief is loaded (the credit already comes from the style's metadata). If DROTe has not answered by
+the first store build, that build ships the old SRTM pack, checked first on one contact sheet. At the
+video's distance (zoom 10 at closest, mist over the high ground) the two differ little; Seixal up
+close is where they differ. Rejected: holding the video from the store until DROTe answers;
+Copernicus GLO-30 (30 m, no better than SRTM, a pack to build).
+
+**Still open:** the credits. D-112 puts them in every frame, the design system on the last card
+only; every frame until the lead says otherwise. The D-112 puts them in every
+frame, the design system on the last card only; every frame until the lead says otherwise.
+
+**Found in the spec when checked against the code (16 Dec):**
+- The scene table's bearings are not one turn in one direction: 8 to 35 turns one way, 35 to 215
+  to 0 the other, and 35 to 215 is exactly 180 degrees (either way round) in 2 s, 90 degrees a
+  second, over the 60 cap. Unwrapped as one decreasing turn (8, about -20, -145, -200, -262, -360)
+  it holds the cap. The camera is computed per trip anyway; the table is only a starting point.
+- "354 km would be about 13%" divides the trip's distance by the road network. A percentage must
+  divide the distinct road length lit (each road once, on roads for cars only if that is the
+  measure) by the network of the trip's island: Madeira alone has about 2,690 km of roads for cars
+  (classes m, p, r with their tunnels), Porto Santo about 135. Recounted from `content/roads.json`.
+- The design system's privacy rule is wider than the spec's: it hides the start and end of every
+  route by default, not only the place the trip slept. A line that always starts in the same place
+  shows where someone lives. The design system wins on looks, not on this; the lead to say.
+- The safe area's left edge is 65 px in the design system's tokens (`reel-safe-left`); the spec's
+  86 px is the title margin (`card-margin`). Text at 86, nothing readable left of 65.
+- The video's length today follows the trip (`pacedFilm`, about 20 s with the free end card); the
+  approved one is fixed at 15 s, so a long trip's days get less than a second each.

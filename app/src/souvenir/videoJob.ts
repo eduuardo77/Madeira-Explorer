@@ -16,10 +16,11 @@
  */
 
 import { APP_NAME } from '../brand.ts';
+import { fitBounds } from '../map/cameraFit.ts';
 import type { Language } from '../i18n/languages.ts';
 import type { Film } from './frame.ts';
 import { dayDrawnBoundsAt, headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, videoCameraAt, videoCameraPath, zoomToHold, type VideoCamera } from './videoCamera.ts';
+import { cameraBreath, CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold } from './videoCamera.ts';
 import { FREE_MARK_HALF, FREE_MARK_Y, overlayAt, planOverlay, videoDurationMs, type InfoMode, type OverlayFrame, type Tier } from './videoOverlay.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -46,12 +47,6 @@ export type VideoJobInput = {
   placeNames: ReadonlyMap<string, string>;
   /** The trip's lit road, km, each road once (the passport's figure, D-101). */
   totalKm: number;
-  /**
-   * Days on the road, as the trip viewer counts them ("Dia 26 de 26"), for the
-   * closing figures (T-368). Absent, the days the pen draws, which drops a day
-   * spent only on roads already lit or only near where the trip slept.
-   */
-  dayCount?: number;
   firstTs: number;
   lastTs: number;
   /** A fix's local day, `YYYY-MM-DD`. */
@@ -87,8 +82,6 @@ export type VideoJob = {
   strokes: { c: [number, number][]; t: number[] }[];
   /** The main island in a 100-wide box, as rings of [x, y]. */
   glyph: { width: number; height: number; rings: [number, number][][] };
-  /** Where the pen passed each stamp, [lon, lat], in order: a frame's `visited` counts into it. */
-  places: [number, number][];
 };
 
 const MS_PER_DAY = 86_400_000;
@@ -148,8 +141,7 @@ export function cameraSetup(camera: CameraChoice, days: number): { pitch: number
  */
 const SIDE = 28;
 const KEEP_PADDING: Record<InfoMode, { top: number; bottom: number; left: number; right: number }> = {
-  // *Completa* had a card at the foot; its figures sit under the header now (T-368).
-  full: { top: 112, bottom: 28, left: SIDE, right: SIDE },
+  full: { top: 112, bottom: 214, left: SIDE, right: SIDE },
   discreet: { top: 112, bottom: 28, left: SIDE, right: SIDE },
   none: { top: 40, bottom: 28, left: SIDE, right: SIDE },
 };
@@ -175,31 +167,14 @@ export type PreparedVideo = {
   paced: PacedFilm;
   drawStartMs: number;
   finaleAtMs: number;
-  /** The video before the free end card: the opening, the pen, the close. */
-  durationMs: number;
   strokes: VideoJob['strokes'];
   glyph: VideoJob['glyph'];
 };
 
-/**
- * The video's own timing (T-368): the film's pen, given an opening and a close
- * of its own. The in-app film opens on the pen in 1.2 s and closes in 3; a
- * video someone scrolls to needs the place first and the figures last:
- *
- *   - `VIDEO_OPEN_MS`: the island revealed and named before the pen sets off;
- *   - the pen exactly as long as the film's;
- *   - `VIDEO_CLOSE_MS`: the pull back to the whole island, the roads lit, the
- *     name again and the figures one after another, then a beat to read them.
- */
-export const VIDEO_OPEN_MS = 2800;
-export const VIDEO_CLOSE_MS = 5200;
-
 export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): PreparedVideo {
   const { film } = input;
-  const filmDrawMs = film.scenes.find((scene) => scene.kind === 'draw')?.startMs ?? 0;
-  const filmFinaleMs = film.scenes.find((scene) => scene.kind === 'finale')?.startMs ?? film.durationMs;
-  const drawStartMs = VIDEO_OPEN_MS;
-  const finaleAtMs = drawStartMs + (filmFinaleMs - filmDrawMs);
+  const drawStartMs = film.scenes.find((scene) => scene.kind === 'draw')?.startMs ?? 0;
+  const finaleAtMs = film.scenes.find((scene) => scene.kind === 'finale')?.startMs ?? film.durationMs;
   const paced = planPacedFilm({
     roads: input.roads,
     awards: input.awards,
@@ -213,7 +188,6 @@ export function prepareVideo(input: Omit<VideoJobInput, 'choices' | 'tier'>): Pr
     paced,
     drawStartMs,
     finaleAtMs,
-    durationMs: finaleAtMs + VIDEO_CLOSE_MS,
     strokes: paced.strokes.map((stroke) => {
       const times = stroke.quiet ? sweepTimes(stroke.coordinates, stroke.timesMs[0], QUIET_SWEEP_MS) : stroke.timesMs;
       const split = splitByTime(stroke.coordinates, times, 1000 / VIDEO_FPS);
@@ -280,31 +254,6 @@ export function splitByTime(
   return { coordinates: outC, timesMs: outT };
 }
 
-/**
- * The opening and the close frame the whole island, as a documentary would
- * (T-368): about `HERO_WIDTH` of the frame's width, centred, tilted
- * `HERO_PITCH` so the relief reads, under the title and over the figures.
- * The opening comes down from nearly straight above and further out
- * (`REVEAL_ZOOM`, `REVEAL_PITCH`) and settles onto it as the name does.
- * Always north up (the lead, 25 Nov 2026).
- */
-export const HERO_WIDTH = 0.72;
-export const HERO_PITCH = 42;
-export const REVEAL_ZOOM = 0.5;
-export const REVEAL_PITCH = 14;
-/** How long the camera takes to leave the opening shot for the pen, and to come back to it at the close, ms. */
-export const OPEN_BLEND_MS = 1800;
-export const CLOSE_BLEND_MS = 2200;
-
-/** The whole island as the opening and the close frame it, Google zoom; `bounds`: the island and the trip. */
-export function heroCamera(bounds: [number, number, number, number]): VideoCamera {
-  const [west, south, east, north] = bounds;
-  const centre = { lon: (west + east) / 2, lat: (south + north) / 2, zoom: 0 };
-  const side = (VIDEO_WIDTH * (1 - HERO_WIDTH)) / 2;
-  const zoom = zoomToHold(centre, bounds, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { left: side, right: side, top: 200, bottom: 200 }, HERO_PITCH, 0);
-  return { ...centre, zoom: Number.isFinite(zoom) ? zoom : 12 };
-}
-
 /** The job for these choices; pass `prepared` (`prepareVideo`) to skip redoing the pacing. */
 export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = prepareVideo(input)): VideoJob {
   const { film, choices } = input;
@@ -321,50 +270,61 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     placeNames: input.placeNames,
     collected: finale?.kind === 'finale' ? finale.collected : input.awards.length,
     total: finale?.kind === 'finale' ? finale.total : input.awards.length,
-    dayCount: input.dayCount,
     drawStartMs,
     finaleAtMs,
-    durationMs: prepared.durationMs,
+    durationMs: film.durationMs,
     info: choices.info,
     tier: input.tier,
     relief: input.relief,
     imagery: input.imagery,
   });
 
-  // The camera while the pen draws: the frame is the whole height but for the header.
-  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: { top: 120, bottom: 130, left: 24, right: 24 } };
+  // The camera: the frame without the info card is the whole height but for the title.
+  const bottom = choices.info === 'full' ? 230 : 130;
+  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: { top: 120, bottom, left: 24, right: 24 } };
   const whole = boundsOf(paced.strokes.flatMap((stroke) => stroke.coordinates));
   const stepMs = 1000 / VIDEO_FPS;
   const setup = cameraSetup(choices.camera, paced.days.length);
-  const path = easePath(
-    videoCameraPath({
+  const camera = cameraPath();
+
+  function cameraPath() {
+    const path = videoCameraPath({
       whole,
       days: paced.days.map((day) => ({ startMs: day.startMs, bounds: day.bounds })),
       viewport,
-      durationMs: prepared.durationMs,
+      durationMs: film.durationMs,
       stepMs,
       options: setup.options,
       follow: choices.camera === 'close' ? (t) => (t < finaleAtMs ? headAt(paced, t) : null) : undefined,
-      // The day's road stays on screen: below the header, clear of the sides and the mark.
+      // The day's road stays on screen: below the title, above the card, clear of the sides.
       keep:
         choices.camera === 'close'
           ? undefined
           : { boundsAt: (t) => (t < finaleAtMs ? dayDrawnBoundsAt(paced, t) : null), padding: keepPadding(choices.info, input.tier), pitch: setup.pitch, lower: setup.lower },
-    }),
-    EASE[choices.camera],
-  );
-  const islandBounds = boundsOf([...input.islandOutlines.flat(), [whole[0], whole[1]], [whole[2], whole[3]]]);
-  const hero = heroCamera(islandBounds);
+    });
+    const restPadding = { top: 120, bottom: bottom + 20, left: SIDE, right: SIDE };
+    const rest = fitBounds(whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT, padding: restPadding });
+    if (rest === null) return path;
+    // Opens on the whole trip, centred, as it closes: the smoothed path was
+    // already leaning toward the first day under the title, the island's far
+    // end cut off (25 Nov). It joins the path as the pen starts. Fitted as seen
+    // tilted: from straight above, the near corners went to the frame's edge (T-339).
+    const centre = { lon: rest.coordinates.longitude, lat: rest.coordinates.latitude, zoom: rest.zoom };
+    const held = zoomToHold(centre, whole, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, restPadding, setup.pitch, setup.lower);
+    // The close drifts in by DRIFT_ZOOM after it settles (`cameraBreath`): held for that too.
+    const centred = { ...centre, zoom: Math.min(rest.zoom, held - DRIFT_ZOOM) };
+    return easePath(settleCamera(openCamera(path, centred, drawStartMs + 300, 1200), centred, finaleAtMs - 600, 1500), EASE[choices.camera]);
+  }
 
   const durationMs = videoDurationMs(plan);
+  const breath = { openMs: drawStartMs + 400, driftFromMs: finaleAtMs + 900, endMs: durationMs };
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
   for (let i = 0; i * stepMs <= durationMs; i += 1) {
     const t = i * stepMs;
-    const cam = videoCameraAt(path, Math.min(t, prepared.durationMs));
+    const cam = videoCameraAt(camera, Math.min(t, film.durationMs));
     if (cam === null) break;
-    const shot = cameraShot(t, { ...cam, pitch: setup.pitch, lower: setup.lower }, hero, { drawStartMs, finaleAtMs, endMs: durationMs });
-    frames.push([Math.round(t), shot.lon, shot.lat, shot.zoom - 1, 0, round2(shot.pitch), round2(shot.lower)]);
+    frames.push([Math.round(t), cam.lon, cam.lat, cam.zoom + cameraBreath(t, breath) - 1, 0, setup.pitch, setup.lower]);
     overlays.push(overlayAt(plan, t));
   }
 
@@ -379,63 +339,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     overlays,
     strokes: prepared.strokes,
     glyph: prepared.glyph,
-    places: plan.places.map((p) => [p.lon, p.lat]),
   };
-}
-
-type Shot = VideoCamera & { pitch: number; lower: number };
-
-/**
- * The camera of one frame (T-368): the island revealed, then the pen's path,
- * then the island again.
- *
- *   - the opening shot comes down onto the whole island, from `REVEAL_PITCH`
- *     and `REVEAL_ZOOM` wider to `HERO_PITCH` and the hero framing, eased all
- *     the way, and hands over to the path over `OPEN_BLEND_MS` as the pen sets off;
- *   - the close takes the path back to the hero framing over `CLOSE_BLEND_MS`
- *     and drifts in by `DRIFT_ZOOM` to the last frame, so it is never still.
- *
- * Zoom is Google's; the blend is linear in it, so a pull back reads as one move.
- */
-export function cameraShot(t: number, path: Shot, hero: VideoCamera, at: { drawStartMs: number; finaleAtMs: number; endMs: number }): Shot {
-  const reveal = easeInOut(t / Math.max(1, at.drawStartMs + OPEN_BLEND_MS / 2));
-  const opening: Shot = {
-    lon: hero.lon,
-    lat: hero.lat,
-    zoom: hero.zoom - REVEAL_ZOOM * (1 - reveal),
-    pitch: REVEAL_PITCH + (HERO_PITCH - REVEAL_PITCH) * reveal,
-    lower: 0,
-  };
-  const settleFrom = at.finaleAtMs - 300;
-  const drift = smoothstep((t - (settleFrom + CLOSE_BLEND_MS)) / Math.max(1, at.endMs - settleFrom - CLOSE_BLEND_MS));
-  const closing: Shot = { lon: hero.lon, lat: hero.lat, zoom: hero.zoom + DRIFT_ZOOM * drift, pitch: HERO_PITCH, lower: 0 };
-  const intoPath = easeInOut((t - (at.drawStartMs - OPEN_BLEND_MS / 3)) / OPEN_BLEND_MS);
-  const backOut = easeInOut((t - settleFrom) / CLOSE_BLEND_MS);
-  return mixShot(mixShot(opening, path, intoPath), closing, backOut);
-}
-
-function mixShot(a: Shot, b: Shot, u: number): Shot {
-  return {
-    lon: a.lon + (b.lon - a.lon) * u,
-    lat: a.lat + (b.lat - a.lat) * u,
-    zoom: a.zoom + (b.zoom - a.zoom) * u,
-    pitch: a.pitch + (b.pitch - a.pitch) * u,
-    lower: a.lower + (b.lower - a.lower) * u,
-  };
-}
-
-function easeInOut(u: number): number {
-  const x = Math.min(1, Math.max(0, u));
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-}
-
-function smoothstep(u: number): number {
-  const x = Math.min(1, Math.max(0, u));
-  return x * x * (3 - 2 * x);
-}
-
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
 }
 
 /**

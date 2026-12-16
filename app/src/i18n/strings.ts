@@ -800,8 +800,6 @@ export const STRINGS = {
   'video.line.closeKm': s('{km} km of roads lit', '{km} km de estradas acesas', '{km} km Straßen beleuchtet'),
   'video.card.km': s('km of roads lit', 'km de estradas acesas', 'km Straßen beleuchtet'),
   'video.hero.km': s('{km} km of roads lit', '{km} km de estradas acesas', '{km} km Straßen beleuchtet'),
-  // T-368: the closing figures' label under the road lit (the number is km).
-  'video.stat.km': s('km of roads lit', 'km de estradas acesas', 'km Straßen beleuchtet'),
   'video.day': s('Day {day} of {days}', 'Dia {day} de {days}', 'Tag {day} von {days}'),
   'video.more': s('and {count} more', 'e mais {count}', 'und {count} weitere'),
   // T-341: under the icon and the name, so the name once: it said Bruma twice.
@@ -1809,11 +1807,6 @@ export const PLURALS = {
   'video.hero.places': {
     one: s('place visited', 'lugar visitado', 'Ort besucht'),
     other: s('places visited', 'lugares visitados', 'Orte besucht'),
-  },
-  // T-368: the closing figures' labels.
-  'video.stat.days': {
-    one: s('day', 'dia', 'Tag'),
-    other: s('days', 'dias', 'Tage'),
   },
   'passport.collected': {
     one: s('place collected', 'lugar visitado', 'Ort gesammelt'),

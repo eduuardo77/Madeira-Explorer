@@ -88,8 +88,6 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       awards,
       placeNames: places,
       totalKm: (litM ?? 0) / 1000,
-      // The viewer's own count of days, as the km are its own figure (T-368); a day's video is one.
-      dayCount: range === undefined ? view?.days.length : 1,
       // A day's video is dated that day alone, as its film's caption is.
       firstTs: range?.fromTs ?? trip.started_ts,
       lastTs: range?.fromTs ?? trip.ended_ts ?? Date.now(),

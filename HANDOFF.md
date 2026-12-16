@@ -15,15 +15,13 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and fixing the smoke gate before version 21.
 - **1,414 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
-- **Field builds on the P30, not in Play beyond 20:** T-368 (the video as a short travel film,
-  `bruma-field-t368c.apk` from 2a844f0, installed 16 Dec; the whole trip video made on it, in its gallery). The video can be
-  exported on this computer with `node tools/video-render.mjs --db <backup copy>`. Everything from T-313 to T-364 is in version 20.
+- **Field builds on the P30, not in Play beyond 20:** the T-367 video (b2beeca's, satellite ground),
+  reinstalled 16 Dec after T-368 was reverted. Everything from T-313 to T-364 is in version 20.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead
 
 - Upload version 20 (T-365).
-- T-368: make and watch a trip video on the P30; judge the new opening, stamps and close.
 - D-118: ask DROTe whether Bruma may use the regional terrain model. Until then the new relief is field builds only: **do not upload a release built from this checkout** without the lead's word.
 - T-331: short stamp names for the 11 cut on the band (`docs/stamp-band-names-draft.md`).
 - T-160a: a German speaker should read the German strings before a German listing.

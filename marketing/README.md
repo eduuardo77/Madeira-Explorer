@@ -7,7 +7,7 @@ task needs.
 
 | File | For |
 | --- | --- |
-| `BRAND.md` | who Bruma is: voice, claims, colour, type, the orange line. Wins over everything else |
+| `BRAND.md` | who Bruma is: voice, claims, colour, type. Wins over everything else. Its §7 links the design system, with the templates |
 | `STRATEGY.md` | what each post is for: audiences, hook sources, pillars, rhythm, platforms |
 | `PRODUCTION.md` | how a video is made: stages, the three gates, edit rules, sound, QC, the agents |
 | `SHOOTING.md` | the capture card for the lead's phone, and the shots still missing |

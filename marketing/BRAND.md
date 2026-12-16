@@ -100,38 +100,66 @@ the website and in a dedicated post, never in print or a Reel.
 
 ## 7. Visual identity
 
-### Colour
+**One identity for the store and social: the Play Store cards** (the lead, 16 Dec 2026). The
+reference is `store/screenshots/`, drawn by `tools/store-shots.html`. The full system, with
+templates to copy, is the **Bruma design system**: https://claude.ai/artifact/FQUeNxawnYxQeNKzGyoChF. Read its
+`project/README.md` and `project/tokens.json` before designing anything. If it cannot be opened,
+this section is enough to stay on brand.
 
-| Role | Colour | Use |
-| --- | --- | --- |
-| **Trace** | `#FF9A3C` | the line, and at most one highlighted word per screen. Never a background |
-| Ink | `#1C1C1E` | text on light backgrounds |
-| Paper | `#F5EEDC` | cards, carousels, the end card |
-| Mist | `#E7E7EE` | secondary panels |
-| White | `#FFFFFF` | text over footage |
-| Gold | `#F2B820` | stamps and the unlock only |
+### The formula
 
-No other colour blocks. The map in the app draws lit roads in a deeper `#B33A0A`, so our
-`#FF9A3C` line leaves the screen before a real map recording appears: never the two oranges in one
-frame (`app-screens/v18/two-oranges.png`).
+**A flat colour field on top, white or a photo below, a headline in two parts.** On cards with a
+phone or a stamp, that object crosses the cut.
+
+- The cut sits at 55.8% of the height. With a photo below, the field is 470 px of 1350. A piece
+  that is only words fills the whole canvas with the colour.
+- One colour per piece. In a carousel, the same one on every slide before the end card.
+- The headline lives on the colour, left aligned, never on a photo. The exceptions are the hook
+  and subtitles over video, which are centred, and the centred end card.
+
+### Colour: the subject picks it, not taste
+
+| Subject | Field |
+| --- | --- |
+| Roads, the map, the end card | `#1F6F4A` green |
+| Levadas, beaches, automatic recording | `#12807A` teal |
+| The passport, places, recording with no signal | `#1B5F8C` blue |
+| Stamps | `#B5651D` orange |
+| Reliving, sharing, price | `#5B3F9E` purple |
+| Privacy | `#13202B` ink, also the text on white |
+
+No gradients, textures or patterns on the field. Gold `#F2B820` belongs to the app: stamps and the
+unlock. The burnt orange of the lit roads, `#B33A0A`, appears only inside real app screens: no
+decorative lines or rules are drawn in any orange.
 
 ### Type
 
-- **Instrument Serif**, regular, sentence case, for headlines and for the hook and end card in
-  videos. Never bold, never all caps.
-- **Inter** for everything else (carousels, the site, print): 600 for subtitles, 400 for small text.
-- **No third typeface.** Video subtitles must read over sky and sea; their size and weight are set
-  in the studio templates (`PRODUCTION.md`).
-
-### The orange line
-
-The signature. **Every video contains it once**: the real app trace on the real map first; or a
-line drawn over the road in the shot; or a short rule under the hook that draws itself.
+- **Inter only**, on social, the store, the site and print. No serif, no second typeface.
+- **Headlines:** 800, white, 86 px on a 1080 canvas, sentence case, ending in a full stop. The
+  second part is the same white at 72%: *Guarda o telemóvel.* / *O mapa enche-se sozinho.*
+- **Subtitles over video:** 600. Small text: 600.
+- The app itself keeps the system font and `app/src/ui/theme.ts`. The fields above do not enter it.
 
 ### Logo
 
-The app icon (the Madeira flag with the island) is the app's icon and the profile picture. Social
-content leads with the orange line, not the flag. Any change to the icon is the lead's decision.
+The app icon (the Madeira flag with the island) is the app's icon and the profile picture. On posts
+it sits small in the bottom left corner beside the name; store cards leave it out. Any change to the
+icon is the lead's decision.
+
+### Retired on 16 Dec 2026, do not use as a reference
+
+- Instrument Serif headlines, the orange rule or line `#FF9A3C`, the Paper `#F5EEDC` background and
+  the island outline end card: the "brand look" of 7 to 16 Dec.
+- A full bleed photo with the headline on top of it. **Open, for the lead:** the stamp of the week
+  and the photo posts are built that way and belong to the grid of `instagram/feed-plan.md`. They
+  keep their design until the lead says otherwise.
+- Archivo, `#FF7A33` and `#0A375C`.
+
+**These tools still draw the retired look: make nothing new with them until they are ported.**
+`tools/preview-carousels.mjs` (`look: 'brand'` and `'tips'`), `tools/render-brand-reels.py`,
+`tools/render-link-stories.mjs`, `tools/render-host-sheet.py`, `tools/lib/brand-kit.mjs`, and the
+studio's `EndCard.tsx`, `KineticText.tsx` and `fonts.ts`. Pieces already scheduled go out as they
+are; schedule no more in the retired look.
 
 ## 8. What we show
 
@@ -157,3 +185,4 @@ The lead decides. A change is made here first, dated, with one line on why.
 | 10 Dec 2026 | The lead's own map allowed in the maker's pieces, home masked |
 | 11 Dec 2026 | Instagram music Sound Collection/original/ambient only; identity truthful; CTA line; language follows audience |
 | 14 Dec 2026 | Identity only. Production rules moved to `PRODUCTION.md`, pillars and rhythm to `STRATEGY.md`. Retired: the mist dissolve as only transition, the lifted grade, thin serif subtitles, ambient at 20%, the 2.5 s end card |
+| 16 Dec 2026 | §7 rewritten: the Play Store cards are the identity of social too. The lead prefers them, and the serif look of 7 Dec had pulled Instagram away from the store. The design system holds the templates |

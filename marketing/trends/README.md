@@ -1125,9 +1125,9 @@ Every Sunday at 18:00 a scheduled task readies the next three from `queue.md` (M
 Wednesday, Friday) with a caption sheet in `weeks/`, and makes new ones from unused photos when
 the queue runs dry. It never posts. How it works: `weekly.md`.
 
-## The brand look, from 18 Jan: `ha-dias-de-bruma.mp4` (7 Dec)
+## The serif look, retired 16 Dec: `ha-dias-de-bruma.mp4` (7 Dec)
 
-The first Reel made by `tools/render-brand-reels.py`, the one look of `../BRAND.md`. 13.2 s:
+The first Reel made by `tools/render-brand-reels.py`, the look `../BRAND.md` asked for until 16 Dec. 13.2 s:
 Seixal's light through the mist (the lead's clip), clouds in a valley, Fanal's cows in the fog,
 then the end card. Hook *Há dias em que a ilha se esconde.*; the last subtitle gives the name's
 meaning. For a day from Mon 18 Jan, not before (the lead kept everything made before to 17 Jan).
@@ -1150,7 +1150,7 @@ A new format is a new entry in `REELS` in `tools/preview-trends.mjs`. Good next 
 is material: a levada walk filmed as you go, a sunrise at Pico do Areeiro above the clouds, and
 "what Madeira costs in a day", once there are prices you have checked yourself.
 
-## Five with online footage, 8 Dec: `render-brand-reels.py`, brand look
+## Five with online footage, 8 Dec: `render-brand-reels.py`, serif look (retired 16 Dec)
 
 The first Reels with licensed footage (`../footage/SOURCES.md`): each opens on one stock drone shot
 of a named place and goes on with the lead's own photos and clips from the same place, so stock

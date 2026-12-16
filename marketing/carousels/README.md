@@ -8,14 +8,19 @@ sets of the same slides:
 
 Design: `tools/preview-carousels.mjs`. Render: `python tools/render-carousels.py [set]`.
 
-**7 Dec: the three that post on Instagram after 18 Jan are rebuilt in the brand look** (`../BRAND.md`):
+**16 Dec: new sets follow the design system** (`../BRAND.md` §7): `CarouselList` as the cover,
+`PostPhoto` per item, `EndCard` last, one colour throughout. The generator's `look: 'brand'` and
+`look: 'tips'` draw the retired serif look: make no new set with them until it is ported. The rest
+of this file is the record of what exists.
+
+**7 Dec: the three that post on Instagram after 18 Jan are rebuilt in the serif look** (retired 16 Dec):
 `costa-norte`, `miradouros` and `caminhar` now open on a photo with the title in Instrument Serif and
 the orange rule, show one place per slide with its line in Portuguese only (English stays in the
 caption), and close on the Paper end card with the island. Their Instagram slides are now 7, 7 and
 6 (the cover is one of the places). **Their TikTok slides are the 6 Dec ones, kept**: they post
-before 18 Jan (`tiktok: false` in the generator). Any new set from now on is `look: 'brand'`.
+before 18 Jan (`tiktok: false` in the generator).
 
-**Why a flat colour cover** (the 6 Dec sets; retired from 18 Jan). The grid alternates colour and photo posts (`../archive/feed-plan.md`), and
+**Why a flat colour cover** (the 6 Dec sets). The grid alternates colour and photo posts (`../archive/feed-plan.md`), and
 the colour posts run out after 13 Jan while the Friday stamps carry on to 26 Feb. A carousel
 whose first slide is a flat colour counts as a colour post, so these fill the Wednesdays between
 the stamps and the checkerboard holds.

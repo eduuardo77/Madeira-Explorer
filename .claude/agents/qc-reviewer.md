@@ -27,6 +27,8 @@ Steps:
      sound written rather than spoken (literary, poetic, brochure)? Does each line add a fact, a
      surprise or a reason? Quote any line that fails. If the edit list's words differ from
      `marketing/studio/scripts/<slug>.md`, that is a FAIL: the words are the writer's.
+   - **The identity** (`marketing/BRAND.md` §7, read it): Inter only, the colour field that matches the
+     subject on the cover, the green end card. Any serif, orange rule or cream end card is a FAIL.
    - Is the product (the lit road, the stamp) shown big enough to understand?
    - Could anything read as AI-made or as an ad?
 4. **The ears.** You cannot hear; Gemini can. Run

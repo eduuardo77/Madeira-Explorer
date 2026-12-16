@@ -24,7 +24,7 @@ upgrade to 5). How videos are made, the gates and the thresholds: `../PRODUCTION
   `transitionIn` (`cut` or `dissolve`, dissolve only for time passing), `gainDb` (the clip's own
   sound, -60 mutes it), `jcut` (seconds its sound starts before its picture, default 0.5).
 - `text`: `at`, `dur`, `text` (`\n` forces a line), `slot` (`hook`, `center`, `caption`),
-  `style` (`hook`: Instrument Serif; `caption`: Inter 600). Size is fitted to the slot with the
+  `style` (`hook`: Inter 800 by `BRAND.md` §7, **not ported yet**: the code still sets Instrument Serif; `caption`: Inter 600). Size is fitted to the slot with the
   real font; a text that does not fit at the minimum size fails the render: shorten it.
 - `beds`: ambient sound under everything; `sfx`: single sounds at a time.
 - `endCard`: 1.2 s, the call to action in words (say what is free).

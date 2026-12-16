@@ -31,8 +31,9 @@ its first 15 s loading.
   it; D-114 keeps counts out of *our* words, not out of a true recording. Crop them out where a
   post does not need them.
 - **The lit roads are burnt orange, `#B33A0A`**, on the light map, the only map users can see
-  (the dark map is switched off, `mapStylePreference.ts`). The bright `#FF9A3C` of the brand guide
-  is the share picture's line and the dark map's, not this one. See BRAND.md §7.
+  (the dark map is switched off, `mapStylePreference.ts`). The bright `#FF9A3C`
+  is the share picture's line and the dark map's, not this one, and is no longer a brand colour
+  (BRAND.md §7, 16 Dec).
 - **Choppy motion.** The emulator records at a low, variable frame rate (the map clip is about
   6 frames a second). Fine for stills and short cuts; slow, smooth moves of the app need a real
   phone with the demo data, and the P30 holds real trips, so not that one.

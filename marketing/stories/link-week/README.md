@@ -30,6 +30,9 @@ Made by `node tools/render-link-stories.mjs`. Change the design there, never in 
 
 ## Checked against BRAND.md
 
+Checked on 9 Dec, against the serif look retired on 16 Dec (BRAND.md §7). New Stories use
+`StoreCard` from the design system.
+
 - Real photos by the lead (metadata-free copies) and a real app screen with demo data.
 - **No counts:** the map screen (47/84 badge) and the passport and stamp screens ("4 de 12")
   were rejected for that reason; the day viewer shows only that trip's numbers.

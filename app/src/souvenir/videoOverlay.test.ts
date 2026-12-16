@@ -93,7 +93,9 @@ test('none: no numbers, no day, no names, and the title leaves after its hold', 
 });
 
 test('a day counts its own stamps, not against every place, and has no days figure (T-338)', () => {
-  const day = planOverlay({ ...plan('discreet', 'free', 'pt', null), lastTs: T0, tripDays: 1 });
+  const base = plan('discreet', 'free', 'pt', null);
+  // A day's video draws one day of road.
+  const day = planOverlay({ ...base, lastTs: T0, tripDays: 1, paced: { ...base.paced, days: base.paced.days.slice(0, 1) } });
   assert.deepEqual(overlayAt(day, SETTLED).summary!.stats.map((s) => [s.value, s.label]), [['9', 'km de estradas acesas'], ['4', 'carimbos']]);
 });
 
@@ -213,4 +215,11 @@ test('a one-day video has no day chip; its date is under the title', () => {
   const p = planOverlay({ ...plan('discreet'), lastTs: T0, tripDays: 1 });
   assert.equal(overlayAt(p, (DRAW_START + FINALE) / 2).day, null);
   assert.notEqual(overlayAt(plan('discreet'), (DRAW_START + FINALE) / 2).day, null);
+});
+
+test('the days figure counts days on the road, as the trip viewer does, not the calendar span (T-368)', () => {
+  // A trip spread over 84 calendar days with roads on two of them: the P30, 16 Dec 2026.
+  const long = planOverlay({ ...plan('discreet'), tripDays: 84 });
+  const days = overlayAt(long, SETTLED).summary!.stats.find((s) => s.label === 'days')!;
+  assert.equal(days.value, '2');
 });

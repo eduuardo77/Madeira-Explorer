@@ -16,7 +16,7 @@
  *      stays a small dot.
  *   3. **The close** (from `finaleAtMs`): the camera pulls back to the whole
  *      island, the roads light up, the name returns, and the trip's figures rise
- *      one after another: road lit, days, places. Then the mark; free ends on
+ *      one after another: road lit, days on the road, places. Then the mark; free ends on
  *      the end card.
  *
  * *Nenhuma* keeps the opening and the map, and nothing else: no figures, no
@@ -297,7 +297,10 @@ function closingFigures(plan: OverlayPlan, t: number, finalKm: number): NonNulla
   const figures: { value: number; label: (n: number) => string }[] = [
     { value: Math.round(finalKm), label: () => translate(STRINGS['video.stat.km'], language) },
   ];
-  if (plan.tripDays > 1) figures.push({ value: plan.tripDays, label: (n) => plural(PLURALS['video.stat.days'], n, language) });
+  // Days on the road, as the trip viewer counts them ("Dia 26 de 26"), not the calendar span:
+  // on the P30 the close said 84 days for a trip the viewer counts as 26 (16 Dec 2026).
+  const daysOut = plan.paced.days.length;
+  if (daysOut > 1) figures.push({ value: daysOut, label: (n) => plural(PLURALS['video.stat.days'], n, language) });
   if (plan.collected > 0) {
     figures.push({
       value: plan.collected,

@@ -61,9 +61,10 @@ export type VideoJobInput = {
   imagery?: string;
   /**
    * The baked mist of the trip's island (`tools/bake-mist.mjs`): its box and
-   * size, which the textures were drawn to. Absent, no mist.
+   * size, which the textures were drawn to, and on the phone the textures'
+   * file URIs (`mapAssets.prepareMistAssets`). Absent, no mist.
    */
-  mist?: { box: Box; width: number; height: number };
+  mist?: { box: Box; width: number; height: number; urls?: { mist: string; coast: string; land: string } };
   /**
    * The trip's island, its land's box with no margin (from its municipalities'
    * outlines, D-017): the camera holds it and judges the turn against its middle.
@@ -88,7 +89,7 @@ export type VideoJob = {
    */
   frames: [number, number, number, number, number, number, number, number][];
   /** The mist's canvas and where each piece of it is draped (`videoMist.drapePieces`); null without one. */
-  mist: { box: Box; width: number; height: number; pieces: ReturnType<typeof drapePieces> } | null;
+  mist: { box: Box; width: number; height: number; urls?: { mist: string; coast: string; land: string }; pieces: ReturnType<typeof drapePieces> } | null;
   overlays: OverlayFrame[];
   /** The pen's strokes: points in 1e-5 degrees, [lon, lat], and when the pen reaches each. */
   strokes: { c: [number, number][]; t: number[] }[];

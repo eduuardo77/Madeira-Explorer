@@ -115,7 +115,11 @@ async function loadNow(jobData, style, iconUrl, mistUrls) {
       const img = await image(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(s.svg)}`);
       if (img) stampImages.set(s.id, { img, tiltDeg: s.tiltDeg }); else app.log(`stamp ${s.id}: did not load`);
     }));
-    await buildMist(mistUrls);
+    // On the phone the job carries its textures' file URIs (T-369 phase 4),
+    // served by the page's own origin as the map files are.
+    const urls = mistUrls || (job.mist && job.mist.urls && Object.fromEntries(Object.entries(job.mist.urls)
+      .map(([k, v]) => [k, String(v).replace(/^file:\/\/.*?\/cache\//, `${location.origin}/cache/`)])));
+    await buildMist(urls);
     buildRoads();
     if (map) { map.remove(); map = null; }
     map = await makeMap(style);

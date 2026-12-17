@@ -13,7 +13,8 @@ import { getRegions } from '../content/regionCatalogue';
 import * as appStateDao from '../storage/dao/appStateDao';
 import { AppStateKey } from '../storage/dao/appStateDao';
 import type { Language } from '../i18n/languages';
-import { prepareMapAssets } from '../map/mapAssets';
+import { prepareMapAssets, prepareMistAssets } from '../map/mapAssets';
+import { MIST_FILES } from './mistFiles.generated';
 import { buildMapStyle } from '../map/mapStyle';
 import { applyTripLook, applyVideoPalette, applyVideoSatellite } from '../map/videoPalette';
 import { sharePercent } from '../matching/carRoadShare';
@@ -86,6 +87,11 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   const litM = range === undefined ? view?.litM : view?.days.find((day) => day.startTs === range.fromTs)?.litM;
 
   const assets = await prepareMapAssets();
+  // The island's baked mist (T-369), when the bake made one for it.
+  const mistFiles = island === null ? undefined : MIST_FILES[island.id];
+  const mist = mistFiles === undefined || island === null
+    ? undefined
+    : { ...mistFiles.meta, urls: await prepareMistAssets(mistFiles, island.id) };
   const painted = applyVideoPalette(JSON.parse(buildMapStyle('light', assets)));
   // On satellite ground when the style names its maker (T-367, the lead's choice).
   // The trip video's dark sea and no names (T-369) over the satellite ground.
@@ -110,6 +116,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       // A day's video leaves the percentage out: a day lights too little of an island to say.
       sharePercent: sharePercent(share),
       island: island?.land,
+      mist,
       relief: RELIEF_CREDIT ?? undefined,
       imagery: IMAGERY_CREDIT ?? undefined,
     },
@@ -166,20 +173,20 @@ let ready: { key: string; atMs: number; value: Promise<ReadyVideo> } | null = nu
  * island's municipalities' outlines (D-017): the land's box, and the same with
  * the mist's margin of sea round it. Null when none holds any of it.
  */
-function tripIsland(points: ReadonlyArray<{ lat: number; lon: number }>): { land: Box; withMargin: Box } | null {
+function tripIsland(points: ReadonlyArray<{ lat: number; lon: number }>): { id: string; land: Box; withMargin: Box } | null {
   const byIsland = new Map<string, Array<ReadonlyArray<readonly [number, number]>>>();
   for (const region of getRegions()) {
     if (region.outline === null) continue;
     const key = region.islandId ?? '';
     byIsland.set(key, [...(byIsland.get(key) ?? []), region.outline]);
   }
-  let best: { land: Box; withMargin: Box; count: number } | null = null;
-  for (const outlines of byIsland.values()) {
+  let best: { id: string; land: Box; withMargin: Box; count: number } | null = null;
+  for (const [id, outlines] of byIsland) {
     const box = islandBox(outlines);
     const count = points.filter((p) => p.lon >= box.west && p.lon <= box.east && p.lat >= box.south && p.lat <= box.north).length;
-    if (count > 0 && (best === null || count > best.count)) best = { land: islandBox(outlines, 0), withMargin: box, count };
+    if (count > 0 && (best === null || count > best.count)) best = { id, land: islandBox(outlines, 0), withMargin: box, count };
   }
-  return best === null ? null : { land: best.land, withMargin: best.withMargin };
+  return best === null ? null : { id: best.id, land: best.land, withMargin: best.withMargin };
 }
 
 /** A fix's local day, `YYYY-MM-DD`, as the trip viewer counts days. */

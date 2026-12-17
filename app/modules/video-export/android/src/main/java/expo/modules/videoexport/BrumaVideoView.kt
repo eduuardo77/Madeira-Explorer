@@ -218,6 +218,7 @@ class BrumaVideoView(context: Context, appContext: AppContext) : ExpoView(contex
       "js" -> "application/javascript"
       "json" -> "application/json"
       "pbf" -> "application/x-protobuf"
+      "png" -> "image/png"
       else -> "application/octet-stream"
     }
     val text = mime.startsWith("text") || mime.endsWith("javascript")

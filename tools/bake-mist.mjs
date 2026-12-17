@@ -124,3 +124,27 @@ for (const [id, all] of islands) {
   );
   console.log(`${id}: ${size.width} x ${size.height}, highest ${Math.round(highest)} m, baked in ${Date.now() - t0} ms, KB ${JSON.stringify(sizes)}`);
 }
+
+// The app's list of the baked files (T-369 phase 4): Metro bundles only what a
+// `require` names, so the island ids are written here from content, never typed
+// into app/ by hand (D-017).
+const ids = [...islands.keys()].sort();
+const entry = (id) => [
+  `  '${id}': {`,
+  `    meta: require('../../../content/mist/${id}.json'),`,
+  `    mist: require('../../../content/mist/${id}-mist.png'),`,
+  `    coast: require('../../../content/mist/${id}-coast.png'),`,
+  `    land: require('../../../content/mist/${id}-land.png'),`,
+  '  },',
+].join('\n');
+writeFileSync(
+  path.join(root, 'app/src/souvenir/mistFiles.generated.ts'),
+  [
+    '// Written by tools/bake-mist.mjs from content/mist/: do not edit.',
+    '/* eslint-disable @typescript-eslint/no-require-imports */',
+    'export const MIST_FILES: Record<string, { meta: { box: { west: number; south: number; east: number; north: number }; width: number; height: number }; mist: number; coast: number; land: number }> = {',
+    ...ids.map(entry),
+    '};',
+    '',
+  ].join('\n'),
+);

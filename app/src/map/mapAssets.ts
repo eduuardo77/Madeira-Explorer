@@ -109,7 +109,7 @@ let prepared: MapAssetUris | null = null;
  * already there. Size is a cheap integrity check, not a strong one — the
  * revision directory is what actually guarantees freshness across updates.
  */
-async function ensureCopied(module: number, destination: File): Promise<void> {
+export async function ensureCopied(module: number, destination: File): Promise<void> {
   const asset = Asset.fromModule(module);
   // In a development build the "bundled" asset may actually live on the Metro
   // server; downloadAsync guarantees a local file either way. In a release
@@ -135,6 +135,27 @@ async function ensureCopied(module: number, destination: File): Promise<void> {
  * Idempotent and safe to call from anywhere that is about to show a map; the
  * work happens once per content revision, and once per process at most.
  */
+/**
+ * The trip video's baked mist for one island (T-369), copied beside the map
+ * files so the video's page can read them; their `file://` URIs, or null when
+ * the island has none. The cache directory is the current revision's, so an
+ * old revision's copies go with it.
+ */
+export async function prepareMistAssets(
+  files: { mist: number; coast: number; land: number },
+  islandId: string
+): Promise<{ mist: string; coast: string; land: string }> {
+  const dir = new Directory(Paths.cache, 'map', `v${MAP_CONTENT_REVISION}`, 'mist');
+  dir.create({ intermediates: true, idempotent: true });
+  const uris = { mist: '', coast: '', land: '' };
+  for (const name of ['mist', 'coast', 'land'] as const) {
+    const file = new File(dir, `${islandId}-${name}.png`);
+    await ensureCopied(files[name], file);
+    uris[name] = file.uri;
+  }
+  return uris;
+}
+
 export async function prepareMapAssets(): Promise<MapAssetUris> {
   if (prepared !== null) {
     return prepared;

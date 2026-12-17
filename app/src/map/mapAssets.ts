@@ -120,6 +120,11 @@ export async function ensureCopied(module: number, destination: File): Promise<v
   }
 
   const source = new File(asset.localUri);
+  // A bundled image comes back as an Android drawable's name, not a file, and
+  // copying it did nothing without a word (the trip video's mist, 17 Dec).
+  if (!source.exists) {
+    throw new Error(`asset ${asset.name} is not a readable file (${asset.localUri})`);
+  }
   if (destination.exists && destination.size === source.size) {
     return;
   }

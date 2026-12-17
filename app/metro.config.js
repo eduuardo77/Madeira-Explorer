@@ -26,6 +26,10 @@ config.watchFolders = [path.resolve(repositoryRoot, 'content')];
 // without these lines the `require('../assets/map/madeira.pmtiles')` in
 // mapAssets.ts would be a resolution error.
 config.resolver.assetExts.push('pmtiles', 'pbf');
+// The trip video's baked mist (T-369) is PNG named `.texture`: a `.png` would
+// be packed as an Android drawable, which expo-asset gives back as a resource
+// name rather than a file, so it could not be copied for the video's page.
+config.resolver.assetExts.push('texture');
 
 // Each module runs when it is first used, not all at launch (2026-10-18): the
 // passport, the trip viewer, the film and the billing code wait until opened.

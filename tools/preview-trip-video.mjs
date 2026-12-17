@@ -288,7 +288,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
     const jobData = await get('job-' + name + '.json');
     say(name + ': loading');
     const isl = summary.island;
-    await bruma.load(jobData, styleData, iconUrl, { mist: '/content/mist/' + isl + '-mist.png', coast: '/content/mist/' + isl + '-coast.png', land: '/content/mist/' + isl + '-land.png' });
+    await bruma.load(jobData, styleData, iconUrl, { mist: '/content/mist/' + isl + '-mist.texture', coast: '/content/mist/' + isl + '-coast.texture', land: '/content/mist/' + isl + '-land.texture' });
     exporting = { cancelled: false };
     map.setPixelRatio(3);
     const W = 1080, H = 1920, S = 0.4;
@@ -353,7 +353,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
 })().catch((e) => { document.getElementById('status').textContent = 'failed: ' + (e && e.stack || e); console.error(e); });
 </script></body></html>`;
 
-const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.pmtiles': 'application/octet-stream', '.pbf': 'application/x-protobuf', '.html': 'text/html' };
+const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.texture': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.pmtiles': 'application/octet-stream', '.pbf': 'application/x-protobuf', '.html': 'text/html' };
 createServer((req, res) => {
   const url = new URL(req.url, origin);
   if (req.method === 'POST' && url.pathname === '/save') {

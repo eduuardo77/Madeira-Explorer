@@ -2,7 +2,7 @@
  * The trip video's mist, baked per island (T-369, D-119).
  *
  *     node tools/bake-mist.mjs
- *     → content/mist/<islandId>.json, -mist.png, -coast.png, -land.png
+ *     → content/mist/<islandId>.json, -mist, -coast, -land .texture (PNG inside)
  *
  * The spec: "Bake the mist texture at build time rather than making noise on
  * the phone." The textures are drawn by `app/src/souvenir/videoMist.ts`
@@ -114,7 +114,10 @@ for (const [id, all] of islands) {
   const sizes = {};
   for (const [name, rgba] of Object.entries(files)) {
     const bytes = png(rgba, size.width, size.height);
-    writeFileSync(path.join(out, `${id}-${name}.png`), bytes);
+    // PNG inside, but not named one: Metro would ship a .png as an Android
+    // drawable, which expo-asset hands back as a resource name, not a file the
+    // video's page can read (found on the P30, 17 Dec). See metro.config.js.
+    writeFileSync(path.join(out, `${id}-${name}.texture`), bytes);
     sizes[name] = Math.round(bytes.length / 1024);
   }
   const round = (v) => Math.round(v * 1e5) / 1e5;
@@ -132,9 +135,9 @@ const ids = [...islands.keys()].sort();
 const entry = (id) => [
   `  '${id}': {`,
   `    meta: require('../../../content/mist/${id}.json'),`,
-  `    mist: require('../../../content/mist/${id}-mist.png'),`,
-  `    coast: require('../../../content/mist/${id}-coast.png'),`,
-  `    land: require('../../../content/mist/${id}-land.png'),`,
+  `    mist: require('../../../content/mist/${id}-mist.texture'),`,
+  `    coast: require('../../../content/mist/${id}-coast.texture'),`,
+  `    land: require('../../../content/mist/${id}-land.texture'),`,
   '  },',
 ].join('\n');
 writeFileSync(

@@ -7,7 +7,9 @@
  *     → open http://localhost:8124/ (the page draws every type in turn)
  *     → tools/out/trip-video/contact-<type>.jpg, the approved frames above the six
  *     → tools/out/trip-video/report.json: per type, the camera's turn, and
- *       anything readable drawn outside the Reels safe area
+ *       anything readable drawn outside the Reels safe area, and any shot after
+ *       3 s with no road on the map (noRoadAtMs). Keep the pane in view: a hidden
+ *       page draws no frames and stalls.
  *
  * Types: round (a whole trip round the island), day (one day of it), south
  * (stays on the south coast), short (a few km in Funchal), levada (a walk on a
@@ -40,6 +42,9 @@ const port = Number(arg('port', '8124'));
 const { decodeRoadGraph } = await load('matching/roadGraph.ts');
 const { carRoadShare, sharePercent } = await load('matching/carRoadShare.ts');
 const { buildVideoJob } = await load('souvenir/videoJob.ts');
+const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
+/** The island's land box, as the app passes it: the baked mist's box less its margin of sea. */
+const landOf = (b) => ({ west: b.west + MIST_MARGIN_DEG, south: b.south + MIST_MARGIN_DEG, east: b.east - MIST_MARGIN_DEG, north: b.north - MIST_MARGIN_DEG });
 const { videoRoads } = await load('souvenir/videoRoads.ts');
 const { designFor } = await load('passport/stampArt.ts');
 const { stampSvg } = await load('passport/stampSvg.ts');
@@ -220,6 +225,7 @@ function makeTrip(name) {
     relief: 'Regional Government of Madeira (MDT 2018)',
     imagery: 'Sentinel-2 cloudless 2016, EOX',
     mist: mistMeta,
+    island: landOf(mistMeta.box),
   });
   const bearings = job.frames.map((f) => f[4]);
   const rates = bearings.slice(1).map((b, i) => (b - bearings[i]) * job.fps);
@@ -274,11 +280,11 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   const iconUrl = await fetch('/app/assets/icon.png').then((r) => r.blob()).then((b) => new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); }));
   const approved = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = '/docs/tripvideo/reference/approved-frames.jpg'; });
   const SAFE = { top: 90, bottom: 640 - 670 / 3, left: 65 / 3, right: 360 - 40 };
-  // One type per page load: a second map in the same page never fired its load event.
-  const names = Object.keys(types);
+  // Every type in one page, as the app reloads in one page; ?at=n starts at the n-th type.
+  // A load stalled here once only because the pane was hidden (no frames drawn); keep it in view.
   const at = Number(new URLSearchParams(location.search).get('at') || 0);
   const report = at === 0 ? {} : await get('report.json');
-  for (const [name, summary] of Object.entries(types).slice(at, at + 1)) {
+  for (const [name, summary] of Object.entries(types).slice(at)) {
     const jobData = await get('job-' + name + '.json');
     say(name + ': loading');
     const isl = summary.island;
@@ -301,6 +307,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
     const shots = [1000, 3700, firstStamp > 0 ? jobData.frames[firstStamp][0] + 300 : 5700, 8200, 11800, 14800];
     const order = shots.map((t, k) => [t, k]).sort((a, b) => a[0] - b[0]);
     const outside = [];
+    const noRoad = [];
     let k = 0;
     for (let i = 0; i < jobData.frames.length && k < order.length; i += 1) {
       const [t, slot] = order[k];
@@ -310,7 +317,14 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
       await settled(map, 15000);
       map.terrain && map.terrain.sourceCache.freeRtt(); map.triggerRepaint(); await settled(map, 15000);
       fc.setTransform(1, 0, 0, 1, 0, 0);
+      // Cleared each shot: a blank map must show as black, not as the last shot.
+      fc.fillStyle = '#000'; fc.fillRect(0, 0, W, H);
       fc.drawImage(map.getCanvas(), 0, 0, W, H);
+      // The road's own orange on the map, before the overlay: none once drawing has begun is a fault.
+      const px = fc.getImageData(0, 0, W, H).data;
+      let road = 0;
+      for (let p = 0; p < px.length; p += 16) if (px[p] > 200 && px[p + 1] > 60 && px[p + 1] < 160 && px[p + 2] < 90) road += 1;
+      if (jobData.frames[i][0] > 3000 && road === 0) noRoad.push(Math.round(jobData.frames[i][0]));
       fc.scale(3, 3);
       window.brumaDrawn = [];
       paintOverlay(fc, jobData.overlays[i], jobData.frames[i]);
@@ -330,11 +344,10 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
     sc.fillText(name + ': ' + JSON.stringify(summary), gap, gap + approvedH + gap - 2);
     const blob = await new Promise((r) => sheet.toBlob(r, 'image/jpeg', 0.88));
     await fetch('/save?name=contact-' + name + '.jpg', { method: 'POST', body: blob });
-    report[name] = { ...summary, outsideSafeArea: outside };
+    report[name] = { ...summary, outsideSafeArea: outside, noRoadAtMs: noRoad };
     exporting = null;
   }
   await fetch('/save?name=report.json', { method: 'POST', body: JSON.stringify(report, null, 1) });
-  if (at + 1 < names.length) { location.search = '?at=' + (at + 1); return; }
   say('done');
   window.done = true;
 })().catch((e) => { document.getElementById('status').textContent = 'failed: ' + (e && e.stack || e); console.error(e); });

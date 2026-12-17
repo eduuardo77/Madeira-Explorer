@@ -21,7 +21,7 @@ import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad 
 import { orbitBearings, zoomToHoldPoints } from './videoCamera.ts';
 import { drapePieces, type Box } from './videoMist.ts';
 import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace } from './videoOverlay.ts';
-import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
+import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, SCENES, smoothstep, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
 export const VIDEO_WIDTH = 360;
@@ -64,6 +64,12 @@ export type VideoJobInput = {
    * size, which the textures were drawn to. Absent, no mist.
    */
   mist?: { box: Box; width: number; height: number };
+  /**
+   * The trip's island, its land's box with no margin (from its municipalities'
+   * outlines, D-017): the camera holds it and judges the turn against its middle.
+   * Without it, the camera holds the trip and `MIN_HOLD_KM` round it.
+   */
+  island?: Box;
 };
 
 export type VideoJob = {
@@ -207,7 +213,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
   });
 
   const stepMs = 1000 / VIDEO_FPS;
-  const cameras = orbitCamera(paced, durationMs, stepMs, input.mist?.box);
+  const cameras = orbitCamera(paced, durationMs, stepMs, input.island);
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
   for (let i = 0; i < cameras.length; i += 1) {
@@ -249,9 +255,21 @@ export const HOLD_PADDING = { top: 210, bottom: 170, left: 6, right: 6 };
  */
 export const LOWER = HOLD_PADDING.top - HOLD_PADDING.bottom;
 /**
- * The least the camera holds, km from the trip's middle: a walk of a few km is
- * still seen as a place on the island, not a slope filling the frame up to the
- * words (T-369 phase 3: the levada and Funchal trips framed only mountainside).
+ * The last card's room for the map ends above its "Feito com" mark (top 1148 of
+ * 1920 in the design system, `bruma-trip-mark.is-keepsake`: 383 points), so the
+ * island sits above the mark and the credits, as in the approved close; eased
+ * in over `KEEPSAKE_EASE_MS` up to the card.
+ */
+export const KEEPSAKE_HOLD_BOTTOM = VIDEO_HEIGHT - 1148 / 3 + 8;
+export const KEEPSAKE_EASE_MS = 1_200;
+/** The room's bottom at `atMs`, points. */
+export function holdBottomAt(atMs: number): number {
+  const keepsakeMs = SCENES.find((s) => s.scene === 'keepsake')!.fromMs;
+  return HOLD_PADDING.bottom + (KEEPSAKE_HOLD_BOTTOM - HOLD_PADDING.bottom) * smoothstep((atMs - (keepsakeMs - KEEPSAKE_EASE_MS)) / KEEPSAKE_EASE_MS);
+}
+/**
+ * Without the island's box, the least the camera holds, km from the trip's
+ * middle. With it, the camera holds the whole island (`orbitCamera`).
  */
 export const MIN_HOLD_KM = 5;
 /**
@@ -271,9 +289,14 @@ export type OrbitFrame = { lon: number; lat: number; zoom: number; bearing: numb
 
 /**
  * The camera of every frame (zoom Google's): the orbit's bearing, the scene's
- * tilt, and the closest zoom that holds the whole trip so turned (and at least
- * `MIN_HOLD_KM` round its middle), closer while the pen draws, the centre
- * leaning toward the pen.
+ * tilt, and the closest zoom that holds the whole trip and its whole island so
+ * turned (the ellipse inside the island's box; `MIN_HOLD_KM` round the trip
+ * without one), closer while the pen draws, the centre leaning toward the pen.
+ *
+ * The island, as the approved frames have it (zoom 9.2 to 9.85 in every scene):
+ * framed on the trip alone, a walk or a day on the south coast had the island's
+ * middle and its mist rise behind the words (T-369, 17 Dec), and the close cropped
+ * the island.
  *
  * The turn is judged against the island's middle when its box is given: "which
  * side of the island" is the island's, not the trip's. Against the trip's own
@@ -303,9 +326,10 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   const count = bearings.length;
   const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
 
-  // The centre, leaning toward where the pen is, eased.
+  // The centre (the island's, holding it; else the trip's), leaning toward where the pen is, eased.
+  const frameCentre = islandCentre ?? centre;
   const lean = (t: number) => (closenessAt(t) / Math.max(1e-9, closenessAt((DRAW_FROM_MS + DRAW_TO_MS) / 2))) * LEAN;
-  let lastPen = centre;
+  let lastPen = frameCentre;
   const rawLon: number[] = [];
   const rawLat: number[] = [];
   for (let i = 0; i < count; i += 1) {
@@ -313,21 +337,24 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
     const pen = headAt(paced, t);
     if (pen !== null) lastPen = pen;
     const u = lean(t);
-    rawLon.push(centre.lon + (lastPen.lon - centre.lon) * u);
-    rawLat.push(centre.lat + (lastPen.lat - centre.lat) * u);
+    rawLon.push(frameCentre.lon + (lastPen.lon - frameCentre.lon) * u);
+    rawLat.push(frameCentre.lat + (lastPen.lat - frameCentre.lat) * u);
   }
   const lon = gaussian(rawLon, CENTRE_SMOOTH_MS / stepMs);
   const lat = gaussian(rawLat, CENTRE_SMOOTH_MS / stepMs);
 
   // The zoom: the whole trip held as turned and tilted, then closer by the scene's closeness.
   const minDeg = MIN_HOLD_KM / 111.32;
-  for (let a = 0; a < 16; a += 1) {
-    const r = (a / 16) * 2 * Math.PI;
-    points.push([centre.lon + (Math.cos(r) * minDeg) / k, centre.lat + Math.sin(r) * minDeg]);
+  for (let a = 0; a < 24; a += 1) {
+    const r = (a / 24) * 2 * Math.PI;
+    points.push(island
+      ? [(island.west + island.east) / 2 + (Math.cos(r) * (island.east - island.west)) / 2, (island.south + island.north) / 2 + (Math.sin(r) * (island.north - island.south)) / 2]
+      : [centre.lon + (Math.cos(r) * minDeg) / k, centre.lat + Math.sin(r) * minDeg]);
   }
   const tilts = Array.from({ length: count }, (_, i) => tiltAt(i * stepMs));
   const target = tilts.map((tilt, i) => {
-    const fit = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, points, viewport, HOLD_PADDING, tilt.pitch, LOWER, bearings[i]);
+    const bottom = holdBottomAt(i * stepMs);
+    const fit = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, points, viewport, { ...HOLD_PADDING, bottom }, tilt.pitch, HOLD_PADDING.top - bottom, bearings[i]);
     return Math.min(fit, 18) + closenessAt(i * stepMs);
   });
   const zoomStep = (ZOOM_RATE_MAX * stepMs) / 1000;
@@ -335,7 +362,7 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   for (let i = count - 2; i >= 0; i -= 1) target[i] = Math.min(Math.max(target[i], target[i + 1] - zoomStep), target[i + 1] + zoomStep);
   const zoom = gaussian(target, ZOOM_SMOOTH_MS / stepMs);
 
-  return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: LOWER }));
+  return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: HOLD_PADDING.top - holdBottomAt(i * stepMs) }));
 }
 
 function gaussian(values: readonly number[], sigma: number): number[] {

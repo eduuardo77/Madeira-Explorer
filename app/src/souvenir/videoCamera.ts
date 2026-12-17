@@ -508,15 +508,31 @@ export function orbitBearings(input: {
     for (let i = 1; i < count; i += 1) b[i] = clamp(b[i], b[i - 1] - step, b[i - 1] + step);
     for (let i = closeFrom; i < count; i += 1) b[i] = end;
     for (let i = count - 2; i >= 0; i -= 1) b[i] = clamp(b[i], b[i + 1] - step, b[i + 1] + step);
+    // Never a wait inside the turn: where the pen doubles back the camera only
+    // slows, to half its average speed at least. Waiting read as a stutter (a
+    // Porto Santo trip stopped and started twice, 17 Dec). Half the camera
+    // plus half a steady turn: still one way, still under the speed limit.
+    // From where it first moves to where it last moves (over 5 degrees a second).
+    const moving = (i: number) => Math.abs(b[i + 1] - b[i]) > (5 * stepMs) / 1000;
+    let m0 = 0;
+    while (m0 < count - 1 && !moving(m0)) m0 += 1;
+    let m1 = count - 2;
+    while (m1 > m0 && !moving(m1)) m1 -= 1;
+    m1 += 1;
+    if (m1 - m0 > 1) {
+      for (let i = m0 + 1; i < m1; i += 1) b[i] = (b[i] + b[m0] + ((b[m1] - b[m0]) * (i - m0)) / (m1 - m0)) / 2;
+    }
     return b;
   };
-  // A trip on one side of the island: a gentle swing out and back, no turn at all.
+  // A trip on one side of the island: a gentle swing out and back, no turn at all,
+  // and slower than a turn (it reached 54 degrees a second, 17 Dec).
+  const swingStep = (Math.min(maxDegPerS, SWING_MAX_DEG_PER_S) * stepMs) / 1000;
   const swing = (): number[] => {
     const b = want.map((w, i) => (wish[i] === null && i * stepMs > input.drawToMs ? 0 : clamp(wrap180(w), -SWING_DEG, SWING_DEG)));
     for (let i = closeFrom; i < count; i += 1) b[i] = 0;
-    for (let i = 1; i < count; i += 1) b[i] = clamp(b[i], b[i - 1] - step, b[i - 1] + step);
+    for (let i = 1; i < count; i += 1) b[i] = clamp(b[i], b[i - 1] - swingStep, b[i - 1] + swingStep);
     for (let i = closeFrom; i < count; i += 1) b[i] = 0;
-    for (let i = count - 2; i >= 0; i -= 1) b[i] = clamp(b[i], b[i + 1] - step, b[i + 1] + step);
+    for (let i = count - 2; i >= 0; i -= 1) b[i] = clamp(b[i], b[i + 1] - swingStep, b[i + 1] + swingStep);
     return b;
   };
   // What a camera costs: each frame, how far it is from where the pen asks to be
@@ -569,6 +585,8 @@ const WISH_SMOOTH_MS = 700;
 const TURN_COST = 0.04;
 /** The gentle swing's reach either side of north up, degrees, for a trip that stayed on one side. */
 export const SWING_DEG = 30;
+/** The swing's speed limit, degrees a second: 60 degrees across in three seconds. */
+export const SWING_MAX_DEG_PER_S = 20;
 
 export function wrap180(deg: number): number {
   return ((((deg + 180) % 360) + 360) % 360) - 180;

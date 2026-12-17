@@ -11,9 +11,9 @@
  *     rounded down, left out below 5%, the drawing words staying instead;
  *   - keepsake, north up: "Por onde andei", km, days and stamps, *Feito com
  *     Bruma*, the map credits, and two of the stamps earned.
- * The small mark (icon and name) stays top right until the keepsake, with
- * "© OpenStreetMap" under it: the OSMF guidelines ask for a credit on the map
- * when the map is what is shown, beside the closing credits.
+ * The small mark (icon and name) stays top right until the keepsake. The map
+ * credits are on the last card only (the lead, 16 and 17 Dec, D-119), though
+ * the OSMF guidelines also ask for one in a corner of the map.
  *
  * ⚠ **No dates anywhere** (D-119): the days are counted, never named.
  *
@@ -87,8 +87,8 @@ export type OverlayFrame = {
   /** The words under the percentage. */
   sub: string | null;
   keepsake: { title: string[]; stats: string; made: string; credits: string[]; stamps: string[] } | null;
-  /** The small mark top right, with the OpenStreetMap credit under it. */
-  mark: { credit: string } | null;
+  /** The small mark top right (icon and name), until the keepsake. */
+  mark: boolean;
   compass: boolean;
   stamp: { placeId: string; lon: number; lat: number; scale: number; opacity: number } | null;
   labels: { text: string; lon: number; lat: number; opacity: number }[];
@@ -142,7 +142,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     number: null,
     sub: null,
     keepsake: null,
-    mark: { credit: '© OpenStreetMap' },
+    mark: true,
     compass: scene !== 'opening' && scene !== 'keepsake',
     stamp: null,
     labels: [],
@@ -155,7 +155,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
   }
 
   if (scene === 'keepsake') {
-    frame.mark = null;
+    frame.mark = false;
     const stats = [`${km} km`, days, ...(plan.stampCount > 0 ? [stampsWord(plan.stampCount)] : [])].join(' · ');
     frame.keepsake = {
       title: translate(STRINGS['video.keepsake.title'], language).split('\n'),

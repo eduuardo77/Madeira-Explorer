@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { fitBounds } from '../map/cameraFit.ts';
-import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, zoomToHoldPoints, orbitBearings, wrap180, ORBIT_MAX_DEG_PER_S, type CameraDay } from './videoCamera.ts';
+import { CLOSE_CAMERA, DAY_CAMERA, DRIFT_ZOOM, OPEN_ZOOM, cameraBreath, easePath, openCamera, settleCamera, videoCameraAt, videoCameraPath, zoomToHold, zoomToHoldPoints, orbitBearings, wrap180, ORBIT_MAX_DEG_PER_S, SWING_MAX_DEG_PER_S, type CameraDay } from './videoCamera.ts';
 
 const viewport = { width: 360, height: 640, padding: { top: 100, bottom: 130, left: 20, right: 20 } };
 const whole: [number, number, number, number] = [-17.25, 32.63, -16.65, 32.87];
@@ -220,6 +220,35 @@ test('orbitBearings: a trip told not to turn only swings, even where the pen ask
   const b = orbitBearings({ centre: { lon: -17, lat: 32.75 }, radiusDeg: 0.3, penAt: ring(-20, 20), ...ORBIT, turns: false });
   assert.ok(Math.max(...b.map(Math.abs)) <= 30 + 1e-9, `reached ${Math.max(...b.map(Math.abs))}`);
   assert.ok(Math.abs(b[b.length - 1]) < 1e-9);
+});
+
+// The pen through these bearings round the centre, in turn, while it draws.
+const through = (degs: number[]) => (t: number) => {
+  if (t < ORBIT.drawFromMs) return null;
+  const u = Math.min(1, (t - ORBIT.drawFromMs) / (ORBIT.drawToMs - ORBIT.drawFromMs)) * (degs.length - 1);
+  const k = Math.min(degs.length - 2, Math.floor(u));
+  return ring(degs[k], degs[k + 1])(ORBIT.drawFromMs + (u - k) * (ORBIT.drawToMs - ORBIT.drawFromMs));
+};
+
+test('orbitBearings: a turn never stops and starts again where the pen doubles back', () => {
+  for (const degs of [[180, 300, 240, 540], [180, 330, 250, 400, 350, 540]]) {
+    const b = orbit(through(degs));
+    const speed = stepsOf(b).map((d) => Math.abs(d) * 60);
+    assert.ok(Math.abs(b[b.length - 1] - b[0]) > 355, 'a whole turn');
+    // Between its first and last frame over 20 degrees a second, never under 5.
+    const first = speed.findIndex((v) => v > 20);
+    const last = speed.length - 1 - [...speed].reverse().findIndex((v) => v > 20);
+    const slowest = Math.min(...speed.slice(first, last + 1));
+    assert.ok(slowest > 5, `${JSON.stringify(degs)}: slowed to ${slowest.toFixed(1)} deg/s`);
+    assert.ok(Math.max(...speed) <= ORBIT_MAX_DEG_PER_S + 1e-6);
+  }
+});
+
+test('orbitBearings: a swing is gentle, never faster than SWING_MAX_DEG_PER_S', () => {
+  const b = orbit(ring(225, 135));
+  assert.ok(Math.abs(b[b.length - 1]) < 1e-9, 'a swing, not a turn');
+  const fastest = Math.max(...stepsOf(b).map((d) => Math.abs(d) * 60));
+  assert.ok(fastest <= SWING_MAX_DEG_PER_S + 1e-6, `${fastest.toFixed(1)} deg/s`);
 });
 
 test('orbitBearings: no road, no turn; the same input gives the same turn', () => {

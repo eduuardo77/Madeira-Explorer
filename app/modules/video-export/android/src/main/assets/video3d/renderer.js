@@ -40,8 +40,6 @@ const DIM_COLOUR = 'rgba(30,42,56,0.42)';
 const ON = 'rgba(255,255,255,1)';
 const SOFT = 'rgba(255,255,255,0.72)';
 const FONT = 'Inter, sans-serif';
-/** The words' halo: the sea, `--trip-sea`, mostly opaque. */
-const WORD_HALO = 'rgba(10, 55, 92, 0.75)';
 /**
  * The Reels safe area, points of the 360 x 640 frame: the design system's
  * `reel-safe-*` (270, 670, 65 and 120 of 1080 x 1920) over 3. Everything
@@ -95,7 +93,18 @@ function setPreviewRatio() {
  * Called by the app with the job, the map style, the app's icon (a data URL)
  * and, when the job has a mist, its baked textures' URLs: { mist, coast, land }.
  */
-async function load(jobData, style, iconUrl, mistUrls) {
+function load(jobData, style, iconUrl, mistUrls) {
+  // One load at a time, and only the latest asked for: the view calls this
+  // again when the job or the style changes, and two loads at once each made
+  // a map, the first left drawing behind the second (found 17 Dec).
+  const seq = ++loadSeq;
+  loadChain = loadChain.then(() => (seq === loadSeq ? loadNow(jobData, style, iconUrl, mistUrls) : undefined));
+  return loadChain;
+}
+let loadSeq = 0;
+let loadChain = Promise.resolve();
+
+async function loadNow(jobData, style, iconUrl, mistUrls) {
   try {
     job = jobData;
     icon = iconUrl ? await image(iconUrl) : null;
@@ -186,7 +195,11 @@ async function makeMap(styleIn) {
     style.layers.push({ id: 'away', type: 'fill', source: 'away', paint: { 'fill-color': SEA } });
   }
   // The trip's road on top: a glow from its first metre, a dark casing, the orange, a light core.
-  style.sources.trip = { type: 'geojson', data: roadData };
+  // No simplification: the road is cut into a piece per frame, and MapLibre drops
+  // a line shorter than its tolerance (about 115 m at zoom 8). A short trip's
+  // pieces are 15 to 35 m, so at island scale its whole road vanished (measured
+  // 17 Dec: 0 road pixels, 2,465 with this).
+  style.sources.trip = { type: 'geojson', data: roadData, tolerance: 0 };
   const width = (k) => ['interpolate', ['linear'], ['zoom'], 8, 2.2 * k, 10, 3.2 * k, 12, 4.6 * k];
   const on = ['boolean', ['feature-state', 'on'], false];
   const line = (id, color, k, opacity, extra = {}) => ({
@@ -207,6 +220,15 @@ async function makeMap(styleIn) {
   mistSources = mist ? Object.keys(style.sources).filter((id) => /^(coast|dim|mist)-\d+$/.test(id)).map((id) => m.getSource(id)) : [];
   await settled(m, 8000);
   return m;
+}
+
+/**
+ * The frame's lowering as MapLibre's padding: the centre sits half of it below
+ * the middle. MapLibre takes no negative padding, so a raised centre (the last
+ * card holds the island higher, above its mark) is padding at the bottom.
+ */
+function lowered(l) {
+  return { top: Math.max(0, l), bottom: Math.max(0, -l), left: 0, right: 0 };
 }
 
 /** Waits for the map to draw with its tiles in, `ms` at most. */
@@ -470,7 +492,7 @@ function drapeMist() {
 
 function showFrame(i) {
   const f = job.frames[i];
-  map.jumpTo({ center: [f[1], f[2]], zoom: f[3], bearing: f[4] || 0, pitch: f[5] || 0, padding: { top: f[6] || 0, bottom: 0, left: 0, right: 0 } });
+  map.jumpTo({ center: [f[1], f[2]], zoom: f[3], bearing: f[4] || 0, pitch: f[5] || 0, padding: lowered(f[6] || 0) });
   roadsAt(f.length > 7 ? f[7] : f[0]);
 }
 
@@ -678,9 +700,11 @@ const baseline = (top, size, lineHeight) => top + ((lineHeight - 1.211) / 2 + 0.
 
 function paintOverlay(ctx, o, f) {
   head(ctx, o.head);
-  for (const l of o.labels) placeLabel(ctx, l);
+  // Two places close together would print one name over the other: the second waits.
+  const taken = [];
+  for (const l of o.labels) placeLabel(ctx, l, taken);
   if (o.stamp) landingStamp(ctx, o.stamp);
-  if (o.mark) mark(ctx, o.mark);
+  if (o.mark) mark(ctx);
   if (o.compass) compass(ctx, f ? f[4] || 0 : 0);
   if (o.opening) opening(ctx, o.opening);
   if (o.line) fitText(ctx, o.line, MARGIN, baseline(SAFE.top, 52 / 3, 1), 52 / 3, 600, SOFT, 0, SAFE.right - MARGIN);
@@ -712,7 +736,7 @@ function bigNumber(ctx, n) {
 }
 
 /** The small mark top right, `bruma-trip-mark`, and the OpenStreetMap credit under it. */
-function mark(ctx, m) {
+function mark(ctx) {
   const size = 40 / 3;
   const iconS = 64 / 3;
   const nameW = measure(ctx, job.appName, size, 800, -0.5 / 3);
@@ -725,7 +749,6 @@ function mark(ctx, m) {
     ctx.restore();
   }
   text(ctx, job.appName, SAFE.right, baseline(top + (iconS - size * 1.2) / 2, size, 1.2), size, ON, 800, 'right', -0.5 / 3);
-  text(ctx, m.credit, SAFE.right, baseline(top + iconS + 3, 28 / 3, 1.2), 28 / 3, SOFT, 600, 'right');
 }
 
 /** The compass, `bruma-trip-compass`: north as the camera has it, inside the safe area. */
@@ -782,16 +805,18 @@ function drawStamp(ctx, art, cx, cy, size) {
 }
 
 /** A place's name beside the road, `bruma-trip-label`: centred over it, kept off the words at the top. */
-function placeLabel(ctx, l) {
+function placeLabel(ctx, l, taken) {
   const [px, py] = project(l.lon, l.lat);
   const y = py - 12;
   if (!(px > 0 && px < W && y > 240 && y < H - 8) || l.opacity <= 0.01) return;
   const size = 44 / 3;
   const w = measure(ctx, l.text, size, 600, 0);
   const x = Math.min(W - 8 - w / 2, Math.max(8 + w / 2, px));
+  const box = { x0: x - w / 2 - 4, x1: x + w / 2 + 4, y0: y - size - 2, y1: y + 4 };
+  if (taken.some((b) => box.x0 < b.x1 && b.x0 < box.x1 && box.y0 < b.y1 && b.y0 < box.y1)) return;
+  taken.push(box);
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, l.opacity));
-  ctx.shadowColor = SEA; ctx.shadowBlur = 8 / 3; ctx.shadowOffsetY = 2 / 3;
   text(ctx, l.text, x, y, size, ON, 600, 'center', 0, true);
   ctx.restore();
 }
@@ -867,16 +892,24 @@ function text(ctx, s, x, y, size, color, weight, align = 'left', spacing = 0, fr
   ctx.textAlign = align;
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = color;
-  // A soft halo of the sea's colour, so the words read where mist or bright
-  // land rises behind them (T-369 phase 3). Shadows ignore the transform: device pixels.
+  // The design system's shadow for words on the trip map (`.bruma-trip-label`:
+  // 0 2px 8px the sea, in its 1080 px frame), so they hold where mist rises behind.
+  // Shadows ignore the transform: device pixels, a third of the scale per frame pixel.
   ctx.save();
-  ctx.shadowColor = WORD_HALO;
-  ctx.shadowBlur = 10 * ctx.getTransform().a;
+  wordShadow(ctx);
   ctx.fillText(s, x, y);
   ctx.restore();
   const m = ctx.measureText(s);
   const left = align === 'right' ? x - m.width : align === 'center' ? x - m.width / 2 : x;
   record(s, left, y - m.actualBoundingBoxAscent, m.width, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, free);
+}
+
+/** `text-shadow: 0 2px 8px var(--trip-sea)`, at the frame's scale. */
+function wordShadow(ctx) {
+  const px = ctx.getTransform().a / 3;
+  ctx.shadowColor = SEA;
+  ctx.shadowBlur = 8 * px;
+  ctx.shadowOffsetY = 2 * px;
 }
 
 function measure(ctx, s, size, weight, spacing = 0) {

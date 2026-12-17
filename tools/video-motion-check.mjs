@@ -1,24 +1,31 @@
 /**
- * The exported video's motion, measured on a real trip (T-367).
+ * The trip video's motion (T-367, T-369): how the camera moves, frame by frame.
  *
- *     node tools/video-motion-check.mjs --db <copy of madeira.db> [--trip 31] [--day 2026-12-08] [--camera normal|close]
+ *     node tools/video-motion-check.mjs --job tools/out/trip-video/job-day.json [--job ...]
+ *     node tools/video-motion-check.mjs --jobs tools/out/trip-video
+ *     node tools/video-motion-check.mjs --db <copy of madeira.db> [--trip 31] [--day 2026-12-08]
  *
- * Builds the job the way the app does (`buildVideoJob`), from the film
- * `film-check.mjs` composes (unmasked, without stamps: the camera is the same
- * either way), and reports how the camera moves on screen, frame by frame:
+ * `--job` reads a job as `tools/preview-trip-video.mjs` writes it; `--jobs` every
+ * `job-*.json` in a folder; `--db` builds one from a real trip the way the app
+ * does (roads matched, the island's box for the turn; no stamps, no 300 m
+ * mask: the camera is the same either way). It reports:
  *
- *   - **pan**: points per second the map slides under the frame (the frame is 360 wide);
- *   - **pan jolt**: how much that speed changes from one frame to the next, points
- *     per frame per frame. A smooth camera eases; a jolt is what reads as choppy;
- *   - **zoom**: levels per second, and its change frame to frame.
- *
- * It also reports how the road is revealed: the longest time between two
- * pieces the renderer switches on, while the pen moves.
+ *   - **turn**: the bearing's speed, degrees a second (the spec: about 60 at
+ *     most, eased in and out), and its change, degrees a second squared;
+ *   - **stalls**: a turn that stops and starts again: the speed falls under 5
+ *     degrees a second and climbs back over 20 before the turn is done. The eye
+ *     reads that as a stutter, however smooth each frame is;
+ *   - **reversals**: the turn changing direction while moving (more than 5
+ *     degrees a second each way), the swing's two ends excepted;
+ *   - **pan**: points a second the map's centre slides under the 360 point
+ *     frame, and its change from one frame to the next, points a frame squared;
+ *   - **zoom**: levels a second, and its change, levels a second squared;
+ *   - **tilt**: the pitch's range.
  *
  * Numbers only, never a place, so its output may be pasted anywhere.
  */
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -26,130 +33,114 @@ process.removeAllListeners('warning');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const load = (p) => import(pathToFileURL(path.join(root, 'app/src', p)).href);
 
-const { decodeRoadGraph } = await load('matching/roadGraph.ts');
-const { matchTrace } = await load('matching/mapMatch.ts');
-const { chainTimedRuns } = await load('matching/roadTrace.ts');
-const { activitiesAt } = await load('recording/activityTimeline.ts');
-const { keepSimplified } = await load('map/simplifyLine.ts');
-const { composeSouvenir } = await load('souvenir/composition.ts');
-const { buildVideoJob, prepareVideo } = await load('souvenir/videoJob.ts');
-const { headAt } = await load('souvenir/pacedFilm.ts');
-const { frameAt } = await load('souvenir/frame.ts');
-const { cameraPath } = await load('souvenir/replayMap.ts');
+const args = process.argv.slice(2);
+const all = (name) => args.flatMap((a, i) => (a === `--${name}` ? [args[i + 1]] : []));
+const arg = (name, fallback) => all(name)[0] ?? fallback;
 
-const arg = (name, fallback) => {
-  const i = process.argv.indexOf(`--${name}`);
-  return i === -1 ? fallback : process.argv[i + 1];
-};
-const { DatabaseSync } = await import('node:sqlite');
-const db = new DatabaseSync(arg('db'), { readOnly: true });
-const tripId = Number(arg('trip', db.prepare('SELECT max(id) AS id FROM trip').get().id));
-const day = arg('day', null);
-const camera = arg('camera', 'normal');
-// T-369: the camera is the orbit for every choice; --camera is kept for the old command lines.
-const fromTs = day === null ? -Infinity : new Date(`${day}T00:00:00`).getTime();
-const toTs = day === null ? Infinity : fromTs + 24 * 3600_000;
-const inRange = (ts) => ts >= fromTs && ts < toTs;
-
-const fixes = db.prepare('SELECT ts, lat, lon, accuracy_m, speed_mps FROM raw_fix WHERE trip_id = ? ORDER BY ts').all(tripId);
-const events = db.prepare('SELECT ts, activity, transition FROM activity_event ORDER BY ts').all();
-const labels = activitiesAt(events, fixes.map((fix) => fix.ts));
-const graph = decodeRoadGraph(JSON.parse(readFileSync(path.join(root, 'content/roads.json'), 'utf8')));
-const { chains } = matchTrace(graph, fixes.map((fix, i) => ({ ...fix, activity: labels[i] })));
-const runs = chains.flatMap((chain) => chainTimedRuns(graph, chain))
-  .map((run) => keepSimplified(run.points.filter((p) => inRange(p.ts)).map((p) => ({ ...p, accuracy_m: null }))))
-  .filter((points) => points.length >= 2);
-const film = composeSouvenir({
-  trace: { fixes: fixes.filter((f) => inRange(f.ts)), safeToShare: true, reason: 'motion-check' },
-  stamps: [], totalPlaces: 0, gapThresholdMs: 0,
-  roads: runs.map((points) => ({ faded: false, fixes: points })),
-});
-if (!film.renderable) throw new Error(`no film: ${film.reason}`);
-const dayKey = (ts) => new Date(ts).toISOString().slice(0, 10);
-const inside = fixes.filter((f) => inRange(f.ts));
-const jobInput = {
-  film, roads: runs.map((points) => ({ points })), awards: [], placeNames: new Map(), totalKm: 0,
-  firstTs: inside[0].ts, lastTs: inside[inside.length - 1].ts, dayKey, language: 'pt', title: 'Madeira',
-  islandOutlines: [], tier: 'free', choices: { info: 'discreet', camera },
-};
-const prepared = prepareVideo(jobInput);
-const job = buildVideoJob(jobInput, prepared);
-
-// MapLibre zoom (512 px tiles): the world is 512 * 2^z points wide.
-const mx = (lon) => (lon + 180) / 360;
-const my = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
-const fps = job.fps;
-const v = [];
-const z = [];
-for (let i = 1; i < job.frames.length; i += 1) {
-  const [, lon0, lat0, z0] = job.frames[i - 1];
-  const [, lon1, lat1, z1] = job.frames[i];
-  const world = 512 * 2 ** ((z0 + z1) / 2);
-  v.push([(mx(lon1) - mx(lon0)) * world, (my(lat1) - my(lat0)) * world]);
-  z.push(z1 - z0);
+const jobs = [];
+for (const file of all('job')) jobs.push([path.basename(file, '.json'), JSON.parse(readFileSync(file, 'utf8'))]);
+for (const dir of all('jobs')) {
+  for (const file of readdirSync(dir).filter((f) => /^job-.*\.json$/.test(f)).sort()) {
+    jobs.push([file.replace(/^job-|\.json$/g, ''), JSON.parse(readFileSync(path.join(dir, file), 'utf8'))]);
+  }
 }
-const pct = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))] : 0; };
-const speed = v.map(([x, y]) => Math.hypot(x, y) * fps);
-const jolt = v.slice(1).map(([x, y], i) => Math.hypot(x - v[i][0], y - v[i][1]));
-const zoomRate = z.map((d) => Math.abs(d) * fps);
-const zoomJolt = z.slice(1).map((d, i) => Math.abs(d - z[i]) * fps * fps);
-const f = (n) => n.toFixed(2);
-console.log(`trip ${tripId}${day ? ` day ${day}` : ''}, camera ${camera}: ${job.frames.length} frames at ${fps} fps`);
-console.log(`  pan pt/s        median ${f(pct(speed, 50))}  p95 ${f(pct(speed, 95))}  max ${f(Math.max(...speed))}`);
-console.log(`  pan jolt pt/f²  median ${f(pct(jolt, 50))}  p95 ${f(pct(jolt, 95))}  max ${f(Math.max(...jolt))}  frames over 1: ${jolt.filter((j) => j > 1).length}`);
-const zs = job.frames.map((fr) => fr[3]);
-console.log(`  zoom level      median ${f(pct(zs, 50))}  p90 ${f(pct(zs, 90))}`);
-console.log(`  zoom lv/s       p95 ${f(pct(zoomRate, 95))}  max ${f(Math.max(...zoomRate))}`);
-console.log(`  zoom jolt lv/s² p95 ${f(pct(zoomJolt, 95))}  max ${f(Math.max(...zoomJolt))}`);
-let gap = 0;
-for (const s of job.strokes) for (let k = 1; k < s.t.length; k += 1) gap = Math.max(gap, s.t[k] - s.t[k - 1]);
-console.log(`  road reveal: longest piece ${gap} ms (a frame is ${f(1000 / fps)})`);
+if (arg('db', null) !== null) jobs.push(await fromDatabase(arg('db'), arg('trip', null), arg('day', null)));
+if (jobs.length === 0) {
+  console.error('usage: --job <file> | --jobs <folder> | --db <copy of madeira.db> [--trip n] [--day yyyy-mm-dd]');
+  process.exit(1);
+}
+for (const [name, job] of jobs) report(name, job);
 
-// The pen as the viewer sees it: its head's motion on screen, the camera's taken out (flat; the tilt ignored).
-// The video against the in-app film (Google's map, 256 px tiles, the P30's 360 x 780 window), both at 60 fps.
-function penOnScreen(label, heads, cams, tileSize) {
-  const pos = heads.map((h, i) => {
-    if (h === null) return null;
-    const c = cams[i];
-    const world = tileSize * 2 ** c.zoom;
-    return [(mx(h.lon) - mx(c.lon)) * world, (my(h.lat) - my(c.lat)) * world];
+/** A job built from a real trip, the way the app builds one (videoSource.ts), without the mask and the stamps. */
+async function fromDatabase(file, trip, day) {
+  const { decodeRoadGraph } = await load('matching/roadGraph.ts');
+  const { matchTrace } = await load('matching/mapMatch.ts');
+  const { chainTimedRuns } = await load('matching/roadTrace.ts');
+  const { activitiesAt } = await load('recording/activityTimeline.ts');
+  const { buildVideoJob } = await load('souvenir/videoJob.ts');
+  const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(file, { readOnly: true });
+  const tripId = Number(trip ?? db.prepare('SELECT max(id) AS id FROM trip').get().id);
+  const fromTs = day === null ? -Infinity : new Date(`${day}T00:00:00`).getTime();
+  const toTs = day === null ? Infinity : fromTs + 24 * 3600_000;
+  const fixes = db.prepare('SELECT ts, lat, lon, accuracy_m, speed_mps FROM raw_fix WHERE trip_id = ? ORDER BY ts').all(tripId)
+    .filter((f) => f.ts >= fromTs && f.ts < toTs);
+  if (fixes.length < 2) throw new Error(`trip ${tripId}: no fixes`);
+  const events = db.prepare('SELECT ts, activity, transition FROM activity_event ORDER BY ts').all();
+  const labels = activitiesAt(events, fixes.map((f) => f.ts));
+  const graph = decodeRoadGraph(JSON.parse(readFileSync(path.join(root, 'content/roads.json'), 'utf8')));
+  const { chains } = matchTrace(graph, fixes.map((f, i) => ({ ...f, activity: labels[i] })));
+  const roads = chains.flatMap((chain) => chainTimedRuns(graph, chain)).filter((run) => run.points.length >= 2).map((run) => ({ points: run.points }));
+  // The island holding most of the trip, as videoSource.tripIsland picks it.
+  const islands = ['ilha-da-madeira', 'porto-santo'].map((id) => JSON.parse(readFileSync(path.join(root, `content/mist/${id}.json`), 'utf8')));
+  const inBox = (b) => fixes.filter((f) => f.lon >= b.west && f.lon <= b.east && f.lat >= b.south && f.lat <= b.north).length;
+  const mist = islands.reduce((best, m) => (inBox(m.box) > inBox(best.box) ? m : best));
+  const job = buildVideoJob({
+    roads, awards: [], places: new Map(), totalKm: 0, firstTs: fixes[0].ts, lastTs: fixes[fixes.length - 1].ts,
+    dayKey: (ts) => new Date(ts).toISOString().slice(0, 10), language: 'pt', title: 'Madeira', sharePercent: null, mist,
+    island: { west: mist.box.west + MIST_MARGIN_DEG, south: mist.box.south + MIST_MARGIN_DEG, east: mist.box.east - MIST_MARGIN_DEG, north: mist.box.north - MIST_MARGIN_DEG },
   });
-  const step = [];
-  for (let i = 1; i < pos.length; i += 1) if (pos[i] && pos[i - 1]) step.push(Math.hypot(pos[i][0] - pos[i - 1][0], pos[i][1] - pos[i - 1][1]));
-  const moving = step.filter((s) => s > 0.05);
-  const change = [];
-  for (let i = 1; i < step.length; i += 1) change.push(Math.abs(step[i] - step[i - 1]));
-  console.log(`  ${label}: pen on screen pt/frame median ${f(pct(moving, 50))} p95 ${f(pct(moving, 95))}; hops over 15 pt ${step.filter((s) => s > 15).length}; speed change pt/frame p95 ${f(pct(change, 95))}, over 2: ${change.filter((c) => c > 2).length}`);
+  return [`trip ${tripId}${day ? ` day ${day}` : ''}`, job];
 }
-{
-  const ms = (i) => i * (1000 / 60);
-  const n = Math.floor(film.durationMs / (1000 / 60));
-  const vHeads = []; const vCams = [];
-  for (let i = 0; i < n; i += 1) {
-    const fi = Math.min(job.frames.length - 1, Math.round((ms(i) / 1000) * fps));
-    const fr = job.frames[fi];
-    vHeads.push(ms(i) < prepared.finaleAtMs ? headAt(prepared.paced, ms(i)) : null);
-    vCams.push({ lon: fr[1], lat: fr[2], zoom: fr[3] });
+
+function report(name, job) {
+  const fps = job.fps ?? 60;
+  const frames = job.frames;
+  // MapLibre zoom (512 point tiles at the 360 point frame): the world is 512 * 2^z points wide.
+  const mx = (lon) => (lon + 180) / 360;
+  const my = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
+  const deg = [];
+  const pan = [];
+  const zoom = [];
+  for (let i = 1; i < frames.length; i += 1) {
+    const [, lon0, lat0, z0, b0] = frames[i - 1];
+    const [, lon1, lat1, z1, b1] = frames[i];
+    deg.push((b1 - b0) * fps);
+    const world = 512 * 2 ** ((z0 + z1) / 2);
+    pan.push([(mx(lon1) - mx(lon0)) * world, (my(lat1) - my(lat0)) * world]);
+    zoom.push((z1 - z0) * fps);
   }
-  penOnScreen('video  ', vHeads, vCams, 512);
-  const path = cameraPath(film, { width: 360, height: 780, padding: { top: 64, bottom: 160, left: 24, right: 24 } });
-  const camAt = (t) => {
-    let k = 0; while (k + 1 < path.length && path[k + 1].atMs <= t) k += 1;
-    const a = path[k], b = path[Math.min(k + 1, path.length - 1)];
-    const u = b.atMs > a.atMs ? Math.min(1, Math.max(0, (t - a.atMs) / (b.atMs - a.atMs))) : 0;
-    return { lon: a.camera.coordinates.longitude + (b.camera.coordinates.longitude - a.camera.coordinates.longitude) * u,
-      lat: a.camera.coordinates.latitude + (b.camera.coordinates.latitude - a.camera.coordinates.latitude) * u,
-      zoom: a.camera.zoom + (b.camera.zoom - a.camera.zoom) * u };
-  };
-  const aHeads = []; const aCams = [];
-  for (let i = 0; i < n; i += 1) {
-    const fr = frameAt(film, ms(i));
-    const last = fr.kind === 'draw' && fr.strokes.length ? fr.strokes[fr.strokes.length - 1] : null;
-    aHeads.push(last && last.length ? { lon: last[last.length - 1][0], lat: last[last.length - 1][1] } : null);
-    aCams.push(camAt(ms(i)));
+  const degAcc = deg.slice(1).map((d, i) => (d - deg[i]) * fps);
+  const panSpeed = pan.map(([x, y]) => Math.hypot(x, y) * fps);
+  const panJolt = pan.slice(1).map(([x, y], i) => Math.hypot(x - pan[i][0], y - pan[i][1]));
+  const zoomAcc = zoom.slice(1).map((d, i) => (d - zoom[i]) * fps);
+
+  // Stalls: moving (over 20), then under 5, then over 20 again, the same way round.
+  let stalls = 0;
+  let reversals = 0;
+  let state = 'still';
+  let lastDir = 0;
+  for (const d of deg) {
+    const a = Math.abs(d);
+    if (state === 'moving' && a < 5) state = 'stopped';
+    else if (a > 20) {
+      const dir = Math.sign(d);
+      if (state === 'stopped' && dir === lastDir) stalls += 1;
+      state = 'moving';
+      lastDir = dir;
+    }
   }
-  penOnScreen('in-app ', aHeads, aCams, 256);
-  const aSpeed = []; for (let i = 1; i < n; i += 1) { const w = 256 * 2 ** aCams[i].zoom; aSpeed.push(Math.hypot(mx(aCams[i].lon) - mx(aCams[i - 1].lon), my(aCams[i].lat) - my(aCams[i - 1].lat)) * w * 60); }
-  const aJolt = []; for (let i = 1; i < aSpeed.length; i += 1) aJolt.push(Math.abs(aSpeed[i] - aSpeed[i - 1]) / 60);
-  console.log(`  in-app camera: pan pt/s median ${f(pct(aSpeed, 50))} p95 ${f(pct(aSpeed, 95))}; jolt pt/f² p95 ${f(pct(aJolt, 95))} max ${f(Math.max(...aJolt))}; zoom median ${f(pct(aCams.map((c) => c.zoom - 1), 50))} (as MapLibre)`);
+  // Reversals: the direction flips between two moving spells; a swing (out and back) has one by design.
+  let dir = 0;
+  for (const d of deg) {
+    if (Math.abs(d) <= 5) continue;
+    const s = Math.sign(d);
+    if (dir !== 0 && s !== dir) reversals += 1;
+    dir = s;
+  }
+  const turned = frames[frames.length - 1][4] - frames[0][4];
+  const abs = (xs) => xs.map(Math.abs);
+  const max = (xs) => Math.max(0, ...abs(xs));
+  const pct = (xs, p) => { const s = abs(xs).sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))] : 0; };
+  const f = (n, d = 1) => n.toFixed(d);
+  const pitch = frames.map((fr) => fr[5]).filter(Number.isFinite);
+  console.log(`${name}: ${frames.length} frames at ${fps} fps, turned ${f(turned, 0)} degrees`);
+  console.log(`  turn deg/s      p95 ${f(pct(deg, 95))}  max ${f(max(deg))}`);
+  console.log(`  turn deg/s²     p95 ${f(pct(degAcc, 95))}  max ${f(max(degAcc))}`);
+  console.log(`  stalls ${stalls}  reversals ${reversals}${Math.abs(turned) < 1 && reversals <= 1 ? ' (a swing: one is its way back)' : ''}`);
+  console.log(`  pan pt/s        p95 ${f(pct(panSpeed, 95))}  max ${f(max(panSpeed))}`);
+  console.log(`  pan jolt pt/f²  p95 ${f(pct(panJolt, 95), 2)}  max ${f(max(panJolt), 2)}`);
+  console.log(`  zoom lv/s       p95 ${f(pct(zoom, 95), 2)}  max ${f(max(zoom), 2)};  lv/s² max ${f(max(zoomAcc), 2)};  levels ${f(Math.min(...frames.map((fr) => fr[3])), 2)} to ${f(Math.max(...frames.map((fr) => fr[3])), 2)}`);
+  if (pitch.length) console.log(`  tilt            ${f(Math.min(...pitch))} to ${f(Math.max(...pitch))} degrees`);
 }

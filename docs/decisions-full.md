@@ -6331,12 +6331,11 @@ frame inside the safe area (the island fills that band, so the text lay across t
 frame at the bottom edge, as today (under Instagram's caption, unreadable). Cost: a viewer who stops
 before 13 s, or a trimmed video, loses them.
 
-**Amended in phase 3 (16 Dec), for the lead to confirm:** the OSMF attribution guidelines (read
-16 Dec, page of 10 Sep 2026) ask, for a video where an OSM map is a major part, for the credit "in
-a corner of the map, in addition to" the end credits, and for openstreetmap.org/copyright in the end
-credits or description. So a small "© OpenStreetMap" sits under the top right mark on every frame
-before the last card, inside the safe area, and the last card keeps all three makers plus the URL.
-Rejected: last card only (what the lead chose, but the guidelines ask for both).
+**Confirmed 17 Dec, the lead: last card only.** The OSMF attribution guidelines (read 16 Dec, page
+of 10 Sep 2026) ask, for a video where an OSM map is a major part, for a credit "in a corner of the
+map, in addition to" the end credits, with openstreetmap.org/copyright in the end credits or the
+description. Phase 3 put a corner credit on every frame; the lead took it out again. The last card
+carries all three makers and the URL. Known gap against the guidelines: no corner credit.
 
 **Phase 3 (16 Dec), the words and what was found:**
 - The save screen's two choices (words, camera) and "Remove the mark" are gone: every video is the
@@ -6345,12 +6344,27 @@ Rejected: last card only (what the lead chose, but the guidelines ask for both).
 - Privacy: the line was simplified after the 300 m clip, so a chord could cut 0.9 m inside the
   circle (measured, a lane hugging it). Fixed by clipping again after simplifying (`videoRoads.ts`);
   `videoPrivacy.test.ts` checks the line, the job's strokes, the pen and the mist's cleared pieces.
-- The camera: the turn was judged against the trip's own middle, so a day out along one coast and
-  back turned a whole circle. Now against the island's middle (the mist box), and a trip under a
-  quarter of its island's half-width only swings. Every trip is held at least 5 km round its middle,
-  or a walk filled the frame with slope up into the words. A sea coloured halo under the words.
-- Still weak, for the lead: a levada walk clears little mist, so most of its frame is cloud; on a
-  south coast trip the island's middle rises behind the words.
+- The camera (16 and 17 Dec), each found on the contact sheets or by `tools/video-motion-check.mjs`:
+  - the turn was judged against the trip's own middle, so a day out along one coast and back
+    turned a whole circle; now against the island's middle, and a trip under a quarter of its
+    island's half-width only swings;
+  - every frame holds the trip's whole island (the ellipse in its land box, passed by the app as
+    `island`), as the approved frames do. Framed on the trip alone, a walk or a south coast day
+    had the island's middle and its mist rise behind the words, and the close cropped the island;
+  - the last card's island sits above its "Feito com" mark (1148 of 1920), as in the approved close;
+  - a turn never waits where the pen doubles back (a Porto Santo trip stopped and started twice):
+    it slows to half its average speed at least; a swing is held to 20 degrees a second (it
+    reached 54).
+- The words take the design system's shadow for words on the trip map (`.bruma-trip-label`, the
+  sea, 2 px down, 8 px blur), not a halo of their own.
+- The renderer, found on the way: MapLibre dropped every piece of a short trip's road at island
+  scale (a GeoJSON line shorter than its tolerance, about 115 m at zoom 8, is left out; the pieces
+  are 15 to 35 m): 0 road pixels, 2,465 with `tolerance: 0`. Two loads at once (the view loads
+  again when the job or the style changes) left two maps drawing; loads now run one at a time,
+  the latest wins. The place labels' shadow was a third of its size (canvas shadows ignore the
+  scale). Two place names close together printed over each other; the second now waits.
+- Still for the lead: a levada walk clears little mist, so at island scale it is a short bright
+  line on a clouded island. That is what the mist means; the camera does not hide it.
 
 **Found in the spec when checked against the code (16 Dec):**
 - The scene table's bearings are not one turn in one direction: 8 to 35 turns one way, 35 to 215

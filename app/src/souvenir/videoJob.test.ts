@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 
 import type { TimedRoad } from './pacedFilm.ts';
 import { zoomToHoldPoints } from './videoCamera.ts';
+import { headAt } from './pacedFilm.ts';
 import { DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, TRIP_VIDEO_MS } from './tripTimeline.ts';
 import { HOLD_PADDING, QUIET_SWEEP_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
 
@@ -153,14 +154,39 @@ test('a trip along one coast swings: the turn is judged against the island, not 
     const east = m <= 12_000 ? m : 24_000 - m;
     points.push({ ts: T0 + i * 5000, lat: 39.96 + (m <= 12_000 ? 0 : 400) / 111_320, lon: 10.03 + east * degPerM });
   }
-  const mist = { box: { west: 10, south: 39.95, east: 10.26, north: 40.15 }, width: 512, height: 512 };
-  const turnOf = (withIsland: boolean) => Math.max(...buildVideoJob(input({ roads: [{ points }], awards: [], ...(withIsland ? { mist } : {}) })).frames.map((f) => Math.abs(f[4])));
+  const island = { west: 10, south: 39.95, east: 10.26, north: 40.15 };
+  const turnOf = (withIsland: boolean) => Math.max(...buildVideoJob(input({ roads: [{ points }], awards: [], ...(withIsland ? { island } : {}) })).frames.map((f) => Math.abs(f[4])));
   assert.ok(turnOf(true) <= 30 + 1e-6, `turned to ${turnOf(true)}`);
   // The fixture is one that turns when the island is not known.
   assert.ok(turnOf(false) > 300);
 });
 
-test('a walk of a few hundred metres is held as wide as one of a few km (MIN_HOLD_KM)', () => {
+test('with its island known, every frame holds the whole island, and the pen stays below the words (T-369)', () => {
+  // A 22 by 22 km island; a walk near its north-west edge, the hardest place for the pen.
+  const island = { west: 10, south: 39.95, east: 10.26, north: 40.15 };
+  const walk = [eastward(40.12, 10.05, 3000, T0)];
+  const made = input({ roads: walk, island, awards: [] });
+  const prepared = prepareVideo(made);
+  const job = buildVideoJob(made, prepared);
+  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
+  const ellipse = Array.from({ length: 24 }, (_, a): [number, number] => [10.13 + 0.13 * Math.cos((a / 24) * 2 * Math.PI), 40.05 + 0.1 * Math.sin((a / 24) * 2 * Math.PI)]);
+  for (const [t, lon, lat, zoom, bearing, pitch, lower] of job.frames) {
+    // The island: at the opening and the close, held with the room the words leave;
+    // on the last card, above its "Feito com" mark (1148 of 1920).
+    if (t <= 1_000 || t >= NORTH_UP_MS + 300) {
+      const bottom = t <= 1_000 ? 0 : VIDEO_HEIGHT - 1148 / 3;
+      const room = zoomToHoldPoints({ lon, lat, zoom: 0 }, ellipse, viewport, { top: HOLD_PADDING.top - 12, bottom, left: 0, right: 0 }, pitch, lower, bearing);
+      assert.ok(zoom + 1 <= room + 1e-6, `island cut at ${t}`);
+    }
+    // The pen: always on screen, under the words.
+    const pen = headAt(prepared.paced, t);
+    if (pen === null) continue;
+    const room = zoomToHoldPoints({ lon, lat, zoom: 0 }, [[pen.lon, pen.lat]], viewport, { top: HOLD_PADDING.top - 12, bottom: 0, left: 0, right: 0 }, pitch, lower, bearing);
+    assert.ok(zoom + 1 <= room + 1e-6, `pen off at ${t}`);
+  }
+});
+
+test('without its island, a walk of a few hundred metres is held as wide as one of a few km (MIN_HOLD_KM)', () => {
   const zoomOf = (metres: number) => {
     const job = buildVideoJob(input({ roads: [eastward(40, 10, metres, T0)], awards: [] }));
     return job.frames[Math.round(job.frames.length / 2)][3];

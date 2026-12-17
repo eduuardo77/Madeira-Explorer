@@ -79,9 +79,9 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     if (at === undefined) continue;
     places.set(placeId, { name: place.name, lon: at.lon, lat: at.lat, svg: stampSvg(place.id, design, place.name, true, STAMP_PX), tiltDeg: design.tiltDeg });
   }
-  // The trip's island, for the percentage: the one holding most of its road.
+  // The trip's island, for the percentage and the camera: the one holding most of its road.
   const island = tripIsland(segments.flat());
-  const share = range === undefined && island !== null ? await carRoadShareFor(trip.id, island) : null;
+  const share = range === undefined && island !== null ? await carRoadShareFor(trip.id, island.withMargin) : null;
   // The figure the trip viewer shows: the trip's lit road, or the day's.
   const litM = range === undefined ? view?.litM : view?.days.find((day) => day.startTs === range.fromTs)?.litM;
 
@@ -109,6 +109,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       title: pack.destination ?? '',
       // A day's video leaves the percentage out: a day lights too little of an island to say.
       sharePercent: sharePercent(share),
+      island: island?.land,
       relief: RELIEF_CREDIT ?? undefined,
       imagery: IMAGERY_CREDIT ?? undefined,
     },
@@ -162,22 +163,23 @@ let ready: { key: string; atMs: number; value: Promise<ReadyVideo> } | null = nu
 
 /**
  * The island most of the trip's road is on, as a box from content: each
- * island's municipalities' outlines (D-017). Null when none holds any of it.
+ * island's municipalities' outlines (D-017): the land's box, and the same with
+ * the mist's margin of sea round it. Null when none holds any of it.
  */
-function tripIsland(points: ReadonlyArray<{ lat: number; lon: number }>): Box | null {
+function tripIsland(points: ReadonlyArray<{ lat: number; lon: number }>): { land: Box; withMargin: Box } | null {
   const byIsland = new Map<string, Array<ReadonlyArray<readonly [number, number]>>>();
   for (const region of getRegions()) {
     if (region.outline === null) continue;
     const key = region.islandId ?? '';
     byIsland.set(key, [...(byIsland.get(key) ?? []), region.outline]);
   }
-  let best: { box: Box; count: number } | null = null;
+  let best: { land: Box; withMargin: Box; count: number } | null = null;
   for (const outlines of byIsland.values()) {
     const box = islandBox(outlines);
     const count = points.filter((p) => p.lon >= box.west && p.lon <= box.east && p.lat >= box.south && p.lat <= box.north).length;
-    if (count > 0 && (best === null || count > best.count)) best = { box, count };
+    if (count > 0 && (best === null || count > best.count)) best = { land: islandBox(outlines, 0), withMargin: box, count };
   }
-  return best?.box ?? null;
+  return best === null ? null : { land: best.land, withMargin: best.withMargin };
 }
 
 /** A fix's local day, `YYYY-MM-DD`, as the trip viewer counts days. */

@@ -111,16 +111,17 @@ test('the keepsake: title on two lines, km, days and stamps, made with, all thre
   const credits = f.keepsake!.credits.join(' ');
   for (const maker of ['OpenStreetMap', 'Someone', 'EOX', 'openstreetmap.org/copyright']) assert.ok(credits.includes(maker), maker);
   assert.deepEqual(f.keepsake!.stamps, ['p0', 'p3']);
-  assert.equal(f.mark, null, 'the name moves to the card');
+  assert.equal(f.mark, false, 'the name moves to the card');
   assert.equal(f.number, null);
   const bare = overlayAt(plan(), 14_000).keepsake!.credits.join(' ');
   assert.match(bare, /NASA SRTM/);
 });
 
-test('the mark and the OpenStreetMap credit are on every frame before the keepsake', () => {
-  for (const f of frames()) {
-    if (f.scene === 'keepsake') continue;
-    assert.equal(f.mark?.credit, '© OpenStreetMap');
+test('the mark is on every frame before the keepsake; the map credits only on the last card (D-119)', () => {
+  for (const f of frames({ relief: 'Someone', imagery: 'Sentinel-2 cloudless, EOX' })) {
+    assert.equal(f.mark, f.scene !== 'keepsake');
+    const words = JSON.stringify({ ...f, keepsake: null });
+    assert.doesNotMatch(words, /OpenStreetMap|Someone|EOX|©/, `credit at ${f.scene}`);
   }
 });
 
@@ -133,7 +134,7 @@ test('no dates and no dashes in any word of any frame, in any language (D-119, T
   for (const language of LANGUAGES) {
     for (const f of frames({ language, relief: 'Someone', imagery: 'Sentinel-2 cloudless, EOX' })) {
       const words = [
-        ...(f.opening ?? []), f.line, f.number?.value, f.number?.unit, f.sub, f.mark?.credit,
+        ...(f.opening ?? []), f.line, f.number?.value, f.number?.unit, f.sub,
         ...(f.keepsake ? [...f.keepsake.title, f.keepsake.stats, f.keepsake.made] : []),
         ...f.labels.map((l) => l.text),
       ].filter((w): w is string => typeof w === 'string');

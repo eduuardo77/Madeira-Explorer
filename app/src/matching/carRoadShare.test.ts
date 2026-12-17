@@ -38,11 +38,12 @@ test('lit length counts each stretch once and leaves footpaths and other islands
   assert.ok(Math.abs(carRoadShare(net.graph, visited, box) - 0.25) < 0.01);
 });
 
-test('the percentage is rounded down, and left out below 5%', () => {
+test('the percentage is rounded down, and left out below 10% (the lead, 17 Dec 2026)', () => {
   assert.equal(sharePercent(0.1399), 13);
   assert.equal(sharePercent(0.13), 13);
-  assert.equal(sharePercent(0.0499), null);
-  assert.equal(sharePercent(0.05), 5);
+  assert.equal(sharePercent(0.0999), null);
+  assert.equal(sharePercent(0.05), null);
+  assert.equal(sharePercent(0.1), 10);
   assert.equal(sharePercent(null), null);
   assert.equal(sharePercent(1), 100);
 });

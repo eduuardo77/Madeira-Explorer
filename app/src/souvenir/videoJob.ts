@@ -300,6 +300,12 @@ export const MIN_HOLD_KM = 5;
  * never turns: a walk inland turned the whole island round for 9 km.
  */
 export const SMALL_TRIP_SHARE = 0.25;
+/**
+ * A trip reaching this share of its island's half-height north of the middle
+ * has reached the north coast: on Madeira about 32.79 degrees, north of the
+ * central massif, short of Santana (32.805) and São Vicente.
+ */
+export const NORTH_REACH = 0.35;
 /** How far the camera's centre leans toward the pen while it draws, a share of the way. */
 export const LEAN = 0.35;
 /** The zoom's easing, ms, and the most it changes, Google levels a second. */
@@ -335,10 +341,14 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   const radiusDeg = Math.max(1e-4, ...points.map(([lon, lat]) => Math.hypot((lon - centre.lon) * k, lat - centre.lat)));
   const islandRadiusDeg = island ? Math.hypot((island.east - island.west) * k, island.north - island.south) / 2 : radiusDeg;
   const islandCentre = island ? { lon: (island.west + island.east) / 2, lat: (island.south + island.north) / 2 } : null;
+  // A trip that reached its island's north coast turns, whatever its size, so
+  // that coast is seen from the north (the lead, 17 Dec 2026).
+  const reachesNorth = island !== undefined && points.some(([, lat]) => lat >= (island.south + island.north) / 2 + NORTH_REACH * (island.north - island.south) / 2);
   const bearings = orbitBearings({
     centre: islandCentre ?? centre,
     radiusDeg: Math.max(radiusDeg, islandRadiusDeg),
-    turns: radiusDeg >= SMALL_TRIP_SHARE * islandRadiusDeg,
+    turns: reachesNorth || radiusDeg >= SMALL_TRIP_SHARE * islandRadiusDeg,
+    mustTurn: reachesNorth,
     penAt: (t) => headAt(paced, t),
     durationMs,
     stepMs,

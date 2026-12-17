@@ -50,6 +50,7 @@ const port = Number(arg('port', '8124'));
 const { decodeRoadGraph } = await load('matching/roadGraph.ts');
 const { carRoadShare, sharePercent } = await load('matching/carRoadShare.ts');
 const { buildVideoJob } = await load('souvenir/videoJob.ts');
+const { DRAW_FROM_MS, DRAW_TO_MS } = await load('souvenir/tripTimeline.ts');
 const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
 /** The island's land box, as the app passes it: the baked mist's box less its margin of sea. */
 const landOf = (b) => ({ west: b.west + MIST_MARGIN_DEG, south: b.south + MIST_MARGIN_DEG, east: b.east - MIST_MARGIN_DEG, north: b.north - MIST_MARGIN_DEG });
@@ -168,6 +169,8 @@ const TYPES = {
   levada: { days: [[['furadoA', 'furadoB']]], mode: WALK, island: 'ilha-da-madeira', stamps: true, levada: 'levada-do-furado' },
   portosanto: { days: [[['baleira', 'calhetaPS'], ['calhetaPS', 'camachaPS']], [['camachaPS', 'portela'], ['portela', 'baleira']]], mode: DRIVE, island: 'porto-santo', stamps: true },
   nostamps: { days: SOUTH, mode: DRIVE, island: 'ilha-da-madeira', stamps: false },
+  // One day like the lead's 21 Nov 2026: east, up to the north coast, back over the middle; no stamp earned.
+  north: { days: [[['funchal', 'machico'], ['machico', 'santana'], ['santana', 'poiso'], ['poiso', 'funchal']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: false },
 };
 const wanted = arg('types', Object.keys(TYPES).join(',')).split(',');
 
@@ -252,6 +255,17 @@ function makeTrip(name) {
     maxDegPerS: Number(Math.max(...rates.map(Math.abs)).toFixed(1)),
     maxDegPerS2: Math.round(Math.max(...jolts)),
     zoom: [Math.min(...job.frames.map((f) => f[3])).toFixed(2), Math.max(...job.frames.map((f) => f[3])).toFixed(2)],
+    // The longest the bearing stays within 2 degrees while the pen draws, ms (never over 2,000: the lead, 17 Dec).
+    longestHoldMs: (() => {
+      const d = job.frames.filter((f) => f[0] >= DRAW_FROM_MS && f[0] <= DRAW_TO_MS);
+      let longest = 0;
+      for (let a = 0; a < d.length; a += 1) {
+        let lo = d[a][4], hi = lo, b = a;
+        while (b + 1 < d.length && Math.max(hi, d[b + 1][4]) - Math.min(lo, d[b + 1][4]) <= 2) { b += 1; lo = Math.min(lo, d[b][4]); hi = Math.max(hi, d[b][4]); }
+        longest = Math.max(longest, d[b][0] - d[a][0]);
+      }
+      return Math.round(longest);
+    })(),
   };
   const summary = { days: type.days.length, km: Math.round(km), stamps: awards.length, share: Number((share * 100).toFixed(1)), percent: sharePercent(share), camera };
   console.log(`${name}: ${JSON.stringify(summary)}`);
@@ -452,7 +466,10 @@ async function scan(types, styleData, iconUrl, params) {
       }
       if (n > 0) bad.push([i, n, top]);
       if (n > worst.n) worst = { n, i };
-      if (i % 60 === 0) say(name + ': frame ' + i + ', ' + bad.length + ' with black');
+      if (i % 60 === 0) {
+        say(name + ': frame ' + i + ', ' + bad.length + ' with black');
+        fetch('/save?name=scan-progress.txt', { method: 'POST', body: name + ' ' + i + ' black ' + bad.length + ' ' + new Date().toISOString() });
+      }
     }
     if (!want && worst.i >= 0) {
       showFrame(worst.i); await settled(map, 15000);

@@ -479,6 +479,12 @@ export function orbitBearings(input: {
   lookAheadMs?: number;
   /** False for a trip that stayed in one small part of its island: it swings, never turns. */
   turns?: boolean;
+  /**
+   * True for a trip that reached its island's far (north) side: it turns, never
+   * only swings, so that coast is seen from the north (the lead, 17 Dec 2026: a
+   * day to Santana swung 30 degrees and held one angle for 7 s).
+   */
+  mustTurn?: boolean;
 }): number[] {
   const { stepMs } = input;
   const maxDegPerS = input.maxDegPerS ?? ORBIT_MAX_DEG_PER_S;
@@ -527,9 +533,13 @@ export function orbitBearings(input: {
   const step = (maxDegPerS * stepMs) / 1000;
   const closeFrom = Math.floor(input.northUpMs / stepMs);
 
-  // Each way round, ending north up at the next whole turn or the one after.
+  // Each way round, ending north up where it began or one whole turn on. From
+  // the nearest north: rounding up or down from a start a hair off north
+  // (-0.1 degrees) counted a whole turn too many, and a trip round the island
+  // turned 720 degrees (17 Dec 2026).
+  const north = Math.round(start / 360) * 360;
   const candidate = (dir: 1 | -1, turns: 0 | 1): number[] => {
-    const end = dir > 0 ? Math.ceil(start / 360 - 1e-9) * 360 + 360 * turns : Math.floor(start / 360 + 1e-9) * 360 - 360 * turns;
+    const end = north + dir * 360 * turns;
     const low = Math.min(start, end);
     const high = Math.max(start, end);
     const b: number[] = [start];
@@ -554,20 +564,55 @@ export function orbitBearings(input: {
     let m1 = count - 2;
     while (m1 > m0 && !moving(m1)) m1 -= 1;
     m1 += 1;
+    // And from the first frame the pen draws to north up: a turn that waited for
+    // the pen at the start, or arrived early, held still while the road drew.
+    if (m1 > m0) {
+      m0 = Math.min(m0, Math.floor(input.drawFromMs / stepMs));
+      m1 = Math.max(m1, Math.min(count - 1, closeFrom));
+    }
     if (m1 - m0 > 1) {
       for (let i = m0 + 1; i < m1; i += 1) b[i] = (b[i] + b[m0] + ((b[m1] - b[m0]) * (i - m0)) / (m1 - m0)) / 2;
     }
     return b;
   };
-  // A trip on one side of the island: a gentle swing out and back, no turn at all,
-  // and slower than a turn (it reached 54 degrees a second, 17 Dec).
-  const swingStep = (Math.min(maxDegPerS, SWING_MAX_DEG_PER_S) * stepMs) / 1000;
+  // A trip on one side of the island: a gentle swing out and back, no turn at
+  // all, toward the side the pen asks for on average. Always moving: out from
+  // the first frame the pen draws to the middle of the way to north up, then
+  // back, a straight run eased at the turnaround (`SWING_TURN_MS`). Clamped to
+  // the pen's wish it held at its limit for seconds (7 s on the lead's 21 Nov
+  // day, 17 Dec 2026).
   const swing = (): number[] => {
-    const b = want.map((w, i) => (wish[i] === null && i * stepMs > input.drawToMs ? 0 : clamp(wrap180(w), -SWING_DEG, SWING_DEG)));
+    let e = 0;
+    let n = 0;
+    for (let i = 0; i < count; i += 1) {
+      const t = i * stepMs;
+      if (t < input.drawFromMs || t > input.drawToMs || wish[i] === null) continue;
+      e += Math.sin((want[i] * Math.PI) / 180);
+      n += Math.cos((want[i] * Math.PI) / 180);
+    }
+    const side = Math.atan2(e, n) >= 0 ? 1 : -1;
+    const from = input.drawFromMs;
+    const to = input.northUpMs;
+    const mid = (from + to) / 2;
+    const raw = Array.from({ length: count }, (_, i) => {
+      const t = i * stepMs;
+      const u = t <= from || t >= to ? 0 : 1 - Math.abs(t - mid) / (mid - from);
+      return side * SWING_DEG * u;
+    });
+    // The turnaround eased, the ends too: smoothing keeps it under the straight run's speed.
+    const sigma = SWING_TURN_MS / stepMs;
+    const reach = Math.ceil(sigma * 3);
+    const b = raw.map((_, i) => {
+      let sum = 0;
+      let w = 0;
+      for (let j = -reach; j <= reach; j += 1) {
+        const g = Math.exp(-(j * j) / (2 * sigma * sigma));
+        sum += raw[clamp(i + j, 0, count - 1)] * g;
+        w += g;
+      }
+      return sum / w;
+    });
     for (let i = closeFrom; i < count; i += 1) b[i] = 0;
-    for (let i = 1; i < count; i += 1) b[i] = clamp(b[i], b[i - 1] - swingStep, b[i - 1] + swingStep);
-    for (let i = closeFrom; i < count; i += 1) b[i] = 0;
-    for (let i = count - 2; i >= 0; i -= 1) b[i] = clamp(b[i], b[i + 1] - swingStep, b[i + 1] + swingStep);
     return b;
   };
   // What a camera costs: each frame, how far it is from where the pen asks to be
@@ -580,9 +625,10 @@ export function orbitBearings(input: {
     }
     return c;
   };
-  let raw = swing();
-  let best = cost(raw);
-  for (const [dir, turns] of input.turns === false ? [] : ([[1, 0], [-1, 0], [1, 1], [-1, 1]] as const)) {
+  let raw = input.mustTurn ? candidate(1, 1) : swing();
+  let best = input.mustTurn ? Infinity : cost(raw);
+  const options = input.turns === false ? [] : input.mustTurn ? ([[1, 1], [-1, 1]] as const) : ([[1, 0], [-1, 0], [1, 1], [-1, 1]] as const);
+  for (const [dir, turns] of options) {
     const b = candidate(dir, turns);
     const c = cost(b);
     if (c < best) {
@@ -620,6 +666,8 @@ const WISH_SMOOTH_MS = 700;
 const TURN_COST = 0.04;
 /** The gentle swing's reach either side of north up, degrees, for a trip that stayed on one side. */
 export const SWING_DEG = 30;
+/** How long a swing takes to turn round at its widest, ms (a Gaussian's width): never a hold. */
+export const SWING_TURN_MS = 260;
 /** The swing's speed limit, degrees a second: 60 degrees across in three seconds. */
 export const SWING_MAX_DEG_PER_S = 20;
 

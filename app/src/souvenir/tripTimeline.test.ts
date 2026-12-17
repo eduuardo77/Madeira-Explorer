@@ -11,7 +11,7 @@ import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, MAX_CLOSER, NORTH_UP_MS, roadClo
 
 test('six scenes in 15 s, in order, as approved', () => {
   assert.equal(TRIP_VIDEO_MS, 15_000);
-  assert.deepEqual(SCENES.map((s) => s.fromMs), [0, 2_000, 4_000, 6_000, 10_000, 13_000]);
+  assert.deepEqual(SCENES.map((s) => s.fromMs), [0, 2_000, 4_000, 6_000, 10_600, 13_000]);
   assert.equal(sceneAt(0), 'opening');
   assert.equal(sceneAt(1_999), 'opening');
   assert.equal(sceneAt(2_000), 'firstRoads');

@@ -51,8 +51,8 @@ export function carRoadShare(graph: RoadGraph, visited: Visited, box: Box, netwo
   return networkM > 0 ? Math.min(1, litCarM(graph, visited, box) / networkM) : 0;
 }
 
-/** Below this the percentage scene is left out (D-119). */
-export const SHARE_SHOWN_FROM = 0.05;
+/** Below this the percentage scene is left out and the full km held instead (D-119; 10% since the lead, 17 Dec 2026, was 5%). */
+export const SHARE_SHOWN_FROM = 0.1;
 
 /** The share as a whole percentage, always rounded down (D-119: "never round up"); null when too small to show. */
 export function sharePercent(share: number | null): number | null {

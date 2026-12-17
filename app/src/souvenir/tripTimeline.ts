@@ -14,9 +14,17 @@
 
 export const TRIP_VIDEO_MS = 15_000;
 
-/** The pen draws between these, ms: after the cut to mist, done a second before the close. */
+/**
+ * The pen draws between these, ms: after the cut to mist, and done (its quiet
+ * roads swept in too, `QUIET_SWEEP_MS` after) before the percentage, so the
+ * road is whole and the km counter at its total first (the lead, 17 Dec 2026:
+ * the percentage came while the road was still drawing; it ran to 12 s and
+ * the percentage came at 10).
+ */
 export const DRAW_FROM_MS = 2_000;
-export const DRAW_TO_MS = 12_000;
+export const DRAW_TO_MS = 9_600;
+/** When the percentage comes: the whole road and its full km held a second first. */
+export const PERCENT_FROM_MS = 10_600;
 /** From here the camera comes round to north up, held from `NORTH_UP_MS`. */
 export const CLOSE_FROM_MS = 13_000;
 export const NORTH_UP_MS = 14_400;
@@ -28,7 +36,7 @@ export const SCENES: ReadonlyArray<{ scene: TripScene; fromMs: number }> = [
   { scene: 'firstRoads', fromMs: 2_000 },
   { scene: 'stamp', fromMs: 4_000 },
   { scene: 'coast', fromMs: 6_000 },
-  { scene: 'percentage', fromMs: 10_000 },
+  { scene: 'percentage', fromMs: PERCENT_FROM_MS },
   { scene: 'keepsake', fromMs: 13_000 },
 ];
 

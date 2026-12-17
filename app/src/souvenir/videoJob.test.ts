@@ -217,3 +217,66 @@ test('the island sits under the opening\'s title, and low in the frame while the
   assert.ok(job.frames[30][3] > job.frames[Math.round(job.frames.length / 2)][3] - 0.7 + 0.1);
   assert.ok(OPENING_ROOM.left < 0 && OPENING_ROOM.right < 0);
 });
+
+/** The longest the bearing stays within 2 degrees while the pen draws, ms. */
+function longestHoldMs(job: VideoJob): number {
+  const drawing = job.frames.filter((f) => f[0] >= DRAW_FROM_MS && f[0] <= DRAW_TO_MS);
+  let longest = 0;
+  for (let a = 0; a < drawing.length; a += 1) {
+    let lo = drawing[a][4];
+    let hi = lo;
+    let b = a;
+    while (b + 1 < drawing.length) {
+      const next = drawing[b + 1][4];
+      if (Math.max(hi, next) - Math.min(lo, next) > 2) break;
+      lo = Math.min(lo, next);
+      hi = Math.max(hi, next);
+      b += 1;
+    }
+    longest = Math.max(longest, drawing[b][0] - drawing[a][0]);
+  }
+  return longest;
+}
+
+test('a day that reaches the north coast turns to see it from the north; no camera holds 2 s while drawing (T-369, 17 Dec)', () => {
+  // A 40 by 22 km island; a day from the south coast up to the north coast and back, a third of its width.
+  const island = { west: 10, south: 39.95, east: 10.47, north: 40.15 };
+  const north = (lat0: number, lat1: number, lon: number, startTs: number): TimedRoad => {
+    const points = [];
+    for (let k = 0; k <= 60; k += 1) points.push({ ts: startTs + k * 20_000, lat: lat0 + ((lat1 - lat0) * k) / 60, lon });
+    return { points };
+  };
+  const upAndBack = [north(39.97, 40.13, 10.2, T0), eastward(40.13, 10.2, 4000, T0 + 1_300_000), north(40.13, 39.97, 10.247, T0 + 1_500_000)];
+  const job = buildVideoJob(input({ roads: upAndBack, island, awards: [] }));
+  const bearings = job.frames.map((f) => f[4]);
+  assert.ok(Math.abs(Math.abs(bearings[bearings.length - 1] - bearings[0]) - 360) < 1, `a whole turn: ${bearings[0]} to ${bearings[bearings.length - 1]}`);
+  // While the pen is on the north coast, the camera faces south, more or less (seen from the north).
+  const prepared = prepareVideo(input({ roads: upAndBack, island, awards: [] }));
+  const onNorth = job.frames.filter((f) => { const p = headAt(prepared.paced, f[0]); return p !== null && p.lat > 40.12; });
+  assert.ok(onNorth.length > 0);
+  assert.ok(onNorth.some((f) => Math.abs(((((f[4] % 360) + 360) % 360) - 180)) < 60), 'seen from the north');
+  assert.ok(longestHoldMs(job) <= 2_000, `held ${longestHoldMs(job)} ms`);
+  // A day in the south swings, and still never holds; the fixture trip turns, and never holds.
+  const south = buildVideoJob(input({ roads: [eastward(39.97, 10.1, 8000, T0)], island, awards: [] }));
+  assert.ok(longestHoldMs(south) <= 2_000, `the swing held ${longestHoldMs(south)} ms`);
+  assert.ok(Math.max(...south.frames.map((f) => Math.abs(f[4]))) <= 30 + 1e-6);
+  assert.ok(longestHoldMs(buildVideoJob(input())) <= 2_000);
+  // One whole turn at most: a start a hair west of north once counted two (720 degrees).
+  for (const job of [buildVideoJob(input()), buildVideoJob(input({ island }))]) {
+    const b = job.frames.map((f) => f[4]);
+    assert.ok(Math.abs(b[b.length - 1] - b[0]) <= 361, `turned ${b[b.length - 1] - b[0]}`);
+  }
+});
+
+test('the road is whole and the km at its total before the percentage comes (T-369, 17 Dec)', () => {
+  const job = buildVideoJob(input({ sharePercent: 13 }));
+  const lastRoad = Math.max(...job.strokes.flatMap((s) => s.t));
+  const firstPercent = job.overlays.findIndex((o) => o.number !== null && o.number.value.endsWith('%'));
+  assert.ok(firstPercent > 0);
+  const percentAt = job.frames[firstPercent][0];
+  assert.ok(lastRoad < percentAt - 300, `road until ${lastRoad}, percentage at ${percentAt}`);
+  // The frame before the percentage shows the full km, as the opening said it.
+  const before = job.overlays[firstPercent - 1];
+  assert.equal(before.number!.value, job.overlays[0].opening![1].replace(/\D/g, ''));
+  assert.ok(job.overlays.slice(0, firstPercent).every((o) => o.stamp === null || job.frames[job.overlays.indexOf(o)][0] < percentAt));
+});

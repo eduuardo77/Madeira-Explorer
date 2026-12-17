@@ -88,6 +88,9 @@ mkdirSync(out, { recursive: true });
 const png = (rgba, width, height) => {
   const p = new PNG({ width, height });
   p.data = Buffer.from(rgba.buffer, rgba.byteOffset, rgba.byteLength);
+  // No colour under a transparent pixel: it never draws (a canvas works in
+  // premultiplied alpha) and the noise cost the mist PNG 0.6 MB (17 Dec).
+  for (let i = 0; i < p.data.length; i += 4) if (p.data[i + 3] === 0) p.data[i] = p.data[i + 1] = p.data[i + 2] = 0;
   return PNG.sync.write(p, { colorType: 6 });
 };
 

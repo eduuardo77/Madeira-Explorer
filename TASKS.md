@@ -166,7 +166,10 @@ permission, L3 privacy contact.
       preview, whole trip 29.2/29.1 fps to 52.9/53.6 (stalls over 100 ms 26 to 2 in 20 s), the 8 Dec
       day 56.2/55.3 to 56.2/55.3, none over 100 ms; export, whole trip 1,093 frames in 56.1 s to
       900 in 38.6 s, the day 657 in 32.1 s to 900 in 19.7 s; APK 43.64 to 44.30 MB (mist 0.63 MB after
-      zeroing colour under transparent pixels). **For the lead:** watch both videos. D-118 no
+      zeroing colour under transparent pixels). Checked on the lead's trips (all 24 days with road and
+      the whole trip): pieces too short for MapLibre are dropped (0 to 42 a day, 253 on the trip) but
+      every one lies within 150 m (a pixel) of kept road, and side by side with no simplification no
+      road breaks. **For the lead:** watch both videos. D-118 no
       longer blocks a store build (the lead, 16 Dec).
 - [ ] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
       the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the

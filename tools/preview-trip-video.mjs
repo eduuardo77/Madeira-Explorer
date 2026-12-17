@@ -13,8 +13,10 @@
  *
  * Frame scan: open http://localhost:8124/?scan=1 instead. Every one of each
  * type's frames is drawn in order and its map counted for black or see-through
- * pixels (nothing drawn: only sea may show, T-369); the faulty frames go to
- * report-scan.json and the worst of each type to scan-<type>-<frame>.png.
+ * pixels (nothing drawn: only sea may show, T-369), and checked for the
+ * layout: a stamp cut by the edge, over the words or in the percentage scene,
+ * land at the opening's title, the share of island in the bottom 40% while the
+ * pen draws (bottomEmpty: under 5%). The faults go to report-scan.json and the worst of each type to scan-<type>-<frame>.png.
  * ?shots=round:378,390;portosanto:300 saves those frames whole as shot-<type>-<frame>.png.
  *
  * Types: round (a whole trip round the island), day (one day of it), south
@@ -223,6 +225,12 @@ function makeTrip(name) {
     roads: videoRoads(roads, dayEnds(roads.flat().map((f) => ({ ...f, accuracy_m: 10 }))), 300),
     awards,
     places,
+    // As videoSource gives it: every place, best known first (T-369).
+    passed: pack.places.filter((p) => p.geofences.length > 0).map((p) => ({
+      id: p.id, name: p.name, lon: p.geofences[0].lon, lat: p.geofences[0].lat,
+      rank: { village: 0, landmark: 1, beach: 2, viewpoint: 3, levada: 4 }[p.category] ?? 9,
+      fences: p.geofences.map(({ lat, lon, radiusM }) => ({ lat, lon, radiusM })),
+    })),
     totalKm: km,
     firstTs: all[0].ts,
     lastTs: all[all.length - 1].ts,
@@ -387,6 +395,7 @@ async function scan(types, styleData, iconUrl, params) {
     const want = shots[name];
     map.setPixelRatio(want ? 3 : 1);
     const bad = [];
+    const layout = { stampCut: [], stampOverWords: [], stampInPercentage: [], landByTitle: [], bottomEmpty: [], bottomLandMin: 1 };
     let worst = { n: 0, i: -1 };
     const last = want ? Math.max(...want) : jobData.frames.length - 1;
     for (let i = 0; i <= last; i += 1) {
@@ -404,9 +413,37 @@ async function scan(types, styleData, iconUrl, params) {
         await fetch('/save?name=shot-' + name + '-' + i + '.png', { method: 'POST', body: blob });
         continue;
       }
+      // The map alone over its sea: how much of it is land (or mist, or road) where.
+      cx.fillStyle = '#0a375c'; cx.fillRect(0, 0, W, H);
+      cx.drawImage(map.getCanvas(), 0, 0, W, H);
+      const land = cx.getImageData(0, 0, W, H).data;
+      const isLand = (p) => Math.abs(land[p] - 10) + Math.abs(land[p + 1] - 55) + Math.abs(land[p + 2] - 92) > 60;
       // The frame as the export composes it (renderer.js composeFrame), over black.
       cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H);
+      window.brumaDrawn = [];
       composeFrame(cx, i, W, H, 1);
+      const drawn = window.brumaDrawn; window.brumaDrawn = null;
+      const ov = jobData.overlays[i];
+      const t = jobData.frames[i][0];
+      const words = drawn.filter((b) => !b.free);
+      for (const st of drawn.filter((b) => b.stamp)) {
+        if (st.x0 < 0 || st.y0 < 0 || st.x1 > W || st.y1 > H) layout.stampCut.push([i, st.s]);
+        if (words.some((b) => st.x0 < b.x1 && b.x0 < st.x1 && st.y0 < b.y1 && b.y0 < st.y1)) layout.stampOverWords.push([i, st.s]);
+        if (ov.scene === 'percentage' || ov.number && ov.number.unit === '') layout.stampInPercentage.push(i);
+      }
+      if (ov.opening) {
+        const titleBottom = Math.ceil(Math.max(...words.map((b) => b.y1)));
+        let n = 0;
+        for (let y = 0; y <= titleBottom + 4; y += 1) for (let x = 0; x < W; x += 1) if (isLand((y * W + x) * 4)) n += 1;
+        if (n > 0) layout.landByTitle.push([i, n, titleBottom]);
+      }
+      if (t >= 2600 && t < 13000) {
+        let n = 0;
+        for (let y = Math.round(H * 0.6); y < H; y += 1) for (let x = 0; x < W; x += 1) if (isLand((y * W + x) * 4)) n += 1;
+        const share = n / (W * (H - Math.round(H * 0.6)));
+        layout.bottomLandMin = Math.min(layout.bottomLandMin, share);
+        if (share < 0.05) layout.bottomEmpty.push(i);
+      }
       const px = cx.getImageData(0, 0, W, H).data;
       let n = 0;
       let top = H;
@@ -423,7 +460,10 @@ async function scan(types, styleData, iconUrl, params) {
       const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
       await fetch('/save?name=scan-' + name + '-' + worst.i + '.png', { method: 'POST', body: blob });
     }
-    report[name] = { frames: jobData.frames.length, framesWithBlack: bad.length, worst, first: bad.slice(0, 3), lastBad: bad.slice(-3) };
+    const few = (a) => ({ count: a.length, first: a.slice(0, 4) });
+    report[name] = { frames: jobData.frames.length, framesWithBlack: bad.length, worst, first: bad.slice(0, 3), lastBad: bad.slice(-3),
+      stampCut: few(layout.stampCut), stampOverWords: few(layout.stampOverWords), stampInPercentage: few(layout.stampInPercentage),
+      landByTitle: few(layout.landByTitle), bottomEmpty: few(layout.bottomEmpty), bottomLandMin: Number(layout.bottomLandMin.toFixed(3)) };
     say(name + ': ' + bad.length + ' frames with black');
     exporting = null;
   }

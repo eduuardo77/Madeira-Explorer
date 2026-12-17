@@ -48,6 +48,14 @@ const KEEPSAKE_FROM_MS = SCENES.find((s) => s.scene === 'keepsake')!.fromMs;
 
 export type OverlayPlace = { name: string; lon: number; lat: number };
 
+/**
+ * A place the trip went by, for a trip that earned no stamp (T-369): its name
+ * goes beside the road as the pen passes, so the middle is not only a line and
+ * a number. `rank`: lower is better known (a village before a viewpoint).
+ * Already held off the mask by the caller, as the stamps are.
+ */
+export type PassedPlace = OverlayPlace & { id: string; rank: number; fences: ReadonlyArray<{ lat: number; lon: number; radiusM: number }> };
+
 export type OverlayInput = {
   language: Language;
   paced: PacedFilm;
@@ -61,6 +69,8 @@ export type OverlayInput = {
   sharePercent: number | null;
   /** Award place ids to their names and where they are. */
   places: ReadonlyMap<string, OverlayPlace>;
+  /** Places the trip went by; named only when it shows no stamp. */
+  passed?: ReadonlyArray<PassedPlace>;
   /** Who made the terrain, from the map style (D-017); NASA SRTM when not given. */
   relief?: string;
   /** Who made the satellite ground, from the map style; none when absent. */
@@ -101,10 +111,13 @@ export function planOverlay(input: OverlayInput): OverlayPlan {
   // drawing left to see it; the others get their name beside the road instead.
   const stamps: OverlayPlan['stamps'] = [];
   const labels: OverlayPlan['labels'] = [];
-  const labelsTo = input.sharePercent === null ? DRAW_TO_MS : PERCENT_FROM_MS;
+  const labelsTo = input.sharePercent === null ? DRAW_TO_MS : Math.min(DRAW_TO_MS, PERCENT_FROM_MS);
+  // Every stamp gone before the percentage comes (the lead, 17 Dec 2026: one was
+  // still landing over it).
+  const stampsTo = labelsTo;
   for (const award of awards) {
     const free = stamps.length === 0 || stamps[stamps.length - 1].startMs + STAMP_MS <= award.atMs;
-    if (free && award.atMs >= DRAW_FROM_MS && award.atMs + STAMP_MS <= DRAW_TO_MS) {
+    if (free && award.atMs >= DRAW_FROM_MS && award.atMs + STAMP_MS <= stampsTo) {
       stamps.push({ startMs: award.atMs, placeId: award.placeId });
       continue;
     }
@@ -123,7 +136,51 @@ export function planOverlay(input: OverlayInput): OverlayPlan {
 
   const ids = awards.map((a) => a.placeId);
   const keepsakeStamps = ids.length === 0 ? [] : ids.length === 1 ? [ids[0]] : [ids[0], ids[ids.length - 1]];
-  return { ...input, stamps, labels, arrivesFar, keepsakeStamps };
+  let places = input.places;
+  if (awards.length === 0 && input.passed !== undefined && input.passed.length > 0) {
+    const named = passedLabels(input.paced, input.passed, labelsTo);
+    labels.push(...named.labels);
+    places = new Map([...input.places, ...named.places]);
+  }
+  return { ...input, places, stamps, labels, arrivesFar, keepsakeStamps };
+}
+
+/** Names passed this close after one another, at the least, ms: one at a time reads better than two at once. */
+export const PASSED_GAP_MS = 900;
+
+/**
+ * The names of the best known places the pen goes by (`PassedPlace`), each when
+ * the pen first comes inside one of its fences, chosen best known first while
+ * they fit: two at once at most, `PASSED_GAP_MS` apart, gone by `toMs`.
+ */
+function passedLabels(paced: PacedFilm, passed: ReadonlyArray<PassedPlace>, toMs: number): { labels: OverlayPlan['labels']; places: Map<string, OverlayPlace> } {
+  const reached: { place: PassedPlace; atMs: number }[] = [];
+  for (const place of passed) {
+    let at = Infinity;
+    for (const stroke of paced.strokes) {
+      if (stroke.quiet || stroke.timesMs[0] >= at) continue;
+      for (let k = 0; k < stroke.coordinates.length && stroke.timesMs[k] < at; k += 1) {
+        const c = stroke.coordinates[k];
+        if (place.fences.some((f) => metresBetween(c, [f.lon, f.lat]) <= f.radiusM)) {
+          at = stroke.timesMs[k];
+          break;
+        }
+      }
+    }
+    if (at >= DRAW_FROM_MS && at + LABEL_MS * 0.6 <= toMs) reached.push({ place, atMs: at });
+  }
+  reached.sort((a, b) => a.place.rank - b.place.rank || a.atMs - b.atMs);
+  const chosen: { place: PassedPlace; atMs: number }[] = [];
+  for (const r of reached) {
+    const showing = chosen.filter((c) => c.atMs < r.atMs + LABEL_MS && r.atMs < c.atMs + LABEL_MS).length;
+    const crowded = chosen.some((c) => Math.abs(c.atMs - r.atMs) < PASSED_GAP_MS);
+    if (showing < MAX_LABELS && !crowded) chosen.push(r);
+  }
+  chosen.sort((a, b) => a.atMs - b.atMs);
+  return {
+    labels: chosen.map((c) => ({ startMs: c.atMs, placeId: c.place.id })),
+    places: new Map(chosen.map((c) => [c.place.id, { name: c.place.name, lon: c.place.lon, lat: c.place.lat }])),
+  };
 }
 
 export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {

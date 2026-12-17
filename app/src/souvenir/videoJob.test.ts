@@ -8,10 +8,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { TimedRoad } from './pacedFilm.ts';
-import { zoomToHoldPoints } from './videoCamera.ts';
+import { verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { headAt } from './pacedFilm.ts';
 import { DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, TRIP_VIDEO_MS } from './tripTimeline.ts';
-import { HOLD_PADDING, QUIET_SWEEP_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, prepareVideo, splitByTime, sweepTimes, type VideoJobInput } from './videoJob.ts';
+import { HOLD_PADDING, OPENING_ROOM, QUIET_SWEEP_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, prepareVideo, splitByTime, sweepTimes, type VideoJob, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -192,4 +192,28 @@ test('without its island, a walk of a few hundred metres is held as wide as one 
     return job.frames[Math.round(job.frames.length / 2)][3];
   };
   assert.ok(Math.abs(zoomOf(300) - zoomOf(1500)) < 0.05, `${zoomOf(300)} against ${zoomOf(1500)}`);
+});
+
+test('the island sits under the opening\'s title, and low in the frame while the pen draws (T-369, 17 Dec)', () => {
+  // A 40 by 22 km island, wider than tall, as Madeira is; a day across its middle.
+  const island = { west: 10, south: 39.95, east: 10.47, north: 40.15 };
+  const made = input({ roads: [eastward(40.05, 10.05, 30000, T0)], island, awards: [] });
+  const job = buildVideoJob(made);
+  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
+  const ellipse = Array.from({ length: 48 }, (_, a): [number, number] => [10.235 + 0.235 * Math.cos((a / 48) * 2 * Math.PI), 40.05 + 0.1 * Math.sin((a / 48) * 2 * Math.PI)]);
+  const screenY = (f: VideoJob['frames'][number]) => {
+    const [, lon, lat, zoom, bearing, pitch, lower] = f;
+    const reach = verticalReach({ lon, lat, zoom: zoom + 1 }, ellipse, viewport, pitch, bearing)!;
+    return { top: VIDEO_HEIGHT / 2 + lower / 2 + reach.minY, bottom: VIDEO_HEIGHT / 2 + lower / 2 + reach.maxY };
+  };
+  for (const f of job.frames) {
+    const y = screenY(f);
+    // The title ends near 245 points: the coast never above it (relief has OPENING_ROOM's margin).
+    if (f[0] < DRAW_FROM_MS) assert.ok(y.top >= 250, `the island at ${y.top.toFixed(0)} under the title at ${f[0]} ms`);
+    // Drawing: the island reaches into the frame's bottom 40%.
+    if (f[0] >= DRAW_FROM_MS + 600 && f[0] <= DRAW_TO_MS) assert.ok(y.bottom >= 0.6 * VIDEO_HEIGHT, `the island ends at ${y.bottom.toFixed(0)} at ${f[0]} ms`);
+  }
+  // The opening is bigger than the drawing's hold, and wider than the frame.
+  assert.ok(job.frames[30][3] > job.frames[Math.round(job.frames.length / 2)][3] - 0.7 + 0.1);
+  assert.ok(OPENING_ROOM.left < 0 && OPENING_ROOM.right < 0);
 });

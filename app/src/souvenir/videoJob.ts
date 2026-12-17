@@ -18,9 +18,9 @@
 import { APP_NAME } from '../brand.ts';
 import type { Language } from '../i18n/languages.ts';
 import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
-import { orbitBearings, zoomToHoldPoints } from './videoCamera.ts';
+import { orbitBearings, verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { drapePieces, type Box } from './videoMist.ts';
-import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace } from './videoOverlay.ts';
+import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace, type PassedPlace } from './videoOverlay.ts';
 import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, SCENES, smoothstep, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -44,6 +44,8 @@ export type VideoJobInput = {
   awards: readonly PacedAward[];
   /** The awarded places; an award whose place is missing is counted but not shown. */
   places: ReadonlyMap<string, VideoPlace>;
+  /** Places the trip went by, outside the mask: named beside the road when no stamp is shown. */
+  passed?: ReadonlyArray<PassedPlace>;
   /** The trip's lit road, km, each road once (the passport's figure, D-101). */
   totalKm: number;
   firstTs: number;
@@ -209,6 +211,7 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     stampCount: input.awards.length,
     sharePercent: input.sharePercent,
     places: input.places,
+    passed: input.passed,
     relief: input.relief,
     imagery: input.imagery,
   });
@@ -243,17 +246,25 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
 }
 
 /**
- * Where the trip has to fit, points of the 360 x 640 frame: the words stand
- * above it (phase 3), so the top is kept; the bottom too, where the approved
- * frames leave open sea; the sides only just, the island is meant to fill the
- * width (T-368: about 90% of it).
+ * Where the island is held while the pen draws, points of the 360 x 640 frame:
+ * under the words at the top, and resting on this room's floor rather than
+ * floating in its middle (`orbitCamera`), so the frame's lower part is island,
+ * not open sea (the lead, 17 Dec 2026: "the bottom 40% is empty sea"). The
+ * sides only just: the island is meant to fill the width (T-368: about 90%).
+ * The map may run under the Reels caption; nothing readable is put there.
  */
-export const HOLD_PADDING = { top: 210, bottom: 170, left: 6, right: 6 };
+export const HOLD_PADDING = { top: 210, bottom: 140, left: 6, right: 6 };
 /**
- * The frame's lowering (MapLibre's top padding, points): the centre sits half
- * this below the middle, so in the middle of the room `HOLD_PADDING` leaves.
- * The prototype's per-scene lowering fought the hold and sank the island.
+ * The opening's room (0 to 2 s): below the title's last line, which ends near
+ * 245 points (`renderer.js` `opening`), with room for the relief standing up
+ * off the coast, and wider than the frame, so the island is big and the frame
+ * crops its ends, as in the approved first frame (the lead, 17 Dec: it went
+ * behind the title, and touched it).
  */
+export const OPENING_ROOM = { top: 285, bottom: 110, left: -64, right: -64 };
+/** The opening's room gives way to the drawing's this long after the cut to mist, ms. */
+export const OPENING_EASE_MS = 900;
+/** The drawing room's lowering when it is filled, centred (MapLibre's top padding, points). */
 export const LOWER = HOLD_PADDING.top - HOLD_PADDING.bottom;
 /**
  * The last card's room for the map ends above its "Feito com" mark (top 1148 of
@@ -263,10 +274,21 @@ export const LOWER = HOLD_PADDING.top - HOLD_PADDING.bottom;
  */
 export const KEEPSAKE_HOLD_BOTTOM = VIDEO_HEIGHT - 1148 / 3 + 8;
 export const KEEPSAKE_EASE_MS = 1_200;
-/** The room's bottom at `atMs`, points. */
+/** The room's bottom at `atMs` once the opening is over, points. */
 export function holdBottomAt(atMs: number): number {
   const keepsakeMs = SCENES.find((s) => s.scene === 'keepsake')!.fromMs;
   return HOLD_PADDING.bottom + (KEEPSAKE_HOLD_BOTTOM - HOLD_PADDING.bottom) * smoothstep((atMs - (keepsakeMs - KEEPSAKE_EASE_MS)) / KEEPSAKE_EASE_MS);
+}
+/** The room the island is held in at `atMs`: the opening's, eased into the drawing's, then the last card's. */
+export function roomAt(atMs: number): { top: number; bottom: number; left: number; right: number } {
+  const u = smoothstep((atMs - DRAW_FROM_MS) / OPENING_EASE_MS);
+  const mix = (a: number, b: number) => a + (b - a) * u;
+  return {
+    top: mix(OPENING_ROOM.top, HOLD_PADDING.top),
+    bottom: mix(OPENING_ROOM.bottom, holdBottomAt(atMs)),
+    left: mix(OPENING_ROOM.left, HOLD_PADDING.left),
+    right: mix(OPENING_ROOM.right, HOLD_PADDING.right),
+  };
 }
 /**
  * Without the island's box, the least the camera holds, km from the trip's
@@ -353,9 +375,10 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
       : [centre.lon + (Math.cos(r) * minDeg) / k, centre.lat + Math.sin(r) * minDeg]);
   }
   const tilts = Array.from({ length: count }, (_, i) => tiltAt(i * stepMs));
+  const rooms = Array.from({ length: count }, (_, i) => roomAt(i * stepMs));
   const target = tilts.map((tilt, i) => {
-    const bottom = holdBottomAt(i * stepMs);
-    const fit = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, points, viewport, { ...HOLD_PADDING, bottom }, tilt.pitch, HOLD_PADDING.top - bottom, bearings[i]);
+    const room = rooms[i];
+    const fit = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, points, viewport, room, tilt.pitch, room.top - room.bottom, bearings[i]);
     return Math.min(fit, 18) + closenessAt(i * stepMs);
   });
   const zoomStep = (ZOOM_RATE_MAX * stepMs) / 1000;
@@ -363,7 +386,23 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   for (let i = count - 2; i >= 0; i -= 1) target[i] = Math.min(Math.max(target[i], target[i + 1] - zoomStep), target[i + 1] + zoomStep);
   const zoom = gaussian(target, ZOOM_SMOOTH_MS / stepMs);
 
-  return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: HOLD_PADDING.top - holdBottomAt(i * stepMs) }));
+  // Lowered so the island rests on its room's floor: held in the room's middle,
+  // an island narrower than the room floated high with open sea below it (the
+  // lead, 17 Dec 2026). When it is taller than the room (the pen drawing close
+  // in), it overflows both ways evenly, as before.
+  const half = VIDEO_HEIGHT / 2;
+  const rawLower = zoom.map((z, i) => {
+    const room = rooms[i];
+    const centred = room.top - room.bottom;
+    const reach = verticalReach({ lon: lon[i], lat: lat[i], zoom: z }, points, viewport, tilts[i].pitch, bearings[i]);
+    if (reach === null) return centred;
+    const onFloor = 2 * (VIDEO_HEIGHT - room.bottom - half - reach.maxY);
+    const underTop = 2 * (room.top - half - reach.minY);
+    return onFloor >= underTop ? onFloor : (onFloor + underTop) / 2;
+  });
+  const lower = gaussian(rawLower, ZOOM_SMOOTH_MS / stepMs);
+
+  return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: lower[i] }));
 }
 
 function gaussian(values: readonly number[], sigma: number): number[] {

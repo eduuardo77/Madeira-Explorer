@@ -37,6 +37,9 @@ export type VideoSource =
   | { ok: true; tripId: number; input: VideoJobInput; mapStyle: string }
   | { ok: false; refusal: ExportRefusal | null };
 
+/** Which places are named first when a trip shows no stamp: lower first. */
+const PASSED_RANK: Record<string, number> = { village: 0, landmark: 1, beach: 2, viewpoint: 3, levada: 4 };
+
 /** A stamp's image size, pixels: the design system's 452 px stamp on the 1080 px frame. */
 const STAMP_PX = 452;
 
@@ -88,6 +91,19 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     if (at === undefined) continue;
     places.set(placeId, { name: place.name, lon: at.lon, lat: at.lat, svg: stampSvg(place.id, design, place.name, true, STAMP_PX), tiltDeg: design.tiltDeg });
   }
+  // The places the trip went by, outside the mask, best known first: named
+  // beside the road when no stamp is shown (T-369). A village is better known
+  // than a landmark, a beach or a viewpoint; a levada's start least.
+  const passed = pack.places
+    .filter((place) => place.geofences.length > 0 && place.geofences.every((fence) => isOutsideMasks(fence, trace.masks)))
+    .map((place) => ({
+      id: place.id,
+      name: place.name,
+      lon: place.geofences[0].lon,
+      lat: place.geofences[0].lat,
+      rank: PASSED_RANK[place.category] ?? 9,
+      fences: place.geofences.map(({ lat, lon, radiusM }) => ({ lat, lon, radiusM })),
+    }));
   // The trip's island, for the percentage and the camera: the one holding most of its road.
   const island = tripIsland(segments.flat());
   const share = range === undefined && island !== null ? await carRoadShareFor(trip.id, island.withMargin) : null;
@@ -113,6 +129,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       roads,
       awards,
       places,
+      passed,
       totalKm: (litM ?? 0) / 1000,
       // Only to count the days: the video names none (D-119).
       firstTs: range?.fromTs ?? trip.started_ts,

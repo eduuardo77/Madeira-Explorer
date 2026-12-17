@@ -769,10 +769,12 @@ const baseline = (top, size, lineHeight) => top + ((lineHeight - 1.211) / 2 + 0.
 
 function paintOverlay(ctx, o, f) {
   head(ctx, o.head);
+  // Where the stamp lands first: a name it would cover is not drawn (T-369).
+  const stamp = o.stamp ? stampPlace(o.stamp) : null;
   // Two places close together would print one name over the other: the second waits.
-  const taken = [];
+  const taken = stamp ? [stamp.box] : [];
   for (const l of o.labels) placeLabel(ctx, l, taken);
-  if (o.stamp) landingStamp(ctx, o.stamp);
+  if (stamp) landingStamp(ctx, o.stamp, stamp);
   if (o.mark) mark(ctx);
   if (o.compass) compass(ctx, f ? f[4] || 0 : 0);
   if (o.opening) opening(ctx, o.opening);
@@ -848,21 +850,45 @@ function compass(ctx, bearing) {
   ctx.restore();
 }
 
-/** A stamp landing on its place: the ring on the place, the stamp above it, `bruma-trip-stamp` and `-ring`. */
-function landingStamp(ctx, s) {
+/**
+ * The lowest any word of the drawing scenes reaches, points: the compass's
+ * ring (136 + 160 / 3), below the big number (baseline near 176). A stamp's
+ * top stays under it.
+ */
+const WORDS_BOTTOM = 136 + 160 / 3 + 6;
+/** A stamp lands this much larger than its size (`videoOverlay` `scale`). */
+const STAMP_LANDING_SCALE = 1.35;
+/** How far a stamp is kept off the frame's edges, points. */
+const STAMP_EDGE = 6;
+
+/**
+ * Where a landing stamp goes, or null when its place is off screen: above its
+ * place, moved only as far as needed to stay whole inside the frame and below
+ * the words (T-369, 17 Dec 2026: a stamp sat over the headline and another was
+ * cut by the frame's edge). Clamped at its largest, landing size and turned by
+ * its tilt, so no frame of the landing is cut.
+ */
+function stampPlace(s) {
   const art = stampImages.get(s.placeId);
   const [px, py] = project(s.lon, s.lat);
-  if (!art || !(px > 0 && px < W && py > 0 && py < H)) return;
+  if (!art || !(px > 0 && px < W && py > 0 && py < H)) return null;
+  const a = (art.tiltDeg * Math.PI) / 180;
+  const reach = ((452 / 3) * STAMP_LANDING_SCALE / 2) * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
+  const cx = Math.min(W - STAMP_EDGE - reach, Math.max(STAMP_EDGE + reach, px));
+  const cy = Math.min(H - STAMP_EDGE - reach, Math.max(WORDS_BOTTOM + reach, py - 82));
+  const now = ((452 / 3) * s.scale / 2) * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
+  return { art, px, py, cx, cy, box: { x0: cx - now, x1: cx + now, y0: cy - now, y1: cy + now } };
+}
+
+/** A stamp landing on its place: the ring on the place, the stamp above it, `bruma-trip-stamp` and `-ring`. */
+function landingStamp(ctx, s, at) {
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, s.opacity));
   ctx.strokeStyle = ON; ctx.lineWidth = 8 / 3;
-  ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.stroke();
-  const size = (452 / 3) * s.scale;
-  // Above its place, clear of the words above and of the frame's edges.
-  const cx = Math.min(W - 60, Math.max(60, px));
-  const cy = Math.min(H - 70, Math.max(265, py - 82));
-  drawStamp(ctx, art, cx, cy, size);
+  ctx.beginPath(); ctx.arc(at.px, at.py, 20, 0, Math.PI * 2); ctx.stroke();
+  drawStamp(ctx, at.art, at.cx, at.cy, (452 / 3) * s.scale);
   ctx.restore();
+  if (Array.isArray(window.brumaDrawn)) window.brumaDrawn.push({ s: 'stamp:' + s.placeId, ...at.box, free: true, stamp: true });
 }
 
 function drawStamp(ctx, art, cx, cy, size) {
@@ -873,14 +899,19 @@ function drawStamp(ctx, art, cx, cy, size) {
   ctx.restore();
 }
 
-/** A place's name beside the road, `bruma-trip-label`: centred over it, kept off the words at the top. */
+/**
+ * A place's name beside the road, `bruma-trip-label`: centred over it, kept off
+ * the words at the top. Not drawn when it would cross the frame's edge or lie
+ * under the stamp (T-369): moved off its place, a name named the wrong spot.
+ */
 function placeLabel(ctx, l, taken) {
   const [px, py] = project(l.lon, l.lat);
   const y = py - 12;
   if (!(px > 0 && px < W && y > 240 && y < H - 8) || l.opacity <= 0.01) return;
   const size = 44 / 3;
   const w = measure(ctx, l.text, size, 600, 0);
-  const x = Math.min(W - 8 - w / 2, Math.max(8 + w / 2, px));
+  if (px - w / 2 < 8 || px + w / 2 > W - 8) return;
+  const x = px;
   const box = { x0: x - w / 2 - 4, x1: x + w / 2 + 4, y0: y - size - 2, y1: y + 4 };
   if (taken.some((b) => box.x0 < b.x1 && b.x0 < box.x1 && box.y0 < b.y1 && b.y0 < box.y1)) return;
   taken.push(box);

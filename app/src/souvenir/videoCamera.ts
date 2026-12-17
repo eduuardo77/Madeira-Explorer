@@ -403,6 +403,41 @@ export function zoomToHoldPoints(
   return low;
 }
 
+/**
+ * How far above and below the camera's centre `points` reach on screen, points
+ * of the frame, at `camera.zoom` (Google's), tilted `pitchDeg` and turned to
+ * `bearingDeg`, as `zoomToHoldPoints` projects them: y grows down the frame.
+ * Null when none is in front of the camera. The relief's height is left out.
+ */
+export function verticalReach(
+  camera: VideoCamera,
+  points: ReadonlyArray<readonly [number, number]>,
+  viewport: Viewport,
+  pitchDeg = 0,
+  bearingDeg = 0,
+): { minY: number; maxY: number } | null {
+  const distance = (0.5 / Math.tan(CAMERA_FOV / 2)) * viewport.height;
+  const sin = Math.sin((pitchDeg * Math.PI) / 180);
+  const cos = Math.cos((pitchDeg * Math.PI) / 180);
+  const b = (bearingDeg * Math.PI) / 180;
+  const world = 256 * 2 ** camera.zoom;
+  const cx = mercX(camera.lon);
+  const cy = mercY(camera.lat);
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const [lon, lat] of points) {
+    const dx = mercX(lon) - cx;
+    const dy = mercY(lat) - cy;
+    const gy = (-dx * Math.sin(b) + dy * Math.cos(b)) * world;
+    const depth = distance - gy * sin;
+    if (depth <= 1) continue;
+    const y = (distance * gy * cos) / depth;
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
+  }
+  return minY === Infinity ? null : { minY, maxY };
+}
+
 // --- the turn (T-369) -----------------------------------------------------------
 
 /**

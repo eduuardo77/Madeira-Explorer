@@ -151,3 +151,33 @@ test('every frame is a function of its time alone', () => {
   const p = plan();
   for (const t of [0, 3_000, 7_777, 11_000, 14_500]) assert.deepEqual(overlayAt(p, t), overlayAt(plan(), t));
 });
+
+test('no stamp is still showing when the percentage scene starts (T-369, 17 Dec)', () => {
+  // A late award, just before the percentage: it would have landed into it.
+  const late = planPacedFilm({ roads: [road], awards: [{ placeId: 'p0', awardedTs: road.points[road.points.length - 2].ts }], drawFromMs: DRAW_FROM_MS, drawMs: DRAW_TO_MS - DRAW_FROM_MS, dayKey, tripStartKey: dayKey(T0), totalKm: 6 });
+  for (const over of [{}, { paced: late }]) {
+    const p = plan(over);
+    for (let t = 0; t <= TRIP_VIDEO_MS; t += 20) {
+      const f = overlayAt(p, t);
+      if (f.scene === 'percentage' || f.scene === 'keepsake') assert.equal(f.stamp, null, `a stamp at ${t}`);
+    }
+  }
+});
+
+test('a trip with no stamp names the best known places it passed, two at most at once (T-369)', () => {
+  const passed = [
+    { id: 'v', name: 'Village', lon: road.points[30].lon, lat: 40, rank: 0, fences: [{ lon: road.points[30].lon, lat: 40, radiusM: 100 }] },
+    { id: 'w', name: 'Viewpoint', lon: road.points[31].lon, lat: 40, rank: 3, fences: [{ lon: road.points[31].lon, lat: 40, radiusM: 100 }] },
+    { id: 'b', name: 'Beach', lon: road.points[80].lon, lat: 40, rank: 2, fences: [{ lon: road.points[80].lon, lat: 40, radiusM: 100 }] },
+    { id: 'x', name: 'Far away', lon: 11, lat: 41, rank: 0, fences: [{ lon: 11, lat: 41, radiusM: 100 }] },
+  ];
+  const none = plan({ places: new Map(), stampCount: 0, passed });
+  const names = new Set(none.labels.map((l) => none.places.get(l.placeId)!.name));
+  // The village beats the viewpoint passed a moment later; the beach on its own; never a place not passed.
+  assert.deepEqual([...names].sort(), ['Beach', 'Village']);
+  for (let t = 0; t <= TRIP_VIDEO_MS; t += 50) assert.ok(overlayAt(none, t).labels.length <= MAX_LABELS);
+  assert.ok(Array.from({ length: 300 }, (_, i) => overlayAt(none, i * 50)).some((f) => f.labels.some((l) => l.text === 'Village')));
+  // With stamps, the stamps speak: no names of places merely passed.
+  const withStamps = plan({ passed });
+  assert.ok(withStamps.labels.every((l) => places.has(l.placeId)));
+});

@@ -213,6 +213,15 @@ test('the island sits under the opening\'s title, and low in the frame while the
     // Drawing: the island reaches into the frame's bottom 40%.
     if (f[0] >= DRAW_FROM_MS + 600 && f[0] <= DRAW_TO_MS) assert.ok(y.bottom >= 0.6 * VIDEO_HEIGHT, `the island ends at ${y.bottom.toFixed(0)} at ${f[0]} ms`);
   }
+  // Turned end on (a day up to the north coast turns), an island taller than its
+  // room keeps its top under the words; the frame's foot crops it instead (3 points:
+  // the camera holds a 24-sided island, this test a 48-sided one).
+  const up: TimedRoad = { points: Array.from({ length: 61 }, (_, k) => ({ ts: T0 + k * 20_000, lat: 39.97 + (0.16 * k) / 60, lon: 10.2 })) };
+  const down: TimedRoad = { points: Array.from({ length: 61 }, (_, k) => ({ ts: T0 + 1_500_000 + k * 20_000, lat: 40.13 - (0.16 * k) / 60, lon: 10.247 })) };
+  const turned = buildVideoJob(input({ roads: [up, down], island, awards: [] }));
+  for (const f of turned.frames) {
+    if (f[0] >= DRAW_FROM_MS + 900 && f[0] <= DRAW_TO_MS) assert.ok(screenY(f).top >= HOLD_PADDING.top - 3, `the island rises to ${screenY(f).top.toFixed(0)} at ${f[0]} ms, bearing ${f[4].toFixed(0)}`);
+  }
   // The opening is bigger than the drawing's hold, and wider than the frame.
   assert.ok(job.frames[30][3] > job.frames[Math.round(job.frames.length / 2)][3] - 0.7 + 0.1);
   assert.ok(OPENING_ROOM.left < 0 && OPENING_ROOM.right < 0);

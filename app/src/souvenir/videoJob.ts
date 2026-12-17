@@ -247,13 +247,14 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
 
 /**
  * Where the island is held while the pen draws, points of the 360 x 640 frame:
- * under the words at the top, and resting on this room's floor rather than
+ * under the words at the top (they end near 192 with the compass; the relief
+ * and its mist stand up to 20 points over the coast this room holds), and resting on this room's floor rather than
  * floating in its middle (`orbitCamera`), so the frame's lower part is island,
  * not open sea (the lead, 17 Dec 2026: "the bottom 40% is empty sea"). The
  * sides only just: the island is meant to fill the width (T-368: about 90%).
  * The map may run under the Reels caption; nothing readable is put there.
  */
-export const HOLD_PADDING = { top: 210, bottom: 140, left: 6, right: 6 };
+export const HOLD_PADDING = { top: 222, bottom: 140, left: 6, right: 6 };
 /**
  * The opening's room (0 to 2 s): below the title's last line, which ends near
  * 245 points (`renderer.js` `opening`), with room for the relief standing up
@@ -398,19 +399,25 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
 
   // Lowered so the island rests on its room's floor: held in the room's middle,
   // an island narrower than the room floated high with open sea below it (the
-  // lead, 17 Dec 2026). When it is taller than the room (the pen drawing close
-  // in), it overflows both ways evenly, as before.
+  // lead, 17 Dec 2026). When it is taller than the room (turned end on, the pen
+  // drawing close in), its top stays under the words and the frame's foot crops
+  // it: overflowing both ways, its mist rose behind the km and the compass (the
+  // 21 Nov day on the P30, 17 Dec).
   const half = VIDEO_HEIGHT / 2;
+  const tops: number[] = [];
   const rawLower = zoom.map((z, i) => {
     const room = rooms[i];
     const centred = room.top - room.bottom;
     const reach = verticalReach({ lon: lon[i], lat: lat[i], zoom: z }, points, viewport, tilts[i].pitch, bearings[i]);
-    if (reach === null) return centred;
+    if (reach === null) { tops.push(-Infinity); return centred; }
     const onFloor = 2 * (VIDEO_HEIGHT - room.bottom - half - reach.maxY);
     const underTop = 2 * (room.top - half - reach.minY);
-    return onFloor >= underTop ? onFloor : (onFloor + underTop) / 2;
+    tops.push(underTop);
+    return onFloor >= underTop ? onFloor : underTop;
   });
-  const lower = gaussian(rawLower, ZOOM_SMOOTH_MS / stepMs);
+  // Eased, and never so that the island's top rises over the room's: smoothing
+  // alone let it rise 13 points into the words at the start of a turn.
+  const lower = gaussian(rawLower, ZOOM_SMOOTH_MS / stepMs).map((l, i) => Math.max(l, tops[i]));
 
   return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: lower[i] }));
 }

@@ -18,7 +18,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Field builds on the P30, not in Play beyond 20:** the T-369 trip video (7235c41, mist and
   all), since 17 Dec 10:28. Everything from T-313 to T-364 is in version 20.
 - **The trip video (T-369, D-119)** is on the P30 through phase 4, faster than T-367 in preview and
-  export (numbers in TASKS). Waits on the lead's eye; no store build while D-118 is open.
+  export (numbers in TASKS). Waits on the lead's eye; D-118 no longer blocks a store build (16 Dec).
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead

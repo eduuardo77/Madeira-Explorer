@@ -155,7 +155,19 @@ permission, L3 privacy contact.
       vanished at island scale, overlapping loads made two maps; both fixed. Checks: all 7 trip types
       in one page, `node tools/preview-trip-video.mjs` (safe area and a road in every shot, in
       report.json); motion, `node tools/video-motion-check.mjs --jobs tools/out/trip-video` or `--db`.
-      Next: phase 4 (P30 build, mist textures wired; the app already passes the island).
+      **Phase 4, 17 Dec: on the P30** as field build `bruma-field-t369-7235c41.apk` (backup
+      `p30-2026-12-17-before-t369`, integrity ok; video sheet `tools/out/trip-video/p30/`). The app
+      passes the mist (`mistFiles.generated.ts`, written by `bake-mist.mjs`). Found on the phone
+      over DevTools: ⚠ a `.png` asset ships as a drawable, which expo-asset gives as a name, not a
+      file, and the copy failed silently, so the textures are `.texture` (PNG inside) and
+      `ensureCopied` throws now; the road source's `tolerance: 0` kept all 52,853 of the whole trip's
+      segments and its preview fell to 19 fps; pieces are now joined to outlast the default
+      simplification (`renderer.buildRoads`). Measured against T-367j, same phone, both field builds:
+      preview, whole trip 29.2/29.1 fps to 52.9/53.6 (stalls over 100 ms 26 to 2 in 20 s), the 8 Dec
+      day 56.2/55.3 to 56.2/55.3, none over 100 ms; export, whole trip 1,093 frames in 56.1 s to
+      900 in 38.6 s, the day 657 in 32.1 s to 900 in 19.7 s; APK 43.64 to 44.30 MB (mist 0.63 MB after
+      zeroing colour under transparent pixels). **For the lead:** watch both videos. Store build
+      waits on D-118.
 - [ ] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
       the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the
       video back to T-367 (b2beeca). The lead's reactions, not decisions: the island must be the biggest

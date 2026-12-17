@@ -11,6 +11,12 @@
  *       3 s with no road on the map (noRoadAtMs). Keep the pane in view: a hidden
  *       page draws no frames and stalls.
  *
+ * Frame scan: open http://localhost:8124/?scan=1 instead. Every one of each
+ * type's frames is drawn in order and its map counted for black or see-through
+ * pixels (nothing drawn: only sea may show, T-369); the faulty frames go to
+ * report-scan.json and the worst of each type to scan-<type>-<frame>.png.
+ * ?shots=round:378,390;portosanto:300 saves those frames whole as shot-<type>-<frame>.png.
+ *
  * Types: round (a whole trip round the island), day (one day of it), south
  * (stays on the south coast), short (a few km in Funchal), levada (a walk on a
  * levada only), portosanto, nostamps (the south trip with no stamp earned).
@@ -46,6 +52,7 @@ const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
 /** The island's land box, as the app passes it: the baked mist's box less its margin of sea. */
 const landOf = (b) => ({ west: b.west + MIST_MARGIN_DEG, south: b.south + MIST_MARGIN_DEG, east: b.east - MIST_MARGIN_DEG, north: b.north - MIST_MARGIN_DEG });
 const { videoRoads } = await load('souvenir/videoRoads.ts');
+const { dayEnds } = await load('souvenir/accommodation.ts');
 const { designFor } = await load('passport/stampArt.ts');
 const { stampSvg } = await load('passport/stampSvg.ts');
 const { applyTripLook, applyVideoPalette, applyVideoSatellite } = await load('map/videoPalette.ts');
@@ -212,7 +219,8 @@ function makeTrip(name) {
   const mistMeta = JSON.parse(readFileSync(path.join(root, `content/mist/${type.island}.json`), 'utf8'));
   const share = carRoadShare(g, visited, mistMeta.box);
   const job = buildVideoJob({
-    roads: videoRoads(roads, null, 300),
+    // Masked as the app masks it (T-369): 300 m round where each day began and ended.
+    roads: videoRoads(roads, dayEnds(roads.flat().map((f) => ({ ...f, accuracy_m: 10 }))), 300),
     awards,
     places,
     totalKm: km,
@@ -282,7 +290,9 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   const SAFE = { top: 90, bottom: 640 - 670 / 3, left: 65 / 3, right: 360 - 40 };
   // Every type in one page, as the app reloads in one page; ?at=n starts at the n-th type.
   // A load stalled here once only because the pane was hidden (no frames drawn); keep it in view.
-  const at = Number(new URLSearchParams(location.search).get('at') || 0);
+  const params = new URLSearchParams(location.search);
+  if (params.has('scan') || params.has('shots')) { await scan(types, styleData, iconUrl, params); return; }
+  const at = Number(params.get('at') || 0);
   const report = at === 0 ? {} : await get('report.json');
   for (const [name, summary] of Object.entries(types).slice(at)) {
     const jobData = await get('job-' + name + '.json');
@@ -351,6 +361,75 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   say('done');
   window.done = true;
 })().catch((e) => { document.getElementById('status').textContent = 'failed: ' + (e && e.stack || e); console.error(e); });
+
+/**
+ * Every frame of every type, in order (the roads and mist are stateful), its
+ * map drawn over black and counted: a pixel black or see-through is a place
+ * the map drew nothing. ?shots= saves chosen frames whole instead.
+ */
+async function scan(types, styleData, iconUrl, params) {
+  const say = (m) => { document.getElementById('status').textContent = m; console.log(m); };
+  const shots = {};
+  for (const part of (params.get('shots') || '').split(';').filter(Boolean)) {
+    const [name, list] = part.split(':');
+    shots[name] = new Set(list.split(',').map(Number));
+  }
+  const names = params.has('shots') ? Object.keys(shots) : Object.keys(types);
+  const report = {};
+  const W = 360, H = 640;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const cx = c.getContext('2d', { willReadFrequently: true });
+  for (const name of names) {
+    const jobData = await fetch('/tools/out/trip-video/job-' + name + '.json', { cache: 'no-store' }).then((r) => r.json());
+    const isl = types[name].island;
+    await bruma.load(jobData, styleData, iconUrl, { mist: '/content/mist/' + isl + '-mist.texture', coast: '/content/mist/' + isl + '-coast.texture', land: '/content/mist/' + isl + '-land.texture' });
+    exporting = { cancelled: false };
+    const want = shots[name];
+    map.setPixelRatio(want ? 3 : 1);
+    const bad = [];
+    let worst = { n: 0, i: -1 };
+    const last = want ? Math.max(...want) : jobData.frames.length - 1;
+    for (let i = 0; i <= last; i += 1) {
+      showFrame(i);
+      if (want && !want.has(i)) continue;
+      await settled(map, 15000);
+      if (map.terrain) { map.terrain.sourceCache.freeRtt(); map.triggerRepaint(); await settled(map, 15000); }
+      if (want) {
+        const full = document.createElement('canvas'); full.width = 1080; full.height = 1920;
+        const fx = full.getContext('2d');
+        // Over black first, so a frame the export forgot to fill shows as black here too.
+        fx.fillStyle = '#000'; fx.fillRect(0, 0, 1080, 1920);
+        composeFrame(fx, i, 1080, 1920, 3);
+        const blob = await new Promise((r) => full.toBlob(r, 'image/png'));
+        await fetch('/save?name=shot-' + name + '-' + i + '.png', { method: 'POST', body: blob });
+        continue;
+      }
+      // The frame as the export composes it (renderer.js composeFrame), over black.
+      cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H);
+      composeFrame(cx, i, W, H, 1);
+      const px = cx.getImageData(0, 0, W, H).data;
+      let n = 0;
+      let top = H;
+      for (let p = 0; p < px.length; p += 4) {
+        if (px[p] < 8 && px[p + 1] < 8 && px[p + 2] < 8) { n += 1; top = Math.min(top, Math.floor(p / 4 / W)); }
+      }
+      if (n > 0) bad.push([i, n, top]);
+      if (n > worst.n) worst = { n, i };
+      if (i % 60 === 0) say(name + ': frame ' + i + ', ' + bad.length + ' with black');
+    }
+    if (!want && worst.i >= 0) {
+      showFrame(worst.i); await settled(map, 15000);
+      cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H); composeFrame(cx, worst.i, W, H, 1);
+      const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+      await fetch('/save?name=scan-' + name + '-' + worst.i + '.png', { method: 'POST', body: blob });
+    }
+    report[name] = { frames: jobData.frames.length, framesWithBlack: bad.length, worst, first: bad.slice(0, 3), lastBad: bad.slice(-3) };
+    say(name + ': ' + bad.length + ' frames with black');
+    exporting = null;
+  }
+  if (!params.has('shots')) await fetch('/save?name=report-scan.json', { method: 'POST', body: JSON.stringify(report, null, 1) });
+  say('done'); window.done = true;
+}
 </script></body></html>`;
 
 const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.texture': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.pmtiles': 'application/octet-stream', '.pbf': 'application/x-protobuf', '.html': 'text/html' };

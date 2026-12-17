@@ -575,6 +575,27 @@ function loop() {
   requestAnimationFrame(tick);
 }
 
+/**
+ * One exported frame on `ctx` (`outW` x `outH`, `ratio` pixels a point): sea,
+ * the map, the words. Tools check exactly this (`preview-trip-video.mjs ?scan`).
+ *
+ * ⚠ The sea first (T-369, 17 Dec 2026). The map packs end at their bounds and
+ * MapLibre draws nothing past them, so a tilted camera looking out past the
+ * packs' edge (Madeira's east, Porto Santo's north) left that corner of the map
+ * canvas see-through. The frame canvas is never cleared, so the corner came out
+ * black, or held a piece of the frame before. Past the packs there is only
+ * open sea, which is what is painted there now; the page's own background
+ * (`index.html`) has always been this colour, which is why the preview hid it.
+ */
+function composeFrame(ctx, i, outW, outH, ratio) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = SEA;
+  ctx.fillRect(0, 0, outW, outH);
+  ctx.drawImage(map.getCanvas(), 0, 0, outW, outH);
+  ctx.scale(ratio, ratio);
+  paintOverlay(ctx, job.overlays[i], job.frames[i]);
+}
+
 // --- saving --------------------------------------------------------------------
 
 async function exportVideo() {
@@ -615,10 +636,7 @@ async function exportVideo() {
       if (failure) throw failure;
       showFrame(i);
       await settled(map, 3000);
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(map.getCanvas(), 0, 0, outW, outH);
-      ctx.scale(ratio, ratio);
-      paintOverlay(ctx, job.overlays[i], job.frames[i]);
+      composeFrame(ctx, i, outW, outH, ratio);
       if (range) squeezeRange(ctx, outW, outH, range);
       const vf = new VideoFrame(frame, { timestamp: Math.round((i * 1e6) / job.fps), duration: Math.round(1e6 / job.fps) });
       encoder.encode(vf, { keyFrame: i % job.fps === 0 });

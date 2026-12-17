@@ -15,8 +15,9 @@ import * as rawFixDao from '../storage/dao/rawFixDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import * as tripDao from '../storage/dao/tripDao';
 import type { Trip } from '../storage/types';
+import type { Coordinate } from '../recording/distance';
 import type { Accommodation, OvernightFix } from './accommodation';
-import { detectAccommodation, maskTrace } from './accommodation';
+import { detectAccommodations, maskTrace } from './accommodation';
 
 /**
  * Why nothing can be exported, as a code a screen can translate (T-190).
@@ -25,13 +26,19 @@ import { detectAccommodation, maskTrace } from './accommodation';
  * 2026-09-23 they showed `reason` itself, so a Portuguese phone read
  * *"nothing recorded"* inside a translated alert.
  */
-export type ExportRefusal = 'nothing' | 'withheld' | 'hidden' | 'failed';
+export type ExportRefusal = 'nothing' | 'withheld' | 'hidden' | 'ends' | 'failed';
 
 export type ExportableTrace = {
   /** Safe to render, safe to share. */
   fixes: OvernightFix[];
   /** Null when none was found — which does not mean none exists. */
   accommodation: Accommodation | null;
+  /**
+   * Every point hidden within `MASK_RADIUS_M` (`maskTrace`): the places slept
+   * and where each day began and ended. Anything else drawn from the trip (the
+   * matched road, stamps, place names) is held off these too.
+   */
+  masks: Coordinate[];
   removedCount: number;
   reason: string;
   /**
@@ -47,6 +54,7 @@ export type ExportableTrace = {
 const NOTHING: ExportableTrace = {
   fixes: [],
   accommodation: null,
+  masks: [],
   removedCount: 0,
   reason: 'no trip to export',
   safeToShare: false,
@@ -83,9 +91,10 @@ export async function getExportableTrace({
       return { ...NOTHING, reason: 'nothing recorded' };
     }
 
-    const accommodation = detectAccommodation(fixes);
+    const accommodations = detectAccommodations(fixes);
+    const accommodation = accommodations[0] ?? null;
     const hadOvernightData = hasOvernightFixes(fixes);
-    const masked = maskTrace(fixes, accommodation, hadOvernightData);
+    const masked = maskTrace(fixes, accommodations, hadOvernightData);
 
     if (!quiet) {
       await recordingEventDao.log(
@@ -97,14 +106,16 @@ export async function getExportableTrace({
     return {
       fixes: masked.fixes,
       accommodation,
+      masks: masked.centres,
       removedCount: masked.removedCount,
       reason: masked.reason,
       safeToShare: masked.fixes.length > 0,
       // T-275: two different answers to the user. `withheld`: the night was
       // recorded but where it was spent could not be found, so nothing can be
       // hidden safely. `hidden`: it was found, and the whole trip is near it,
-      // as a trip spent around the house is (the P30's trip 30).
-      refusal: masked.fixes.length > 0 ? null : accommodation === null ? 'withheld' : 'hidden',
+      // as a trip spent around the house is (the P30's trip 30). `ends`: all
+      // of it near where its days began and ended (T-369).
+      refusal: masked.emptyBecause,
     };
   } catch (error) {
     await recordingEventDao.logError('export trace', error);

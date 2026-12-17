@@ -90,7 +90,7 @@ test('the masked trip really does reach the hotel and bend round it (the test ca
 
 test('the video roads stay out of the mask exactly, before any rounding', () => {
   let worst = Infinity;
-  for (const road of videoRoads(tripThroughTheHotel(), HOTEL, MASK_RADIUS_M)) {
+  for (const road of videoRoads(tripThroughTheHotel(), [HOTEL], MASK_RADIUS_M)) {
     for (let k = 1; k < road.points.length; k += 1) {
       const a = road.points[k - 1];
       const b = road.points[k];
@@ -102,7 +102,7 @@ test('the video roads stay out of the mask exactly, before any rounding', () => 
 });
 
 test('no line of the video comes inside the mask, simplified or not (D-040)', () => {
-  const job = jobFor(videoRoads(tripThroughTheHotel(), HOTEL, MASK_RADIUS_M));
+  const job = jobFor(videoRoads(tripThroughTheHotel(), [HOTEL], MASK_RADIUS_M));
   let worst = Infinity;
   for (const stroke of job.strokes) {
     for (let k = 1; k < stroke.c.length; k += 1) {
@@ -115,7 +115,7 @@ test('no line of the video comes inside the mask, simplified or not (D-040)', ()
 });
 
 test('no hole in the mist inside the mask: it clears along the strokes alone, at every frame and at the opening', () => {
-  const job = jobFor(videoRoads(tripThroughTheHotel(), HOTEL, MASK_RADIUS_M));
+  const job = jobFor(videoRoads(tripThroughTheHotel(), [HOTEL], MASK_RADIUS_M));
   // The renderer's two ways of clearing: everything at once (the opening), and frame by frame.
   const clocks = job.frames.map((f) => f[7]);
   const pieces: [number, number][][] = [...clearedBetween(job.strokes, -Infinity, Infinity)];
@@ -127,7 +127,7 @@ test('no hole in the mist inside the mask: it clears along the strokes alone, at
 });
 
 test('the pen never stands inside the mask either', () => {
-  const job = jobFor(videoRoads(tripThroughTheHotel(), HOTEL, MASK_RADIUS_M));
+  const job = jobFor(videoRoads(tripThroughTheHotel(), [HOTEL], MASK_RADIUS_M));
   for (const o of job.overlays) {
     if (o.head === null) continue;
     for (const p of [[o.head.lon, o.head.lat] as const, ...o.head.tail]) {
@@ -138,7 +138,7 @@ test('the pen never stands inside the mask either', () => {
 
 test('without the second clip, simplifying the masked line would cut into the mask (why videoRoads clips twice)', () => {
   // The same pipeline with the clip after simplifying left out.
-  const once = videoRoads(tripThroughTheHotel(), null, MASK_RADIUS_M);
+  const once = videoRoads(tripThroughTheHotel(), [], MASK_RADIUS_M);
   let worst = Infinity;
   for (const road of once) for (let k = 1; k < road.points.length; k += 1) {
     const a = road.points[k - 1];
@@ -146,4 +146,24 @@ test('without the second clip, simplifying the masked line would cut into the ma
     worst = Math.min(worst, closest([a.lon, a.lat], [b.lon, b.lat]));
   }
   assert.ok(worst < MASK_RADIUS_M - ROUNDING_M, `simplified alone: ${worst.toFixed(2)} m`);
+});
+
+test('a day trip with no night recorded: the video roads keep 300 m off where it began and where it ended (T-369)', () => {
+  // Out of the door, 6 km east, back west to a second door: the masks are both ends.
+  const pts: TimedPoint[] = [];
+  let ts = T0;
+  for (let x = 0; x <= 6000; x += 25) pts.push({ ...fromXY(x, 0), ts: (ts += 3000) });
+  for (let x = 6000; x >= 2000; x -= 25) pts.push({ ...fromXY(x, 400), ts: (ts += 3000) });
+  const start = pts[0];
+  const end = pts[pts.length - 1];
+  const roads = videoRoads([pts], [start, end], MASK_RADIUS_M);
+  assert.ok(roads.length > 0, 'the middle of the day is drawn');
+  for (const road of roads) {
+    for (const p of road.points) {
+      for (const door of [start, end]) {
+        const [x, y] = toXY(p.lon - door.lon + HOTEL.lon, p.lat - door.lat + HOTEL.lat);
+        assert.ok(Math.hypot(x, y) >= MASK_RADIUS_M - 1e-6, `a point ${Math.hypot(x, y).toFixed(1)} m from a day's end`);
+      }
+    }
+  }
 });

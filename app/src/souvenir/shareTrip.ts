@@ -40,6 +40,7 @@ export const REFUSAL_KEYS = {
   nothing: 'share.refusal.nothing',
   withheld: 'share.refusal.withheld',
   hidden: 'share.refusal.hidden',
+  ends: 'share.refusal.ends',
   unavailable: 'share.refusal.unavailable',
   failed: 'share.refusal.failed',
 } as const satisfies Record<ShareRefusal, string>;

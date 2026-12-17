@@ -24,7 +24,7 @@ import type { Composition, SouvenirStamp } from './composition';
 import { composeSouvenir } from './composition';
 import { exportRoadSegments } from '../matching/roadNetwork';
 import { keepSimplified } from '../map/simplifyLine';
-import { MASK_RADIUS_M } from './accommodation';
+import { isOutsideMasks, MASK_RADIUS_M } from './accommodation';
 import { exportedTrip, getExportableTrace, type ExportableTrace } from './exportTrace';
 
 /**
@@ -82,7 +82,7 @@ export async function getSouvenirComposition({
       awards.reduce((latest, award) => Math.max(latest, award.awarded_ts), 0), progress.total].join(':');
     if (lastComposition !== null && lastComposition.key === key) return lastComposition.value;
 
-    const roads = (await exportRoadSegments(trace.fixes, trace.accommodation, MASK_RADIUS_M))
+    const roads = (await exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M))
       .map((segment) => ({ ...segment, fixes: keepSimplified(segment.fixes.filter((fix) => inRange(fix.ts))) }))
       .filter((segment) => segment.fixes.length >= 2);
 
@@ -92,7 +92,7 @@ export async function getSouvenirComposition({
         safeToShare: trace.safeToShare,
         reason: trace.reason,
       },
-      stamps: toSouvenirStamps(awards),
+      stamps: toSouvenirStamps(awards, trace.masks),
       // A day counts its own stamps, not against every place: "1 / 84" beside
       // the passport's 33 read as progress lost (T-338).
       totalPlaces: range === undefined ? progress.total : null,
@@ -128,9 +128,14 @@ export async function getSouvenirComposition({
  * show it either.
  */
 function toSouvenirStamps(
-  awards: { place_id: string; awarded_ts: number }[]
+  awards: { place_id: string; awarded_ts: number }[],
+  masks: ExportableTrace['masks']
 ): SouvenirStamp[] {
-  const known = new Set(getContentPack().places.map((place) => place.id));
+  // A place inside the mask (where a day began or ended, or the trip slept) is
+  // left out: its stamp would point at what the road was cut away from (T-369).
+  const known = new Set(getContentPack().places
+    .filter((place) => place.geofences.every((fence) => isOutsideMasks(fence, masks)))
+    .map((place) => place.id));
   return awards
     .filter((award) => known.has(award.place_id))
     .map((award) => ({ placeId: award.place_id, awardedTs: award.awarded_ts }));

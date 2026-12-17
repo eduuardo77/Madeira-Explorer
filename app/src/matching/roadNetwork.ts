@@ -33,7 +33,7 @@ import { decodeRoadGraphInSteps } from './roadGraph';
 import type { DecodePhase, RoadFile, RoadGraph } from './roadGraph';
 import {
   chainTimedRuns,
-  clipOutsideCircle,
+  clipOutsideCircles,
   latestMatchedTs,
   pointsSince,
   litSinceM,
@@ -384,18 +384,18 @@ async function withActivities(fixes: readonly MatchFix[]): Promise<MatchFix[]> {
  * The roads travelled, as timed strokes safe to leave the phone.
  *
  * `fixes` must already be the masked export trace (`getExportableTrace`);
- * `mask` is the accommodation it was masked around, when there was one, and
- * `maskRadiusM` its radius. Strokes are in time order, as the film draws them.
+ * `masks` are the points it was masked around (`ExportableTrace.masks`: the
+ * places slept and each day's ends), and `maskRadiusM` their radius. Strokes are in time order, as the film draws them.
  */
 export async function exportRoadSegments(
   fixes: readonly MatchFix[],
-  mask: { lat: number; lon: number } | null,
+  masks: ReadonlyArray<{ lat: number; lon: number }>,
   maskRadiusM: number
 ): Promise<TraceSegment[]> {
   const network = await loadRoadGraph();
   // The passport asks the film planner whether there is a film on every visit
   // (T-217), so the same trace arrives again and again.
-  const key = `${keyOf(network, fixes)}:${mask === null ? '-' : `${mask.lat},${mask.lon}`}:${maskRadiusM}`;
+  const key = `${keyOf(network, fixes)}:${masks.map((m) => `${m.lat},${m.lon}`).join(';')}:${maskRadiusM}`;
   if (exportCached !== null && exportCached.key === key) {
     return exportCached.value;
   }
@@ -405,8 +405,7 @@ export async function exportRoadSegments(
   for (const chain of chains) {
     // Run by run, so the film can fade tunnels and cable cars.
     for (const run of chainTimedRuns(network, chain)) {
-      const pieces: TimedPoint[][] =
-        mask === null ? [run.points] : clipOutsideCircle(run.points, mask, maskRadiusM);
+      const pieces: TimedPoint[][] = clipOutsideCircles(run.points, masks, maskRadiusM);
       for (const piece of pieces) {
         if (piece.length >= 2) {
           segments.push({

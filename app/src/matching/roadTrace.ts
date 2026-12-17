@@ -206,6 +206,38 @@ function metres(a: [number, number], b: [number, number]): number {
 }
 
 /**
+ * The parts of a line outside every one of several circles of one radius
+ * (the export's mask, `accommodation.maskTrace`): each circle in reach of the
+ * line clips what the ones before it left. Circles that cannot touch the
+ * line's box are skipped, so a long trip's hundred day ends cost little.
+ */
+export function clipOutsideCircles(
+  line: readonly TimedPoint[],
+  centres: ReadonlyArray<{ lat: number; lon: number }>,
+  radiusM: number
+): TimedPoint[][] {
+  let pieces: TimedPoint[][] = line.length >= 2 ? [[...line]] : [];
+  if (centres.length === 0) return pieces;
+  let south = Infinity;
+  let north = -Infinity;
+  let west = Infinity;
+  let east = -Infinity;
+  for (const p of line) {
+    south = Math.min(south, p.lat);
+    north = Math.max(north, p.lat);
+    west = Math.min(west, p.lon);
+    east = Math.max(east, p.lon);
+  }
+  const dLat = radiusM / 110_000;
+  for (const centre of centres) {
+    const dLon = radiusM / (110_000 * Math.max(0.05, Math.cos((centre.lat * Math.PI) / 180)));
+    if (centre.lat < south - dLat || centre.lat > north + dLat || centre.lon < west - dLon || centre.lon > east + dLon) continue;
+    pieces = pieces.flatMap((piece) => clipOutsideCircle(piece, centre, radiusM));
+  }
+  return pieces;
+}
+
+/**
  * The parts of a line outside a circle, as separate lines. Crossing points
  * are placed exactly on the circle, with their time interpolated.
  */

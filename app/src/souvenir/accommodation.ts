@@ -115,63 +115,87 @@ function nightKey(ts: number): string {
 }
 
 /**
- * Find where the user slept most often.
+ * Every place the user slept: a trip with several hotels has several (T-369).
  *
- * Returns null when there is not enough evidence — which is the correct answer
- * for a day tripper, a first night, or a trip recorded too sparsely. **A null
- * must never be read as "nothing to hide"**; see `maskTrace`, which refuses to
- * export anything it could not check.
+ * Greedy: the largest cluster of overnight fixes is taken, its members put
+ * aside, and so on while a cluster still has `MIN_CLUSTER_FIXES`. Until 17 Dec
+ * 2026 only the largest was found, so a trip's second hotel was exported.
+ *
+ * Empty when there is not enough evidence, which is the correct answer for a
+ * day tripper, a first night, or a trip recorded too sparsely. **Empty must
+ * never be read as "nothing to hide"**; see `maskTrace`.
  */
-export function detectAccommodation(
-  fixes: OvernightFix[]
-): Accommodation | null {
-  const overnight = fixes.filter(
+export function detectAccommodations(fixes: OvernightFix[]): Accommodation[] {
+  let left = fixes.filter(
     (fix) =>
       isUsableCoordinate(fix) &&
       isOvernight(fix.ts) &&
       // A ±500 m fix would drag a cluster centre across a neighbourhood.
       (fix.accuracy_m === null || fix.accuracy_m <= CLUSTER_RADIUS_M)
   );
-
-  if (overnight.length === 0) {
-    return null;
-  }
-
-  // Greedy clustering: every fix seeds a candidate, and the candidate with the
-  // most members wins. O(n²) over overnight fixes only — a week of them is a
-  // few hundred at most, and this runs once, at export.
-  let best: { members: OvernightFix[] } | null = null;
-
-  for (const seed of overnight) {
-    const members = overnight.filter(
-      (other) => distanceM(seed, other) <= CLUSTER_RADIUS_M
-    );
-    if (best === null || members.length > best.members.length) {
-      best = { members };
+  const found: Accommodation[] = [];
+  while (left.length >= MIN_CLUSTER_FIXES) {
+    // Every fix seeds a candidate, and the candidate with the most members
+    // wins. O(n²) over overnight fixes only, once per export.
+    let best: OvernightFix[] = [];
+    for (const seed of left) {
+      const members = left.filter((other) => distanceM(seed, other) <= CLUSTER_RADIUS_M);
+      if (members.length > best.length) best = members;
     }
+    if (best.length < MIN_CLUSTER_FIXES) break;
+    // The centroid, not the seed: the seed is an arbitrary member and could sit
+    // at the edge of the cluster.
+    let latSum = 0;
+    let lonSum = 0;
+    const nights = new Set<string>();
+    for (const member of best) {
+      latSum += member.lat;
+      lonSum += member.lon;
+      nights.add(nightKey(member.ts));
+    }
+    found.push({ lat: latSum / best.length, lon: lonSum / best.length, fixCount: best.length, nightCount: nights.size });
+    const taken = new Set(best);
+    left = left.filter((fix) => !taken.has(fix));
   }
+  return found;
+}
 
-  if (best === null || best.members.length < MIN_CLUSTER_FIXES) {
-    return null;
+/** Where the user slept most often, or null: the first of `detectAccommodations`. */
+export function detectAccommodation(fixes: OvernightFix[]): Accommodation | null {
+  return detectAccommodations(fixes)[0] ?? null;
+}
+
+/**
+ * Where each day of the trace began and ended (T-369, 17 Dec 2026).
+ *
+ * A day trip has no overnight fixes, and until then it was exported whole: the
+ * video drew the road out of the front door and back to it. Every local day's
+ * first and last fix is hidden now, and its first and last fix of usable
+ * accuracy too, since a wild first fix could sit far from the door while the
+ * next good one stands on it.
+ */
+export function dayEnds(fixes: readonly OvernightFix[]): Coordinate[] {
+  const byDay = new Map<string, OvernightFix[]>();
+  for (const fix of fixes) {
+    if (!isUsableCoordinate(fix)) continue;
+    const key = new Date(fix.ts).toDateString();
+    const day = byDay.get(key);
+    if (day === undefined) byDay.set(key, [fix]);
+    else day.push(fix);
   }
-
-  // The centroid, not the seed: the seed is an arbitrary member and could sit
-  // at the edge of the cluster.
-  let latSum = 0;
-  let lonSum = 0;
-  const nights = new Set<string>();
-  for (const member of best.members) {
-    latSum += member.lat;
-    lonSum += member.lon;
-    nights.add(nightKey(member.ts));
-  }
-
-  return {
-    lat: latSum / best.members.length,
-    lon: lonSum / best.members.length,
-    fixCount: best.members.length,
-    nightCount: nights.size,
+  const ends: Coordinate[] = [];
+  const add = (fix: OvernightFix | undefined) => {
+    if (fix !== undefined && !ends.some((p) => p.lat === fix.lat && p.lon === fix.lon)) ends.push({ lat: fix.lat, lon: fix.lon });
   };
+  for (const day of byDay.values()) {
+    const sorted = [...day].sort((a, b) => a.ts - b.ts);
+    const good = sorted.filter((fix) => fix.accuracy_m === null || fix.accuracy_m <= CLUSTER_RADIUS_M);
+    add(sorted[0]);
+    add(sorted[sorted.length - 1]);
+    add(good[0]);
+    add(good[good.length - 1]);
+  }
+  return ends;
 }
 
 export type MaskResult = {
@@ -179,54 +203,77 @@ export type MaskResult = {
   fixes: OvernightFix[];
   /** How many were withheld. */
   removedCount: number;
+  /**
+   * Every point hidden within `MASK_RADIUS_M`: the places slept and each
+   * day's ends. Whatever else leaves the phone (the road after matching, the
+   * stamps, the place names) is held off these too (`isOutsideMasks`).
+   */
+  centres: Coordinate[];
+  /**
+   * Why nothing is left, when nothing is: `withheld` (a night recorded and
+   * its place not found), `hidden` (all of it near a place slept), `ends`
+   * (all of it near where its days began and ended). Null when fixes remain.
+   */
+  emptyBecause: 'withheld' | 'hidden' | 'ends' | null;
   /** Always present. Goes in the diary, and explains a suspiciously short trace. */
   reason: string;
 };
 
 /**
- * Remove everything within the mask radius of the accommodation.
+ * Remove everything within the mask radius of every place slept and of where
+ * each day began and ended.
  *
- * ⚠ **A null accommodation does not mean "export everything".** It means the
- * app could not work out what to hide, and exporting an unchecked trace is
- * precisely the failure D-016 exists to prevent. The caller gets an empty
- * result and a reason — the export is refused, not silently unmasked.
+ * ⚠ **No accommodation found does not mean "export everything".** With
+ * overnight data present it means the app could not work out what to hide,
+ * and the export is refused. With none, the day's ends are still hidden: a day
+ * trip starts at somebody's door as surely as a holiday does.
  *
  * That is the whole safety property of this module, and it is the one thing
  * here that must never be "simplified".
  */
 export function maskTrace(
   fixes: OvernightFix[],
-  accommodation: Accommodation | null,
+  accommodations: readonly Accommodation[],
   hadOvernightData: boolean
 ): MaskResult {
-  if (accommodation === null) {
-    if (!hadOvernightData) {
-      // Nothing was ever recorded overnight, so there is no home in this
-      // trace to reveal. Safe to export whole.
-      return {
-        fixes,
-        removedCount: 0,
-        reason: 'no overnight data — nothing to mask',
-      };
-    }
+  if (accommodations.length === 0 && hadOvernightData) {
     // Overnight fixes exist but did not resolve to a place. Something is
     // there and we cannot see it; refuse rather than guess.
     return {
       fixes: [],
       removedCount: fixes.length,
+      centres: [],
+      emptyBecause: 'withheld',
       reason: 'overnight data present but no accommodation identified — export withheld',
     };
   }
 
-  const kept = fixes.filter(
-    (fix) => distanceM(fix, accommodation) > MASK_RADIUS_M
-  );
+  const slept: Coordinate[] = accommodations.map(({ lat, lon }) => ({ lat, lon }));
+  const centres = [...slept, ...dayEnds(fixes)];
+  const kept = fixes.filter((fix) => isOutsideMasks(fix, centres));
+  const emptyBecause = kept.length > 0
+    ? null
+    : fixes.some((fix) => isOutsideMasks(fix, slept)) ? 'ends' : 'hidden';
 
   return {
     fixes: kept,
     removedCount: fixes.length - kept.length,
-    reason: `masked ${MASK_RADIUS_M} m around the accommodation`,
+    centres,
+    emptyBecause,
+    reason: `masked ${MASK_RADIUS_M} m around ${slept.length} place(s) slept and ${centres.length - slept.length} day end(s)`,
   };
+}
+
+/** True when `position` is farther than the mask radius from every centre. */
+export function isOutsideMasks(position: Coordinate, centres: readonly Coordinate[], radiusM: number = MASK_RADIUS_M): boolean {
+  // A degree of latitude is at least 110.5 km: a centre farther north or south
+  // than the radius cannot be in reach, and most are, so skip the trigonometry.
+  const latReach = radiusM / 110_000;
+  for (const centre of centres) {
+    if (Math.abs(position.lat - centre.lat) > latReach) continue;
+    if (distanceM(position, centre) <= radiusM) return false;
+  }
+  return true;
 }
 
 /** True when this position would be hidden. For tests and for T-110. */

@@ -22,7 +22,7 @@ import { carRoadShareFor, exportRoadSegments } from '../matching/roadNetwork';
 import { stampSvg } from '../passport/stampSvg';
 import { placeDesign } from '../ui/placeDesign';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
-import { MASK_RADIUS_M } from './accommodation';
+import { isOutsideMasks, MASK_RADIUS_M } from './accommodation';
 import type { ExportRefusal } from './exportTrace';
 import { exportedTrip, getExportableTrace } from './exportTrace';
 import { getSouvenirComposition } from './souvenirPlan';
@@ -60,9 +60,14 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
 
   // A day is cut out of the whole trip's masked roads, as its film is (`souvenirPlan.ts`).
   const inRange = (ts: number) => range === undefined || (ts >= range.fromTs && ts < range.toTs);
-  const segments = (await exportRoadSegments(trace.fixes, trace.accommodation, MASK_RADIUS_M))
+  const segments = (await exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M))
     .map((segment) => segment.fixes.filter((fix) => inRange(fix.ts)))
     .filter((fixes) => fixes.length >= 2);
+  // Fewer points, the same line, and clipped again: simplifying can cut a bend back into the mask.
+  const roads = videoRoads(segments, trace.masks, MASK_RADIUS_M);
+  // Hiding can leave nothing to draw (a short trip all near where it began and
+  // ended): say so rather than export an empty map (T-369).
+  if (roads.length === 0) return { ok: false, refusal: 'ends' };
   const pack = getContentPack();
   const byId = new Map(pack.places.map((place) => [place.id, place]));
   const awards = allAwards
@@ -74,6 +79,9 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   for (const { placeId } of awards) {
     const place = byId.get(placeId);
     if (place === undefined || places.has(placeId)) continue;
+    // A stamp or its name inside the mask would point at the door the road was
+    // cut away from: counted, never shown (T-369).
+    if (!place.geofences.every((fence) => isOutsideMasks(fence, trace.masks))) continue;
     const design = placeDesign(place.id, place.category);
     // Where the stamp lands: the place's first geofence (a levada's start).
     const at = place.geofences[0];
@@ -102,8 +110,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     tripId: trip.id,
     mapStyle: JSON.stringify(mapStyle),
     input: {
-      // Fewer points, the same line, and clipped again: simplifying can cut a bend back into the mask.
-      roads: videoRoads(segments, trace.accommodation, MASK_RADIUS_M),
+      roads,
       awards,
       places,
       totalKm: (litM ?? 0) / 1000,

@@ -718,6 +718,11 @@ export const STRINGS = {
     'Não há nada desta viagem para mostrar: foi toda perto de onde passaste a noite, e a aplicação esconde sempre esse sítio.',
     'Von dieser Reise gibt es nichts zu zeigen: Alles lag in der Nähe Ihrer Unterkunft, und die App blendet diesen Ort immer aus.'
   ),
+  'share.refusal.ends': s(
+    'There is no road left to show: the app hides 300 m round where each day started and ended, and this trip stayed inside that.',
+    'Não sobra estrada para mostrar: a aplicação esconde 300 m à volta de onde cada dia começou e acabou, e esta viagem ficou toda dentro disso.',
+    'Es bleibt keine Straße zum Zeigen: Die App blendet 300 m um den Anfang und das Ende jedes Tages aus, und diese Reise lag ganz darin.'
+  ),
   'share.refusal.withheld': s(
     'This trip cannot be shared yet: the app could not work out where you spent the night, so it cannot hide it.',
     'Esta viagem ainda não pode ser partilhada: a aplicação não conseguiu perceber onde passaste a noite, por isso não o consegue esconder.',

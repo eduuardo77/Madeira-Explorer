@@ -146,8 +146,8 @@ test('the film draws roads from the masked export only, and shareTrip never read
   for (const file of ['souvenir/souvenirPlan.ts']) {
     const source = codeOnly(readFileSync(path.join(srcRoot, file), 'utf8'));
     assert.ok(
-      /exportRoadSegments\(\s*trace\.fixes,\s*trace\.accommodation,\s*MASK_RADIUS_M\s*\)/.test(source),
-      `${file} must draw exportRoadSegments(trace.fixes, trace.accommodation, MASK_RADIUS_M).`
+      /exportRoadSegments\(\s*trace\.fixes,\s*trace\.masks,\s*MASK_RADIUS_M\s*\)/.test(source),
+      `${file} must draw exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M).`
     );
     assert.ok(
       !/roadLinesFor\s*\(|rawFixDao/.test(source),

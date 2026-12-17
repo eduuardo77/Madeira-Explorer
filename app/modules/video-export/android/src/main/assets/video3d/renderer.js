@@ -199,11 +199,8 @@ async function makeMap(styleIn) {
     style.layers.push({ id: 'away', type: 'fill', source: 'away', paint: { 'fill-color': SEA } });
   }
   // The trip's road on top: a glow from its first metre, a dark casing, the orange, a light core.
-  // No simplification: the road is cut into a piece per frame, and MapLibre drops
-  // a line shorter than its tolerance (about 115 m at zoom 8). A short trip's
-  // pieces are 15 to 35 m, so at island scale its whole road vanished (measured
-  // 17 Dec: 0 road pixels, 2,465 with this).
-  style.sources.trip = { type: 'geojson', data: roadData, tolerance: 0 };
+  // MapLibre's own simplification, on pieces long enough to survive it (`buildRoads`).
+  style.sources.trip = { type: 'geojson', data: roadData };
   const width = (k) => ['interpolate', ['linear'], ['zoom'], 8, 2.2 * k, 10, 3.2 * k, 12, 4.6 * k];
   const on = ['boolean', ['feature-state', 'on'], false];
   const line = (id, color, k, opacity, extra = {}) => ({
@@ -249,23 +246,73 @@ function settled(m, ms) {
 let roadData = null;
 /** [endMs, id] in the order the pen reaches them. */
 let segments = [];
-/** Each segment's two ends, [lon, lat], by id: which terrain tiles to redraw when it changes. */
+/** Each piece's points, [lon, lat], by id: which terrain tiles to redraw when it changes. */
 let segmentEnds = [];
+/** Each piece's segments, [[lon, lat], [lon, lat]], by id: the mist cleared along them. */
+let segmentPairs = [];
 
+/**
+ * The shortest piece MapLibre keeps, in Mercator world widths, with a margin:
+ * geojson-vt drops a line shorter than its tolerance, 0.375 x 16 / (2^z x 8192)
+ * of the world at tile zoom z (about 96 m at zoom 8 here). The tilted camera
+ * loads tiles one zoom below its lowest (measured on the P30, 17 Dec: camera
+ * 8.7 to 9.5, road tiles 7 to 9).
+ */
+function shortestKept() {
+  const lowest = Math.min(...job.frames.map((f) => f[3]));
+  return (1.25 * 6) / (2 ** (Math.floor(lowest) - 1) * 8192);
+}
+
+/**
+ * The road as pieces in the order the pen reaches them: a stroke's segments
+ * joined until each piece outlasts MapLibre's simplification, and shown when the
+ * pen reaches its last point.
+ *
+ * ⚠ Not a feature per segment with no simplification (`tolerance: 0`, 17 Dec):
+ * a short trip's 15 to 35 m segments then no longer vanished at island scale,
+ * but the whole trip's 52,853 segments kept every vertex at every zoom and its
+ * preview fell to 19 fps on the P30 (T-367: 29). Joined, the pieces are long
+ * enough to keep, so the simplification can come back (T-369, 17 Dec).
+ */
 function buildRoads() {
   const features = [];
   segments = [];
   segmentEnds = [];
+  segmentPairs = [];
+  const minLength = shortestKept();
+  const mx = (lon) => lon / 360;
+  const my = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / (2 * Math.PI);
   let id = 0;
   for (const stroke of job.strokes) {
-    for (let k = 1; k < stroke.c.length; k += 1) {
-      const a = stroke.c[k - 1];
-      const b = stroke.c[k];
-      features.push({ type: 'Feature', id, properties: {}, geometry: { type: 'LineString', coordinates: [[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]] } });
-      segments.push([stroke.t[k], id]);
-      segmentEnds.push([[a[0] / 1e5, a[1] / 1e5], [b[0] / 1e5, b[1] / 1e5]]);
+    let piece = null;
+    const close = () => {
+      if (piece === null) return;
+      features.push({ type: 'Feature', id, properties: {}, geometry: { type: 'LineString', coordinates: piece.points } });
+      segments.push([piece.t, id]);
+      segmentEnds.push(piece.points);
+      segmentPairs.push(piece.pairs);
       id += 1;
+      piece = null;
+    };
+    for (let k = 1; k < stroke.c.length; k += 1) {
+      const a = [stroke.c[k - 1][0] / 1e5, stroke.c[k - 1][1] / 1e5];
+      const b = [stroke.c[k][0] / 1e5, stroke.c[k][1] / 1e5];
+      if (piece === null) piece = { points: [a], pairs: [], length: 0, t: 0 };
+      piece.points.push(b);
+      piece.pairs.push([a, b]);
+      piece.length += Math.hypot(mx(b[0]) - mx(a[0]), my(b[1]) - my(a[1]));
+      piece.t = stroke.t[k];
+      // A stroke's short tail joins the piece before it rather than stand alone.
+      const left = stroke.c.length - 1 - k;
+      if (piece.length >= minLength && left > 0) {
+        let rest = 0;
+        for (let j = k + 1; j < stroke.c.length && rest < minLength; j += 1) {
+          rest += Math.hypot(stroke.c[j][0] / 1e5 / 360 - stroke.c[j - 1][0] / 1e5 / 360, my(stroke.c[j][1] / 1e5) - my(stroke.c[j - 1][1] / 1e5));
+        }
+        if (rest >= minLength) close();
+      }
     }
+    close();
   }
   segments.sort((p, q) => p[0] - q[0]);
   roadData = { type: 'FeatureCollection', features };
@@ -436,7 +483,7 @@ function clearMist(from, to) {
     return;
   }
   const pieces = [];
-  for (let i = from; i < to; i += 1) pieces.push(segmentEnds[segments[i][1]]);
+  for (let i = from; i < to; i += 1) pieces.push(...segmentPairs[segments[i][1]]);
   erase(mist.work.mist.getContext('2d'), mist.work.dim.getContext('2d'), pieces);
   mistDirty = true;
 }

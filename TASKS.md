@@ -347,7 +347,9 @@ permission, L3 privacy contact.
 - [ ] **T-317** **Store screenshots from a modelled month (22 Nov, started).**
       Store screenshots from a modelled month (`tools/make-demo-db.mjs`) are upload-ready in
       `store/screenshots/{en,pt,de}/`; listing text rewritten in `store/listing/*.txt` (9 Dec).
-      **Left:** the lead pastes text and screenshots into Play.
+      **21 Dec: screens retaken on the P30** (version 1.0.3, demo week), green button in panel 1,
+      cream passport, no place totals. `store-shots-prepare.py`, then `render-store-shots.py`.
+      **Left:** the lead uploads version 20 first (panel 4 is its stamp page), then text and images.
       History: `docs/task-history.md`.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).**

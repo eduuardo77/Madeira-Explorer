@@ -500,6 +500,16 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       on the phone, the phrase the site dropped (the phone's own backup can copy it).
       **9 Dec:** `store/listing/*.txt` rewritten (b3e149d): *your route is never sent to us*, the
       totals ask named, no counts. Left: the lead pastes them and the screenshots into Play.
+      **21 Dec: every screen retaken (the lead: better, updated, the green button in panel 1).**
+      Taken on the P30, not the emulator: its LEGACY map renderer draws the lit roads as jagged
+      lines. With the lead's yes: backup `p30-2026-12-21-before-store-shots`, demo week swapped in
+      (`DEMO_WEEK=7 DEMO_BASE=1`), location off, restored by checksum (31 trips, 33 stamps, ok).
+      Panel 1 shows the whole phone, so it is smaller than the others; panel 3 is the passport with
+      its island map open; panel 5 is the day to Santana. Place totals are painted out (D-114's
+      known gap) by `tools/store-shots-prepare.py`; the person's own 43 stays. The notification in
+      panel 2 is still the emulator's (23 Nov, wording unchanged). bruma.lol keeps the old set.
+      ⚠ Another session installed its T-370 build on the phone halfway through, and both drove it
+      for a minute. Message the other sessions before swapping the P30's database, not after.
 
 ### T-313
 

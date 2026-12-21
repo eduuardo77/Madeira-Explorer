@@ -1,18 +1,20 @@
 <!doctype html>
 <!--
   The store screenshots (T-317): split block, style 1, five panels, en / pt / de.
-  The screens come from the modelled month (tools/make-demo-db.mjs) captured on the
-  madeira AVD into tools/out/demo-db/shots/<lang>/. Render with headless Chrome:
+  Screens: the demo week (tools/make-demo-db.mjs) captured on the P30, place totals taken out by
+  tools/store-shots-prepare.py, in marketing/app-screens/v20/<lang>/1..5.png (1080 x 2340).
+  The phone's own status bar (a black band of notification icons) is covered by a clean one here.
+  Render all with tools/render-store-shots.py, or by hand with headless Chrome:
     ?lang=pt               the five side by side, 1931 x 723
     ?panel=3&lang=de       one panel at Play size, window 1080 x 1920
-  Headlines: no dashes (CLAUDE.md), the app's own words in each language.
+  Headlines: no dashes (CLAUDE.md), no place counts (D-114), the app's own words in each language.
 -->
 <html lang="en"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { background: #e9e9ec; font-family: Inter, system-ui, sans-serif; }
-  .strip { display: flex; gap: 0; padding: 0; }
+  .strip { display: flex; }
   body.sheet { padding: 28px; width: 1931px; }
   body.sheet .strip { width: 1875px; border-radius: 8px; overflow: hidden; }
   body.one .panel:not(.on) { display: none; }
@@ -21,18 +23,24 @@
   .band { position: absolute; left: 0; right: 0; top: 0; height: 372px; background: var(--c); }
   .head { position: relative; z-index: 2; font: 800 30px/1.12 Inter, sans-serif; letter-spacing: -.8px; color: #fff; }
   .head em { font-style: normal; opacity: .72; }
-  .phone { position: absolute; z-index: 2; left: 52px; top: 188px; width: 271px; height: 588px; border-radius: 38px;
+  /* --w is the screen's width; everything on the phone is measured in capture pixels through --k. */
+  .phone { --w: 257; --k: calc(var(--w) * 1px / 1080); position: absolute; z-index: 2; left: 50%; top: 188px;
+           width: calc(var(--w) * 1px + 14px); margin-left: calc(var(--w) * -.5px - 7px); border-radius: 38px;
            border: 7px solid #111; background: #111; overflow: hidden; box-shadow: 0 30px 60px -18px rgba(0,0,0,.35); }
   .phone img { display: block; width: 100%; }
+  /* Panel 1 shows the whole phone, down to the green button. */
+  .p1 .phone { --w: 230; top: 142px; border-radius: 26px; box-shadow: 0 18px 34px -10px rgba(0,0,0,.4); }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--k) * 94); background: var(--bar); color: var(--ink); }
+  .bar b { position: absolute; left: calc(var(--k) * 92); top: calc(var(--k) * 30); font: 600 calc(var(--k) * 38)/1 Inter, sans-serif; }
+  .bar svg { position: absolute; right: calc(var(--k) * 88); top: calc(var(--k) * 30); height: calc(var(--k) * 36); }
   .pop { position: absolute; z-index: 3; left: 22px; width: 331px; top: 478px; transform: rotate(-2.5deg);
          filter: drop-shadow(0 18px 28px rgba(0,0,0,.45)); }
   .p1 { --c: #1f6f4a; } .p2 { --c: #12807a; } .p3 { --c: #1b5f8c; } .p4 { --c: #b5651d; } .p5 { --c: #5b3f9e; }
 </style></head><body>
 <div class="strip" id="strip"></div>
 <script>
-  // Captures: tools/out/demo-db/shots, the modelled month (tools/make-demo-db.mjs), nobody's movements (D-016).
   const q = new URLSearchParams(location.search), one = q.get('panel'), lang = q.get('lang') || 'en';
-  const S = `out/demo-db/shots/${lang}/`;
+  const S = q.get('dir') || `../marketing/app-screens/v20/${lang}/`;
   // Panel 2 is the app's own onboarding promise (onboarding done screen). Headlines in the app's own words: carimbo, lugares, registar (PT, tu); Stempel, Orte (DE, Sie).
   const H = {
     en: [`Every road you travel, <em>lit up.</em>`, `Put your phone away.<br><em>Your map fills in by&nbsp;itself.</em>`,
@@ -45,22 +53,15 @@
          `Orte, die einen Stempel wert sind. <em>Sammeln Sie die Insel.</em>`, `Ein Stempel für jeden Ort, <em>der einen Besuch wert ist.</em>`,
          `Jeden Tag noch einmal erleben, <em>dann teilen.</em>`],
   }[lang];
-  const P = [
-    ['1-map-zoom.png', 0],
-    // Funchal's streets, closer than panel 1, with the app's own notification over them.
-    ['2-map-close.png', 0, '', '2-card.png'],
-    // No place count in the headlines (D-114). The capture still shows the passport's total: recapture it scrolled below the total.
-    ['3-passport.png', 0],
-    ['4-stamp.png', 0],
-    // The day viewer: the trip list opens it (tools/make-demo-db.mjs writes two trips for that).
-    ['5-viewer.png', 0],
-  ];
+  // Each screen's own top colour, so the clean status bar continues it.
+  const SEA = ['#92dbee', '#3b4a50'], P = [SEA, SEA, ['#f5eedc', '#2a2520'], ['#000', '#fff'], SEA];
+  const ICONS = `<svg viewBox="0 0 96 28" fill="currentColor"><path d="M0 9a22 22 0 0 1 32 0L16 26z"/><path d="M62 2v24H38z"/><rect x="74" y="4" width="16" height="22" rx="3"/><rect x="78" y="1" width="8" height="5" rx="1"/></svg>`;
   document.body.className = one ? 'one' : 'sheet';
-  document.getElementById('strip').innerHTML = P.map(([img, shift, bg, pop], i) => `
+  document.getElementById('strip').innerHTML = P.map(([bar, ink], i) => `
     <div class="panel p${i + 1} ${String(i + 1) === one ? 'on' : ''}"><div class="band"></div>
       <div class="head">${H[i]}</div>
-      <div class="phone" style="${bg ? `background:${bg}` : ''}"><img src="${S}${img}" style="${shift || ''}"></div>
-      ${pop ? `<img class="pop" src="${S}${pop}">` : ''}
+      <div class="phone"><img src="${S}${i + 1}.png"><div class="bar" style="--bar:${bar};--ink:${ink}"><b>9:41</b>${ICONS}</div></div>
+      ${i === 1 ? `<img class="pop" src="${S}2-card.png">` : ''}
     </div>`).join('');
 </script>
 </body></html>

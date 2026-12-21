@@ -6165,6 +6165,7 @@ project treats as a broken promise.
 
 **Known gap.** The passport capture behind screenshot 3 still shows its own total (*43 / 81*).
 Recapture it scrolled below the total, or choose another screen, before the next upload.
+**Closed 21 Dec 2026:** `tools/store-shots-prepare.py` paints every place total out of the captures.
 
 
 ## D-115 — The passport page is cream paper, not a dark album

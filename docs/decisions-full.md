@@ -3895,7 +3895,7 @@ D-071-class priorities whenever D-072-class boundaries change.**
 
 ## D-073 — Marketing is ASO on one free listing. Rank honestly, and never claim offline.
 
-**Status:** Provisional · **Date:** 2026-08-17 · **Plan:** [`docs/marketing-plan.md`](marketing-plan.md)
+**Status:** Provisional · **Date:** 2026-08-17 · **Plan:** [`marketing/archive/marketing-plan.md`](../marketing/archive/marketing-plan.md)
 
 ### Context
 
@@ -6286,7 +6286,8 @@ tile. The shipped SRTM pack also turned out to stop at zoom 11 (T-329), not 12 a
 
 ## D-119 — The trip video: the island turns under the mist
 
-**Status: Provisional 2026-12-16.** The project lead approved the look and the words on a 15 s
+**Status: Accepted 2026-12-21** (provisional 16 Dec): asked if they were happy with the look, the
+lead said yes, prepare the build (T-371). The project lead approved the look and the words on a 15 s
 mock-up (`docs/tripvideo/`, the reference frames kept out of git). Answers T-368's open question
 (crop, turn, or follow the pen): **the island turns**. Amends D-112's north-up camera, its look and
 its words. T-369.
@@ -6383,3 +6384,18 @@ carries all three makers and the URL. Known gap against the guidelines: no corne
   86 px is the title margin (`card-margin`). Text at 86, nothing readable left of 65.
 - The video's length today follows the trip (`pacedFilm`, about 20 s with the free end card); the
   approved one is fixed at 15 s, so a long trip's days get less than a second each.
+
+**Amended 17 Dec, the lead (the fixes before release, T-369):**
+- **Privacy: every day's ends are hidden too.** 300 m round the first and last fix of every local
+  day (and its first and last fix of usable accuracy) and round every place slept, not only the
+  most-slept one; for every trip, with or without overnight fixes. Applies to all that leaves the
+  phone: the road, the dot, the mist (both follow the strokes), the stamps and the place names
+  (a place with a fence inside a mask is counted, never drawn). Nothing left to draw: refused with
+  its own message (`share.refusal.ends`). Answers the question above: the design system's rule now
+  holds. The privacy policy's text still describes the hotel mask only (the lead to say).
+- **The percentage from 10%** (was 5%); below it the full km is held to the last card.
+- **The road is whole before the percentage**: the pen draws 2 to 9.6 s, the percentage comes at
+  10.6 s (was 10 s, with the pen drawing to 12 s).
+- **The camera**: a trip that reaches its island's north coast always turns, so that coast is seen
+  from the north; no angle is held over 2 s while the road draws; a trip round the island keeps
+  its one turn. A trip with no stamp names the places it passed.

@@ -169,7 +169,7 @@ permission, L3 privacy contact.
       zeroing colour under transparent pixels). Checked on the lead's trips (all 24 days with road and
       the whole trip): pieces too short for MapLibre are dropped (0 to 42 a day, 253 on the trip) but
       every one lies within 150 m (a pixel) of kept road, and side by side with no simplification no
-      road breaks. **For the lead:** watch both videos. D-118 no
+      road breaks. **The lead's yes 21 Dec; in version 21 (T-371).** D-118 no
       longer blocks a store build (the lead, 16 Dec).
 - [ ] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
       the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the
@@ -211,7 +211,16 @@ permission, L3 privacy contact.
       3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
       `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
       lead to look at the splash and the next stamp. Not in Play.
-- [ ] **T-365** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
+- [ ] **T-371** **Version 21 (1.0.4) for the Play Store (21 Dec, the lead: "Yes, prepare the build").**
+      Version 20 plus T-367, T-369 and T-370. **`bruma-1.0.4-vc21.aab`** (`Madeira-fieldwork/apks/`) from
+      237f88a, SHA-256 `c23155c1b0a378022f7940ac68c784425b961e50a459569229ac483d2ed2f4a3`, 69.6 MB, upload
+      key `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, the 17
+      permissions of 20; mapping `bruma-1.0.4-vc21-mapping.txt`. Notes `store/release-notes/vc21.txt`
+      (348, 337, 371 characters). 1,465 tests. **Smoke passed 21 Dec** on the P30, field build of the
+      same JS bundle (SHA-256 `103e4cad…`; backup `backups/p30-2026-12-21-before-vc21`, integrity ok).
+      The gate was repaired: the stamp step taps one not collected, and the trip video must get ready.
+      **Left: the lead uploads.**
+- [ ] **T-365** **SUPERSEDED by T-371, do not upload (21 Dec: it has T-370's stuck video).** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
       with all of this").** Carries T-313, T-314/D-117, T-322, T-328, T-331, T-361 to T-364.
       (HANDOFF had it after the lead's next drive and a SensorLogger comparison; the lead asked
       for it now.) **`bruma-1.0.3-vc20.aab`** (`Madeira-fieldwork/apks/`) from 2eab596, SHA-256

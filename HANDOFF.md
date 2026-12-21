@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Updated 2026-12-15.** Current state only, kept short on purpose: replace a line when it goes
+**Updated 2026-12-21.** Current state only, kept short on purpose: replace a line when it goes
 stale rather than adding a dated section above it. The dated log until 11 Dec is
 `docs/handoff-history.md` (99 KB: grep it, never read it whole). **Mode: EXECUTION.**
 
@@ -8,25 +8,23 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 - **Live on Google Play since 23 Nov 2026.** Play carries **version 19 (1.0.2)**. A recorder
   change is a store update now.
-- **Version 20 (1.0.3) is built and smoke-tested, awaiting the lead's upload** (T-365):
-  `Madeira-fieldwork/apks/bruma-1.0.3-vc20.aab` from 2eab596, notes `store/release-notes/vc20.txt`.
-  The P30 runs a field build of the same JavaScript since 11 Dec. It has had **no real trip yet**.
+- **Version 21 (1.0.4) is built and smoke-tested, awaiting the lead's upload** (T-371):
+  `Madeira-fieldwork/apks/bruma-1.0.4-vc21.aab` from 237f88a, notes `store/release-notes/vc21.txt`.
+  It replaces version 20, which has the stuck video (T-370): **do not upload 20.** The P30 runs a
+  field build of the same JavaScript since 21 Dec. It has had **no real trip yet**.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
-  on Android 13+, the canopy levada walk (T-018), and fixing the smoke gate before version 21.
+  on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
 - **1,465 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
-- **Field builds on the P30, not in Play beyond 20:** the T-369 trip video (through
-  383ce5a) and T-370's fix for the stuck video, since 21 Dec 21:06. Everything from T-313 to T-364 is in version 20.
+- Everything from T-313 to T-371 is in version 21; nothing on the P30 is beyond it.
 - **The trip video (T-369, D-119)** is on the P30 through phase 4, faster than T-367 in preview and
-  export (numbers in TASKS). Waits on the lead's eye; D-118 no longer blocks a store build (16 Dec).
+  export (numbers in TASKS). The lead's yes on 21 Dec.
 - **Marketing** is its own track: `marketing/README.md` is the map.
-
-- ⚠ **Version 20 has the stuck video too** (T-370): its video waits for ever once the system empties
-  the cache under a running app. Fixed on main, not in the built AAB.
 
 ## Open, and waiting on the project lead
 
-- Upload version 20 (T-365).
+- Upload version 21 (T-371).
+- Whether the privacy policy says the video also hides 300 m round each day's start and end (T-369).
 - T-331: short stamp names for the 11 cut on the band (`docs/stamp-band-names-draft.md`).
 - T-160a: a German speaker should read the German strings before a German listing.
 - Launch price: €2.99 until 28 Feb 2027, then **raise to €5.99 by hand on 1 March** (D-110).
@@ -34,9 +32,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Known open faults
 
-- ⚠ **The smoke gate is broken** (15 Dec): a collected stamp opens the trophy, whose shine keeps
-  `uiautomator` from reading the screen, so `tools/smoke-release.mjs` fails at *a stamp, its
-  card*. No crash. Fix before version 21: open the trophy by its control, check by screen hash.
 - The recorder glue (`samplingGate`, `tripRecording`, `backgroundTasks`, `walkSession`,
   `recorderHealth`) has no tests of its own.
 - Only one phone ever measured: the lead's Huawei P30, Android 10 (EMUI 12).

@@ -9,6 +9,16 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-370** **The trip video stuck on *A preparar o teu vídeo* (21 Dec, seen on the P30).** The app
+      had run four days in one process, the system had emptied its cache, and `prepareMapAssets`
+      remembered "copied" for the life of the process, so the page read missing map packs, failed, and
+      told nobody. Now `keptFiles.keptWhileIntact` checks the files are there, whole, at every call, and
+      a page that cannot load says so (`onFailed`, *Algo correu mal*) and is made afresh on the next
+      opening. The memory dates from August, so versions 19 and 20 carry it. On the P30 since 21 Dec
+      21:06 (`bruma-field-t370.apk`, backup `backups/p30-2026-12-21-before-t370`): the video opens, and
+      with the cache emptied by hand the message shows. **Closed 21 Dec 21:12
+      on the lead's own trip:** same process, cache emptied, the message, and the next opening copied the
+      files back and played the whole trip (389 km, 32 stamps, 14%). Not in version 20.
 - [x] **T-253b** The trip viewer, WalkNYC's way (lead's choice B, a page per day; **D-099**).
       Built and seen on the P30 2026-10-06: day pages with arrows, that day's roads bright and the
       trip pale, stamp time tags, card with stamps, km that day and km on the trip. Share: masked

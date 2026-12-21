@@ -132,15 +132,6 @@ permission, L3 privacy contact.
       integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
       November (the lead lives here), and the card asks only about an ended trip. The first real
       ask comes from a visitor's phone. **Left:** a store build.
-- [~] **T-370** **The trip video stuck on *A preparar o teu vídeo* (21 Dec, seen on the P30).** The app
-      had run four days in one process, the system had emptied its cache, and `prepareMapAssets`
-      remembered "copied" for the life of the process, so the page read missing map packs, failed, and
-      told nobody. Now `keptFiles.keptWhileIntact` checks the files are there, whole, at every call, and
-      a page that cannot load says so (`onFailed`, *Algo correu mal*) and is made afresh on the next
-      opening. The memory dates from August, so versions 19 and 20 carry it. On the P30 since 21 Dec
-      21:06 (`bruma-field-t370.apk`, backup `backups/p30-2026-12-21-before-t370`): the video opens, and
-      with the cache emptied by hand the message shows. **Left:** see it heal on the next opening in the
-      same process, and the whole trip on the lead's own data (the phone held demo data for store shots).
 - [ ] **T-369** **TripVideo: the island turns under the mist (16 Dec, the lead approved the look).** Spec,
       prompts and prototype in `docs/tripvideo/` (reference frames kept out of git). Supersedes T-368;
       decision D-119 (**Provisional**). Phase 1 done 16 Dec: spec checked against the code, plan below.

@@ -28,7 +28,7 @@
  * ------------------------------------------
  * Only the controls in `STEPS` below: the screens, their *Done* and *Close*,
  * one stamp and its card, a collected stamp's trophy, the unlock sheet, and the
- * trip viewer with its timelapse if they are offered. **Never** Erase, End trip,
+ * trip viewer with its timelapse and video preview if they are offered. **Never** Erase, End trip,
  * Pause, the recording switch, *Send a recording*, a language row, the unlock
  * sheet's buy button or anything that opens another app.
  *
@@ -202,7 +202,9 @@ const STEPS = [
       reach(label('passport.title'), { scroll: 'up' })
     )],
   ['a stamp, its card, and Close', async () => {
-    await tap(pattern('passport.a11y.stampCollected', 'passport.a11y.stampUncollected', 'passport.locked.a11y'));
+    // Only one not collected: a collected or locked stamp opens the trophy,
+    // whose shine `uiautomator` cannot read (it has its own step below).
+    await tap(pattern('passport.a11y.stampUncollected'), { scroll: true });
     await reach(label('placeCard.showOnMap'));
     await tap(label('common.close'));
     await reach(label('passport.title'), { scroll: 'up' });
@@ -217,10 +219,22 @@ const STEPS = [
     // trip is the heavier film, so that is the one played.
     await tap(label('trip.replay.trip'));
     await reach(label('replay.close'), { timeoutMs: 25_000 });
+    // The video's own screen, up to its preview playing: *Save* is enabled only
+    // then (T-370, stuck on "preparing" for ever). Never saved: that writes
+    // over the video the person kept.
+    await tap(label('video.make'));
+    const until = Date.now() + 40_000;
+    // By its label, which is the button's: the words inside it always read as enabled.
+    while (!(await screen()).some((node) => node.desc === label('video.save') && node.enabled)) {
+      if (Date.now() > until) throw new Error('the video never got ready');
+      await pause(500);
+    }
+    await tap(label('video.cancel'));
+    await reach(label('replay.close'), { timeoutMs: 25_000 });
     await tap(label('replay.close'));
     await tap(label('trip.a11y.back'), { timeoutMs: 20_000 });
     await reach(label('passport.title'), { scroll: 'up' });
-    return 'the viewer, its timelapse, and back';
+    return 'the viewer, its timelapse, its video ready, and back';
   }],
   ['a collected stamp’s trophy, and Back (T-270)', async () => {
     const collected = pattern('passport.a11y.stampCollected');

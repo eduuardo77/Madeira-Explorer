@@ -28,6 +28,7 @@ export function parseNodes(xml) {
       clickable: attrs.clickable === 'true',
       checkable: attrs.checkable === 'true',
       checked: attrs.checked === 'true',
+      enabled: attrs.enabled !== 'false',
       bounds: bounds === null ? null : bounds.slice(1).map(Number),
     });
   }

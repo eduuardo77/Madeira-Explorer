@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bruma",
     "slug": "proa-madeira",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -60,7 +60,7 @@
     },
     "android": {
       "package": "com.proa.madeira",
-      "versionCode": 20,
+      "versionCode": 21,
       "allowBackup": true,
       "adaptiveIcon": {
         "backgroundColor": "#1B2A33",

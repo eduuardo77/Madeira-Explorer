@@ -1,0 +1,21 @@
+<pt-PT>
+• Um vídeo novo da tua viagem: a ilha roda debaixo da bruma, e as tuas estradas abrem-na.
+• O vídeo esconde onde cada dia começa e acaba, e já não fica preso a preparar.
+• Todas as tuas viagens somam no mapa, no passaporte e nas medalhas.
+• De carro, as estradas acesas seguem melhor as principais.
+• O passaporte e os carimbos abrem mais depressa.
+</pt-PT>
+<en-US>
+• A new video of your trip: the island turns under the mist, and your roads clear it.
+• The video hides where each day starts and ends, and no longer gets stuck preparing.
+• All your trips add up on the map, in the passport and in the medals.
+• By car, lit roads follow the main roads more closely.
+• The passport and stamps open faster.
+</en-US>
+<de-DE>
+• Ein neues Video Ihrer Reise: Die Insel dreht sich im Nebel, und Ihre Straßen lichten ihn.
+• Das Video verbirgt, wo jeder Tag beginnt und endet, und bleibt beim Vorbereiten nicht mehr hängen.
+• Alle Reisen zählen zusammen: auf der Karte, im Pass und bei den Medaillen.
+• Mit dem Auto folgen befahrene Straßen besser den Hauptstraßen.
+• Pass und Stempel öffnen schneller.
+</de-DE>

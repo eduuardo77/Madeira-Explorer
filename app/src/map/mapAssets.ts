@@ -47,6 +47,7 @@
 
 import { Asset } from 'expo-asset';
 import { Directory, File, Paths } from 'expo-file-system';
+import { keptWhileIntact, type KeptFile } from './keptFiles';
 
 /** Bump when any bundled map asset changes. Keep in step with an app release. */
 // 2 (T-329, 25 Nov 2026): the tiles cut to zoom 11 for the video, 19.1 MB to 5.6 MB
@@ -102,8 +103,6 @@ export type MapAssetUris = {
   glyphsRoot: string;
 };
 
-let prepared: MapAssetUris | null = null;
-
 /**
  * Copy one bundled asset to `destination` unless an identical-size copy is
  * already there. Size is a cheap integrity check, not a strong one — the
@@ -138,8 +137,11 @@ export async function ensureCopied(module: number, destination: File): Promise<v
  * Make every map file readable by the renderer, and return the URIs.
  *
  * Idempotent and safe to call from anywhere that is about to show a map; the
- * work happens once per content revision, and once per process at most.
+ * work happens once per content revision, and again whenever a file has gone:
+ * the system empties the cache under a running app too (T-370).
  */
+export const prepareMapAssets: () => Promise<MapAssetUris> = keptWhileIntact(copyMapAssets);
+
 /**
  * The trip video's baked mist for one island (T-369), copied beside the map
  * files so the video's page can read them; their `file://` URIs, or null when
@@ -161,10 +163,12 @@ export async function prepareMistAssets(
   return uris;
 }
 
-export async function prepareMapAssets(): Promise<MapAssetUris> {
-  if (prepared !== null) {
-    return prepared;
-  }
+async function copyMapAssets(): Promise<{ value: MapAssetUris; files: KeptFile[] }> {
+  const files: KeptFile[] = [];
+  const copy = async (module: number, file: File) => {
+    await ensureCopied(module, file);
+    files.push({ sizeNow: () => (file.exists ? file.size : null) });
+  };
 
   const mapRoot = new Directory(Paths.cache, 'map');
   const revisionDir = new Directory(mapRoot, `v${MAP_CONTENT_REVISION}`);
@@ -181,25 +185,25 @@ export async function prepareMapAssets(): Promise<MapAssetUris> {
   revisionDir.create({ intermediates: true, idempotent: true });
 
   for (const pack of PACK_MODULES) {
-    await ensureCopied(pack.module, new File(revisionDir, pack.name));
+    await copy(pack.module, new File(revisionDir, pack.name));
   }
 
   const fontsDir = new Directory(revisionDir, 'fonts');
   for (const glyph of GLYPH_MODULES) {
     const stackDir = new Directory(fontsDir, glyph.stack);
     stackDir.create({ intermediates: true, idempotent: true });
-    await ensureCopied(
+    await copy(
       glyph.module,
       new File(stackDir, `${glyph.range}.pbf`)
     );
   }
 
-  prepared = {
+  const value = {
     // MapLibre Native wants the inner URL fully specified: pmtiles://file://…
     tilesUrl: `pmtiles://${new File(revisionDir, 'madeira.pmtiles').uri}`,
     terrainUrl: `pmtiles://${new File(revisionDir, 'madeira-terrain.pmtiles').uri}`,
     satelliteUrl: `pmtiles://${new File(revisionDir, 'madeira-satellite.pmtiles').uri}`,
     glyphsRoot: fontsDir.uri,
   };
-  return prepared;
+  return { value, files };
 }

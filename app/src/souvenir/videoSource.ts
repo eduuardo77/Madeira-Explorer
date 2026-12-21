@@ -187,6 +187,11 @@ export function readyVideo(tripId: number | undefined, language: Language, range
   return value;
 }
 
+/** The page could not load what was made (a map file gone since): the next opening makes it again. */
+export function forgetReadyVideo(): void {
+  ready = null;
+}
+
 export type ReadyVideo = { source: VideoSource; prepared: PreparedVideo | null; job: string | null };
 
 const READY_FOR_MS = 5 * 60_000;

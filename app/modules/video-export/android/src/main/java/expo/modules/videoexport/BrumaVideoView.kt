@@ -47,6 +47,7 @@ import java.io.FileOutputStream
 class BrumaVideoView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
   private val onReady by EventDispatcher<Map<String, Any>>()
   private val onProgress by EventDispatcher<Map<String, Any>>()
+  private val onFailed by EventDispatcher<Map<String, Any>>()
 
   private val main = Handler(Looper.getMainLooper())
   private val web = WebView(context)
@@ -186,7 +187,9 @@ class BrumaVideoView(context: Context, appContext: AppContext) : ExpoView(contex
     @JavascriptInterface fun done(meta: String) { exporting?.finish(JSONObject(meta)) }
     @JavascriptInterface fun failed(message: String) {
       Log.w(TAG, "page failed: $message")
-      exporting?.fail(message)
+      // An export answers its own promise; a load has only the screen to tell (T-370).
+      val export = exporting
+      if (export != null) export.fail(message) else main.post { onFailed(mapOf("message" to message)) }
     }
     @JavascriptInterface fun log(message: String) { Log.i(TAG, "page: $message") }
   }

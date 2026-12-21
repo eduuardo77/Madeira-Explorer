@@ -27,6 +27,7 @@ import { REFUSAL_KEYS } from './shareTrip';
 import { BrumaVideoView, openVideo, shareVideo, type BrumaVideoHandle, type ExportResult } from './videoExport';
 import { buildVideoJob } from './videoJob';
 import {
+  forgetReadyVideo,
   readyVideo,
   rememberSavedVideo,
   savedVideoUri,
@@ -162,6 +163,12 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
               mapStyle={source?.ok ? source.mapStyle : null}
               playing={!saving}
               onReady={() => setReady(true)}
+              onFailed={(event) => {
+                // Said, not waited on (T-370); opening it again makes it afresh.
+                forgetReadyVideo();
+                void recordingEventDao.logError('video preview', new Error(event.nativeEvent.message));
+                setSource({ ok: false, refusal: 'failed' });
+              }}
               onProgress={(event) => setPhase({ kind: 'saving', done: event.nativeEvent.done, total: event.nativeEvent.total })}
             />
             {!ready || job === null ? (

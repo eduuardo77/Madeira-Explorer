@@ -14,12 +14,15 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and fixing the smoke gate before version 21.
-- **1,450 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
-- **Field builds on the P30, not in Play beyond 20:** the T-369 trip video (7235c41, mist and
-  all), since 17 Dec 10:28. Everything from T-313 to T-364 is in version 20.
+- **1,465 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **Field builds on the P30, not in Play beyond 20:** the T-369 trip video (through
+  383ce5a) and T-370's fix for the stuck video, since 21 Dec 21:06. Everything from T-313 to T-364 is in version 20.
 - **The trip video (T-369, D-119)** is on the P30 through phase 4, faster than T-367 in preview and
   export (numbers in TASKS). Waits on the lead's eye; D-118 no longer blocks a store build (16 Dec).
 - **Marketing** is its own track: `marketing/README.md` is the map.
+
+- ⚠ **Version 20 has the stuck video too** (T-370): its video waits for ever once the system empties
+  the cache under a running app. Fixed on main, not in the built AAB.
 
 ## Open, and waiting on the project lead
 

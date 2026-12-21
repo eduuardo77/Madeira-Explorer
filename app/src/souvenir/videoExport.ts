@@ -43,6 +43,8 @@ export type BrumaVideoViewProps = ViewProps & {
   mapStyle: string | null;
   playing: boolean;
   onReady?: () => void;
+  /** The page could not load the video; without this the screen waits for ever (T-370). */
+  onFailed?: (event: { nativeEvent: { message: string } }) => void;
   onProgress?: (event: { nativeEvent: { done: number; total: number } }) => void;
   ref?: Ref<BrumaVideoHandle>;
 };

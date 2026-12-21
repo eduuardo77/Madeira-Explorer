@@ -15,7 +15,7 @@ class VideoExportModule : Module() {
     Name("BrumaVideo")
 
     View(BrumaVideoView::class) {
-      Events("onReady", "onProgress")
+      Events("onReady", "onProgress", "onFailed")
 
       Prop("job") { view: BrumaVideoView, json: String? -> view.setJob(json) }
       Prop("mapStyle") { view: BrumaVideoView, json: String? -> view.setMapStyle(json) }

@@ -25,11 +25,9 @@
   .head em { font-style: normal; opacity: .72; }
   /* --w is the screen's width; everything on the phone is measured in capture pixels through --k. */
   .phone { --w: 257; --k: calc(var(--w) * 1px / 1080); position: absolute; z-index: 2; left: 50%; top: 188px;
-           width: calc(var(--w) * 1px + 14px); margin-left: calc(var(--w) * -.5px - 7px); border-radius: 38px;
-           border: 7px solid #111; background: #111; overflow: hidden; box-shadow: 0 30px 60px -18px rgba(0,0,0,.35); }
+           width: calc(var(--w) * 1px + 14px); margin-left: calc(var(--w) * -.5px - 7px); border-radius: 38px 38px 0 0;
+           border: 7px solid #111; border-bottom: 0; background: #111; overflow: hidden; box-shadow: 0 30px 60px -18px rgba(0,0,0,.35); }
   .phone img { display: block; width: 100%; }
-  /* Panel 1 shows the whole phone, down to the green button. */
-  .p1 .phone { --w: 230; top: 142px; border-radius: 26px; box-shadow: 0 18px 34px -10px rgba(0,0,0,.4); }
   .bar { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--k) * 94); background: var(--bar); color: var(--ink); }
   .bar b { position: absolute; left: calc(var(--k) * 92); top: calc(var(--k) * 30); font: 600 calc(var(--k) * 38)/1 Inter, sans-serif; }
   .bar svg { position: absolute; right: calc(var(--k) * 88); top: calc(var(--k) * 30); height: calc(var(--k) * 36); }

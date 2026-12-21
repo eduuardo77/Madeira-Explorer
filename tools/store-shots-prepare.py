@@ -11,7 +11,7 @@ has them is below the panel's edge.
 
 Totals change with every content update, so none may be in a store image (D-114): "/ 83", "6 of 20",
 "40 to visit" and the medal's "4 of 12" are painted over in the colour beside them. What the
-person has collected (43) stays. Nothing else in a capture is touched.
+person has collected (43) stays. 1.png also loses 350 px of empty sea (`shorter`).
 """
 import pathlib, re, shutil
 from PIL import Image
@@ -62,6 +62,19 @@ def badge(im):
     im.paste(own, (279 - own.width // 2, box[1]))
 
 
+def shorter(im):
+    """The first map, 350 px of empty sea shorter, as on a phone with a shorter screen: in the
+    same frame as the other panels the green button would fall below the edge."""
+    for y0, y1 in ((1300, 1520), (400, 530)):
+        for x in range(0, 1080, 4):  # only ever plain sea
+            for y in range(y0, y1, 4):
+                assert max(abs(a - b) for a, b in zip(im.getpixel((x, y)), im.getpixel((540, y0)))) < 8, (x, y)
+        rest = im.crop((0, y1, 1080, im.height))
+        im.paste(rest, (0, y0))
+        im = im.crop((0, 0, 1080, im.height - (y1 - y0)))
+    return im
+
+
 def passport(im, xml):
     for text, (x0, y0, x1, y1) in nodes(xml):
         if re.fullmatch(r'\d+ / \d+', text):
@@ -91,6 +104,8 @@ for lang in ('en', 'pt', 'de'):
         assert im.size == (1080, 2340)
         if n in (1, 2):
             badge(im)
+        if n == 1:
+            im = shorter(im)
         if n == 3:
             passport(im, RAW / lang / '3.xml')
         if n == 4:

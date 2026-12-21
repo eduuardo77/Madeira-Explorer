@@ -508,7 +508,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       once. Now all five share one frame, and panel 1's capture loses 350 px of empty sea so the
       button fits (`shorter`). Panel 3 is the passport with its island map open; panel 5 is the day to Santana. Place totals are painted out (D-114's
       known gap) by `tools/store-shots-prepare.py`; the person's own 43 stays. The notification in
-      panel 2 is still the emulator's (23 Nov, wording unchanged). bruma.lol keeps the old set.
+      panel 2 is still the emulator's (23 Nov, wording unchanged). bruma.lol has the English set.
       ⚠ Another session installed its T-370 build on the phone halfway through, and both drove it
       for a minute. Message the other sessions before swapping the P30's database, not after.
 

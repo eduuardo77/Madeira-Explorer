@@ -358,7 +358,11 @@ permission, L3 privacy contact.
       `store/screenshots/{en,pt,de}/`; listing text rewritten in `store/listing/*.txt` (9 Dec).
       **21 Dec: screens retaken on the P30** (version 1.0.3, demo week), green button in panel 1,
       cream passport, no place totals. `store-shots-prepare.py`, then `render-store-shots.py`.
-      **Left:** the lead uploads version 20 first (panel 4 is its stamp page), then text and images.
+      **22 Dec: all 15 images are in Play Console as a saved draft** (en, de, pt; es, fr, nl and pl
+      show the English ones). Not sent for review: Play asks for a declaration on AI-made images,
+      which is the lead's to answer. Upload one file at a time, or Play shuffles the order.
+      **Left:** the declaration, send for review, version 21 (T-371; panel 4 is the stamp page of 20
+      and later, Play has 19), and the listing text.
       History: `docs/task-history.md`.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).**

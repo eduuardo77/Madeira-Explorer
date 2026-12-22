@@ -230,7 +230,8 @@ permission, L3 privacy contact.
       preview at 55 fps (field build, `gfxinfo`, as day videos ran before), 15 Dec exported in 20.4 s (18.6 before).
       Fixed after a first look there: the day camera came up to 9 points late into the last card. ⚠ Not fixed, and
       older than this (version 21 has it): as that card comes in, the island is still settling and its south coast
-      touches the credits for about 0.3 s. **Left:** the lead's eye on the motion; a store build.
+      touches the credits for about 0.3 s. **The lead
+      on the motion, 22 Dec: "Looks right".** **Left:** a store build (version 22).
 - [~] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
       300 m round each day's start and end, in the video and in a recording sent to us; English and
       Portuguese (German shows the English). In version 21, dated 2026-12-22. **Left, once version 21 is

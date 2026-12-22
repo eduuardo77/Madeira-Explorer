@@ -328,6 +328,17 @@ test('a short day is seen closer while it is drawn, and its opening and last car
   }
 });
 
+test('the closer camera is back by the last card: its road comes no lower over the credits than the whole island\'s (T-374)', () => {
+  const day = dayInput(9000);
+  const points = day.roads[0].points.map((p): [number, number] => [p.lon, p.lat]);
+  const foot = ([, lon, lat, zoom, bearing, pitch, lower]: VideoJob['frames'][number]) =>
+    lower / 2 + verticalReach({ lon, lat, zoom: zoom + 1 }, points, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, pitch, bearing)!.maxY;
+  const today = buildVideoJob(day).frames;
+  buildVideoJob({ ...day, oneDay: true }).frames.forEach((f, i) => {
+    if (f[0] >= 13_000) assert.ok(foot(f) - foot(today[i]) < 2, `${(foot(f) - foot(today[i])).toFixed(1)} points lower at ${f[0]}`);
+  });
+});
+
 test('the closer camera turns and tilts as today, and never lurches (T-374)', () => {
   const day = dayInput(9000);
   const today = buildVideoJob(day);

@@ -6341,12 +6341,12 @@ carries all three makers and the URL. Known gap against the guidelines: no corne
 
 **Amended 22 Dec (the lead, shown the contact sheet: "Build it"): the video of one day comes closer (T-374).**
 On the lead's own 24 days the road filled a median 28% of the frame. The opening and the last card
-keep the whole island; between them (in from 2 to 4.8 s, out from 10 to 13 s) the camera holds the
+keep the whole island; between them (in from 2 to 4.8 s, out from 9.6 to 12.5 s) the camera holds the
 day, at most 1.8 levels closer, and never so near that the island's far edge rises behind the words:
 that is what framing on the trip alone did, and why every frame held the island. A day that needs
 less than 1.2 levels keeps the whole island's camera, and so does every whole trip, however small.
 The turn and the tilt do not change. Measured on those days: median 28 to 49%, 5 of 24 unchanged,
-fastest zoom 0.86 levels a second. Rejected: holding the day with no rule for the words (the mist
+fastest zoom 0.91 levels a second. Rejected: holding the day with no rule for the words (the mist
 stood behind the km); chasing the shortest days all the way in (one goes from 2 to 3%: a day of a few
 streets stays a small mark, and the mist and the ground are only drawn for this distance).
 

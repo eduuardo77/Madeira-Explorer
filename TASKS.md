@@ -225,7 +225,7 @@ permission, L3 privacy contact.
       The lead's 24 days, `node tools/day-camera-check.mjs <db copy> 31`: road's share of the frame median 28 to
       49%, 5 unchanged. Layout scan of the four day types: no black, no stamp cut or over the words. Sheets
       `tools/out/trip-video/closer-*.jpg` (`preview-trip-video.mjs --compare`, then `/?compare=1`). ⚠ The Browser
-      pane draws nothing while another session is on screen: open the page in headless Chrome. 1,476 tests.
+      pane draws nothing while another session is on screen: open the page in headless Chrome. 1,477 tests.
       **Left:** the P30, and the lead's eye on the motion.
 - [~] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
       300 m round each day's start and end, in the video and in a recording sent to us; English and

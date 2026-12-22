@@ -439,9 +439,9 @@ export const DAY_MAX_CLOSER = 1.8;
 export const DAY_WORTH_CLOSER = 1.2;
 /** The room round the day's circle, times its radius. */
 export const DAY_MARGIN = 1.3;
-/** The camera comes in after the cut to mist, and is back on the whole island for the last card, ms. */
+/** The camera comes in after the cut to mist, and is back on the whole island before the last card, ms. */
 export const DAY_IN_MS = [DRAW_FROM_MS, 4_800] as const;
-export const DAY_OUT_MS = [10_000, 13_000] as const;
+export const DAY_OUT_MS = [DRAW_TO_MS, 12_500] as const;
 
 /**
  * The orbit, closer to the one day it draws (T-374; the lead, 22 Dec 2026,
@@ -491,8 +491,10 @@ export function closerToTheDay(orbit: readonly OrbitFrame[], paced: PacedFilm, s
     if (dayReach === null || islandReach === null) return null;
     return { onFloor: 2 * (VIDEO_HEIGHT / 2 - room.bottom - dayReach.maxY), underTop: 2 * (room.top - VIDEO_HEIGHT / 2 - islandReach.minY) };
   };
+  // Only the difference from the orbit is eased: easing the orbit itself again
+  // lagged behind it, and the road lay over the last card's credits a moment.
   const zoom = gaussian(orbit.map((f, i) => {
-    if (near[i] === 0) return f.zoom;
+    if (near[i] === 0) return 0;
     const { left, right } = roomAt(i * stepMs);
     const sides = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, held[i], viewport, { left, right, top: 0, bottom: 0 }, f.pitch, 0, f.bearing);
     let low = Math.min(f.zoom, sides);
@@ -503,13 +505,13 @@ export function closerToTheDay(orbit: readonly OrbitFrame[], paced: PacedFilm, s
       if (at !== null && at.underTop <= at.onFloor) low = mid;
       else high = mid;
     }
-    return f.zoom + (low - f.zoom) * near[i];
-  }), ZOOM_SMOOTH_MS / stepMs);
+    return (low - f.zoom) * near[i];
+  }), ZOOM_SMOOTH_MS / stepMs).map((d, i) => orbit[i].zoom + d);
   const placed = zoom.map((z, i) => (near[i] === 0 ? null : lowerings(i, z)));
   const lower = gaussian(orbit.map((f, i) => {
     const at = placed[i];
-    return at === null ? f.lower : f.lower + (Math.max(at.onFloor, at.underTop) - f.lower) * near[i];
-  }), ZOOM_SMOOTH_MS / stepMs).map((l, i) => Math.max(l, placed[i]?.underTop ?? -Infinity));
+    return at === null ? 0 : (Math.max(at.onFloor, at.underTop) - f.lower) * near[i];
+  }), ZOOM_SMOOTH_MS / stepMs).map((d, i) => Math.max(orbit[i].lower + d, placed[i]?.underTop ?? -Infinity));
 
   return orbit.map((f, i) => ({ ...f, lon: lon[i], lat: lat[i], zoom: zoom[i], lower: lower[i] }));
 }

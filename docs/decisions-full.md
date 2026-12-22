@@ -6392,7 +6392,7 @@ carries all three makers and the URL. Known gap against the guidelines: no corne
   phone: the road, the dot, the mist (both follow the strokes), the stamps and the place names
   (a place with a fence inside a mask is counted, never drawn). Nothing left to draw: refused with
   its own message (`share.refusal.ends`). Answers the question above: the design system's rule now
-  holds. The privacy policy's text still describes the hotel mask only (the lead to say).
+  holds. The privacy policy says so since 22 Dec (the lead; T-372).
 - **The percentage from 10%** (was 5%); below it the full km is held to the last card.
 - **The road is whole before the percentage**: the pen draws 2 to 9.6 s, the percentage comes at
   10.6 s (was 10 s, with the pen drawing to 12 s).

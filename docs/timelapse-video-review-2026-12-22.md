@@ -1,17 +1,65 @@
 # Bruma: the timelapse and the trip video, reviewed 2026-12-22
 
-**Verdict: 6 / 10 overall.** The saved video of a whole trip is very good. The video of one day,
-which most of the lead's days would get, is weak. The timelapse people meet first, inside the app,
-is the weakest part.
+**Verdict after the second run: 7 / 10 overall, up from 6 the same morning.** The three bugs chosen for
+fixing are fixed, and a day's video is now worth making for most days. The timelapse people meet first
+has not changed and is still the weakest part. **None of this is in a user's hands:** version 21, in
+review at Google, has the old behaviour. The fixes need a version 22.
 
-| Part | Score | In one line |
-|---|---|---|
-| Whole trip, saved video | 8.5 | Distinctive, smooth, worth posting |
-| One day, saved video | 4 | The road is a small mark on a cloudy island |
-| In-app timelapse (▶) | 3.5 | A flat map, mostly empty sea |
-| Engineering | 8 | Fast, stable, private; a few gaps |
+| Part | First run | Second run | In one line |
+|---|---|---|---|
+| Whole trip, saved video | 8.5 | 9 | Now tells the truth about the days; the ending is still crowded |
+| One day, saved video | 4 | 6.5 | The road is a subject now; very short days are still a dot |
+| In-app timelapse (▶) | 3.5 | 3.5 | Unchanged: a flat map, mostly empty sea |
+| Engineering | 8 | 8.5 | Survives a dark screen; slow to get ready if you tap early |
 
 The scores are one reviewer's judgement, not a measurement. Everything under "Measured" was measured.
+
+## 0. Second run, 22 December, after T-373 and T-374
+
+On the same P30 with the field build of b5395b2, checked separately from the notes of the session that
+made the fixes. The full suite passes (1,477 tests) and so does the type check.
+
+| Check | Result |
+|---|---|
+| B1, days figure | **Fixed.** The whole trip says "26 dias", as the viewer does |
+| B2, 1 December | **Fixed.** It now says the day lies inside the hidden 300 m |
+| B3, screen on while saving | **Fixed.** The flag is set during the export and gone after it |
+| Screen turned off by hand during an export | **Survived.** 9 s dark; 900 frames in 30.1 s, no black frames, the picture the same as the earlier export of that day (SSIM 0.99999). This phone has no PIN |
+| Whole-trip preview ready, tapping while the timelapse plays | about 10 to 11 s |
+| One day's preview, the same | 6 to 8 s |
+| Either, opened a second time | about 1 to 2 s for a day, under about 5 s for the trip |
+
+⚠ **Correction to the first run:** "ready under 5 s" was a preview already made. The app makes it when the
+timelapse stops, so whoever taps *Fazer o vídeo* early waits.
+
+**How big the road is now**, share of the frame over the same 24 days:
+
+| Method | Before | After |
+|---|---|---|
+| Flat, as in the first run | median 30% | median 59% |
+| With the camera's tilt (`tools/day-camera-check.mjs`) | median 28% | median 49% |
+
+By the first method, days under 20% went from 8 to 4, and days at or under 35% from 17 to 8. The shortest day
+went from 2% to 3%: its pin still covers its road.
+
+**What is still wrong, or new:**
+
+- **N1. Closing a day's film loses your place (medium, new here).** Press ▶ on any day, close it, and the
+  viewer is on the last day of the trip. Seen on 23 November and 8 December. `TripViewerScreen` is
+  mounted again and `openingDay` picks the day; it should be given back the day it left.
+- **N2. The wait of 6 to 11 s (medium).** Say nothing is wrong and people may still cancel. Preparing when
+  the screen opens would compete with the film's own frames, which is why it was put after it.
+- **N3. The last card (P3) is still crowded, and it is cheap to fix.** For about 0.3 s the credits lie over
+  the road, then sit against the south coast, while the bottom third of the frame is empty.
+- **N4. A day's video does not say which day or where.** "1 dia. 27 km. Uma ilha." fits every day alike.
+  No dates is D-119's rule, for privacy; a place name would not be a date. The lead's decision.
+- **N5. "It replaced the video of this trip"** is also said of one day's video (low, wording).
+- **Still open from below:** B4, P2, P4, P5.
+
+**Order now:** a version 22 with what is already done; N1 and N3 with it, both small; then P2, ▶ opening
+the good video, which the closer camera has now made sensible. P2 reverses a lead's decision, so ask.
+
+*Sections 1 to 9 are the first run, kept as it was written.*
 
 ## 1. What the feature is
 

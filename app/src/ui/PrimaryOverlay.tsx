@@ -87,6 +87,7 @@ import {
   spacing,
   warningBanner,
 } from './theme';
+import { useBottomClearance } from './useBottomClearance';
 
 /** The gold count's drawn size (D-097, R2): a circle, wider only for two digits. */
 const BADGE_SIZE = 30;
@@ -289,6 +290,7 @@ export default function PrimaryOverlay({
   onOpenSettings,
   onToggleRecording,
 }: PrimaryOverlayProps) {
+  const foot = useBottomClearance(spacing.xl);
   // How far into the collection this is (D-078) — the rim round the stamp.
   const tier = tierFor(progress.collected, progress.total);
 
@@ -389,7 +391,7 @@ export default function PrimaryOverlay({
           left the recording control moved right, because it is that opposition
           — not the specific side — that stops a mis-tap. Changing one alone
           puts both primary controls under the same thumb. */}
-      <View style={styles.bottom} pointerEvents="box-none">
+      <View style={[styles.bottom, { bottom: foot }]} pointerEvents="box-none">
         {/* The place card, when there is one (T-115). Above the controls and
             in the same column, so it can never cover them. */}
         {bottomSlot}
@@ -771,7 +773,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    bottom: spacing.xl,
+    // `bottom` at render time: above the phone's own buttons (T-376).
     gap: spacing.sm,
   },
   /** The reference app's shape: full width, tall, glyph and words centred. */

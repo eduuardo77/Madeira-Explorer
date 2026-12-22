@@ -69,6 +69,7 @@ import {
 import ChevronMark from '../ui/ChevronMark';
 import Svg, { Path } from 'react-native-svg';
 import { loadTripView, rememberedTripView, type TripView } from './tripViewerData';
+import { useBottomClearance } from '../ui/useBottomClearance';
 
 /**
  * The pills' row, and the card at the foot: the camera frames the day between
@@ -82,7 +83,7 @@ const TOP_CLEARANCE = 112 + 34;
  * `spacing.md` the card covered half of it.
  */
 const CARD_BOTTOM = spacing.xl + spacing.sm;
-const CARD_CLEARANCE = 236 + CARD_BOTTOM - spacing.md;
+const CARD_CLEARANCE_ABOVE_FOOT = 236 - spacing.md;
 
 /** The local midnight after the one at `startTs`: a day's end, daylight saving included. */
 function nextMidnight(startTs: number): number {
@@ -118,6 +119,7 @@ export default function TripViewerScreen({
   /** Every stamp's time on the map, the *Horas* pill. Off, the picture is clean. */
   const [showTimes, setShowTimes] = useState(false);
   const { width, height } = useWindowDimensions();
+  const foot = useBottomClearance(CARD_BOTTOM);
   const language = deviceLanguage();
   const mapRef = useRef<GoogleMaps.MapView>(null);
 
@@ -162,7 +164,7 @@ export default function TripViewerScreen({
       height,
       padding: {
         top: TOP_CLEARANCE,
-        bottom: CARD_CLEARANCE,
+        bottom: CARD_CLEARANCE_ABOVE_FOOT + foot,
         // ⚠ Not spacing.md: at 16 dp the 18 Oct day met the screen's left edge
         // at Praia Formosa (review of 19 Oct, N9), the thick line and the
         // stamp's mark reaching past the box their points make.
@@ -170,7 +172,7 @@ export default function TripViewerScreen({
         right: spacing.lg,
       },
     }),
-    [width, height],
+    [width, height, foot],
   );
 
   const days = view !== null && view !== 'loading' ? view.days : [];
@@ -442,7 +444,7 @@ export default function TripViewerScreen({
         </View>
       )}
 
-      <View style={styles.card}>
+      <View style={[styles.card, { bottom: foot }]}>
         <View style={styles.nav}>
           <Arrow
             direction="left"
@@ -631,7 +633,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    bottom: CARD_BOTTOM,
     backgroundColor: colors.surface,
     borderRadius: radius.card + 4,
     paddingHorizontal: spacing.md,

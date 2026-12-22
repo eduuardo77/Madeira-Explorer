@@ -68,6 +68,7 @@ import ChevronMark from './ChevronMark';
 import SettingsIcon, { SETTINGS_ICON_SIZE, type SettingsIconName } from './SettingsIcon';
 import Toggle from './Toggle';
 import { colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
+import { useBottomClearance } from './useBottomClearance';
 
 export type SettingsViewProps = {
   permission: PermissionLevel;
@@ -298,10 +299,11 @@ function LanguageSheet({
   onChoose: (language: Language | null) => void;
   onClose: () => void;
 }) {
+  const foot = useBottomClearance(spacing.xl);
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose} visible>
       <Pressable style={styles.scrim} onPress={onClose} accessible={false} />
-      <View style={styles.sheet}>
+      <View style={[styles.sheet, { bottom: foot }]}>
         <Text style={styles.sheetTitle}>{t('settings.section.language')}</Text>
         <View accessibilityRole="radiogroup">
           {([null, ...LANGUAGES] as (Language | null)[]).map((option) => {
@@ -381,6 +383,7 @@ export default function SettingsView({
   onChangeLanguage,
   onClose,
 }: SettingsViewProps) {
+  const foot = useBottomClearance(spacing.xl);
   // Both halves of one decision. The switch means nothing until the phone
   // has granted Always, and the tier means nothing until the switch is on —
   // so the screen asks the question once and every branch below reads it.
@@ -392,7 +395,7 @@ export default function SettingsView({
       {/* The way back, where the passport has it (T-211 also wires Back). */}
       <BackBar title={t('settings.title')} accessibilityLabel={t('settings.a11y.backToMap')} onPress={onClose} />
 
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: foot }]}>
         {/* First, so choosing one cannot re-flow anything above it. */}
         {languageChoice === undefined || onChangeLanguage === undefined ? null : (
           <Group>
@@ -614,7 +617,6 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   content: {
     paddingHorizontal: spacing.md,
-    paddingBottom: spacing.xl,
     gap: spacing.lg,
   },
   group: { gap: spacing.xs },
@@ -678,7 +680,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    bottom: spacing.xl,
     backgroundColor: colors.surface,
     borderRadius: radius.sheet,
     paddingHorizontal: spacing.md,

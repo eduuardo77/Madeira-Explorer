@@ -36,6 +36,7 @@ import {
   type VideoRange,
   type VideoSource,
 } from './videoSource';
+import { useBottomClearance } from '../ui/useBottomClearance';
 
 type Phase =
   | { kind: 'edit' }
@@ -52,6 +53,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
   const [phase, setPhase] = useState<Phase>({ kind: 'edit' });
   const view = useRef<BrumaVideoHandle>(null);
   const { width, height } = useWindowDimensions();
+  const foot = useBottomClearance(spacing.lg);
   // The height left for the preview once the header, choices and foot are laid
   // out. Half the window was too much on the P30: the column ran 45 dp past the
   // screen and cut *Guardar na Galeria* at its foot (T-338).
@@ -199,7 +201,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
       ) : null}
 
       {saving || (phase.kind === 'failed' && phase.unsupported) ? null : (
-        <View style={styles.foot}>
+        <View style={[styles.foot, { paddingBottom: foot }]}>
           <PrimaryButton label={t('video.save')} disabled={!ready || job === null} onPress={() => void save()} />
         </View>
       )}

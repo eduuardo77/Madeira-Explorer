@@ -15,6 +15,7 @@ import { stripStampSize } from '../passport/stripLayout';
 import type { StampAward } from '../storage/types';
 import { CategoryRow, stripGeometry, type MedalTile, type PassportStamp } from './PassportView';
 import { album, colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
+import { useBottomClearance } from './useBottomClearance';
 
 export default function MedalSetSheet({
   medal,
@@ -33,6 +34,7 @@ export default function MedalSetSheet({
   onUnlock: (() => void) | undefined;
   onClose: () => void;
 }) {
+  const foot = useBottomClearance(spacing.xl);
   const byId = new Map(stamps.map((stamp) => [stamp.placeId, stamp]));
   const set = medal.placeIds.flatMap((id) => {
     const stamp = byId.get(id);
@@ -44,7 +46,7 @@ export default function MedalSetSheet({
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <Pressable style={styles.scrim} onPress={onClose} accessible={false} />
-      <View style={styles.panel} accessibilityViewIsModal>
+      <View style={[styles.panel, { bottom: foot }]} accessibilityViewIsModal>
         <ScrollView contentContainerStyle={styles.content}>
           <CategoryRow
             initiallyExpanded
@@ -86,7 +88,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    bottom: spacing.xl,
     maxHeight: '75%',
     backgroundColor: album.background,
     borderRadius: radius.sheet,

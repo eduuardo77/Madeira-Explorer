@@ -21,6 +21,8 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
 - **1,482 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - Everything from T-313 to T-372 is in version 21.
+- **T-376 (22 Dec) is on `main`, not on the P30 nor in version 21:** the phone's three buttons no longer
+  cover the walk button. ⚠ It adds a native module: run `npm install` in `app/` before the next build.
 - **The trip video (T-369, D-119)** is on the P30 through phase 4, faster than T-367 in preview and
   export (numbers in TASKS). The lead's yes on 21 Dec.
 - **Marketing** is its own track: `marketing/README.md` is the map.

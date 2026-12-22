@@ -220,6 +220,14 @@ permission, L3 privacy contact.
       `keepScreenOn` follows the export: on the P30 the flag is set while saving and gone after a save, a cancel
       and leaving the screen midway; the failure path shares the same line and was not provoked. A locked
       screen during an export is still untested. 1,472 tests. **Left:** a store build (version 22), the lead's word.
+- [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
+      draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
+      button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from
+      `react-native-safe-area-context` (new, no network code). Map, trip viewer, video, passport and medal
+      cards, settings, unlock sheet and first run; a test refuses a fixed foot. Emulator, Android 14: three
+      buttons clear by 8 dp, the gesture line pixel for pixel as before, and it follows the setting live.
+      Not opened there: video, unlock, medal and place cards, first run. ⚠ Google's logo is still under the bar, faint.
+      **Left:** the Xiaomi itself, and version 22 (needs a prebuild or autolinking: a native module is new).
 - [~] **T-375** **The video saves on weaker phones, and a film gives back its day (22 Dec, the lead: "Build
       both").** (1) `encoderLadder.js`: 1080p at 60, 1080p at 30, 720p at 30, each proved by encoding a frame
       before the save; none left says so instead of "try again". It used to ask for 60 only. (2) Closing a

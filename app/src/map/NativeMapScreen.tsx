@@ -130,6 +130,7 @@ import { nativeWidthSteps, traceWidthDp } from './traceWidth';
 
 import lightTemplate from '../../assets/map/light.json';
 import { deviceLanguage, t } from '../i18n';
+import { useBottomClearance } from '../ui/useBottomClearance';
 
 /**
  * The island, for a user who has recorded nothing yet.
@@ -168,11 +169,12 @@ const HOME_BOUNDS = lightTemplate.metadata['madeira:home'] as Bounds;
  * ⚠ Since D-095 the walk button draws `WALK_HEIGHT` (52), its target still 60.
  * The framing wants what is drawn.
  */
-function cameraPadding(hasRecordingControl: boolean) {
+/** `foot`: how far up the controls start, as `PrimaryOverlay` places them (T-376). */
+function cameraPadding(hasRecordingControl: boolean, foot: number) {
   const strip = PROGRESS_STRIP_HEIGHT + spacing.sm;
   const bottomChrome = hasRecordingControl
-    ? STAMP_BUTTON_SIZE + strip + WALK_HEIGHT + spacing.sm + spacing.xl
-    : STAMP_BUTTON_SIZE + strip + spacing.xl;
+    ? STAMP_BUTTON_SIZE + strip + WALK_HEIGHT + spacing.sm + foot
+    : STAMP_BUTTON_SIZE + strip + foot;
   return {
     // The settings control plus the status bar it sits below.
     top: MIN_TAP_TARGET + spacing.xl + (StatusBar.currentHeight ?? 0),
@@ -288,6 +290,7 @@ export default function NativeMapScreen({
   onShown?: () => void;
 }) {
   const { width, height } = useWindowDimensions();
+  const foot = useBottomClearance(spacing.xl);
 
   const [styleName, setStyleName] = useState<MapStyleName>('light');
   const [ready, setReady] = useState(false);
@@ -406,7 +409,7 @@ export default function NativeMapScreen({
           height,
           // ⚠ Always true since 2026-08-28: the walk button is no longer
           // conditional, so the bottom of the map is always spoken for.
-          padding: cameraPadding(true),
+          padding: cameraPadding(true, foot),
           align,
         });
 
@@ -833,7 +836,7 @@ export default function NativeMapScreen({
       return;
     }
     const padding = {
-      ...cameraPadding(true),
+      ...cameraPadding(true, foot),
       bottom: Math.max(0, height - cardTop) + spacing.md,
     };
     const viewport = { width, height, padding };

@@ -31,6 +31,7 @@ import BackBar from './BackBar';
 import ChevronMark from './ChevronMark';
 import SettingsIcon, { type SettingsIconName } from './SettingsIcon';
 import { colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
+import { useBottomClearance } from './useBottomClearance';
 
 /** The five points, in the order a worried reader asks them. */
 const SUMMARY: { icon: SettingsIconName; key: StringKey }[] = [
@@ -42,6 +43,7 @@ const SUMMARY: { icon: SettingsIconName; key: StringKey }[] = [
 ];
 
 export default function PrivacyPolicyView({ onClose }: { onClose: () => void }) {
+  const foot = useBottomClearance(spacing.xl);
   const [open, setOpen] = useState<string | null>(null);
 
   return (
@@ -51,7 +53,7 @@ export default function PrivacyPolicyView({ onClose }: { onClose: () => void }) 
         accessibilityLabel={t('privacy.a11y.back')}
         onPress={onClose}
       />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: foot }]}>
         <View>
           <Text style={styles.dateline}>{t('privacy.lastChanged', { date: POLICY_VERSION })}</Text>
         </View>
@@ -106,7 +108,6 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   content: {
     paddingHorizontal: spacing.md,
-    paddingBottom: spacing.xl,
     gap: spacing.lg,
   },
   dateline: { color: colors.textMuted, fontSize: fontSize.small, marginTop: spacing.xs },

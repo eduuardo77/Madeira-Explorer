@@ -27,6 +27,7 @@ import { t } from '../i18n';
 import LICENCES from '../legal/licences.json';
 import BackBar from './BackBar';
 import { colors, fontSize, MIN_TAP_TARGET, spacing } from './theme';
+import { useBottomClearance } from './useBottomClearance';
 
 type Licence = {
   name: string;
@@ -67,6 +68,7 @@ function body(licence: Licence): string {
 }
 
 export default function LicencesView({ onClose }: { onClose: () => void }) {
+  const foot = useBottomClearance(spacing.xl);
   const [open, setOpen] = useState<string | null>(null);
   // Titled here, not at import: the language can change in Settings (T-160).
   const sections = [
@@ -85,7 +87,7 @@ export default function LicencesView({ onClose }: { onClose: () => void }) {
       <SectionList
         sections={sections}
         keyExtractor={(licence) => `${licence.name}@${licence.version}`}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: foot }]}
         // Re-render the one row that opened or closed.
         extraData={open}
         ListHeaderComponent={
@@ -134,7 +136,6 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   content: {
     paddingHorizontal: spacing.md,
-    paddingBottom: spacing.xl,
   },
   header: { gap: spacing.lg, marginBottom: spacing.lg },
   note: { color: colors.textMuted, fontSize: fontSize.body, lineHeight: fontSize.body * 1.4 },

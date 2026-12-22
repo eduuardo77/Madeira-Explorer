@@ -43,6 +43,7 @@ import type { PassportStamp } from './PassportView';
 import Padlock from './Padlock';
 import StampArt from './StampArt';
 import { fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
+import { useBottomClearance } from './useBottomClearance';
 
 /** A set medal's row on the sets page. */
 export type UnlockMedal = { id: string; name: string; collected: number; total: number; words: SetMedalWords };
@@ -76,6 +77,7 @@ export default function UnlockSheetView({
   onBuy: () => void;
   onClose: () => void;
 }) {
+  const foot = useBottomClearance(spacing.sm);
   const breath = useLoop(2200);
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
@@ -96,7 +98,7 @@ export default function UnlockSheetView({
   const art = Math.max(120, Math.min(width * 0.62, height - 190));
 
   return (
-    <View style={styles.screen} accessibilityViewIsModal>
+    <View style={[styles.screen, { paddingBottom: foot }]} accessibilityViewIsModal>
       <Svg style={StyleSheet.absoluteFill} preserveAspectRatio="none" viewBox="0 0 100 100">
         <Defs>
           <RadialGradient id="unlock-stage" cx="50" cy="28" rx="70" ry="60" gradientUnits="userSpaceOnUse">
@@ -413,7 +415,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     // The modal draws under the status bar (statusBarTranslucent).
     paddingTop: spacing.xl + spacing.lg,
-    paddingBottom: spacing.sm,
   },
   closeIcon: {
     position: 'absolute',

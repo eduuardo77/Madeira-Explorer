@@ -45,6 +45,7 @@ import StampArt from '../ui/StampArt';
 import { useReduceMotion } from '../ui/useReduceMotion';
 import { colors, fontSize, MIN_TAP_TARGET, spacing } from '../ui/theme';
 import OnboardingArt, { type ArtName } from './OnboardingArt';
+import { useBottomClearance } from '../ui/useBottomClearance';
 
 export type OnboardingScreen =
   | 'welcome'
@@ -396,6 +397,7 @@ function SystemReplica({ ask, dense }: { ask: SystemAsk; dense: boolean }) {
 }
 
 export default function OnboardingView(props: OnboardingViewProps) {
+  const foot = useBottomClearance(spacing.lg);
   const { screen, onContinue, onSkip, position, systemAsk } = props;
   const copy = copyFor(screen, props);
   const reduceMotion = useReduceMotion();
@@ -494,7 +496,7 @@ export default function OnboardingView(props: OnboardingViewProps) {
           at 2x text scaling (D-015) the copy scrolls and the buttons stay
           reachable. Inside it they would be pushed off the bottom exactly for
           the users who most need large text. */}
-      <View style={styles.actions}>
+      <View style={[styles.actions, { paddingBottom: foot }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={copy.continueLabel}
@@ -672,7 +674,6 @@ const styles = StyleSheet.create({
   actions: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.sm,
-    paddingBottom: spacing.lg,
     gap: spacing.xs,
   },
   pressed: { opacity: 0.75 },

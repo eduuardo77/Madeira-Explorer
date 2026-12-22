@@ -85,6 +85,7 @@ import { useBackHandler } from './useBackHandler';
 import ChevronMark from './ChevronMark';
 import { album, colors, fontSize, MIN_TAP_TARGET, spacing } from './theme';
 import { StatusBar } from 'expo-status-bar';
+import { useBottomClearance } from './useBottomClearance';
 
 /**
  * The founder stamp's card when this phone's purchase earned one (T-233), else
@@ -186,6 +187,7 @@ export default function PassportScreen({
    */
   onShowOnMap: (place: Place, collected: boolean, locked?: boolean) => void;
 }) {
+  const foot = useBottomClearance(spacing.xl);
   const [progress, setProgress] = useState<TripProgress | null>(null);
   const [awards, setAwards] = useState<StampAward[]>([]);
   const [stamps, setStamps] = useState<PassportStamp[]>([]);
@@ -802,7 +804,7 @@ export default function PassportScreen({
         />
       )}
       {card === null ? null : (
-        <View style={styles.cardHolder} pointerEvents="box-none">
+        <View style={[styles.cardHolder, { bottom: foot }]} pointerEvents="box-none">
           <PlaceCardView
             card={card}
             // Dark over the dark album, as the trophy is (2026-10-07).
@@ -1100,7 +1102,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    bottom: spacing.xl,
   },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.75 },

@@ -2,6 +2,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, LogBox, Pressable, StyleSheet, Text, View } from 'react-native';
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 import type { Place } from './src/content/contentPack';
 // ⚠ The platform's own map (D-057). `src/map/MapLibreScreen.tsx` is the same
 // screen on our offline tile pack, kept deliberately — swapping this import
@@ -86,10 +87,11 @@ export default function App() {
   const onShown = useCallback(() => setAppShown(true), []);
   const onSplashDone = useCallback(() => setSplashDone(true), []);
   return (
-    <View style={styles.root}>
+    // Measured before the first frame, so nothing moves once it is drawn (T-376).
+    <SafeAreaProvider initialMetrics={initialWindowMetrics} style={styles.root}>
       <AppScreens onShown={onShown} />
       {splashDone ? null : <AnimatedSplash appShown={appShown} onDone={onSplashDone} />}
-    </View>
+    </SafeAreaProvider>
   );
 }
 

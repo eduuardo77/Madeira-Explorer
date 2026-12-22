@@ -47,6 +47,7 @@ import { colors, fontSize, MIN_TAP_TARGET, spacing } from '../ui/theme';
 import { tourModel, type TourInput, type TourPart, type TourPictureName } from './tourModel';
 import { parseTourPack, tourScene, type LonLat } from './tourScene';
 import TourSceneView, { type SceneClocks, type SceneStamp } from './TourSceneView';
+import { useBottomClearance } from '../ui/useBottomClearance';
 
 const TOUR = parseTourPack(rawTour);
 /** The roads' drawing on page 1, and the pause before page 2's first stamp. */
@@ -85,6 +86,7 @@ export function founderPageDue(): boolean {
 }
 
 export default function Tour({ onDone, part = 'all' }: { onDone: () => void; part?: TourPart }) {
+  const foot = useBottomClearance(spacing.lg);
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(0);
   const pager = useRef<ScrollView>(null);
@@ -299,7 +301,7 @@ export default function Tour({ onDone, part = 'all' }: { onDone: () => void; par
       </Animated.ScrollView>
       </View>
 
-      <View style={styles.actions}>
+      <View style={[styles.actions, { paddingBottom: foot }]}>
         <Pressable
           accessibilityRole="button"
           onPress={goNext}
@@ -351,7 +353,7 @@ const styles = StyleSheet.create({
     lineHeight: fontSize.body * 1.45,
     textAlign: 'center',
   },
-  actions: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
+  actions: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   primary: {
     minHeight: MIN_TAP_TARGET,
     alignItems: 'center',

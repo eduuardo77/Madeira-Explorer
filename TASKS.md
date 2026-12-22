@@ -226,7 +226,10 @@ permission, L3 privacy contact.
       49%, 5 unchanged. Layout scan of the four day types: no black, no stamp cut or over the words. Sheets
       `tools/out/trip-video/closer-*.jpg` (`preview-trip-video.mjs --compare`, then `/?compare=1`). ⚠ The Browser
       pane draws nothing while another session is on screen: open the page in headless Chrome. 1,477 tests.
-      **Left:** the P30, and the lead's eye on the motion.
+      **On the P30 22 Dec** as `bruma-field-b5395b2-t374.apk` (backup `backups/p30-2026-12-22-before-t374`): 23 Nov's
+      preview at 55 fps (field build, `gfxinfo`, as day videos ran before), 15 Dec exported in 20.4 s (18.6 before).
+      Seen there and fixed: the road lay over the last card's credits a moment. **Left:** the lead's eye on the
+      motion; a store build.
 - [~] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
       300 m round each day's start and end, in the video and in a recording sent to us; English and
       Portuguese (German shows the English). In version 21, dated 2026-12-22. **Left, once version 21 is

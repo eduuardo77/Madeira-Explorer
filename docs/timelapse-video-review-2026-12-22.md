@@ -78,6 +78,8 @@ tourist's days may be longer, and nobody has measured one.
 
 ## 5. Bugs
 
+**B1, B2 and B3 fixed the same day (T-373)**, after version 21 was uploaded. B4 is open.
+
 ### B1. The days figure is wrong (high)
 The video says "90 dias" in the opening and on the last card. The passport and the viewer say 26.
 

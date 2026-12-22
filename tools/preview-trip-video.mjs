@@ -19,6 +19,11 @@
  * pen draws (bottomEmpty: under 5%). The faults go to report-scan.json and the worst of each type to scan-<type>-<frame>.png.
  * ?shots=round:378,390;portosanto:300 saves those frames whole as shot-<type>-<frame>.png.
  *
+ * Closer camera (T-374, a proposal, not in the app): --closer 1.8 also makes each
+ * one-day type's job with `lib/closer-camera.mjs`, at most that many levels
+ * closer. Open http://localhost:8124/?compare=1: today's framing over the closer one,
+ * tools/out/trip-video/closer-<type>.jpg, and closer-all.jpg, every type at one moment.
+ *
  * Types: round (a whole trip round the island), day (one day of it), south
  * (stays on the south coast), short (a few km in Funchal), levada (a walk on a
  * levada only), portosanto, nostamps (the south trip with no stamp earned).
@@ -49,7 +54,9 @@ const port = Number(arg('port', '8124'));
 
 const { decodeRoadGraph } = await load('matching/roadGraph.ts');
 const { carRoadShare, sharePercent } = await load('matching/carRoadShare.ts');
-const { buildVideoJob } = await load('souvenir/videoJob.ts');
+const { buildVideoJob, prepareVideo } = await load('souvenir/videoJob.ts');
+const { closerFrames } = await import('./lib/closer-camera.mjs');
+const closer = arg('closer', null);
 const { DRAW_FROM_MS, DRAW_TO_MS } = await load('souvenir/tripTimeline.ts');
 const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
 /** The island's land box, as the app passes it: the baked mist's box less its margin of sea. */
@@ -223,7 +230,7 @@ function makeTrip(name) {
 
   const mistMeta = JSON.parse(readFileSync(path.join(root, `content/mist/${type.island}.json`), 'utf8'));
   const share = carRoadShare(g, visited, mistMeta.box);
-  const job = buildVideoJob({
+  const input = {
     // Masked as the app masks it (T-369): 300 m round where each day began and ended.
     roads: videoRoads(roads, dayEnds(roads.flat().map((f) => ({ ...f, accuracy_m: 10 }))), 300),
     awards,
@@ -240,12 +247,20 @@ function makeTrip(name) {
     dayKey: (ts) => new Date(ts).toISOString().slice(0, 10),
     language: arg('language', 'pt'),
     title: 'Madeira',
-    sharePercent: sharePercent(share),
+    // A day's video has no percentage (`videoSource.ts`).
+    sharePercent: closer !== null && type.days.length === 1 ? null : sharePercent(share),
     relief: 'Regional Government of Madeira (MDT 2018)',
     imagery: 'Sentinel-2 cloudless 2016, EOX',
     mist: mistMeta,
     island: landOf(mistMeta.box),
-  });
+  };
+  const prepared = prepareVideo(input);
+  const job = buildVideoJob(input, prepared);
+  if (closer !== null && type.days.length === 1) {
+    const { frames, levels } = closerFrames(job, prepared.paced, input.island, Number(closer));
+    writeFileSync(path.join(out, `job-${name}-closer.json`), JSON.stringify({ ...job, frames }));
+    console.log(`${name}: ${levels.toFixed(2)} levels closer`);
+  }
   const bearings = job.frames.map((f) => f[4]);
   const rates = bearings.slice(1).map((b, i) => (b - bearings[i]) * job.fps);
   const jolts = rates.slice(1).map((r, i) => Math.abs(r - rates[i]) * job.fps);
@@ -313,6 +328,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   // Every type in one page, as the app reloads in one page; ?at=n starts at the n-th type.
   // A load stalled here once only because the pane was hidden (no frames drawn); keep it in view.
   const params = new URLSearchParams(location.search);
+  if (params.has('compare')) { await compare(types, styleData, iconUrl); return; }
   if (params.has('scan') || params.has('shots')) { await scan(types, styleData, iconUrl, params); return; }
   const at = Number(params.get('at') || 0);
   const report = at === 0 ? {} : await get('report.json');
@@ -383,6 +399,70 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   say('done');
   window.done = true;
 })().catch((e) => { document.getElementById('status').textContent = 'failed: ' + (e && e.stack || e); console.error(e); });
+
+/** Today's framing (top row) and the closer one (bottom) at the same moments, and how much of the frame the road fills. */
+async function compare(types, styleData, iconUrl) {
+  const say = (m) => { document.getElementById('status').textContent = m; console.log(m); };
+  const TIMES = [1000, 3700, 5700, 8200, 11800, 14800];
+  const W = 432, H = 768, gap = 14, head = 44;
+  const names = Object.keys(types).filter((n) => types[n].days === 1);
+  const all = document.createElement('canvas');
+  all.width = names.length * 2 * (W + gap) + gap; all.height = head + H + gap;
+  const ac = all.getContext('2d'); ac.fillStyle = '#111'; ac.fillRect(0, 0, all.width, all.height);
+  const report = {};
+  const full = document.createElement('canvas'); full.width = 1080; full.height = 1920;
+  const fc = full.getContext('2d');
+  const label = (c, text, x, y) => { c.fillStyle = '#fff'; c.font = 'bold 24px sans-serif'; c.fillText(text, x, y); };
+  for (const [n, name] of names.entries()) {
+    const sheet = document.createElement('canvas');
+    sheet.width = TIMES.length * (W + gap) + gap; sheet.height = 2 * (head + H) + gap;
+    const sc = sheet.getContext('2d'); sc.fillStyle = '#111'; sc.fillRect(0, 0, sheet.width, sheet.height);
+    for (const [row, kind] of ['today', 'closer'].entries()) {
+      const jobData = await fetch('/tools/out/trip-video/job-' + name + (row ? '-closer' : '') + '.json', { cache: 'no-store' }).then((r) => r.json());
+      const isl = types[name].island;
+      say(name + ' ' + kind + ': loading');
+      await bruma.load(jobData, styleData, iconUrl, { mist: '/content/mist/' + isl + '-mist.texture', coast: '/content/mist/' + isl + '-coast.texture', land: '/content/mist/' + isl + '-land.texture' });
+      exporting = { cancelled: false };
+      map.setPixelRatio(3);
+      const fills = [];
+      let k = 0;
+      for (let i = 0; i < jobData.frames.length && k < TIMES.length; i += 1) {
+        const due = jobData.frames[i][0] >= TIMES[k];
+        if (!due && i % 6 !== 0) continue;
+        showFrame(i);
+        if (!due) continue;
+        await settled(map, 15000);
+        if (map.terrain) { map.terrain.sourceCache.freeRtt(); map.triggerRepaint(); await settled(map, 15000); }
+        fc.setTransform(1, 0, 0, 1, 0, 0); fc.fillStyle = '#000'; fc.fillRect(0, 0, 1080, 1920);
+        composeFrame(fc, i, 1080, 1920, 3);
+        fc.setTransform(1, 0, 0, 1, 0, 0);
+        // The road drawn so far, as the map projects it: its reach over the frame's width.
+        let x0 = Infinity, x1 = -Infinity;
+        for (const s of jobData.strokes) s.c.forEach(([x, y], j) => {
+          if (s.t[j] > jobData.frames[i][7]) return;
+          const p = map.project([x / 1e5, y / 1e5]); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x);
+        });
+        fills.push(Math.round((100 * (x1 - x0)) / 360));
+        const y = row * (head + H) + head;
+        sc.drawImage(full, gap + k * (W + gap), y, W, H);
+        label(sc, (k === 0 ? name + ', ' + kind + ': ' : '') + (TIMES[k] / 1000).toFixed(1) + ' s, zoom ' + jobData.frames[i][3].toFixed(1) + ', road ' + fills[k] + '%', gap + k * (W + gap), y - 14);
+        if (TIMES[k] === 8200) {
+          if (row) await fetch('/save?name=closer-' + name + '-full.png', { method: 'POST', body: await new Promise((r) => full.toBlob(r, 'image/png')) });
+          const x = gap + (n * 2 + row) * (W + gap);
+          ac.drawImage(full, x, head, W, H); label(ac, name + ', ' + kind + ', road ' + fills[k] + '%', x, head - 14);
+        }
+        say(name + ' ' + kind + ': shot ' + (k + 1));
+        k += 1;
+      }
+      (report[name] ??= {})[kind] = fills;
+      exporting = null;
+    }
+    await fetch('/save?name=closer-' + name + '.jpg', { method: 'POST', body: await new Promise((r) => sheet.toBlob(r, 'image/jpeg', 0.9)) });
+  }
+  await fetch('/save?name=closer-all.jpg', { method: 'POST', body: await new Promise((r) => all.toBlob(r, 'image/jpeg', 0.9)) });
+  await fetch('/save?name=report-closer.json', { method: 'POST', body: JSON.stringify(report) });
+  say('done'); window.done = true;
+}
 
 /**
  * Every frame of every type, in order (the roads and mist are stateful), its

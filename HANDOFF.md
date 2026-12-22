@@ -8,22 +8,26 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 - **Live on Google Play since 23 Nov 2026.** Play carries **version 19 (1.0.2)**. A recorder
   change is a store update now.
-- **Version 21 (1.0.4) is built and smoke-tested, awaiting the lead's upload** (T-371):
-  `Madeira-fieldwork/apks/bruma-1.0.4-vc21.aab` from 7efda59, notes `store/release-notes/vc21.txt`.
-  It replaces version 20, which has the stuck video (T-370): **do not upload 20.** The P30 runs a
-  field build of the same JavaScript since 22 Dec. It has had **no real trip yet**.
+- **Version 21 (1.0.4) was uploaded 22 Dec and is in review at Google** (T-371):
+  `Madeira-fieldwork/apks/bruma-1.0.4-vc21.aab` from 7efda59. It replaces version 20, which has the
+  stuck video (T-370): **do not upload 20.** It has had **no real trip yet**. ⚠ It carries the wrong
+  days figure in the trip video ("90 dias" for 26), fixed since in T-373.
+- **The P30 runs a field build of 6164a39 since 22 Dec: version 21 plus T-373** (the days figure, the
+  message of a hidden day, the screen on while saving). A version 22 would carry exactly that; not
+  bumped, not built, the lead's word.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,466 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
-- Everything from T-313 to T-372 is in version 21; nothing on the P30 is beyond it.
+- **1,472 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- Everything from T-313 to T-372 is in version 21.
 - **The trip video (T-369, D-119)** is on the P30 through phase 4, faster than T-367 in preview and
   export (numbers in TASKS). The lead's yes on 21 Dec.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead
 
-- Upload version 21 (T-371). Once it is live, publish the site's policy page (T-372).
+- **T-374: a closer camera for day videos, yes or no** (sheet `tools/out/trip-video/closer-all.jpg`; amends D-119).
+- Once version 21 is live, publish the site's policy page (T-372).
 - T-331: short stamp names for the 11 cut on the band (`docs/stamp-band-names-draft.md`).
 - T-160a: a German speaker should read the German strings before a German listing.
 - Launch price: €2.99 until 28 Feb 2027, then **raise to €5.99 by hand on 1 March** (D-110).

@@ -211,6 +211,23 @@ permission, L3 privacy contact.
       3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
       `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
       lead to look at the splash and the next stamp. Not in Play.
+- [~] **T-373** **Three faults of the trip video, from the review of 22 Dec (B1, B2, B3).** Fixed in 6164a39,
+      field build `bruma-field-6164a39-t373.apk` on the P30 since 22 Dec 10:15 (backup
+      `backups/p30-2026-12-22-before-t373`, integrity ok). (B1) the days are the viewer's own count, a required
+      field of the job: the whole trip's preview says 26 dias at the opening and on the last card, as the viewer
+      and the passport do; a day's file says 1 dia. (B2) a day whose road the masks took whole says so
+      (`share.refusal.ends.day`), seen on 1 Dec; nothing recorded keeps its message, by test only. (B3)
+      `keepScreenOn` follows the export: on the P30 the flag is set while saving and gone after a save, a cancel
+      and leaving the screen midway; the failure path shares the same line and was not provoked. A locked
+      screen during an export is still untested. 1,472 tests. **Left:** a store build (version 22), the lead's word.
+- [ ] **T-374** **A closer camera for a day's video: pictures for the lead, nothing in the app (22 Dec).** Amends
+      D-119 if the lead says yes. Proposal in `tools/lib/closer-camera.mjs`: the opening and the last card keep the
+      whole island; between them the camera holds the day, at most 1.8 levels closer and never so near that the
+      island's far edge rises behind the words (the first try did: mist behind the km). A day needing under 1.2
+      levels keeps today's camera. Road's share of the width at 8.2 s, made-up trips: south coast 36 to 60%, short
+      10 to 18, levada 7 to 14, crossing 44 unchanged. Sheets `tools/out/trip-video/closer-all.jpg` and
+      `closer-<type>.jpg`: `node tools/preview-trip-video.mjs --port 8125 --types short,levada,day,north --closer 1.8`,
+      then `/?compare=1`. Stills only: the motion, and any speed on the P30, are not judged. **Waiting on the lead.**
 - [~] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
       300 m round each day's start and end, in the video and in a recording sent to us; English and
       Portuguese (German shows the English). In version 21, dated 2026-12-22. **Left, once version 21 is

@@ -45,6 +45,20 @@
         "8124"
       ],
       "port": 8124
+    },
+    {
+      "name": "trip-video-closer",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/preview-trip-video.mjs",
+        "--port",
+        "8125",
+        "--types",
+        "short,levada,day,north",
+        "--closer",
+        "1.8"
+      ],
+      "port": 8125
     }
   ]
 }

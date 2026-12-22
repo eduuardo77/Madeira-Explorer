@@ -18,7 +18,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,472 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,476 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - Everything from T-313 to T-372 is in version 21.
 - **The trip video (T-369, D-119)** is on the P30 through phase 4, faster than T-367 in preview and
   export (numbers in TASKS). The lead's yes on 21 Dec.
@@ -26,7 +26,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Open, and waiting on the project lead
 
-- **T-374: a closer camera for day videos, yes or no** (sheet `tools/out/trip-video/closer-all.jpg`; amends D-119).
 - Once version 21 is live, publish the site's policy page (T-372).
 - T-331: short stamp names for the 11 cut on the band (`docs/stamp-band-names-draft.md`).
 - T-160a: a German speaker should read the German strings before a German listing.

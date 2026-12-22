@@ -79,6 +79,11 @@ export type VideoJobInput = {
    * Without it, the camera holds the trip and `MIN_HOLD_KM` round it.
    */
   island?: Box;
+  /**
+   * The video of one day of a trip: the camera comes closer to it while it is
+   * drawn (`closerToTheDay`, T-374). A whole trip's never does, however small.
+   */
+  oneDay?: boolean;
 };
 
 export type VideoJob = {
@@ -219,7 +224,8 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
   });
 
   const stepMs = 1000 / VIDEO_FPS;
-  const cameras = orbitCamera(paced, durationMs, stepMs, input.island);
+  const orbit = orbitCamera(paced, durationMs, stepMs, input.island);
+  const cameras = input.oneDay === true && input.island !== undefined ? closerToTheDay(orbit, paced, stepMs, input.island) : orbit;
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
   for (let i = 0; i < cameras.length; i += 1) {
@@ -422,6 +428,90 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   const lower = gaussian(rawLower, ZOOM_SMOOTH_MS / stepMs).map((l, i) => Math.max(l, tops[i]));
 
   return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: lower[i] }));
+}
+
+/** How much closer a day's video comes at the most, levels: a day of a few streets is not chased all the way in. */
+export const DAY_MAX_CLOSER = 1.8;
+/**
+ * A day that needs less than this to fill the frame keeps the whole island's
+ * camera: a day to Santana and back over the middle needs 1.04.
+ */
+export const DAY_WORTH_CLOSER = 1.2;
+/** The room round the day's circle, times its radius. */
+export const DAY_MARGIN = 1.3;
+/** The camera comes in after the cut to mist, and is back on the whole island for the last card, ms. */
+export const DAY_IN_MS = [DRAW_FROM_MS, 4_800] as const;
+export const DAY_OUT_MS = [10_000, 13_000] as const;
+
+/**
+ * The orbit, closer to the one day it draws (T-374; the lead, 22 Dec 2026,
+ * amending D-119's whole island in every frame): on the lead's own days the
+ * road filled a median 30% of the frame.
+ *
+ * The turn, the tilt, the opening and the last card are the orbit's own. In
+ * between, what is held is the island's ellipse shrunk onto the day, and **the
+ * whole island's far edge still stays under the words**: the camera comes only
+ * as near as leaves it there with the day on the room's floor. Nearer, the
+ * middle's mist stood behind the km, which is why D-119 held the island.
+ */
+export function closerToTheDay(orbit: readonly OrbitFrame[], paced: PacedFilm, stepMs: number, island: Box): OrbitFrame[] {
+  const points = paced.strokes.flatMap((stroke) => stroke.coordinates);
+  if (points.length === 0) return [...orbit];
+  const [west, south, east, north] = boundsOf(points);
+  const day = { lon: (west + east) / 2, lat: (south + north) / 2 };
+  const k = Math.cos((day.lat * Math.PI) / 180);
+  const middle = { lon: (island.west + island.east) / 2, lat: (island.south + island.north) / 2 };
+  const half = { lon: (island.east - island.west) / 2, lat: (island.north - island.south) / 2 };
+  const radiusDeg = points.reduce((most, [x, y]) => Math.max(most, Math.hypot((x - day.lon) * k, y - day.lat)), 1e-4);
+  const wanted = Math.log2((half.lon * k) / (radiusDeg * DAY_MARGIN));
+  if (wanted < DAY_WORTH_CLOSER) return [...orbit];
+  const levels = Math.min(DAY_MAX_CLOSER, wanted);
+
+  const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
+  const ring = (centre: { lon: number; lat: number }, size: number) => Array.from({ length: 24 }, (_, a): [number, number] => {
+    const r = (a / 24) * 2 * Math.PI;
+    return [centre.lon + Math.cos(r) * half.lon * size, centre.lat + Math.sin(r) * half.lat * size];
+  });
+  const whole = ring(middle, 1);
+  const near = orbit.map((_, i) => {
+    const t = i * stepMs;
+    return smoothstep((t - DAY_IN_MS[0]) / (DAY_IN_MS[1] - DAY_IN_MS[0])) * (1 - smoothstep((t - DAY_OUT_MS[0]) / (DAY_OUT_MS[1] - DAY_OUT_MS[0])));
+  });
+  // From the orbit's own centre to the day's: its lean toward the pen goes as the day comes to fill the frame.
+  const lon = orbit.map((f, i) => f.lon + (day.lon - f.lon) * near[i]);
+  const lat = orbit.map((f, i) => f.lat + (day.lat - f.lat) * near[i]);
+  const held = near.map((u) => ring({ lon: middle.lon + (day.lon - middle.lon) * u, lat: middle.lat + (day.lat - middle.lat) * u }, 2 ** (-levels * u)));
+
+  /** MapLibre's lowering that rests what is held on the room's floor, and the one that puts the island's top under the words. */
+  const lowerings = (i: number, zoom: number) => {
+    const room = roomAt(i * stepMs);
+    const camera = { lon: lon[i], lat: lat[i], zoom };
+    const dayReach = verticalReach(camera, held[i], viewport, orbit[i].pitch, orbit[i].bearing);
+    const islandReach = verticalReach(camera, whole, viewport, orbit[i].pitch, orbit[i].bearing);
+    if (dayReach === null || islandReach === null) return null;
+    return { onFloor: 2 * (VIDEO_HEIGHT / 2 - room.bottom - dayReach.maxY), underTop: 2 * (room.top - VIDEO_HEIGHT / 2 - islandReach.minY) };
+  };
+  const zoom = gaussian(orbit.map((f, i) => {
+    if (near[i] === 0) return f.zoom;
+    const { left, right } = roomAt(i * stepMs);
+    const sides = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, held[i], viewport, { left, right, top: 0, bottom: 0 }, f.pitch, 0, f.bearing);
+    let low = Math.min(f.zoom, sides);
+    let high = Math.max(f.zoom, sides);
+    for (let n = 0; n < 12; n += 1) {
+      const mid = (low + high) / 2;
+      const at = lowerings(i, mid);
+      if (at !== null && at.underTop <= at.onFloor) low = mid;
+      else high = mid;
+    }
+    return f.zoom + (low - f.zoom) * near[i];
+  }), ZOOM_SMOOTH_MS / stepMs);
+  const placed = zoom.map((z, i) => (near[i] === 0 ? null : lowerings(i, z)));
+  const lower = gaussian(orbit.map((f, i) => {
+    const at = placed[i];
+    return at === null ? f.lower : f.lower + (Math.max(at.onFloor, at.underTop) - f.lower) * near[i];
+  }), ZOOM_SMOOTH_MS / stepMs).map((l, i) => Math.max(l, placed[i]?.underTop ?? -Infinity));
+
+  return orbit.map((f, i) => ({ ...f, lon: lon[i], lat: lat[i], zoom: zoom[i], lower: lower[i] }));
 }
 
 function gaussian(values: readonly number[], sigma: number): number[] {

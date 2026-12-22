@@ -55,8 +55,7 @@
         "8125",
         "--types",
         "short,levada,day,north",
-        "--closer",
-        "1.8"
+        "--compare"
       ],
       "port": 8125
     }

@@ -19,9 +19,8 @@
  * pen draws (bottomEmpty: under 5%). The faults go to report-scan.json and the worst of each type to scan-<type>-<frame>.png.
  * ?shots=round:378,390;portosanto:300 saves those frames whole as shot-<type>-<frame>.png.
  *
- * Closer camera (T-374, a proposal, not in the app): --closer 1.8 also makes each
- * one-day type's job with `lib/closer-camera.mjs`, at most that many levels
- * closer. Open http://localhost:8124/?compare=1: today's framing over the closer one,
+ * A day's closer camera (T-374): --compare also makes each one-day type's job
+ * with the whole island's camera. Open http://localhost:8124/?compare=1: that over the closer one,
  * tools/out/trip-video/closer-<type>.jpg, and closer-all.jpg, every type at one moment.
  *
  * Types: round (a whole trip round the island), day (one day of it), south
@@ -54,9 +53,8 @@ const port = Number(arg('port', '8124'));
 
 const { decodeRoadGraph } = await load('matching/roadGraph.ts');
 const { carRoadShare, sharePercent } = await load('matching/carRoadShare.ts');
-const { buildVideoJob, prepareVideo } = await load('souvenir/videoJob.ts');
-const { closerFrames } = await import('./lib/closer-camera.mjs');
-const closer = arg('closer', null);
+const { buildVideoJob } = await load('souvenir/videoJob.ts');
+const comparing = process.argv.includes('--compare');
 const { DRAW_FROM_MS, DRAW_TO_MS } = await load('souvenir/tripTimeline.ts');
 const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
 /** The island's land box, as the app passes it: the baked mist's box less its margin of sea. */
@@ -248,19 +246,15 @@ function makeTrip(name) {
     language: arg('language', 'pt'),
     title: 'Madeira',
     // A day's video has no percentage (`videoSource.ts`).
-    sharePercent: closer !== null && type.days.length === 1 ? null : sharePercent(share),
+    sharePercent: type.days.length === 1 ? null : sharePercent(share),
     relief: 'Regional Government of Madeira (MDT 2018)',
     imagery: 'Sentinel-2 cloudless 2016, EOX',
     mist: mistMeta,
     island: landOf(mistMeta.box),
+    oneDay: type.days.length === 1,
   };
-  const prepared = prepareVideo(input);
-  const job = buildVideoJob(input, prepared);
-  if (closer !== null && type.days.length === 1) {
-    const { frames, levels } = closerFrames(job, prepared.paced, input.island, Number(closer));
-    writeFileSync(path.join(out, `job-${name}-closer.json`), JSON.stringify({ ...job, frames }));
-    console.log(`${name}: ${levels.toFixed(2)} levels closer`);
-  }
+  const job = buildVideoJob(input);
+  if (comparing && type.days.length === 1) writeFileSync(path.join(out, `job-${name}-whole.json`), JSON.stringify(buildVideoJob({ ...input, oneDay: false })));
   const bearings = job.frames.map((f) => f[4]);
   const rates = bearings.slice(1).map((b, i) => (b - bearings[i]) * job.fps);
   const jolts = rates.slice(1).map((r, i) => Math.abs(r - rates[i]) * job.fps);
@@ -400,7 +394,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   window.done = true;
 })().catch((e) => { document.getElementById('status').textContent = 'failed: ' + (e && e.stack || e); console.error(e); });
 
-/** Today's framing (top row) and the closer one (bottom) at the same moments, and how much of the frame the road fills. */
+/** The whole island's framing (top row) and the closer one (bottom) at the same moments, and how much of the frame the road fills. */
 async function compare(types, styleData, iconUrl) {
   const say = (m) => { document.getElementById('status').textContent = m; console.log(m); };
   const TIMES = [1000, 3700, 5700, 8200, 11800, 14800];
@@ -417,8 +411,8 @@ async function compare(types, styleData, iconUrl) {
     const sheet = document.createElement('canvas');
     sheet.width = TIMES.length * (W + gap) + gap; sheet.height = 2 * (head + H) + gap;
     const sc = sheet.getContext('2d'); sc.fillStyle = '#111'; sc.fillRect(0, 0, sheet.width, sheet.height);
-    for (const [row, kind] of ['today', 'closer'].entries()) {
-      const jobData = await fetch('/tools/out/trip-video/job-' + name + (row ? '-closer' : '') + '.json', { cache: 'no-store' }).then((r) => r.json());
+    for (const [row, kind] of ['whole island', 'closer'].entries()) {
+      const jobData = await fetch('/tools/out/trip-video/job-' + name + (row ? '' : '-whole') + '.json', { cache: 'no-store' }).then((r) => r.json());
       const isl = types[name].island;
       say(name + ' ' + kind + ': loading');
       await bruma.load(jobData, styleData, iconUrl, { mist: '/content/mist/' + isl + '-mist.texture', coast: '/content/mist/' + isl + '-coast.texture', land: '/content/mist/' + isl + '-land.texture' });

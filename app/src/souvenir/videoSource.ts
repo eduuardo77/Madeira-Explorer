@@ -141,6 +141,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       // A day's video leaves the percentage out: a day lights too little of an island to say.
       sharePercent: sharePercent(share),
       island: island?.land,
+      oneDay: range !== undefined,
       mist,
       relief: RELIEF_CREDIT ?? undefined,
       imagery: IMAGERY_CREDIT ?? undefined,

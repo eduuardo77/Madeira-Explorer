@@ -302,3 +302,60 @@ test('the road is whole and the km at its total before the percentage comes (T-3
   assert.equal(before.number!.value, job.overlays[0].opening![1].replace(/\D/g, ''));
   assert.ok(job.overlays.slice(0, firstPercent).every((o) => o.stamp === null || job.frames[job.overlays.indexOf(o)][0] < percentAt));
 });
+
+// --- a day's video comes closer (T-374, D-119 amended 22 Dec 2026) ---------------------
+
+/** An island 64 km by 30 km, about Madeira's size, at this file's made-up place. */
+const ISLAND = { west: 9.7, south: 39.9, east: 10.45, north: 40.17 };
+const ringOf = (box: typeof ISLAND) => Array.from({ length: 24 }, (_, a): [number, number] => [
+  (box.west + box.east) / 2 + (Math.cos((a / 12) * Math.PI) * (box.east - box.west)) / 2,
+  (box.south + box.north) / 2 + (Math.sin((a / 12) * Math.PI) * (box.north - box.south)) / 2,
+]);
+const dayInput = (metres: number, lat = 39.93, lon = 10) => {
+  const road = eastward(lat, lon, metres, T0);
+  return input({ roads: [road], awards: [], places: new Map(), dayCount: 1, sharePercent: null, island: ISLAND });
+};
+const zoomAt = (job: VideoJob, atMs: number) => job.frames[Math.round((atMs / 1000) * VIDEO_FPS)][3];
+
+test('a short day is seen closer while it is drawn, and its opening and last card keep the whole island (T-374)', () => {
+  const day = dayInput(9000);
+  const today = buildVideoJob(day);
+  const closer = buildVideoJob({ ...day, oneDay: true });
+  assert.ok(zoomAt(closer, 7000) - zoomAt(today, 7000) > 0.6, `${zoomAt(today, 7000)} to ${zoomAt(closer, 7000)}`);
+  for (const [i, f] of closer.frames.entries()) {
+    if (f[0] > 1_000 && f[0] < NORTH_UP_MS) continue;
+    for (let k = 0; k < f.length; k += 1) assert.ok(Math.abs(f[k] - today.frames[i][k]) < (k === 6 ? 1 : 0.02), `field ${k} at ${f[0]}`);
+  }
+});
+
+test('the closer camera turns and tilts as today, and never lurches (T-374)', () => {
+  const day = dayInput(9000);
+  const today = buildVideoJob(day);
+  const closer = buildVideoJob({ ...day, oneDay: true });
+  assert.deepEqual(closer.frames.map((f) => [f[4], f[5], f[7]]), today.frames.map((f) => [f[4], f[5], f[7]]));
+  const rates = closer.frames.slice(1).map((f, i) => Math.abs(f[3] - closer.frames[i][3]) * VIDEO_FPS);
+  assert.ok(Math.max(...rates) <= 1, `${Math.max(...rates).toFixed(2)} levels a second`);
+});
+
+test('however close, the island\'s far edge stays under the words and the day inside the frame\'s sides (T-374)', () => {
+  for (const [metres, lat] of [[3000, 39.93], [9000, 39.93], [20000, 39.95], [9000, 40.04]] as const) {
+    const day = { ...dayInput(metres, lat), oneDay: true };
+    const points = day.roads[0].points.map((p): [number, number] => [p.lon, p.lat]);
+    for (const [t, lon, lat2, zoom, bearing, pitch, lower] of buildVideoJob(day).frames) {
+      if (t < DRAW_FROM_MS + 1_000 || t > 12_500) continue;
+      const camera = { lon, lat: lat2, zoom: zoom + 1 };
+      const reach = verticalReach(camera, ringOf(ISLAND), { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, pitch, bearing)!;
+      const top = VIDEO_HEIGHT / 2 + lower / 2 + reach.minY;
+      assert.ok(top >= HOLD_PADDING.top - 1, `${metres} m: the island's top at ${top.toFixed(1)}, ${t} ms`);
+      const fit = zoomToHoldPoints({ ...camera, zoom: 0 }, points, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { top: 0, bottom: 0, left: 0, right: 0 }, pitch, lower, bearing);
+      assert.ok(camera.zoom <= fit + 1e-6, `${metres} m: the day is cut at ${t} ms`);
+    }
+  }
+});
+
+test('a day that crosses the island, and a whole trip however small, keep today\'s camera (T-374)', () => {
+  const crossing = dayInput(45000, 39.95, 9.75);
+  assert.deepEqual(buildVideoJob({ ...crossing, oneDay: true }).frames, buildVideoJob(crossing).frames);
+  const small = dayInput(3000);
+  assert.deepEqual(buildVideoJob({ ...small, oneDay: false }).frames, buildVideoJob(small).frames);
+});

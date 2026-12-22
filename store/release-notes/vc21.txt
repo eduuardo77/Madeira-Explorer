@@ -5,13 +5,13 @@
 • De carro, as estradas acesas seguem melhor as principais.
 • O passaporte e os carimbos abrem mais depressa.
 </pt-PT>
-<en-US>
+<en-GB>
 • A new video of your trip: the island turns under the mist, and your roads clear it.
 • The video hides where each day starts and ends, and no longer gets stuck preparing.
 • All your trips add up on the map, in the passport and in the medals.
 • By car, lit roads follow the main roads more closely.
 • The passport and stamps open faster.
-</en-US>
+</en-GB>
 <de-DE>
 • Ein neues Video Ihrer Reise: Die Insel dreht sich im Nebel, und Ihre Straßen lichten ihn.
 • Das Video verbirgt, wo jeder Tag beginnt und endet, und bleibt beim Vorbereiten nicht mehr hängen.
@@ -19,3 +19,31 @@
 • Mit dem Auto folgen befahrene Straßen besser den Hauptstraßen.
 • Pass und Stempel öffnen schneller.
 </de-DE>
+<es-ES>
+• Un vídeo nuevo de tu viaje: la isla gira bajo la bruma y tus carreteras la abren.
+• El vídeo oculta dónde empieza y acaba cada día, y ya no se queda atascado al prepararse.
+• Todos tus viajes suman en el mapa, en el pasaporte y en las medallas.
+• En coche, las carreteras dibujadas siguen mejor las principales.
+• El pasaporte y los sellos se abren más rápido.
+</es-ES>
+<fr-FR>
+• Une nouvelle vidéo de votre voyage : l'île tourne sous la brume et vos routes la dissipent.
+• La vidéo masque où chaque jour commence et finit, et ne reste plus bloquée à la préparation.
+• Tous vos voyages s'additionnent sur la carte, dans le passeport et pour les médailles.
+• En voiture, les routes dessinées suivent mieux les routes principales.
+• Le passeport et les tampons s'ouvrent plus vite.
+</fr-FR>
+<nl-NL>
+• Een nieuwe video van je reis: het eiland draait onder de mist en jouw wegen laten die optrekken.
+• De video verbergt waar elke dag begint en eindigt, en blijft niet meer hangen bij het voorbereiden.
+• Al je reizen tellen samen op de kaart, in het paspoort en voor de medailles.
+• Met de auto volgen de getekende wegen de hoofdwegen beter.
+• Het paspoort en de stempels openen sneller.
+</nl-NL>
+<pl-PL>
+• Nowy film z Twojej podróży: wyspa obraca się pod mgłą, a Twoje drogi ją rozwiewają.
+• Film ukrywa, gdzie zaczyna się i kończy każdy dzień, i nie zacina się już przy przygotowaniu.
+• Wszystkie podróże sumują się na mapie, w paszporcie i w medalach.
+• Podczas jazdy samochodem narysowane drogi lepiej trzymają się głównych tras.
+• Paszport i pieczątki otwierają się szybciej.
+</pl-PL>

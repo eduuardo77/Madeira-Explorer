@@ -367,7 +367,7 @@ permission, L3 privacy contact.
       **22 Dec: all 15 images sent to Google for review** (en, de, pt; es, fr, nl and pl show the
       English ones), AI declaration answered "do not label" by the lead. They go live by themselves
       once approved. Upload one file at a time, or Play shuffles the order.
-      **Left:** see them live, version 21 (T-371; panel 4 is the stamp page of 20 and later, Play
+      Published the same day. **Left:** version 21 (T-371; panel 4 is the stamp page of 20 and later, Play
       has 19), and the listing text.
       History: `docs/task-history.md`.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque

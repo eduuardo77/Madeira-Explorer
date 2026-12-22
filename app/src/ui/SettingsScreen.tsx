@@ -63,7 +63,7 @@ import { useBackHandler } from './useBackHandler';
 import Constants from 'expo-constants';
 import { CONTACT_EMAIL } from '../legal/privacyPolicy';
 import { buildDonation, sendDonation } from '../souvenir/donateWalk';
-import { REFUSAL_KEYS } from '../souvenir/shareTrip';
+import { REFUSAL_KEYS } from '../souvenir/refusalText';
 import SettingsView from './SettingsView';
 import { colors, fontSize, MIN_TAP_TARGET, spacing } from './theme';
 

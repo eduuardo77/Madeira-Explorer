@@ -48,9 +48,15 @@ export type VideoJobInput = {
   passed?: ReadonlyArray<PassedPlace>;
   /** The trip's lit road, km, each road once (the passport's figure, D-101). */
   totalKm: number;
+  /**
+   * Days on the road, as the trip viewer counts them ("Dia 26 de 26"); a day's
+   * video is 1. ⚠ Never the calendar span: a trip left open said "90 dias"
+   * where the viewer has 26 (fixed 16 Dec 2026, lost in T-368's revert, back in
+   * T-373). Required, so leaving it out again does not compile.
+   */
+  dayCount: number;
   firstTs: number;
-  lastTs: number;
-  /** A fix's local day, `YYYY-MM-DD`: only to count the days, never shown (D-119). */
+  /** A fix's local day, `YYYY-MM-DD`: only to pace the pen, never shown (D-119). */
   dayKey: (ts: number) => string;
   language: Language;
   /** The destination's name, from content (D-017): the file's name, not the video's words. */
@@ -98,8 +104,6 @@ export type VideoJob = {
   /** The stamps the overlay names (`OverlayFrame.stamp`, `keepsake.stamps`), as SVG markup, untilted. */
   stamps: { id: string; svg: string; tiltDeg: number }[];
 };
-
-const MS_PER_DAY = 86_400_000;
 
 /**
  * The pen's pacing (most of the work, 0.8 s on the P30 for the lead's trip)
@@ -201,12 +205,10 @@ export function splitByTime(
 export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = prepareVideo(input)): VideoJob {
   const { paced } = prepared;
   const durationMs = TRIP_VIDEO_MS;
-  const firstDay = Date.parse(`${input.dayKey(input.firstTs)}T00:00:00Z`);
-  const lastDay = Date.parse(`${input.dayKey(input.lastTs)}T00:00:00Z`);
   const plan = planOverlay({
     language: input.language,
     paced,
-    tripDays: Math.max(1, Math.round((lastDay - firstDay) / MS_PER_DAY) + 1),
+    tripDays: input.dayCount,
     totalKm: input.totalKm,
     stampCount: input.awards.length,
     sharePercent: input.sharePercent,

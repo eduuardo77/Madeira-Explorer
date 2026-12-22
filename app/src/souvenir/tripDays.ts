@@ -141,6 +141,12 @@ export function tripDayCount(
   return days.size;
 }
 
+/** Whether the trip, or the one day of it in `range`, has any lit road: what its pages draw, before any masking. */
+export function hasRoad(days: readonly TripDay[], range?: { fromTs: number; toTs: number }): boolean {
+  return days.some((day) =>
+    day.runs.length > 0 && (range === undefined || (day.startTs >= range.fromTs && day.startTs < range.toTs)));
+}
+
 /** Local midnight on the phone's clock: where one page of the viewer ends. */
 export function localStartOfDay(ts: number): number {
   const day = new Date(ts);

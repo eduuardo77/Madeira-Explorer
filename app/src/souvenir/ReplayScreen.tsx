@@ -65,7 +65,7 @@ import {
 import { cameraPath, replayMapFrame } from './replayMap';
 import { formatDateRange } from './shareCard';
 import { getSouvenirComposition } from './souvenirPlan';
-import { REFUSAL_KEYS } from './shareTrip';
+import { refusalKey } from './refusalText';
 import { colors, fontSize, MIN_TAP_TARGET, spacing } from '../ui/theme';
 
 /**
@@ -397,7 +397,7 @@ export default function ReplayScreen({
         <Text style={styles.empty}>
           {refusal === undefined || refusal === 'nothing'
             ? t('replay.nothingToWatch')
-            : t(REFUSAL_KEYS[refusal])}
+            : t(refusalKey(refusal, range !== undefined))}
         </Text>
         <Pressable
           accessibilityRole="button"

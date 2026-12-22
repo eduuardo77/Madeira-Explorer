@@ -77,7 +77,7 @@ async function fromDatabase(file, trip, day) {
   const inBox = (b) => fixes.filter((f) => f.lon >= b.west && f.lon <= b.east && f.lat >= b.south && f.lat <= b.north).length;
   const mist = islands.reduce((best, m) => (inBox(m.box) > inBox(best.box) ? m : best));
   const job = buildVideoJob({
-    roads, awards: [], places: new Map(), totalKm: 0, firstTs: fixes[0].ts, lastTs: fixes[fixes.length - 1].ts,
+    roads, awards: [], places: new Map(), totalKm: 0, firstTs: fixes[0].ts, dayCount: 1,
     dayKey: (ts) => new Date(ts).toISOString().slice(0, 10), language: 'pt', title: 'Madeira', sharePercent: null, mist,
     island: { west: mist.box.west + MIST_MARGIN_DEG, south: mist.box.south + MIST_MARGIN_DEG, east: mist.box.east - MIST_MARGIN_DEG, north: mist.box.north - MIST_MARGIN_DEG },
   });

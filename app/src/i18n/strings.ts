@@ -723,6 +723,13 @@ export const STRINGS = {
     'Não sobra estrada para mostrar: a aplicação esconde 300 m à volta de onde cada dia começou e acabou, e esta viagem ficou toda dentro disso.',
     'Es bleibt keine Straße zum Zeigen: Die App blendet 300 m um den Anfang und das Ende jedes Tages aus, und diese Reise lag ganz darin.'
   ),
+  // One day of a trip (T-373). The masks are the whole trip's: where any day began
+  // or ended, and where the person slept, so all of them are named.
+  'share.refusal.ends.day': s(
+    'There is no road left to show: the app hides 300 m round where you slept and where each day started and ended, and this day stayed inside that.',
+    'Não sobra estrada para mostrar: a aplicação esconde 300 m à volta de onde dormiste e de onde cada dia começou e acabou, e este dia ficou todo dentro disso.',
+    'Es bleibt keine Straße zum Zeigen: Die App blendet 300 m um Ihre Unterkunft sowie um den Anfang und das Ende jedes Tages aus, und dieser Tag lag ganz darin.'
+  ),
   'share.refusal.withheld': s(
     'This trip cannot be shared yet: the app could not work out where you spent the night, so it cannot hide it.',
     'Esta viagem ainda não pode ser partilhada: a aplicação não conseguiu perceber onde passaste a noite, por isso não o consegue esconder.',

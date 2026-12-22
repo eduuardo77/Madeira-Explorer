@@ -29,7 +29,8 @@ import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import * as tripDao from '../storage/dao/tripDao';
 import { deviceLanguage, t } from '../i18n';
 import { getExportableTrace } from './exportTrace';
-import type { ShareRefusal, ShareSendResult } from './shareTrip';
+import type { ShareRefusal } from './refusalText';
+import type { ShareSendResult } from './shareTrip';
 import {
   buildWalkReport,
   describeWalkReport,

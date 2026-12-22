@@ -59,7 +59,7 @@ export type PassedPlace = OverlayPlace & { id: string; rank: number; fences: Rea
 export type OverlayInput = {
   language: Language;
   paced: PacedFilm;
-  /** Days in the trip; a day's video is 1. */
+  /** Days on the road, the trip viewer's count (`VideoJobInput.dayCount`); a day's video is 1. */
   tripDays: number;
   /** The trip's lit road, km (the passport's figure, D-101). */
   totalKm: number;

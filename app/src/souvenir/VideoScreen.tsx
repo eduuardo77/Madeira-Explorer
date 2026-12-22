@@ -23,7 +23,7 @@ import { deviceLanguage, t } from '../i18n';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import { colors, fontSize, MIN_TAP_TARGET, radius, spacing } from '../ui/theme';
 import { shareMessage } from './shareLink';
-import { REFUSAL_KEYS } from './shareTrip';
+import { refusalKey } from './refusalText';
 import { BrumaVideoView, openVideo, shareVideo, type BrumaVideoHandle, type ExportResult } from './videoExport';
 import { buildVideoJob } from './videoJob';
 import {
@@ -109,7 +109,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
     const refusal = source !== null && !source.ok ? source.refusal : 'unavailable';
     return (
       <View style={[styles.root, styles.centre]}>
-        <Text style={styles.message}>{t(refusal === null ? 'replay.nothingToWatch' : REFUSAL_KEYS[refusal])}</Text>
+        <Text style={styles.message}>{t(refusal === null ? 'replay.nothingToWatch' : refusalKey(refusal, range !== undefined))}</Text>
         <TextButton label={t('video.done')} onPress={onClose} />
       </View>
     );

@@ -143,6 +143,24 @@ test('nothing drawable is a refusal, not an empty film', () => {
   assert.match(composition.reason, /nothing drawable/);
 });
 
+test('a road the masks took whole is refused as hidden, not as nothing recorded (1 Dec 2026)', () => {
+  const composition = composeSouvenir(
+    input({ trace: { fixes: [], safeToShare: true, reason: 'ok' }, roads: [], roadBeforeMasks: true })
+  );
+
+  assert.equal(composition.renderable, false);
+  assert.equal(composition.renderable ? null : composition.refusal, 'ends');
+});
+
+test('no road before the masks either: no refusal code, so the screen says nothing was recorded', () => {
+  for (const roadBeforeMasks of [false, undefined]) {
+    const composition = composeSouvenir(
+      input({ trace: { fixes: [], safeToShare: true, reason: 'ok' }, roads: [], roadBeforeMasks })
+    );
+    assert.equal(composition.renderable ? null : composition.refusal, undefined);
+  }
+});
+
 test('a single fix cannot be a line, and is refused', () => {
   const composition = composeSouvenir(
     input({

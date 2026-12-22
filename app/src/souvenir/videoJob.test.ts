@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import type { TimedRoad } from './pacedFilm.ts';
 import { verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { headAt } from './pacedFilm.ts';
+import { tripDays } from './tripDays.ts';
 import { DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, TRIP_VIDEO_MS } from './tripTimeline.ts';
 import { HOLD_PADDING, OPENING_ROOM, QUIET_SWEEP_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, prepareVideo, splitByTime, sweepTimes, type VideoJob, type VideoJobInput } from './videoJob.ts';
 
@@ -30,7 +31,7 @@ const input = (overrides: Partial<VideoJobInput> = {}): VideoJobInput => ({
   places: new Map([['a', { name: 'A place', lon: 10.02, lat: 40, svg: '<svg/>', tiltDeg: 3 }]]),
   totalKm: 9,
   firstTs: T0,
-  lastTs: T0 + 86_400_000 + 3_600_000,
+  dayCount: 2,
   dayKey,
   language: 'pt',
   title: 'Somewhere',
@@ -55,9 +56,21 @@ test('the stamps the overlay shows travel in the job as images, with their tilt 
   assert.deepEqual(buildVideoJob(input({ awards: [], places: new Map() })).stamps, []);
 });
 
-test('the days are counted from the local days, a day video is one day', () => {
-  assert.equal(buildVideoJob(input()).overlays[0].opening![0], '2 dias.');
-  assert.equal(buildVideoJob(input({ lastTs: T0 })).overlays[0].opening![0], '1 dia.');
+test('the days are the trip viewer\'s, on the opening and the last card: days at home between two outings are not counted', () => {
+  // Out on the first day and again 89 days later, the trip open all along: the
+  // video said "90 dias" where the viewer has two pages (22 Dec 2026).
+  const midnight = (ts: number) => ts - (ts % 86_400_000);
+  const out = [roads[0], eastward(40.05, 10, 3000, T0 + 89 * 86_400_000)];
+  const pages = tripDays(out.map((road) => ({ faded: false, points: [...road.points] })), [], midnight);
+  const job = buildVideoJob(input({ roads: out, dayCount: pages.length }));
+  assert.equal(job.overlays[0].opening![0], '2 dias.');
+  assert.match(job.overlays[job.overlays.length - 1].keepsake!.stats, / · 2 dias( · |$)/);
+});
+
+test('a video of one day says one day, on the opening and the last card', () => {
+  const job = buildVideoJob(input({ dayCount: 1 }));
+  assert.equal(job.overlays[0].opening![0], '1 dia.');
+  assert.match(job.overlays[job.overlays.length - 1].keepsake!.stats, / · 1 dia( · |$)/);
 });
 
 test('the camera turns one way, at most 60 degrees a second, and ends north up (T-369)', () => {

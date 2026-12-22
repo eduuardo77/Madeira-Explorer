@@ -73,7 +73,7 @@ function jobFor(roads: VideoJobInput['roads']): VideoJob {
     places: new Map(),
     totalKm: 20,
     firstTs: all[0].ts,
-    lastTs: all[all.length - 1].ts,
+    dayCount: 1,
     dayKey: (ts) => new Date(ts).toISOString().slice(0, 10),
     language: 'pt',
     title: 'Somewhere',

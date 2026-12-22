@@ -236,7 +236,7 @@ function makeTrip(name) {
     })),
     totalKm: km,
     firstTs: all[0].ts,
-    lastTs: all[all.length - 1].ts,
+    dayCount: type.days.length,
     dayKey: (ts) => new Date(ts).toISOString().slice(0, 10),
     language: arg('language', 'pt'),
     title: 'Madeira',

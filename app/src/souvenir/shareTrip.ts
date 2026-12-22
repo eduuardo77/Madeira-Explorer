@@ -24,26 +24,10 @@ import { captureRef } from 'react-native-view-shot';
 
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import { deviceLanguage, t } from '../i18n';
-import type { ExportRefusal } from './exportTrace';
+import type { ShareRefusal } from './refusalText';
 import { shareImageFilename } from './shareCard';
 import { shareMessage } from './shareLink';
 import { shareFileWithText } from './videoExport';
-
-/**
- * Why a share did not happen, for the screen to translate (T-190).
- * `unavailable` is a phone with no share sheet.
- */
-export type ShareRefusal = ExportRefusal | 'unavailable';
-
-/** `share.refusal.*`, one per code. The screens say this; the diary says `reason`. */
-export const REFUSAL_KEYS = {
-  nothing: 'share.refusal.nothing',
-  withheld: 'share.refusal.withheld',
-  hidden: 'share.refusal.hidden',
-  ends: 'share.refusal.ends',
-  unavailable: 'share.refusal.unavailable',
-  failed: 'share.refusal.failed',
-} as const satisfies Record<ShareRefusal, string>;
 
 export type ShareSendResult =
   | { ok: true }

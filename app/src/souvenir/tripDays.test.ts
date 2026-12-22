@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { TimedRun } from '../matching/roadTrace.ts';
-import { dayStampsLine, dayTitle, formatClock, openingDay, sameDays, tripDayCount, tripDays, type ViewerStamp } from './tripDays.ts';
+import { dayStampsLine, dayTitle, formatClock, hasRoad, openingDay, sameDays, tripDayCount, tripDays, type ViewerStamp } from './tripDays.ts';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -52,6 +52,16 @@ test('roads and stamps fall on the day they happened, oldest day first', () => {
     days[1].stamps.map((s) => s.placeId),
     ['camacha'],
   );
+});
+
+test('whether a trip, or one day of it, has a road: a day of stamps alone has none', () => {
+  const days = tripDays([run(D0 + 9 * HOUR, 3)], [stamp('camacha', D0 + 2 * DAY + 11 * HOUR)], startOfDay);
+  const day = (n: number) => ({ fromTs: D0 + n * DAY, toTs: D0 + (n + 1) * DAY });
+  assert.equal(hasRoad(days), true);
+  assert.equal(hasRoad(days, day(0)), true);
+  assert.equal(hasRoad(days, day(1)), false, 'not a page');
+  assert.equal(hasRoad(days, day(2)), false, 'a stamp and no road');
+  assert.equal(hasRoad([]), false);
 });
 
 test('a day with neither a road nor a stamp is not a page', () => {

@@ -5,7 +5,7 @@
  * ⚠ **The roads come from the masked export and nowhere else** (D-040): the
  * video leaves the phone, so it carries what the film would share, cut around
  * the place the trip slept, and it is refused when that place could not be
- * found. The same refusal, worded the same way, as the film (`REFUSAL_KEYS`).
+ * found. The same refusal, worded the same way, as the film (`refusalKey`).
  */
 
 import { getContentPack } from '../content/poiCatalogue';
@@ -57,6 +57,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
     loadTripView(trip.id, 'stored'),
     stampAwardDao.getAwards(trip.id),
   ]);
+  if (view === null) return { ok: false, refusal: null };
   if (!trace.safeToShare) return { ok: false, refusal: trace.refusal ?? null };
   const composition = await getSouvenirComposition({ quiet: true, tripId: trip.id, range, trace });
   if (!composition.renderable) return { ok: false, refusal: composition.refusal ?? null };
@@ -108,7 +109,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   const island = tripIsland(segments.flat());
   const share = range === undefined && island !== null ? await carRoadShareFor(trip.id, island.withMargin) : null;
   // The figure the trip viewer shows: the trip's lit road, or the day's.
-  const litM = range === undefined ? view?.litM : view?.days.find((day) => day.startTs === range.fromTs)?.litM;
+  const litM = range === undefined ? view.litM : view.days.find((day) => day.startTs === range.fromTs)?.litM;
 
   const assets = await prepareMapAssets();
   // The island's baked mist (T-369), when the bake made one for it.
@@ -131,9 +132,9 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       places,
       passed,
       totalKm: (litM ?? 0) / 1000,
-      // Only to count the days: the video names none (D-119).
+      // The viewer's own count of days, as the km are its own figure (T-373).
+      dayCount: range === undefined ? view.days.length : 1,
       firstTs: range?.fromTs ?? trip.started_ts,
-      lastTs: range?.fromTs ?? trip.ended_ts ?? Date.now(),
       dayKey: localDayKey,
       language,
       title: pack.destination ?? '',

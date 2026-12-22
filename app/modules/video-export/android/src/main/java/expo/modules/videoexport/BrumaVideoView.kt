@@ -55,7 +55,16 @@ class BrumaVideoView(context: Context, appContext: AppContext) : ExpoView(contex
   @Volatile private var mapStyle: String? = null
   private var playing = false
   private var pageLoaded = false
+  /**
+   * The video being made, or null. The screen stays on exactly while there is
+   * one (T-373): every way an export ends (saved, failed, cancelled, the view
+   * destroyed) clears this, on the main thread, so none can leave it on.
+   */
   @Volatile private var exporting: Export? = null
+    set(value) {
+      field = value
+      keepScreenOn = value != null
+    }
 
   init {
     web.setBackgroundColor(Color.rgb(0x91, 0xD8, 0xEE))

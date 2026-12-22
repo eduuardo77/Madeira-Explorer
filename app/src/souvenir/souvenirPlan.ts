@@ -26,6 +26,8 @@ import { exportRoadSegments } from '../matching/roadNetwork';
 import { keepSimplified } from '../map/simplifyLine';
 import { isOutsideMasks, MASK_RADIUS_M } from './accommodation';
 import { exportedTrip, getExportableTrace, type ExportableTrace } from './exportTrace';
+import { hasRoad } from './tripDays';
+import { loadTripView } from './tripViewerData';
 
 /**
  * Plan the souvenir for `tripId`, or for the trip that just ended.
@@ -86,6 +88,11 @@ export async function getSouvenirComposition({
       .map((segment) => ({ ...segment, fixes: keepSimplified(segment.fixes.filter((fix) => inRange(fix.ts))) }))
       .filter((segment) => segment.fixes.length >= 2);
 
+    // No road left: whether there was one to hide is the viewer's to say. The
+    // masked trace cannot: a day wholly inside a mask has no fixes in it at all.
+    // Only this yes or no comes back, never a position (D-040).
+    const roadBeforeMasks = roads.length === 0 && hasRoad((await loadTripView(trip.id, 'stored'))?.days ?? [], range);
+
     const composition = composeSouvenir({
       trace: {
         fixes,
@@ -102,6 +109,7 @@ export async function getSouvenirComposition({
       // The roads, as the map draws them (D-093): from the masked trace, cut
       // at the mask circle, because the film is made to be posted.
       roads,
+      roadBeforeMasks,
     });
 
     lastComposition = { key, value: composition };

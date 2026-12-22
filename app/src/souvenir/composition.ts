@@ -180,6 +180,11 @@ export type SouvenirInput = {
    * what `safeToShare` vouches for, and these were built from them.
    */
   roads?: TraceSegment[];
+  /**
+   * Whether the viewer shows a road here, before any masking. Asked only when
+   * no road is left, to tell a road hidden for privacy from nothing recorded.
+   */
+  roadBeforeMasks?: boolean;
 };
 
 /**
@@ -200,7 +205,11 @@ export function composeSouvenir(input: SouvenirInput): Composition {
     (segment) => segment.fixes.length >= 2
   );
   if (segments.length === 0) {
-    return { renderable: false, reason: 'nothing drawable in the trace' };
+    // The masks took it (T-373): on 1 December the viewer showed 1.9 km and the
+    // film said nothing had been recorded.
+    return input.roadBeforeMasks === true
+      ? { renderable: false, reason: 'every road is inside the masks', refusal: 'ends' }
+      : { renderable: false, reason: 'nothing drawable in the trace' };
   }
 
   const fixes = segments.flatMap((segment) => segment.fixes);

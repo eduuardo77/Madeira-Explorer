@@ -10,7 +10,7 @@ review at Google, has the old behaviour. The fixes need a version 22.
 | Whole trip, saved video | 8.5 | 9 | Now tells the truth about the days; the ending is still crowded |
 | One day, saved video | 4 | 6.5 | The road is a subject now; very short days are still a dot |
 | In-app timelapse (▶) | 3.5 | 3.5 | Unchanged: a flat map, mostly empty sea |
-| Engineering | 8 | 8.5 | Survives a dark screen; slow to get ready if you tap early |
+| Engineering | 8 | 8 | Survives a dark screen, but has no fallback for phones without 60 fps (R1) |
 
 The scores are one reviewer's judgement, not a measurement. Everything under "Measured" was measured.
 
@@ -49,15 +49,107 @@ went from 2% to 3%: its pin still covers its road.
   mounted again and `openingDay` picks the day; it should be given back the day it left.
 - **N2. The wait of 6 to 11 s (medium).** Say nothing is wrong and people may still cancel. Preparing when
   the screen opens would compete with the film's own frames, which is why it was put after it.
-- **N3. The last card (P3) is still crowded, and it is cheap to fix.** For about 0.3 s the credits lie over
-  the road, then sit against the south coast, while the bottom third of the frame is empty.
+- **N3. The last card (P3) is still crowded.** For about 0.3 s the credits lie over the road, then sit
+  against the south coast. ⚠ An earlier version of this line called it cheap to fix, because the bottom
+  third is empty. That was wrong: the third is left empty on purpose, as Instagram covers it (section 0b).
+  The room has to come from a smaller title or a smaller island.
 - **N4. A day's video does not say which day or where.** "1 dia. 27 km. Uma ilha." fits every day alike.
   No dates is D-119's rule, for privacy; a place name would not be a date. The lead's decision.
 - **N5. "It replaced the video of this trip"** is also said of one day's video (low, wording).
 - **Still open from below:** B4, P2, P4, P5.
 
-**Order now:** a version 22 with what is already done; N1 and N3 with it, both small; then P2, ▶ opening
-the good video, which the closer camera has now made sensible. P2 reverses a lead's decision, so ask.
+The order of work is at the end of section 0b.
+
+## 0b. Deeper research, 22 December
+
+### R1. Phones that cannot encode 60 frames a second cannot save a video (high, from the code)
+`renderer.js` `encoderConfig` asks for 1080 x 1920 at 60 fps in three H.264 profiles, all by hardware,
+and then gives up. There is no 30 fps try. The person sees "Try again", which would never work.
+
+- Android's compatibility rules, as read, oblige no phone to encode 1080p at 60. The nearest is 4K at 60
+  for phones that declare a high performance class.
+- Chrome treats "prefer hardware" as a requirement, by an engineer's talk of 2021: no hardware, no video.
+- **How many phones this hits is not known.** No list was found, and only the P30 was tried. This makes
+  B4 more serious than the first run said: it is not only about old WebViews.
+- Fix: try 60, then 30, then 720p at 30, and say plainly when none works. The frames are planned at
+  60 a second, so 30 means drawing every second one.
+
+### R2. Instagram says it shows fewer reels that are silent or carry a logo (medium)
+From its own Help Centre, read in full: it aims to show fewer reels that are muted, blurred or low
+resolution, or that contain frames, **logos or watermarks**. It recommends reels with music from its
+library or original audio. Ours has no sound and carries the Bruma mark throughout.
+
+- This is about reels suggested to strangers. Followers still see them, and nothing here applies to
+  WhatsApp or to sending a video to family.
+- The sound is easy: the person can add music in Instagram. One line after saving could say so.
+- The mark is a real trade: it is how a stranger learns the name. It could stay on the last card only.
+  D-119 sets it, so it is the lead's decision. Nobody has measured what it costs or brings.
+- It matters most for Bruma's own posts.
+
+### R3. On a Reel, the road is drawn where Instagram puts its caption (medium)
+The usual safe area leaves 14% clear at the top and 35% at the bottom (advert guidance, read second hand;
+an ordinary reel may cover less, and the caption is see-through in part). All our words respect it. The
+road does not:
+
+| Share of the drawn road below the 65% line | Lead's 24 days | 9 typical visitor days |
+|---|---|---|
+| In the opening picture | median 100% | median 100% |
+| While it is being drawn | median 98% | median 100% |
+| Below the 80% line while drawn | median 0% | 0% |
+
+So the subject is under the caption, not off the screen. The cause is the view from the south with
+the island resting low: most days are on the south coast, the nearest edge. It is a known choice of 17
+December ("the map may run under the Reels caption"), made for the empty sea below. For a day's video it
+is worth reopening: a day could rest higher, now that the camera comes to it. Contact sheet first.
+
+### R4. A visitor's days suit the video better than the lead's (good news)
+Nine plausible days from a hotel at the Lido, routed on the app's own roads and run through its camera.
+Invented itineraries, not recorded trips.
+
+| Day | Road driven | Share of the frame, before and now |
+|---|---|---|
+| South-west coast to Paul do Mar | 76 km | 79%, same |
+| 25 Fontes and back | 78 km | 72%, same |
+| São Lourenço and back | 67 km | 63%, same |
+| West loop by Porto Moniz and Fanal | 114 km | 62%, same |
+| East by Areeiro and Santana | 106 km | 59%, same |
+| Areeiro and back | 42 km | 24%, now 44% |
+| Curral das Freiras | 38 km | 15%, now 32% |
+| Monte and the Botanical Garden | 18 km | 14%, now 25% |
+| Funchal on foot | 7 km | 11%, now 20% |
+
+Days with a hire car fill the frame. **A day in Funchal is the weak case that remains.**
+The average stay is 4.70 nights (DREM, 2025), so a whole trip is a handful of such days, not 26.
+
+### R5. It survives compression
+The 23 November file, squeezed to 480 px wide at 700 kbit/s (a guess at a harsh messaging app, not
+WhatsApp's real setting), keeps the road, the figures and even the credits readable. Real WhatsApp and
+Instagram were not tried.
+
+### R6. What people say about the others
+Thin evidence: the review sites refused to be read.
+
+- **Strava Flyover:** the complaints at its launch in 2023 were no way to save the file, and videos of
+  over three minutes being dull. Bruma saves a file and lasts 15 seconds. Do not make it longer.
+- **Relive:** the commonest complaint in summaries is pressure to subscribe. Being free is worth saying.
+- **komoot** has a free route video in the browser, 1280 x 720, with its mark on it.
+
+### Order of work after all this
+1. **R1, the 30 fps try, before version 22.** It decides whether some people can save at all.
+2. **N1**, the lost day, in the same version.
+3. **Try another Android phone**, even a borrowed one: the biggest unknown left.
+4. **R3 with N3**, the day's road higher and the last card, one contact sheet.
+5. **R2 and P2**, the mark and which film ▶ opens: the lead's decisions.
+
+Sources: [Instagram, what reels you see](https://help.instagram.com/1525585517644948),
+[Android video encoding rules](https://android.googlesource.com/platform/compatibility/cdd/+/refs/heads/main/5_multimedia/5_2_video-encoding.md),
+[Android performance class](https://source.android.com/docs/compatibility/17/mpc?hl=en),
+[Chrome engineer on encoders](https://www.w3.org/2021/03/media-production-workshop/talks/chris-cunningham-webcodecs-videoencoderconfig.html),
+[safe areas, third party](https://adkit.so/tools/safe-zones/instagram),
+[DREM, 2025 tourism](https://estatistica.madeira.gov.pt/en/drem/cooperacaoestatistica/196-press-release/tourism-press-release/5867-09-07-2026-drem-disponibiliza-os-resultados-definitivos-das-estatisticas-do-turismo-para-2025-e-atualiza-a-respetiva-serie-retrospetiva-1976-2026.html),
+[Strava Flyover in 2023](https://dcrainmaker.com/2023/11/launches-activity-flyover.html),
+[Relive audit](https://marlvel.ai/api/llm/apps/health-fitness/relive-hike-ride-memories) (summary only),
+[komoot](https://www.komoot.com/gpx-video-preview).
 
 *Sections 1 to 9 are the first run, kept as it was written.*
 

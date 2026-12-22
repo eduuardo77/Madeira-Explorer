@@ -82,7 +82,7 @@
  * The date this text last changed, in ISO form. Shown to the user, and the
  * thing a returning reader checks first.
  */
-export const POLICY_VERSION = '2026-12-09';
+export const POLICY_VERSION = '2026-12-22';
 
 /**
  * The app's name as it appears to the user.
@@ -161,9 +161,9 @@ const SECTIONS_EN: PolicySection[] = [
     paragraphs: [
       'You can share two things from the app: the video of your trip, and the picture of a stamp you collected. Nothing is shared unless you choose to.',
       'Sharing is how your trip leaves your phone, and it goes wherever you send it, not to us. Anyone who sees the video can see roughly where you went. Anyone who sees a stamp can see that you were at that place, on which day, and how many places you have collected.',
-      'Before making the video, the app finds where you slept and removes that part of your map. It does this every time, and there is no setting to switch it off. If it cannot work out where you were staying, it will not make the video at all rather than risk showing your address.',
+      'Before making the video, the app finds where you slept and removes that part of your map. It also removes the 300 metres around the places where each day starts and ends. It does this every time, and there is no setting to switch it off. If it cannot work out where you were staying, it will not make the video at all rather than risk showing your address.',
       `Both come with a short line saying they were made with ${APP_NAME}, and a link to our website. You can delete that line before you send.`,
-      'Settings can also prepare one recording for you to send, to help improve how the app recognises places. It tells you what is in it first, and where you slept is removed. If you choose to send it to us, that recording is the only route we ever receive.',
+      'Settings can also prepare one recording for you to send, to help improve how the app recognises places. It tells you what is in it first, and where you slept and where each day starts and ends are removed. If you choose to send it to us, that recording is the only route we ever receive.',
     ],
   },
   {

@@ -24,6 +24,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { APP_NAME, DEVELOPER_NAME } from '../brand.ts';
+import { MASK_RADIUS_M } from '../souvenir/accommodation.ts';
 import {
   CONTACT_EMAIL,
   POLICY_VERSION,
@@ -62,6 +63,12 @@ test('the policy admits that sharing the souvenir publishes where you went', () 
     text.includes('no setting to switch it off'),
     'the policy does not say the masking cannot be turned off'
   );
+});
+
+test('the policy says each day’s ends are hidden, at the distance the app hides (T-372)', () => {
+  const radius = String(MASK_RADIUS_M);
+  assert.ok(policyText('en').includes(`${radius} metres around the places where each day starts and ends`));
+  assert.ok(policyText('pt').includes(`${radius} metros à volta dos sítios onde cada dia começa e acaba`));
 });
 
 // D-116 (2026-12-08): there is now a server of ours, for trip numbers the user

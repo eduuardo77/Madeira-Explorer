@@ -69,9 +69,9 @@ export const SECTIONS_PT: PolicySection[] = [
     paragraphs: [
       'Podes partilhar duas coisas da aplicação: o vídeo da tua viagem e a imagem de um carimbo que recolheste. Nada é partilhado sem seres tu a escolher.',
       'Partilhar é a forma de a tua viagem sair do telemóvel, e vai para onde a enviares, não para nós. Quem vir o vídeo consegue perceber, por alto, por onde andaste. Quem vir um carimbo fica a saber que estiveste nesse lugar, em que dia, e quantos lugares já recolheste.',
-      'Antes de fazer o vídeo, a aplicação descobre onde dormiste e remove essa parte do mapa. Faz isto sempre, e não há nenhuma definição para desligar. Se não conseguir perceber onde estavas alojado, não faz o vídeo de todo, em vez de arriscar mostrar a tua morada.',
+      'Antes de fazer o vídeo, a aplicação descobre onde dormiste e remove essa parte do mapa. Remove também os 300 metros à volta dos sítios onde cada dia começa e acaba. Faz isto sempre, e não há nenhuma definição para desligar. Se não conseguir perceber onde estavas alojado, não faz o vídeo de todo, em vez de arriscar mostrar a tua morada.',
       `Os dois levam uma linha a dizer que foram feitos com o ${APP_NAME}, e uma ligação para o nosso site. Podes apagar essa linha antes de enviar.`,
-      'As definições também podem preparar um registo para enviar, para ajudar a melhorar a forma como a aplicação reconhece os lugares. Primeiro diz-te o que contém, e o sítio onde dormiste é removido. Se decidires enviá-lo para nós, esse registo é o único percurso que alguma vez recebemos.',
+      'As definições também podem preparar um registo para enviar, para ajudar a melhorar a forma como a aplicação reconhece os lugares. Primeiro diz-te o que contém, e são removidos o sítio onde dormiste e os sítios onde cada dia começa e acaba. Se decidires enviá-lo para nós, esse registo é o único percurso que alguma vez recebemos.',
     ],
   },
   {

@@ -225,7 +225,7 @@ permission, L3 privacy contact.
       (348, 337, 371 characters). 1,466 tests. **Smoke passed 22 Dec** on the P30, field build of the
       same JS bundle (SHA-256 `99a4215d…`; backup `backups/p30-2026-12-22-before-vc21`, integrity ok).
       The gate was repaired: the stamp step taps one not collected, and the trip video must get ready.
-      **Left: the lead uploads.**
+      **Uploaded by the lead 22 Dec, in review at Google.** Once live: T-372.
 - [ ] **T-365** **SUPERSEDED by T-371, do not upload (21 Dec: it has T-370's stuck video).** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
       with all of this").** Carries T-313, T-314/D-117, T-322, T-328, T-331, T-361 to T-364.
       (HANDOFF had it after the lead's next drive and a SensorLogger comparison; the lead asked

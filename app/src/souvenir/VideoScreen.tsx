@@ -41,7 +41,8 @@ type Phase =
   | { kind: 'edit' }
   | { kind: 'saving'; done: number; total: number }
   | { kind: 'done'; result: ExportResult }
-  | { kind: 'failed' };
+  /** `unsupported`: this phone cannot make one, so trying again is not offered (T-375). */
+  | { kind: 'failed'; unsupported: boolean };
 
 export default function VideoScreen({ tripId, range, onClose }: { tripId?: number; range?: VideoRange; onClose: () => void }) {
   const language = deviceLanguage();
@@ -92,7 +93,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         replaceUri: await savedVideoUri(source.tripId, range),
       });
       if (result.saved) await rememberSavedVideo(source.tripId, result.uri, range);
-      await recordingEventDao.log('export', `video: ${result.frames} frames in ${result.ms} ms, saved ${result.saved}, replaced ${result.replaced}`);
+      await recordingEventDao.log('export', `video: ${result.frames} frames, ${result.size}, in ${result.ms} ms, saved ${result.saved}, replaced ${result.replaced}`);
       setPhase({ kind: 'done', result });
     } catch (error) {
       if (error instanceof Error && /cancel/i.test(error.message)) {
@@ -100,7 +101,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         return;
       }
       await recordingEventDao.logError('video export', error);
-      setPhase({ kind: 'failed' });
+      setPhase({ kind: 'failed', unsupported: error instanceof Error && /unsupported/i.test(error.message) });
     }
   }, [source, range]);
 
@@ -193,11 +194,11 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         </View>
       ) : phase.kind === 'failed' ? (
         <View style={styles.choices}>
-          <Text style={styles.failed}>{t('video.failed')}</Text>
+          <Text style={styles.failed}>{t(phase.unsupported ? 'video.unsupported' : 'video.failed')}</Text>
         </View>
       ) : null}
 
-      {saving ? null : (
+      {saving || (phase.kind === 'failed' && phase.unsupported) ? null : (
         <View style={styles.foot}>
           <PrimaryButton label={t('video.save')} disabled={!ready || job === null} onPress={() => void save()} />
         </View>
@@ -247,7 +248,8 @@ const styles = StyleSheet.create({
   savingVeil: { backgroundColor: 'rgba(242, 242, 247, 0.72)', gap: spacing.xs },
   percent: { color: colors.text, fontSize: fontSize.hero, fontWeight: '700', fontVariant: ['tabular-nums'] },
   savingTitle: { color: colors.text, fontSize: fontSize.body, fontWeight: '600' },
-  choices: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.sm },
+  // The foot under it goes while saving and on a phone that cannot make one: its own room below.
+  choices: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xl, gap: spacing.sm },
   failed: { color: colors.text, fontSize: fontSize.small, textAlign: 'center' },
   room: { flex: 1, minHeight: 0 },
   foot: { padding: spacing.lg, gap: spacing.sm },

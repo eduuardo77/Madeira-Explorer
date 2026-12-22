@@ -93,17 +93,21 @@ function nextMidnight(startTs: number): number {
 
 export default function TripViewerScreen({
   tripId,
+  leftOn,
   onClose,
   onReplay,
 }: {
   /** The trip to show, from the passport's list (T-261); the trip on show when absent. */
   tripId?: number;
+  /** The day to open on, its `startTs`: the one a film was played from (T-375). The latest when absent. */
+  leftOn?: number;
   onClose: () => void;
   /**
    * WalkNYC's Replay: the animated film of the trip shown, of one day of it
    * when `range` is given (the lead, 17 Oct 2026: "for the day, both").
+   * `dayTs` is the day on show, to come back to (`leftOn`).
    */
-  onReplay: (tripId: number, range?: { fromTs: number; toTs: number }) => void;
+  onReplay: (tripId: number, dayTs: number | undefined, range?: { fromTs: number; toTs: number }) => void;
 }) {
   const [view, setView] = useState<TripView | null | 'loading'>('loading');
   const [styleName, setStyleName] = useState<MapStyleName>('light');
@@ -129,7 +133,7 @@ export default function TripViewerScreen({
         if (remembered === null) loaded = await loadTripView(tripId, 'stored');
         if (cancelled) return;
         setView(loaded);
-        setDayIndex(loaded === null ? -1 : openingDay(loaded.days));
+        setDayIndex(loaded === null ? -1 : openingDay(loaded.days, leftOn));
         if (remembered?.upToDate) return;
         // What was recorded since the map last matched, behind the page once it
         // is up; the day shown stays the day shown.
@@ -138,7 +142,7 @@ export default function TripViewerScreen({
         const matched = await loadTripView(tripId, 'matched');
         if (!cancelled && matched !== null && (loaded === null || !sameDays(loaded.days, matched.days))) {
           setView(matched);
-          if (loaded === null) setDayIndex(openingDay(matched.days));
+          if (loaded === null) setDayIndex(openingDay(matched.days, leftOn));
         }
       } catch (error) {
         await recordingEventDao.logError('trip viewer', error);
@@ -416,7 +420,7 @@ export default function TripViewerScreen({
               accessibilityRole="button"
               onPress={() => {
                 setChoosing(false);
-                onReplay(view.tripId, { fromTs: day.startTs, toTs: nextMidnight(day.startTs) });
+                onReplay(view.tripId, day.startTs, { fromTs: day.startTs, toTs: nextMidnight(day.startTs) });
               }}
               hitSlop={(MIN_TAP_TARGET - PILL) / 2}
               style={({ pressed }) => [styles.pill, { backgroundColor: chrome.surface }, pressed && styles.pressed]}
@@ -428,7 +432,7 @@ export default function TripViewerScreen({
             accessibilityRole="button"
             onPress={() => {
               setChoosing(false);
-              onReplay(view.tripId);
+              onReplay(view.tripId, day?.startTs);
             }}
             hitSlop={(MIN_TAP_TARGET - PILL) / 2}
             style={({ pressed }) => [styles.pill, { backgroundColor: chrome.surface }, pressed && styles.pressed]}

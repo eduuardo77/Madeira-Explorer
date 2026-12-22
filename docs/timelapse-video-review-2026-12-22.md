@@ -135,6 +135,8 @@ Thin evidence: the review sites refused to be read.
 - **komoot** has a free route video in the browser, 1280 x 720, with its mark on it.
 
 ### Order of work after all this
+**1 and 2 were built the same day (T-375)**, tried on the P30 made to act like a weaker phone. 3 is still open.
+
 1. **R1, the 30 fps try, before version 22.** It decides whether some people can save at all.
 2. **N1**, the lost day, in the same version.
 3. **Try another Android phone**, even a borrowed one: the biggest unknown left.

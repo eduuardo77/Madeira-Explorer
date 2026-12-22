@@ -837,6 +837,12 @@ export const STRINGS = {
   'video.open': s('Open in Gallery', 'Ver na Galeria', 'In der Galerie ansehen'),
   'video.done': s('Done', 'Concluído', 'Fertig'),
   'video.failed': s('The video could not be made. Try again.', 'Não foi possível criar o vídeo. Tenta outra vez.', 'Das Video konnte nicht erstellt werden. Versuchen Sie es noch einmal.'),
+  // T-375: no encoder on this phone takes the video. An old WebView is the one cause a person can fix.
+  'video.unsupported': s(
+    'This phone cannot make the video. Updating Android System WebView in the Play Store may help.',
+    'Este telemóvel não consegue criar o vídeo. Atualizar o Android System WebView na Play Store pode ajudar.',
+    'Dieses Telefon kann das Video nicht erstellen. Ein Update von Android System WebView im Play Store kann helfen.'
+  ),
   'video.loading': s('Preparing your video', 'A preparar o teu vídeo', 'Ihr Video wird vorbereitet'),
   'video.a11y.preview': s('Preview of your video', 'Pré-visualização do teu vídeo', 'Vorschau Ihres Videos'),
 

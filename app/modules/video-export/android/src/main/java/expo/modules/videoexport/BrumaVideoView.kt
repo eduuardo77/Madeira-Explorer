@@ -164,6 +164,7 @@ class BrumaVideoView(context: Context, appContext: AppContext) : ExpoView(contex
           "saved" to (saved != null),
           "replaced" to (saved?.second ?: false),
           "frames" to meta.optInt("frames"),
+          "size" to meta.optString("size"),
           "ms" to ms,
         )
         Log.i(TAG, "export: ${meta.optInt("frames")} frames in $ms ms, ${file.length()} bytes")

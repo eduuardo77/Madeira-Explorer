@@ -604,7 +604,7 @@ async function exportVideo() {
   exporting = run;
   const startedMs = performance.now();
   try {
-    const ratio = job.pixelRatio;
+    const { config, step, ratio, proof: { range } } = await chooseEncoder();
     const outW = Math.round(W * ratio);
     const outH = Math.round(H * ratio);
     map.setPixelRatio(ratio);
@@ -614,7 +614,7 @@ async function exportVideo() {
     frame.height = outH;
     const ctx = frame.getContext('2d');
 
-    const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: outW, height: outH, frameRate: job.fps }, fastStart: 'in-memory' });
+    const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: outW, height: outH, frameRate: config.framerate }, fastStart: 'in-memory' });
     let failure = null;
     let told = false;
     const encoder = new VideoEncoder({
@@ -624,22 +624,21 @@ async function exportVideo() {
       },
       error: (e) => { failure = e; },
     });
-    const config = await encoderConfig(outW, outH, job.fps);
-    const range = await rangeCorrection(config);
     encoder.configure(config);
 
     resetRoads();
     await settled(map, 8000);
-    const total = job.frames.length;
+    // Every `step`th planned frame: all of them at 60 a second, half at 30.
+    const total = Math.ceil(job.frames.length / step);
     for (let i = 0; i < total; i += 1) {
       if (run.cancelled) throw new Error('cancelled');
       if (failure) throw failure;
-      showFrame(i);
+      showFrame(i * step);
       await settled(map, 3000);
-      composeFrame(ctx, i, outW, outH, ratio);
+      composeFrame(ctx, i * step, outW, outH, ratio);
       if (range) squeezeRange(ctx, outW, outH, range);
-      const vf = new VideoFrame(frame, { timestamp: Math.round((i * 1e6) / job.fps), duration: Math.round(1e6 / job.fps) });
-      encoder.encode(vf, { keyFrame: i % job.fps === 0 });
+      const vf = new VideoFrame(frame, { timestamp: Math.round((i * 1e6) / config.framerate), duration: Math.round(1e6 / config.framerate) });
+      encoder.encode(vf, { keyFrame: i % config.framerate === 0 });
       vf.close();
       while (encoder.encodeQueueSize > 3) await new Promise((r) => setTimeout(r, 2));
       if ((i + 1) % 6 === 0 || i + 1 === total) app.progress(i + 1, total);
@@ -651,7 +650,7 @@ async function exportVideo() {
     // Handed over in pieces: the bridge carries text.
     const piece = 384 * 1024;
     for (let at = 0; at < bytes.length; at += piece) app.chunk(base64(bytes.subarray(at, at + piece)));
-    app.done(JSON.stringify({ frames: total, ms: Math.round(performance.now() - startedMs) }));
+    app.done(JSON.stringify({ frames: total, size: `${outW} x ${outH} at ${config.framerate}`, ms: Math.round(performance.now() - startedMs) }));
   } catch (e) {
     app.failed(run.cancelled ? 'cancelled' : `export: ${e && e.message || e}`);
   } finally {
@@ -665,29 +664,35 @@ async function exportVideo() {
 
 function cancel() { if (exporting) exporting.cancelled = true; }
 
-/** The best H.264 the phone's encoder takes at this size. */
-async function encoderConfig(width, height, framerate) {
-  // 1080 x 1920 at 60 needs level 4.2 (2a); 4.0 (28) holds 30 at most.
-  const codecs = framerate > 30 ? ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a'] : ['avc1.640028', 'avc1.4d0028', 'avc1.42002a'];
-  for (const codec of codecs) {
-    const config = { codec, width, height, framerate, bitrate: framerate > 30 ? 14_000_000 : 9_000_000, avc: { format: 'avc' }, hardwareAcceleration: 'prefer-hardware' };
-    const { supported } = await VideoEncoder.isConfigSupported(config);
-    if (supported) return config;
-  }
-  throw new Error('no H.264 encoder for this size');
+/** The best this phone's encoder takes (`encoderLadder.js`), proved, with its colour correction as `proof.range`. */
+async function chooseEncoder() {
+  // WebCodecs came with WebView 94; without it no try can work.
+  const found = typeof VideoEncoder === 'undefined' ? null : await firstThatWorks(
+    encoderTries(W, H, job.pixelRatio, job.fps),
+    async (config) => (await VideoEncoder.isConfigSupported(config)).supported === true,
+    proveEncoder,
+  );
+  // The app looks for this word: trying again would never help (`VideoScreen.tsx`).
+  if (found === null) throw new Error('unsupported: no H.264 encoder takes this video');
+  app.log(`encoder: ${found.config.width} x ${found.config.height} at ${found.config.framerate}, ${found.config.codec}`);
+  return found;
 }
 
 /**
+ * Encodes one frame: null when nothing comes out, whatever the phone said it
+ * supports, else `{ range }`, the colour correction it needs.
+ *
  * Whether the phone's encoder writes full-range colour into a stream that says
  * limited range (the P30 does: players stretch it, the sea 150,231,255 against
  * the map's 145,216,238). Found by encoding two greys and decoding them the way
  * a player would; if they come back stretched, each frame is squeezed by the
- * inverse before it is encoded. A phone whose encoder is right gets null and
+ * inverse before it is encoded. A phone whose encoder is right gets no range and
  * its frames untouched; so does one whose decoder will not say.
  */
-async function rangeCorrection(config) {
+async function proveEncoder(config) {
   const LO = 48;
   const HI = 208;
+  let chunk = null;
   try {
     const probe = document.createElement('canvas');
     probe.width = config.width;
@@ -698,7 +703,6 @@ async function rangeCorrection(config) {
     pc.fillStyle = `rgb(${HI},${HI},${HI})`;
     pc.fillRect(config.width / 2, 0, config.width / 2, config.height);
 
-    let chunk = null;
     let decoderConfig = null;
     const enc = new VideoEncoder({
       output: (c, meta) => { chunk = c; if (meta && meta.decoderConfig) decoderConfig = meta.decoderConfig; },
@@ -710,7 +714,8 @@ async function rangeCorrection(config) {
     vf.close();
     await enc.flush();
     enc.close();
-    if (!chunk || !decoderConfig) return null;
+    if (!chunk) return null;
+    if (!decoderConfig) return { range: null };
 
     let decoded = null;
     const dec = new VideoDecoder({ output: (f) => { if (decoded) f.close(); else decoded = f; }, error: () => {} });
@@ -718,7 +723,7 @@ async function rangeCorrection(config) {
     dec.decode(chunk);
     await dec.flush();
     dec.close();
-    if (!decoded) return null;
+    if (!decoded) return { range: null };
     const look = document.createElement('canvas');
     look.width = config.width;
     look.height = config.height;
@@ -732,11 +737,11 @@ async function rangeCorrection(config) {
     const offset = lo - gain * LO;
     app.log(`range probe: ${LO}->${lo}, ${HI}->${hi}, gain ${gain.toFixed(3)}`);
     // Full range read as limited stretches by 255/219 = 1.164; anything else is left alone.
-    if (gain < 1.08 || gain > 1.25) return null;
-    return { mul: Math.round(255 / gain), add: Math.max(0, Math.round(-offset / gain)) };
+    if (gain < 1.08 || gain > 1.25) return { range: null };
+    return { range: { mul: Math.round(255 / gain), add: Math.max(0, Math.round(-offset / gain)) } };
   } catch (e) {
-    app.log(`range probe failed: ${e && e.message || e}`);
-    return null;
+    app.log(`encoder probe failed: ${e && e.message || e}`);
+    return chunk === null ? null : { range: null };
   }
 }
 

@@ -124,6 +124,14 @@ test('the viewer opens on the latest day, as WalkNYC opens on its newest walk', 
   assert.equal(openingDay([]), -1);
 });
 
+test('closing a film gives back the day it was played from (T-375)', () => {
+  const days = tripDays([run(D0 + 9 * HOUR, 2), run(D0 + DAY + 9 * HOUR, 2)], [], startOfDay);
+  assert.equal(openingDay(days, days[0].startTs), 0);
+  // A day no longer there: the latest, as when nothing was asked.
+  assert.equal(openingDay(days, D0 - 5 * DAY), 1);
+  assert.equal(openingDay([], D0), -1);
+});
+
 test('a tag’s time: 24-hour in Portuguese and German, 12-hour in English', () => {
   const at = new Date(2026, 9, 4, 16, 5).getTime();
   assert.equal(formatClock(at, 'pt'), '16:05');

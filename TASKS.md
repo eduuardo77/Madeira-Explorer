@@ -220,6 +220,13 @@ permission, L3 privacy contact.
       `keepScreenOn` follows the export: on the P30 the flag is set while saving and gone after a save, a cancel
       and leaving the screen midway; the failure path shares the same line and was not provoked. A locked
       screen during an export is still untested. 1,472 tests. **Left:** a store build (version 22), the lead's word.
+- [~] **T-375** **The video saves on weaker phones, and a film gives back its day (22 Dec, the lead: "Build
+      both").** (1) `encoderLadder.js`: 1080p at 60, 1080p at 30, 720p at 30, each proved by encoding a frame
+      before the save; none left says so instead of "try again". It used to ask for 60 only. (2) Closing a
+      film opens the viewer on the day it was played from (`openingDay(days, leftOn)`), not the last.
+      1,482 tests. **On the P30 22 Dec**, its encoder made to refuse what a weaker phone would (DevTools on
+      the field build): 15 Dec at 30 in 11.4 s, at 720p in 9.4 s, at 60 in 18.7 s as before; all 15.0 s long.
+      ⚠ **No weaker phone has been tried.** Backup `backups/p30-2026-12-22-before-t375`. **Left:** version 22.
 - [~] **T-374** **A closer camera for a day's video (22 Dec, the lead, shown the sheet: "Build it").** D-119
       amended. `videoJob.closerToTheDay`, on when the video is one day of a trip (`oneDay`, from `videoSource`).
       The lead's 24 days, `node tools/day-camera-check.mjs <db copy> 31`: road's share of the frame median 28 to

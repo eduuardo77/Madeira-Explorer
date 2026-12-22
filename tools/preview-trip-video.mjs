@@ -310,6 +310,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
 #map,#overlay{position:absolute;left:0;top:0;width:360px;height:640px}</style></head>
 <body><div id="stage"><div id="map"></div><canvas id="overlay"></canvas></div><p id="status" style="position:fixed;right:8px;bottom:8px;color:#fff;font:14px sans-serif"></p>
 <script src="${VIDEO3D}/lib/maplibre-gl.js"></script><script src="${VIDEO3D}/lib/pmtiles.js"></script><script src="${VIDEO3D}/lib/mp4-muxer.js"></script>
+<script src="${VIDEO3D}/encoderLadder.js"></script>
 <script src="${VIDEO3D}/renderer.js"></script>
 <script>
 (async () => {

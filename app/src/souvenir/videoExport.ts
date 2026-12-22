@@ -19,6 +19,8 @@ export type ExportResult = {
   /** It replaced the trip's video saved before. */
   replaced: boolean;
   frames: number;
+  /** What the phone's encoder took, for the diary: "1080 x 1920 at 60" (T-375). */
+  size: string;
   ms: number;
 };
 

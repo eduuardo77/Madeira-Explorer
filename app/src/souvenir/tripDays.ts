@@ -185,10 +185,12 @@ export function boundsOf(
 
 /**
  * Which page the viewer opens on: the latest day, as WalkNYC opens on its
- * newest walk. -1 for a trip with no pages.
+ * newest walk, or the day it was left on (`leftOn`, a day's `startTs`) when its
+ * film closes (T-375). -1 for a trip with no pages.
  */
-export function openingDay(days: readonly TripDay[]): number {
-  return days.length - 1;
+export function openingDay(days: readonly TripDay[], leftOn?: number): number {
+  const left = leftOn === undefined ? -1 : days.findIndex((day) => day.startTs === leftOn);
+  return left >= 0 ? left : days.length - 1;
 }
 
 /**

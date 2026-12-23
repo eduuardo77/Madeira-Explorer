@@ -38,6 +38,7 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
 - **Hook test:** 13 to 19 Dec, read in `metrics/hooks.md`.
 - **Christmas, 23 Dec:** three Reels for 23, 24 and 25 Dec and one for the trip video (live on Play since
   22 Dec, version 1.0.4), with covers and captions: `reels/natal-2026/README.md`. The lead posts them, off the grid.
+  **Two posts a day allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec): the booked 19:00 posts stay.
 
 ## Decisions waiting on the lead
 

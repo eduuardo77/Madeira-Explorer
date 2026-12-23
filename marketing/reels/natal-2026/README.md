@@ -15,6 +15,9 @@ public domain (`tools/make-carols.py`): use the video's own sound, add no song.
 | `white-christmas.mp4` | Fri 25 Dec, about 11:00 | EN |
 | `forget-the-roads.mp4` | from Tue 29 Dec, a free day | EN |
 
+**Two posts a day are allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec). The booked 19:00 posts stay.
+TikTok is still paused.
+
 **The music has not been heard by anyone.** It is in tune by measurement, but Gemini was out of quota on 23 Dec, so
 the independent review could not pass it. Listen on a phone before posting.
 

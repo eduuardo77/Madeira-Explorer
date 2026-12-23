@@ -234,8 +234,13 @@ permission, L3 privacy contact.
       cut or over the words. **On the P30 23 Dec** (`bruma-field-t377.apk`, with T-376; backup
       `backups/p30-2026-12-23-before-t377`): 15 Dec's preview, 2 km, 361 frames in about 6 s, 4.7% janky, 99th
       percentile 21 ms (field build). The lead on the motion, 23 Dec: "looks right"; **not on where the stamp pops up**:
-      stills of three other places (`tools/preview-stamp-choices.mjs`, `stamp-choices.jpg`), not chosen yet.
-      **Left:** the stamp, a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      stills of three other places (`tools/preview-stamp-choices.mjs`, `stamp-choices.jpg`); chosen: A, 88 pt (was 151), just above its
+      ring. Seen on the P30 on a real day (5 Dec), which the made-up trips had hidden: the Levada dos Tornos
+      landed on its first geofence, 5.4 km from where it was earned, half off the frame. `videoStampSpot.ts`:
+      a stamp lands on the geofence it was earned at, else on the drawn road at that moment (of the lead's 32
+      stamps, 3 change geofence, 1 goes to the road); with no room above, it slides round the ring to the side
+      with less road. 1,498 tests, every frame scanned again, 5 Dec seen right (`bruma-field-t377-stamp.apk`).
+      ⚠ The first replay after an install took 26 s to load, not looked into. **Left:** a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

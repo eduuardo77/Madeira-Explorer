@@ -102,7 +102,7 @@ export type OverlayFrame = {
   compass: boolean;
   /** How far the top of the frame fades into the sea behind the words, 0 to 1: a close day's mountains stand there (T-377, set by `videoJob`). */
   shade: number;
-  stamp: { placeId: string; lon: number; lat: number; scale: number; opacity: number } | null;
+  stamp: { placeId: string; lon: number; lat: number; scale: number; opacity: number; /** Where it goes with no room above its place: 1 right, -1 left (`stampSide`). */ side?: 1 | -1 } | null;
   labels: { text: string; lon: number; lat: number; opacity: number }[];
   head: { lon: number; lat: number; opacity: number; scale: number; tail: [number, number][] } | null;
 };

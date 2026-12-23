@@ -876,6 +876,15 @@ function compass(ctx, bearing) {
  * top stays under it.
  */
 const WORDS_BOTTOM = 136 + 160 / 3 + 6;
+/**
+ * A landing stamp's size, points (the lead, 23 Dec 2026, from stills, T-377): at
+ * the last card's 452 px it took 42% of the width, over the road being drawn.
+ * The last card keeps its own size.
+ */
+const STAMP_SIZE = 88;
+/** The ring round a landing stamp's place, points, and from the place to the stamp's middle: just clear of the ring. */
+const STAMP_RING = 14;
+const STAMP_ABOVE = 66;
 /** A stamp lands this much larger than its size (`videoOverlay` `scale`). */
 const STAMP_LANDING_SCALE = 1.35;
 /** How far a stamp is kept off the frame's edges, points. */
@@ -884,7 +893,7 @@ const STAMP_EDGE = 6;
 /**
  * Where a landing stamp goes, or null when its place is off screen: above its
  * place, moved only as far as needed to stay whole inside the frame and below
- * the words (T-369, 17 Dec 2026: a stamp sat over the headline and another was
+ * the words, and round to `side` when that leaves no room above (T-369, 17 Dec 2026: a stamp sat over the headline and another was
  * cut by the frame's edge). Clamped at its largest, landing size and turned by
  * its tilt, so no frame of the landing is cut.
  */
@@ -893,10 +902,12 @@ function stampPlace(s) {
   const [px, py] = project(s.lon, s.lat);
   if (!art || !(px > 0 && px < W && py > 0 && py < H)) return null;
   const a = (art.tiltDeg * Math.PI) / 180;
-  const reach = ((452 / 3) * STAMP_LANDING_SCALE / 2) * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
-  const cx = Math.min(W - STAMP_EDGE - reach, Math.max(STAMP_EDGE + reach, px));
-  const cy = Math.min(H - STAMP_EDGE - reach, Math.max(WORDS_BOTTOM + reach, py - 82));
-  const now = ((452 / 3) * s.scale / 2) * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
+  const reach = (STAMP_SIZE * STAMP_LANDING_SCALE / 2) * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
+  const cy = Math.min(H - STAMP_EDGE - reach, Math.max(WORDS_BOTTOM + reach, py - STAMP_ABOVE));
+  // No room above, under the words: it slides round its place, as far from it as ever, never onto it (T-377).
+  const aside = Math.sqrt(Math.max(0, STAMP_ABOVE ** 2 - (py - cy) ** 2)) * (s.side || 1);
+  const cx = Math.min(W - STAMP_EDGE - reach, Math.max(STAMP_EDGE + reach, px + aside));
+  const now = (STAMP_SIZE * s.scale / 2) * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
   return { art, px, py, cx, cy, box: { x0: cx - now, x1: cx + now, y0: cy - now, y1: cy + now } };
 }
 
@@ -905,8 +916,8 @@ function landingStamp(ctx, s, at) {
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, s.opacity));
   ctx.strokeStyle = ON; ctx.lineWidth = 8 / 3;
-  ctx.beginPath(); ctx.arc(at.px, at.py, 20, 0, Math.PI * 2); ctx.stroke();
-  drawStamp(ctx, at.art, at.cx, at.cy, (452 / 3) * s.scale);
+  ctx.beginPath(); ctx.arc(at.px, at.py, STAMP_RING, 0, Math.PI * 2); ctx.stroke();
+  drawStamp(ctx, at.art, at.cx, at.cy, STAMP_SIZE * s.scale);
   ctx.restore();
   if (Array.isArray(window.brumaDrawn)) window.brumaDrawn.push({ s: 'stamp:' + s.placeId, ...at.box, free: true, stamp: true });
 }

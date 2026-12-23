@@ -20,6 +20,7 @@ import type { Language } from '../i18n/languages.ts';
 import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { orbitBearings, verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { drapePieces, type Box } from './videoMist.ts';
+import { stampSide } from './videoStampSpot.ts';
 import { clearestSide, shareToward, sharesRound, type Relief } from './videoRelief.ts';
 import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace, type PassedPlace } from './videoOverlay.ts';
 import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, SCENES, smoothstep, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
@@ -232,12 +233,18 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
   const cameras = oneDay ? closerToTheDay(orbit, paced, stepMs) : orbit;
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
+  // Chosen once, as the stamp lands: a side that changed under it would throw it across the road.
+  const sides = new Map(plan.stamps.map((s) => {
+    const camera = cameras[Math.min(cameras.length - 1, Math.round(s.startMs / stepMs))];
+    return [s.placeId, stampSide(input.places.get(s.placeId)!, camera, paced.strokes, VIDEO_WIDTH)];
+  }));
   for (let i = 0; i < cameras.length; i += 1) {
     const t = i * stepMs;
     const c = cameras[i];
     frames.push([Math.round(t), c.lon, c.lat, c.zoom - 1, c.bearing, c.pitch, c.lower, roadClockAt(t)]);
     const overlay = overlayAt(plan, t);
     if (oneDay) overlay.shade = Math.round(dayNearAt(t) * 100) / 100;
+    if (overlay.stamp) overlay.stamp.side = sides.get(overlay.stamp.placeId);
     overlays.push(overlay);
   }
 

@@ -15,12 +15,12 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **The P30 runs a field build since 23 Dec: version 21 plus T-373** (the days figure, the message of a
   hidden day, the screen on while saving), **T-374** (a day's video comes closer) **and T-375** (the video
   saves on phones that cannot encode 60 fps; a film gives back its day), **T-376 and T-377** (a day's road
-  higher and closer, from the side the mountains leave open; a calmer last card). A version 22 would carry exactly
+  higher and closer, from the side the mountains leave open; a calmer last card; smaller stamps, landing where they were earned). A version 22 would carry exactly
   that; not bumped, not built, the lead's word.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,491 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,498 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - Everything from T-313 to T-372 is in version 21.
 - **T-376 (22 Dec) is on `main` and the P30, not in version 21:** the phone's three buttons no longer
   cover the walk button. ⚠ It adds a native module: run `npm install` in `app/` before the next build.

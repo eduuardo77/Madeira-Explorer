@@ -32,6 +32,7 @@ import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoJobInput, ty
 import { islandBox, type Box } from './videoMist';
 import { decodeRelief } from './videoRelief';
 import { videoRoads } from './videoRoads';
+import { stampSpot } from './videoStampSpot';
 export { videoFileName } from './videoFileName';
 
 export type VideoSource =
@@ -81,16 +82,15 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
   // The stamps as images, drawn from the passport's own design (D-119: never
   // redrawn), with no postmark: the video carries no dates.
   const places = new Map<string, VideoPlace>();
-  for (const { placeId } of awards) {
+  for (const { placeId, awardedTs } of awards) {
     const place = byId.get(placeId);
     if (place === undefined || places.has(placeId)) continue;
     // A stamp or its name inside the mask would point at the door the road was
     // cut away from: counted, never shown (T-369).
     if (!place.geofences.every((fence) => isOutsideMasks(fence, trace.masks))) continue;
     const design = placeDesign(place.id, place.category);
-    // Where the stamp lands: the place's first geofence (a levada's start).
-    const at = place.geofences[0];
-    if (at === undefined) continue;
+    const at = stampSpot(place.geofences, awardedTs, roads);
+    if (at === null) continue;
     places.set(placeId, { name: place.name, lon: at.lon, lat: at.lat, svg: stampSvg(place.id, design, place.name, true, STAMP_PX), tiltDeg: design.tiltDeg });
   }
   // The places the trip went by, outside the mask, best known first: named

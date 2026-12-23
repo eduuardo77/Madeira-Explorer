@@ -1,5 +1,6 @@
 /**
  * Where a landing stamp could sit in the trip video, as stills beside today's.
+ * ⚠ The lead chose A on 23 Dec 2026 and it shipped, so "Today" now draws A too; the committed sheet shows the old one.
  * A proposal: the app's renderer is read, its `stampPlace` replaced in the page only.
  *
  *     node tools/preview-trip-video.mjs --types short,levada,day,round   (leave it running)

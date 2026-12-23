@@ -6421,3 +6421,8 @@ streets stays a small mark, and the mist and the ground are only drawn for this 
   (a day on the south coast is best seen from the south) and a rule by latitude like the north
   coast's (a levada on a north face lies south of the island's middle).
 - **The last card's title is one line.** The two stamps stay. Rejected: no stamps (an empty foot).
+- **A landing stamp is 88 pt, just above its place** (it was the last card's 452 px, 42% of the
+  width, over the road being drawn). Rejected: big and low in the frame (over the road on a whole
+  trip, under the Reels caption) and small beside the words (nothing ties it to its place).
+  Its place is the geofence it was earned at, or the drawn road at that moment (a levada is earned
+  anywhere along it); where the words leave no room above, it goes beside, on the side with less road.

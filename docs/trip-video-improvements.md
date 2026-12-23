@@ -116,7 +116,7 @@ in the stills for item 3. If it looks poor, leave it.
 Items 1 and 2 need no design. Items 3, 4 and 7 can share **one sheet of stills**, so the lead chooses once.
 If those work, the saved video should reach about 16 / 20.
 
-**The stills, 23 December** (`tools/preview-video-options.mjs`, made-up trips on real roads, nothing in the
+**The stills, 23 December** (`tools/preview-trip-video-choices.mjs`, made-up trips on real roads, nothing in the
 app changed): [the road's height](../tools/out/trip-video/options-framing.jpg) and
 [the last card](../tools/out/trip-video/options-card.jpg). At the still's moment, 8.2 s, the road's share of
 the frame's width:

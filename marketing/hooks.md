@@ -23,7 +23,7 @@ back out.
 | You'll forget the roads. Your phone won't. | `forget-the-roads` |
 | This is Madeira in January. | `madeira-in-january` |
 | Our white Christmas is just mist. | `white-christmas` |
-| A week in Madeira, in ten seconds. (The lead asks for a real trip, north up; made with a demo trip, and the app's camera turns.) | `week-in-ten-seconds` |
+| A week in Madeira, in ten seconds. (Stays with the demo trip: the lead, 23 Dec.) | `week-in-ten-seconds` |
 | I landed an hour ago. I'm still not home. | `still-not-home` |
 
 ## Visitors planning a trip

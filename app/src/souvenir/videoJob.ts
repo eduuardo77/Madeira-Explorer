@@ -20,6 +20,7 @@ import type { Language } from '../i18n/languages.ts';
 import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { orbitBearings, verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { drapePieces, type Box } from './videoMist.ts';
+import { clearestSide, shareToward, sharesRound, type Relief } from './videoRelief.ts';
 import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace, type PassedPlace } from './videoOverlay.ts';
 import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, SCENES, smoothstep, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
 
@@ -79,6 +80,8 @@ export type VideoJobInput = {
    * Without it, the camera holds the trip and `MIN_HOLD_KM` round it.
    */
   island?: Box;
+  /** The island's heights (`videoRelief.decodeRelief`): the camera looks from a side that shows the road (T-377). Absent, it does not ask. */
+  heights?: Relief;
   /**
    * The video of one day of a trip: the camera comes closer to it while it is
    * drawn (`closerToTheDay`, T-374). A whole trip's never does, however small.
@@ -224,15 +227,18 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
   });
 
   const stepMs = 1000 / VIDEO_FPS;
-  const orbit = orbitCamera(paced, durationMs, stepMs, input.island);
-  const cameras = input.oneDay === true && input.island !== undefined ? closerToTheDay(orbit, paced, stepMs, input.island) : orbit;
+  const orbit = orbitCamera(paced, durationMs, stepMs, input.island, input.heights);
+  const oneDay = input.oneDay === true && input.island !== undefined;
+  const cameras = oneDay ? closerToTheDay(orbit, paced, stepMs) : orbit;
   const frames: VideoJob['frames'] = [];
   const overlays: OverlayFrame[] = [];
   for (let i = 0; i < cameras.length; i += 1) {
     const t = i * stepMs;
     const c = cameras[i];
     frames.push([Math.round(t), c.lon, c.lat, c.zoom - 1, c.bearing, c.pitch, c.lower, roadClockAt(t)]);
-    overlays.push(overlayAt(plan, t));
+    const overlay = overlayAt(plan, t);
+    if (oneDay) overlay.shade = Math.round(dayNearAt(t) * 100) / 100;
+    overlays.push(overlay);
   }
 
   return {
@@ -276,24 +282,31 @@ export const OPENING_EASE_MS = 900;
 /** The drawing room's lowering when it is filled, centred (MapLibre's top padding, points). */
 export const LOWER = HOLD_PADDING.top - HOLD_PADDING.bottom;
 /**
- * The last card's room for the map ends above its "Feito com" mark (top 1148 of
- * 1920 in the design system, `bruma-trip-mark.is-keepsake`: 383 points), so the
- * island sits above the mark and the credits, as in the approved close; eased
- * in over `KEEPSAKE_EASE_MS` up to the card.
+ * The last card's room for the map: under the figures, which end near 155
+ * points now its title is one line, and clear of its "Feito com" mark at 370
+ * (`renderer.js` `keepsake`). It ended at 375, and the south coast touched the
+ * mark (the lead, 23 Dec 2026, chose this one from stills, T-377); eased in
+ * over `KEEPSAKE_EASE_MS` up to the card.
  */
-export const KEEPSAKE_HOLD_BOTTOM = VIDEO_HEIGHT - 1148 / 3 + 8;
+export const KEEPSAKE_HOLD_BOTTOM = VIDEO_HEIGHT - 335;
+export const KEEPSAKE_HOLD_TOP = 200;
 export const KEEPSAKE_EASE_MS = 1_200;
 /** The room's bottom at `atMs` once the opening is over, points. */
 export function holdBottomAt(atMs: number): number {
   const keepsakeMs = SCENES.find((s) => s.scene === 'keepsake')!.fromMs;
   return HOLD_PADDING.bottom + (KEEPSAKE_HOLD_BOTTOM - HOLD_PADDING.bottom) * smoothstep((atMs - (keepsakeMs - KEEPSAKE_EASE_MS)) / KEEPSAKE_EASE_MS);
 }
+/** The room's top, points: the words before the card reach lower than its own, so it rises only at the end. */
+export function holdTopAt(atMs: number): number {
+  const keepsakeMs = SCENES.find((s) => s.scene === 'keepsake')!.fromMs;
+  return HOLD_PADDING.top + (KEEPSAKE_HOLD_TOP - HOLD_PADDING.top) * smoothstep((atMs - (keepsakeMs - 300)) / 600);
+}
 /** The room the island is held in at `atMs`: the opening's, eased into the drawing's, then the last card's. */
 export function roomAt(atMs: number): { top: number; bottom: number; left: number; right: number } {
   const u = smoothstep((atMs - DRAW_FROM_MS) / OPENING_EASE_MS);
   const mix = (a: number, b: number) => a + (b - a) * u;
   return {
-    top: mix(OPENING_ROOM.top, HOLD_PADDING.top),
+    top: mix(OPENING_ROOM.top, holdTopAt(atMs)),
     bottom: mix(OPENING_ROOM.bottom, holdBottomAt(atMs)),
     left: mix(OPENING_ROOM.left, HOLD_PADDING.left),
     right: mix(OPENING_ROOM.right, HOLD_PADDING.right),
@@ -341,7 +354,7 @@ export type OrbitFrame = { lon: number; lat: number; zoom: number; bearing: numb
  * middle, a day along one coast had its two ends on opposite sides and turned
  * a whole circle (T-369 phase 3).
  */
-export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number, island?: Box): OrbitFrame[] {
+export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number, island?: Box, heights?: Relief): OrbitFrame[] {
   const points = thin(paced.strokes.flatMap((stroke) => stroke.coordinates), 400);
   if (points.length === 0) return [];
   const [west, south, east, north] = boundsOf(points);
@@ -353,7 +366,7 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   // A trip that reached its island's north coast turns, whatever its size, so
   // that coast is seen from the north (the lead, 17 Dec 2026).
   const reachesNorth = island !== undefined && points.some(([, lat]) => lat >= (island.south + island.north) / 2 + NORTH_REACH * (island.north - island.south) / 2);
-  const bearings = orbitBearings({
+  const turn: Parameters<typeof orbitBearings>[0] = {
     centre: islandCentre ?? centre,
     radiusDeg: Math.max(radiusDeg, islandRadiusDeg),
     turns: reachesNorth || radiusDeg >= SMALL_TRIP_SHARE * islandRadiusDeg,
@@ -364,7 +377,8 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
     drawFromMs: DRAW_FROM_MS,
     drawToMs: DRAW_TO_MS,
     northUpMs: NORTH_UP_MS,
-  });
+  };
+  const bearings = heights === undefined ? orbitBearings(turn) : bearingsThatSee(turn, thin(points, 160), heights);
   const count = bearings.length;
   const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
 
@@ -430,90 +444,129 @@ export function orbitCamera(paced: PacedFilm, durationMs: number, stepMs: number
   return bearings.map((bearing, i) => ({ lon: lon[i], lat: lat[i], zoom: zoom[i], bearing, pitch: tilts[i].pitch, lower: lower[i] }));
 }
 
-/** How much closer a day's video comes at the most, levels: a day of a few streets is not chased all the way in. */
-export const DAY_MAX_CLOSER = 1.8;
-/**
- * A day that needs less than this to fill the frame keeps the whole island's
- * camera: a day to Santana and back over the middle needs 1.04.
- */
-export const DAY_WORTH_CLOSER = 1.2;
-/** The room round the day's circle, times its radius. */
-export const DAY_MARGIN = 1.3;
-/** The camera comes in after the cut to mist, and is back on the whole island before the last card, ms. */
-export const DAY_IN_MS = [DRAW_FROM_MS, 4_800] as const;
-export const DAY_OUT_MS = [DRAW_TO_MS, 12_500] as const;
+/** Below this share of the road in sight while it is drawn, another side is tried. */
+export const SEEN_ENOUGH = 0.6;
+/** What another side must add to be worth the turn. */
+export const SEEN_WORTH = 0.15;
 
 /**
- * The orbit, closer to the one day it draws (T-374; the lead, 22 Dec 2026,
- * amending D-119's whole island in every frame): on the lead's own days the
- * road filled a median 30% of the frame.
+ * The orbit's bearings, unless mountains hide the road from them: then one turn
+ * past the side it is best seen from (T-377). The Levada do Furado runs along a
+ * north face, south of the island's middle, so the camera swung about the south
+ * and saw under half of it.
+ */
+function bearingsThatSee(turn: Parameters<typeof orbitBearings>[0], road: ReadonlyArray<readonly [number, number]>, heights: Relief): number[] {
+  const usual = orbitBearings(turn);
+  const shares = sharesRound(heights, road, tiltAt((DRAW_FROM_MS + DRAW_TO_MS) / 2).pitch);
+  const seen = (bearings: readonly number[]) => {
+    const drawing = bearings.filter((_, i) => i * turn.stepMs >= DRAW_FROM_MS && i * turn.stepMs <= DRAW_TO_MS);
+    return drawing.reduce((sum, b) => sum + shareToward(shares, b), 0) / Math.max(1, drawing.length);
+  };
+  const before = seen(usual);
+  if (before >= SEEN_ENOUGH) return usual;
+  const round = orbitBearings({ ...turn, side: clearestSide(shares), turns: true, mustTurn: true });
+  return seen(round) - before >= SEEN_WORTH ? round : usual;
+}
+
+/** How much closer a day's video comes at the most, levels: a day of a few streets is not chased all the way in. */
+export const DAY_MAX_CLOSER = 2.5;
+/** Where the day's road rests: just above the Reels caption (`reel-safe-bottom`, 670 of 1920), points. */
+export const DAY_FLOOR = VIDEO_HEIGHT - 670 / 3 - 14;
+/** The highest the day's road reaches: below the shade behind the words (`renderer.js` `shade`), points. */
+export const DAY_ROAD_TOP = 262;
+/** The room kept at the frame's sides, points. */
+export const DAY_SIDES = 34;
+/** The camera comes in after the cut to mist, and is back on the whole island before the last card, ms. */
+export const DAY_IN_MS = [DRAW_FROM_MS, 5_200] as const;
+export const DAY_OUT_MS = [DRAW_TO_MS, 12_500] as const;
+/** The day is held at the farthest it needs within this long either side, ms: a turning road does not pump the zoom. */
+const DAY_HOLD_MS = 1_000;
+
+/** How far into the day the camera is at `atMs`, 0 (the whole island) to 1. */
+export function dayNearAt(atMs: number): number {
+  return smoothstep((atMs - DAY_IN_MS[0]) / (DAY_IN_MS[1] - DAY_IN_MS[0])) * (1 - smoothstep((atMs - DAY_OUT_MS[0]) / (DAY_OUT_MS[1] - DAY_OUT_MS[0])));
+}
+
+/**
+ * The orbit, closer to the one day it draws and higher (T-374, T-377; the
+ * lead, 22 and 23 Dec 2026, amending D-119's whole island in every frame).
  *
  * The turn, the tilt, the opening and the last card are the orbit's own. In
- * between, what is held is the island's ellipse shrunk onto the day, and **the
- * whole island's far edge still stays under the words**: the camera comes only
- * as near as leaves it there with the day on the room's floor. Nearer, the
- * middle's mist stood behind the km, which is why D-119 held the island.
+ * between, the day's road fills the frame's width and rests just above where
+ * Instagram puts its caption: under it, on a typical day, lay 98% of the road.
+ * The mountains then stand behind the words, which D-119 refused for the
+ * mist's white under white: `shade` fades them into the sea there.
+ *
+ * The road's place on screen is what is eased, not the camera's on the map: a
+ * day at the island's end would leave the frame halfway in.
  */
-export function closerToTheDay(orbit: readonly OrbitFrame[], paced: PacedFilm, stepMs: number, island: Box): OrbitFrame[] {
+export function closerToTheDay(orbit: readonly OrbitFrame[], paced: PacedFilm, stepMs: number): OrbitFrame[] {
   const points = paced.strokes.flatMap((stroke) => stroke.coordinates);
   if (points.length === 0) return [...orbit];
   const [west, south, east, north] = boundsOf(points);
   const day = { lon: (west + east) / 2, lat: (south + north) / 2 };
-  const k = Math.cos((day.lat * Math.PI) / 180);
-  const middle = { lon: (island.west + island.east) / 2, lat: (island.south + island.north) / 2 };
-  const half = { lon: (island.east - island.west) / 2, lat: (island.north - island.south) / 2 };
-  const radiusDeg = points.reduce((most, [x, y]) => Math.max(most, Math.hypot((x - day.lon) * k, y - day.lat)), 1e-4);
-  const wanted = Math.log2((half.lon * k) / (radiusDeg * DAY_MARGIN));
-  if (wanted < DAY_WORTH_CLOSER) return [...orbit];
-  const levels = Math.min(DAY_MAX_CLOSER, wanted);
-
+  // What lies furthest out on screen is on the hull, however turned and tilted.
+  const hull = hullOf(points);
   const viewport = { width: VIDEO_WIDTH, height: VIDEO_HEIGHT };
-  const ring = (centre: { lon: number; lat: number }, size: number) => Array.from({ length: 24 }, (_, a): [number, number] => {
-    const r = (a / 24) * 2 * Math.PI;
-    return [centre.lon + Math.cos(r) * half.lon * size, centre.lat + Math.sin(r) * half.lat * size];
-  });
-  const whole = ring(middle, 1);
-  const near = orbit.map((_, i) => {
-    const t = i * stepMs;
-    return smoothstep((t - DAY_IN_MS[0]) / (DAY_IN_MS[1] - DAY_IN_MS[0])) * (1 - smoothstep((t - DAY_OUT_MS[0]) / (DAY_OUT_MS[1] - DAY_OUT_MS[0])));
-  });
-  // From the orbit's own centre to the day's: its lean toward the pen goes as the day comes to fill the frame.
-  const lon = orbit.map((f, i) => f.lon + (day.lon - f.lon) * near[i]);
-  const lat = orbit.map((f, i) => f.lat + (day.lat - f.lat) * near[i]);
-  const held = near.map((u) => ring({ lon: middle.lon + (day.lon - middle.lon) * u, lat: middle.lat + (day.lat - middle.lat) * u }, 2 ** (-levels * u)));
+  const near = orbit.map((_, i) => dayNearAt(i * stepMs));
 
-  /** MapLibre's lowering that rests what is held on the room's floor, and the one that puts the island's top under the words. */
-  const lowerings = (i: number, zoom: number) => {
-    const room = roomAt(i * stepMs);
-    const camera = { lon: lon[i], lat: lat[i], zoom };
-    const dayReach = verticalReach(camera, held[i], viewport, orbit[i].pitch, orbit[i].bearing);
-    const islandReach = verticalReach(camera, whole, viewport, orbit[i].pitch, orbit[i].bearing);
-    if (dayReach === null || islandReach === null) return null;
-    return { onFloor: 2 * (VIDEO_HEIGHT / 2 - room.bottom - dayReach.maxY), underTop: 2 * (room.top - VIDEO_HEIGHT / 2 - islandReach.minY) };
-  };
-  // Only the difference from the orbit is eased: easing the orbit itself again
-  // lagged behind it, and the road lay over the last card's credits a moment.
-  const zoom = gaussian(orbit.map((f, i) => {
-    if (near[i] === 0) return 0;
-    const { left, right } = roomAt(i * stepMs);
-    const sides = zoomToHoldPoints({ lon: lon[i], lat: lat[i], zoom: 0 }, held[i], viewport, { left, right, top: 0, bottom: 0 }, f.pitch, 0, f.bearing);
-    let low = Math.min(f.zoom, sides);
-    let high = Math.max(f.zoom, sides);
+  // The nearest that keeps the day between the sides, and between its top and its floor.
+  // Asked every 0.1 s: what follows takes the farthest within a second and smooths it.
+  const every = Math.max(1, Math.round(100 / stepMs));
+  const fits = orbit.map((f, i) => {
+    if (near[i] === 0 || i % every !== 0) return Infinity;
+    const sides = zoomToHoldPoints({ ...day, zoom: 0 }, hull, viewport, { left: DAY_SIDES, right: DAY_SIDES, top: 0, bottom: 0 }, f.pitch, 0, f.bearing);
+    let low = f.zoom - 2;
+    let high = Math.min(sides, f.zoom + DAY_MAX_CLOSER);
+    const holds = (zoom: number) => {
+      const reach = verticalReach({ ...day, zoom }, hull, viewport, f.pitch, f.bearing);
+      return reach !== null && reach.maxY - reach.minY <= DAY_FLOOR - DAY_ROAD_TOP;
+    };
+    if (holds(high)) return high;
     for (let n = 0; n < 12; n += 1) {
       const mid = (low + high) / 2;
-      const at = lowerings(i, mid);
-      if (at !== null && at.underTop <= at.onFloor) low = mid;
+      if (holds(mid)) low = mid;
       else high = mid;
     }
-    return (low - f.zoom) * near[i];
-  }), ZOOM_SMOOTH_MS / stepMs).map((d, i) => orbit[i].zoom + d);
-  const placed = zoom.map((z, i) => (near[i] === 0 ? null : lowerings(i, z)));
-  const lower = gaussian(orbit.map((f, i) => {
-    const at = placed[i];
-    return at === null ? 0 : (Math.max(at.onFloor, at.underTop) - f.lower) * near[i];
-  }), ZOOM_SMOOTH_MS / stepMs).map((d, i) => Math.max(orbit[i].lower + d, placed[i]?.underTop ?? -Infinity));
+    return low;
+  });
+  const reachFrames = Math.round(DAY_HOLD_MS / stepMs);
+  const farthest = fits.map((_, i) => Math.min(...fits.slice(Math.max(0, i - reachFrames), i + reachFrames + 1)));
+  const wanted = gaussian(farthest.map((z, i) => (z === Infinity ? orbit[i].zoom : z)), ZOOM_SMOOTH_MS / stepMs);
 
-  return orbit.map((f, i) => ({ ...f, lon: lon[i], lat: lat[i], zoom: zoom[i], lower: lower[i] }));
+  return orbit.map((f, i) => {
+    const u = near[i];
+    if (u === 0) return f;
+    const zoom = f.zoom + (wanted[i] - f.zoom) * u;
+    const left = (1 - u) * 2 ** (f.zoom - zoom);
+    const camera = { lon: day.lon + (f.lon - day.lon) * left, lat: day.lat + (f.lat - day.lat) * left, zoom };
+    const was = verticalReach(f, hull, viewport, f.pitch, f.bearing);
+    const is = verticalReach(camera, hull, viewport, f.pitch, f.bearing);
+    if (was === null || is === null) return f;
+    const wasFoot = VIDEO_HEIGHT / 2 + f.lower / 2 + was.maxY;
+    const foot = wasFoot + (DAY_FLOOR - wasFoot) * u;
+    return { ...f, ...camera, lower: 2 * (foot - VIDEO_HEIGHT / 2 - is.maxY) };
+  });
+}
+
+/** The points' convex hull (Andrew's monotone chain). */
+function hullOf(points: ReadonlyArray<readonly [number, number]>): [number, number][] {
+  const sorted = points.map(([x, y]): [number, number] => [x, y]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (sorted.length < 3) return sorted;
+  const half = (from: readonly [number, number][]) => {
+    const out: [number, number][] = [];
+    for (const p of from) {
+      while (out.length >= 2) {
+        const [a, b] = [out[out.length - 2], out[out.length - 1]];
+        if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break;
+        out.pop();
+      }
+      out.push(p);
+    }
+    return out.slice(0, -1);
+  };
+  const hull = [...half(sorted), ...half([...sorted].reverse())];
+  return hull.length > 0 ? hull : [sorted[0]];
 }
 
 function gaussian(values: readonly number[], sigma: number): number[] {

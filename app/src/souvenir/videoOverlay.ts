@@ -9,7 +9,7 @@
  *     up to two place names beside the road;
  *   - percentage: the share of the island's roads for cars lit (D-119),
  *     rounded down, left out below 5%, the drawing words staying instead;
- *   - keepsake, north up: "Por onde andei", km, days and stamps, *Feito com
+ *   - keepsake, north up: "Por onde andei" on one line (T-377), km, days and stamps, *Feito com
  *     Bruma*, the map credits, and two of the stamps earned.
  * The small mark (icon and name) stays top right until the keepsake. The map
  * credits are on the last card only (the lead, 16 and 17 Dec, D-119), though
@@ -96,10 +96,12 @@ export type OverlayFrame = {
   number: { value: string; unit: string } | null;
   /** The words under the percentage. */
   sub: string | null;
-  keepsake: { title: string[]; stats: string; made: string; credits: string[]; stamps: string[] } | null;
+  keepsake: { title: string; stats: string; made: string; credits: string[]; stamps: string[] } | null;
   /** The small mark top right (icon and name), until the keepsake. */
   mark: boolean;
   compass: boolean;
+  /** How far the top of the frame fades into the sea behind the words, 0 to 1: a close day's mountains stand there (T-377, set by `videoJob`). */
+  shade: number;
   stamp: { placeId: string; lon: number; lat: number; scale: number; opacity: number } | null;
   labels: { text: string; lon: number; lat: number; opacity: number }[];
   head: { lon: number; lat: number; opacity: number; scale: number; tail: [number, number][] } | null;
@@ -201,6 +203,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     keepsake: null,
     mark: true,
     compass: scene !== 'opening' && scene !== 'keepsake',
+    shade: 0,
     stamp: null,
     labels: [],
     head: null,
@@ -215,7 +218,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     frame.mark = false;
     const stats = [`${km} km`, days, ...(plan.stampCount > 0 ? [stampsWord(plan.stampCount)] : [])].join(' · ');
     frame.keepsake = {
-      title: translate(STRINGS['video.keepsake.title'], language).split('\n'),
+      title: translate(STRINGS['video.keepsake.title'], language).replace('\n', ' '),
       stats,
       made: translate(STRINGS['video.keepsake.made'], language, { app: APP_NAME }),
       // All three makers, the URL the guidelines ask of closing credits.

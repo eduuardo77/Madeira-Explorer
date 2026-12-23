@@ -220,6 +220,21 @@ permission, L3 privacy contact.
       `keepScreenOn` follows the export: on the P30 the flag is set while saving and gone after a save, a cancel
       and leaving the screen midway; the failure path shares the same line and was not provoked. A locked
       screen during an export is still untested. 1,472 tests. **Left:** a store build (version 22), the lead's word.
+- [~] **T-377** **A day's road higher and closer, seen from the side that shows it; a calmer last card (23 Dec,
+      the lead, from stills: "C for the road and A for the last card").** D-119 amended. (1) `closerToTheDay`:
+      the road fills the width (at most 2.5 levels nearer) and rests above the Reels caption; the frame's top
+      fades into the sea behind the words (`shade`). Every day's video, never a whole trip's. (2) **The levada
+      behind the mountains (the lead):** the camera knew where a road was, not the ground round it. The
+      Levada do Furado is on a north face, south of the island's middle, so it was seen from the south, 49%
+      of it in sight. `videoRelief.ts` walks the sight lines over a 150 m grid of heights
+      (`content/mist/*-heights.json`, `bake-mist.mjs`); under 60% in sight, the camera makes one turn past
+      the clearest side. Now 92%; six of the 18 levadas gain the turn, none stays under 67% (on the finest relief). A
+      200 m grid missed the Furado. Applies to whole trips too. (3) "Por onde andei" on one line, the island
+      clear of *Feito com Bruma*. 1,491 tests; every frame of six made-up trips scanned: no black, no stamp
+      cut or over the words. **On the P30 23 Dec** (`bruma-field-t377.apk`, with T-376; backup
+      `backups/p30-2026-12-23-before-t377`): 15 Dec's preview, 2 km, 361 frames in about 6 s, 4.7% janky, 99th
+      percentile 21 ms (field build). **Left:** the lead on the motion (it comes in faster, 1.4 levels a second
+      against 1.0), a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

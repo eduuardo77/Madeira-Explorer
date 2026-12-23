@@ -12,7 +12,7 @@ import { verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { headAt } from './pacedFilm.ts';
 import { tripDays } from './tripDays.ts';
 import { DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, TRIP_VIDEO_MS } from './tripTimeline.ts';
-import { HOLD_PADDING, OPENING_ROOM, QUIET_SWEEP_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, prepareVideo, splitByTime, sweepTimes, type VideoJob, type VideoJobInput } from './videoJob.ts';
+import { DAY_FLOOR, DAY_ROAD_TOP, HOLD_PADDING, KEEPSAKE_HOLD_BOTTOM, KEEPSAKE_HOLD_TOP, OPENING_ROOM, QUIET_SWEEP_MS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH, buildVideoJob, prepareVideo, splitByTime, sweepTimes, type VideoJob, type VideoJobInput } from './videoJob.ts';
 
 const T0 = Date.parse('2026-10-01T09:00:00Z');
 const dayKey = (ts: number) => new Date(ts).toISOString().slice(0, 10);
@@ -185,10 +185,11 @@ test('with its island known, every frame holds the whole island, and the pen sta
   const ellipse = Array.from({ length: 24 }, (_, a): [number, number] => [10.13 + 0.13 * Math.cos((a / 24) * 2 * Math.PI), 40.05 + 0.1 * Math.sin((a / 24) * 2 * Math.PI)]);
   for (const [t, lon, lat, zoom, bearing, pitch, lower] of job.frames) {
     // The island: at the opening and the close, held with the room the words leave;
-    // on the last card, above its "Feito com" mark (1148 of 1920).
+    // on the last card, between its figures and its "Feito com" mark (T-377).
     if (t <= 1_000 || t >= NORTH_UP_MS + 300) {
-      const bottom = t <= 1_000 ? 0 : VIDEO_HEIGHT - 1148 / 3;
-      const room = zoomToHoldPoints({ lon, lat, zoom: 0 }, ellipse, viewport, { top: HOLD_PADDING.top - 12, bottom, left: 0, right: 0 }, pitch, lower, bearing);
+      const bottom = t <= 1_000 ? 0 : KEEPSAKE_HOLD_BOTTOM - 2;
+      const top = (t <= 1_000 ? HOLD_PADDING.top : KEEPSAKE_HOLD_TOP) - 12;
+      const room = zoomToHoldPoints({ lon, lat, zoom: 0 }, ellipse, viewport, { top, bottom, left: 0, right: 0 }, pitch, lower, bearing);
       assert.ok(zoom + 1 <= room + 1e-6, `island cut at ${t}`);
     }
     // The pen: always on screen, under the words.
@@ -345,28 +346,58 @@ test('the closer camera turns and tilts as today, and never lurches (T-374)', ()
   const closer = buildVideoJob({ ...day, oneDay: true });
   assert.deepEqual(closer.frames.map((f) => [f[4], f[5], f[7]]), today.frames.map((f) => [f[4], f[5], f[7]]));
   const rates = closer.frames.slice(1).map((f, i) => Math.abs(f[3] - closer.frames[i][3]) * VIDEO_FPS);
-  assert.ok(Math.max(...rates) <= 1, `${Math.max(...rates).toFixed(2)} levels a second`);
+  assert.ok(Math.max(...rates) <= 1.6, `${Math.max(...rates).toFixed(2)} levels a second`);
 });
 
-test('however close, the island\'s far edge stays under the words and the day inside the frame\'s sides (T-374)', () => {
-  for (const [metres, lat] of [[3000, 39.93], [9000, 39.93], [20000, 39.95], [9000, 40.04]] as const) {
-    const day = { ...dayInput(metres, lat), oneDay: true };
+test('a day\'s road rests above the Reels caption, under the shade, and inside the frame\'s sides (T-377)', () => {
+  for (const [metres, lat, lon] of [[3000, 39.93, 10], [9000, 39.93, 10], [20000, 39.95, 10], [9000, 40.04, 10], [6000, 40, 9.72], [45000, 39.95, 9.75]] as const) {
+    const day = { ...dayInput(metres, lat, lon), oneDay: true };
     const points = day.roads[0].points.map((p): [number, number] => [p.lon, p.lat]);
-    for (const [t, lon, lat2, zoom, bearing, pitch, lower] of buildVideoJob(day).frames) {
-      if (t < DRAW_FROM_MS + 1_000 || t > 12_500) continue;
-      const camera = { lon, lat: lat2, zoom: zoom + 1 };
-      const reach = verticalReach(camera, ringOf(ISLAND), { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, pitch, bearing)!;
-      const top = VIDEO_HEIGHT / 2 + lower / 2 + reach.minY;
-      assert.ok(top >= HOLD_PADDING.top - 1, `${metres} m: the island's top at ${top.toFixed(1)}, ${t} ms`);
-      const fit = zoomToHoldPoints({ ...camera, zoom: 0 }, points, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { top: 0, bottom: 0, left: 0, right: 0 }, pitch, lower, bearing);
+    for (const [t, lon2, lat2, zoom, bearing, pitch, lower] of buildVideoJob(day).frames) {
+      // The opening crops the island's ends on purpose; its room gives way over 0.9 s.
+      if (t < DRAW_FROM_MS + 900 || t > 12_500) continue;
+      const camera = { lon: lon2, lat: lat2, zoom: zoom + 1 };
+      const reach = verticalReach(camera, points, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, pitch, bearing)!;
+      const [top, foot] = [reach.minY, reach.maxY].map((y) => VIDEO_HEIGHT / 2 + lower / 2 + y);
+      if (t > 5_300 && t < DRAW_TO_MS) {
+        assert.ok(Math.abs(foot - DAY_FLOOR) < 1, `${metres} m: the road's foot at ${foot.toFixed(1)}, ${t} ms`);
+        assert.ok(top >= DAY_ROAD_TOP - 2, `${metres} m: the road's top at ${top.toFixed(1)}, ${t} ms`);
+      }
+      // Never out of the sides, on the way in and out too: a day at the island's end was the risk.
+      const fit = zoomToHoldPoints({ ...camera, zoom: 0 }, points, { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, { top: -400, bottom: -400, left: 0, right: 0 }, pitch, 0, bearing);
       assert.ok(camera.zoom <= fit + 1e-6, `${metres} m: the day is cut at ${t} ms`);
     }
   }
 });
 
-test('a day that crosses the island, and a whole trip however small, keep today\'s camera (T-374)', () => {
-  const crossing = dayInput(45000, 39.95, 9.75);
-  assert.deepEqual(buildVideoJob({ ...crossing, oneDay: true }).frames, buildVideoJob(crossing).frames);
+test('the top fades behind the words only while a day is close; a whole trip, however small, keeps the island\'s camera (T-374, T-377)', () => {
   const small = dayInput(3000);
-  assert.deepEqual(buildVideoJob({ ...small, oneDay: false }).frames, buildVideoJob(small).frames);
+  const trip = buildVideoJob({ ...small, oneDay: false });
+  assert.deepEqual(trip.frames, buildVideoJob(small).frames);
+  assert.ok(trip.overlays.every((o) => o.shade === 0));
+  const day = buildVideoJob({ ...small, oneDay: true });
+  day.overlays.forEach((o, i) => {
+    const t = day.frames[i][0];
+    if (t <= DRAW_FROM_MS || t >= 12_500) assert.equal(o.shade, 0, `shaded at ${t}`);
+    if (t > 5_300 && t < DRAW_TO_MS) assert.equal(o.shade, 1);
+  });
+});
+
+test('a road the mountains hide from the south is seen from the north, and the camera still ends north up (T-377)', () => {
+  // A ridge along the island just south of the road, 1,200 m; the road at 200 m.
+  const [width, height] = [321, 151];
+  const heights = new Uint8Array(width * height);
+  const latOf = (j: number) => ISLAND.south + (j / (height - 1)) * (ISLAND.north - ISLAND.south);
+  for (let j = 0; j < height; j += 1) for (let i = 0; i < width; i += 1) heights[j * width + i] = Math.abs(latOf(j) - 40.02) < 0.004 ? 150 : 25;
+  const relief = { ...ISLAND, width, height, stepM: 8, heights, highestM: 1200 };
+  const day = { ...dayInput(6000, 40.03), oneDay: true };
+  const facing = (job: VideoJob, t: number) => Math.cos((job.frames[Math.round((t / 1000) * VIDEO_FPS)][4] * Math.PI) / 180);
+  const blind = buildVideoJob(day);
+  const sees = buildVideoJob({ ...day, heights: relief });
+  assert.ok(facing(blind, 7000) > 0.8, 'without the heights it looks from the south');
+  assert.ok(facing(sees, 7000) < -0.5, `it faces ${sees.frames[420][4].toFixed(0)}`);
+  assert.ok(facing(sees, 14_900) > 0.999, 'north up at the close');
+  assert.ok(longestHoldMs(sees) <= 2_000);
+  // The same island flat hides nothing: the camera is as it was.
+  assert.deepEqual(buildVideoJob({ ...day, heights: { ...relief, heights: heights.map(() => 25) } }).frames, blind.frames);
 });

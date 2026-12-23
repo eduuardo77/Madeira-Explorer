@@ -6410,3 +6410,14 @@ streets stays a small mark, and the mist and the ground are only drawn for this 
 - **The camera**: a trip that reaches its island's north coast always turns, so that coast is seen
   from the north; no angle is held over 2 s while the road draws; a trip round the island keeps
   its one turn. A trip with no stamp names the places it passed.
+
+**Amended 23 Dec, the lead ("C for the road and A for the last card", from stills; T-377):**
+- **A day's road rests above the Reels caption and fills the width**, and the island runs up behind
+  the words, faded into the sea there. This gives up "the island below the words" for a day's video;
+  a whole trip keeps it. Rejected: raising the road alone (most days came out smaller) and the
+  same camera with no fade (white mist under white words).
+- **The camera looks from a side the mountains leave open.** Where under 60% of the road would be in
+  sight, it makes one turn past the clearest side, whole trips included. Rejected: always turning
+  (a day on the south coast is best seen from the south) and a rule by latitude like the north
+  coast's (a levada on a north face lies south of the island's middle).
+- **The last card's title is one line.** The two stamps stay. Rejected: no stamps (an empty foot).

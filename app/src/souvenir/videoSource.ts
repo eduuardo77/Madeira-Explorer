@@ -30,6 +30,7 @@ import { loadTripView } from './tripViewerData';
 import { IMAGERY_CREDIT, RELIEF_CREDIT } from '../map/reliefCredit';
 import { buildVideoJob, prepareVideo, type PreparedVideo, type VideoJobInput, type VideoPlace } from './videoJob';
 import { islandBox, type Box } from './videoMist';
+import { decodeRelief } from './videoRelief';
 import { videoRoads } from './videoRoads';
 export { videoFileName } from './videoFileName';
 
@@ -143,6 +144,8 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
       island: island?.land,
       oneDay: range !== undefined,
       mist,
+      // The island's heights, so the camera looks from a side that shows the road (T-377).
+      heights: mistFiles === undefined ? undefined : decodeRelief(mistFiles.heights),
       relief: RELIEF_CREDIT ?? undefined,
       imagery: IMAGERY_CREDIT ?? undefined,
     },

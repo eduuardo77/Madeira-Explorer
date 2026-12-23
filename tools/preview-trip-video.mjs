@@ -17,6 +17,7 @@
  * layout: a stamp cut by the edge, over the words or in the percentage scene,
  * land at the opening's title, the share of island in the bottom 40% while the
  * pen draws (bottomEmpty: under 5%). The faults go to report-scan.json and the worst of each type to scan-<type>-<frame>.png.
+ * ?scan=1&only=day,levada scans those alone, to report-scan-day-levada.json: several pages can share the work.
  * ?shots=round:378,390;portosanto:300 saves those frames whole as shot-<type>-<frame>.png.
  *
  * A day's closer camera (T-374): --compare also makes each one-day type's job
@@ -60,6 +61,7 @@ const { MIST_MARGIN_DEG } = await load('souvenir/videoMist.ts');
 /** The island's land box, as the app passes it: the baked mist's box less its margin of sea. */
 const landOf = (b) => ({ west: b.west + MIST_MARGIN_DEG, south: b.south + MIST_MARGIN_DEG, east: b.east - MIST_MARGIN_DEG, north: b.north - MIST_MARGIN_DEG });
 const { videoRoads } = await load('souvenir/videoRoads.ts');
+const { decodeRelief } = await load('souvenir/videoRelief.ts');
 const { dayEnds } = await load('souvenir/accommodation.ts');
 const { designFor } = await load('passport/stampArt.ts');
 const { stampSvg } = await load('passport/stampSvg.ts');
@@ -251,6 +253,7 @@ function makeTrip(name) {
     imagery: 'Sentinel-2 cloudless 2016, EOX',
     mist: mistMeta,
     island: landOf(mistMeta.box),
+    heights: decodeRelief(JSON.parse(readFileSync(path.join(root, `content/mist/${type.island}-heights.json`), 'utf8'))),
     oneDay: type.days.length === 1,
   };
   const job = buildVideoJob(input);
@@ -471,7 +474,8 @@ async function scan(types, styleData, iconUrl, params) {
     const [name, list] = part.split(':');
     shots[name] = new Set(list.split(',').map(Number));
   }
-  const names = params.has('shots') ? Object.keys(shots) : Object.keys(types);
+  const only = params.get('only');
+  const names = params.has('shots') ? Object.keys(shots) : only ? only.split(',') : Object.keys(types);
   const report = {};
   const W = 360, H = 640;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -559,7 +563,7 @@ async function scan(types, styleData, iconUrl, params) {
     say(name + ': ' + bad.length + ' frames with black');
     exporting = null;
   }
-  if (!params.has('shots')) await fetch('/save?name=report-scan.json', { method: 'POST', body: JSON.stringify(report, null, 1) });
+  if (!params.has('shots')) await fetch('/save?name=report-scan' + (only ? '-' + only.replaceAll(',', '-') : '') + '.json', { method: 'POST', body: JSON.stringify(report, null, 1) });
   say('done'); window.done = true;
 }
 </script></body></html>`;

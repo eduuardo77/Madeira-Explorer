@@ -129,5 +129,5 @@ the frame's width:
 | Across the island | 44% | 45% | 73% |
 
 A shrinks most days. B puts mist behind the words, which D-119 refused; C fades the top into the sea, so they
-can be read. Recommended: C, and card A. **The lead has not chosen.** Movement, the P30's speed and other
-moments of the film are not checked.
+can be read. **The lead chose C, and card A, on 23 December: built as T-377, so items 3, 4 and 7 are done.** The lead
+also saw that the levada was behind the mountains: the camera now picks the side that shows the road.

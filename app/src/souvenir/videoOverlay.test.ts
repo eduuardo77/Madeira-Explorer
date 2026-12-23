@@ -102,10 +102,10 @@ test('stamps land one at a time as the pen passes; the rest get their names, two
   assert.ok(LABEL_MS > 0);
 });
 
-test('the keepsake: title on two lines, km, days and stamps, made with, all three makers, the URL', () => {
+test('the keepsake: title on one line, km, days and stamps, made with, all three makers, the URL', () => {
   const f = overlayAt(plan({ relief: 'Someone', imagery: 'Sentinel-2 cloudless 2016, EOX' }), 14_000);
   assert.equal(f.scene, 'keepsake');
-  assert.deepEqual(f.keepsake!.title, ['Por onde', 'andei']);
+  assert.deepEqual(f.keepsake!.title, 'Por onde andei');
   assert.equal(f.keepsake!.stats, '9 km · 2 dias · 4 carimbos');
   assert.equal(f.keepsake!.made, `Feito com ${APP_NAME}`);
   const credits = f.keepsake!.credits.join(' ');
@@ -135,7 +135,7 @@ test('no dates and no dashes in any word of any frame, in any language (D-119, T
     for (const f of frames({ language, relief: 'Someone', imagery: 'Sentinel-2 cloudless, EOX' })) {
       const words = [
         ...(f.opening ?? []), f.line, f.number?.value, f.number?.unit, f.sub,
-        ...(f.keepsake ? [...f.keepsake.title, f.keepsake.stats, f.keepsake.made] : []),
+        ...(f.keepsake ? [f.keepsake.title, f.keepsake.stats, f.keepsake.made] : []),
         ...f.labels.map((l) => l.text),
       ].filter((w): w is string => typeof w === 'string');
       for (const w of words) {

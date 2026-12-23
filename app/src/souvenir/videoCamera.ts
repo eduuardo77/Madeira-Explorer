@@ -485,6 +485,11 @@ export function orbitBearings(input: {
    * day to Santana swung 30 degrees and held one angle for 7 s).
    */
   mustTurn?: boolean;
+  /**
+   * Seen from here while the pen draws, whatever side the pen is on, degrees the
+   * camera faces: the side no mountain hides the road from (`videoRelief`, T-377).
+   */
+  side?: number;
 }): number[] {
   const { stepMs } = input;
   const maxDegPerS = input.maxDegPerS ?? ORBIT_MAX_DEG_PER_S;
@@ -500,6 +505,10 @@ export function orbitBearings(input: {
     // The opening shows the whole trip as the close will: from the south, north up.
     if (t < input.drawFromMs) { wish.push([0, 1]); continue; }
     if (t > input.drawToMs) { wish.push(null); continue; }
+    if (input.side !== undefined) {
+      wish.push([Math.sin((input.side * Math.PI) / 180), Math.cos((input.side * Math.PI) / 180)]);
+      continue;
+    }
     const pen = input.penAt(Math.min(input.drawToMs, t + lookAheadMs));
     if (pen === null) { wish.push(null); continue; }
     // Facing from the pen toward the centre.

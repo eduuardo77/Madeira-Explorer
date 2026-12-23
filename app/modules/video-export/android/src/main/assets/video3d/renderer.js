@@ -773,6 +773,7 @@ function base64(bytes) {
 const baseline = (top, size, lineHeight) => top + ((lineHeight - 1.211) / 2 + 0.969) * size;
 
 function paintOverlay(ctx, o, f) {
+  if (o.shade > 0) shade(ctx, o.shade);
   head(ctx, o.head);
   // Where the stamp lands first: a name it would cover is not drawn (T-369).
   const stamp = o.stamp ? stampPlace(o.stamp) : null;
@@ -787,6 +788,20 @@ function paintOverlay(ctx, o, f) {
   if (o.number) bigNumber(ctx, o.number);
   if (o.sub) fitText(ctx, o.sub, MARGIN, baseline(580 / 3, 76 / 3, 1.05), 76 / 3, 800, SOFT, -2 / 3, SAFE.right - MARGIN);
   if (o.keepsake) keepsake(ctx, o.keepsake);
+}
+
+/**
+ * The frame's top fading into the sea behind the words (T-377): a day seen from
+ * close has its mountains and their mist there, white on white with the km.
+ * Gone by 270 points, where the day's road begins (`videoJob` DAY_ROAD_TOP).
+ */
+function shade(ctx, share) {
+  const g = ctx.createLinearGradient(0, 0, 0, 270);
+  g.addColorStop(0, `rgba(10,55,92,${0.96 * share})`);
+  g.addColorStop(0.7, `rgba(10,55,92,${0.86 * share})`);
+  g.addColorStop(1, 'rgba(10,55,92,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, 270);
 }
 
 /** "20 dias. / 354 km. / Uma ilha.": the trip title, the last line soft; shrunk as one if a line is too wide. */
@@ -926,11 +941,11 @@ function placeLabel(ctx, l, taken) {
   ctx.restore();
 }
 
-/** The last card: "Por onde / andei", the figures, made with, the credits, two stamps below the safe area. */
+/** The last card: "Por onde andei" on one line (T-377: two lines left the island against the credits), the figures, made with, the credits, two stamps below the safe area. */
 function keepsake(ctx, k) {
-  const titleSize = fitSize(ctx, k.title, 160 / 3, 800, -4.8 / 3, SAFE.right - MARGIN);
-  k.title.forEach((line, i) => text(ctx, line, MARGIN, baseline(264 / 3, titleSize, 1) + i * titleSize, titleSize, ON, 800, 'left', (-4.8 / 3) * (titleSize / (160 / 3))));
-  fitText(ctx, k.stats, MARGIN, baseline(622 / 3, 52 / 3, 1), 52 / 3, 600, SOFT, 0, SAFE.right - MARGIN);
+  const titleSize = fitSize(ctx, [k.title], 160 / 3, 800, -4.8 / 3, SAFE.right - MARGIN);
+  text(ctx, k.title, MARGIN, baseline(SAFE.top, titleSize, 1), titleSize, ON, 800, 'left', (-4.8 / 3) * (titleSize / (160 / 3)));
+  fitText(ctx, k.stats, MARGIN, baseline(SAFE.top + titleSize + 10, 52 / 3, 1), 52 / 3, 600, SOFT, 0, SAFE.right - MARGIN);
   // Made with: the icon and the words, `bruma-trip-mark.is-keepsake`.
   const madeTop = 370;
   const iconS = 56 / 3;

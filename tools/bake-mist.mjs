@@ -3,6 +3,8 @@
  *
  *     node tools/bake-mist.mjs
  *     → content/mist/<islandId>.json, -mist, -coast, -land .texture (PNG inside)
+ *     → content/mist/<islandId>-heights.json, the island's heights about 150 m apart, for the
+ *       camera to look from a side that shows the road (`videoRelief.ts`, T-377)
  *
  * The spec: "Bake the mist texture at build time rather than making noise on
  * the phone." The textures are drawn by `app/src/souvenir/videoMist.ts`
@@ -28,6 +30,8 @@ const { PNG } = require('pngjs');
 const { bakeMist, canvasSize, islandBox, latOfRow, mainBody, rasterize } = await import(pathToFileURL(path.join(root, 'app/src/souvenir/videoMist.ts')).href);
 
 const RELIEF_ZOOM = 10;
+/** The heights the sight lines are walked over come from the finest relief: at zoom 10 the ridges that hide a road are gone. */
+const HEIGHTS_ZOOM = 12;
 
 /** A tile's id in a PMTiles archive (spec v3: zoom by zoom, a Hilbert curve inside each). */
 function tileId(z, x, y) {
@@ -53,21 +57,21 @@ function tileId(z, x, y) {
 const relief = readTiles(readFileSync(path.join(root, 'app/assets/map/madeira-terrain.pmtiles')));
 const byId = new Map(relief.tiles.map((t) => [t.tileId, t.bytes]));
 const decoded = new Map();
-function reliefTile(x, y) {
-  const key = `${x}/${y}`;
+function reliefTile(x, y, z) {
+  const key = `${z}/${x}/${y}`;
   if (!decoded.has(key)) {
-    const bytes = byId.get(tileId(RELIEF_ZOOM, x, y));
+    const bytes = byId.get(tileId(z, x, y));
     decoded.set(key, bytes ? PNG.sync.read(Buffer.from(bytes)) : null);
   }
   return decoded.get(key);
 }
 /** Metres above the sea at (lon, lat), from the relief; 0 where it has no tile. */
-function elevationAt(lon, lat) {
-  const n = 2 ** RELIEF_ZOOM;
+function elevationAt(lon, lat, z = RELIEF_ZOOM) {
+  const n = 2 ** z;
   const fx = ((lon + 180) / 360) * n;
   const m = Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
   const fy = ((1 - m / Math.PI) / 2) * n;
-  const tile = reliefTile(Math.floor(fx), Math.floor(fy));
+  const tile = reliefTile(Math.floor(fx), Math.floor(fy), z);
   if (!tile) return 0;
   const px = Math.min(tile.width - 1, Math.floor((fx - Math.floor(fx)) * tile.width));
   const py = Math.min(tile.height - 1, Math.floor((fy - Math.floor(fy)) * tile.height));
@@ -128,6 +132,19 @@ for (const [id, all] of islands) {
     path.join(out, `${id}.json`),
     `${JSON.stringify({ box: { west: round(box.west), south: round(box.south), east: round(box.east), north: round(box.north) }, width: size.width, height: size.height }, null, 1)}\n`,
   );
+  // The heights: 8 m to a byte (2,040 m at most), over the same box. 200 m apart was too
+  // coarse: it lost the ridges in front of the Levada do Furado (T-377).
+  const HEIGHT_M = 150;
+  const rows = Math.ceil(((box.north - box.south) * 111_320) / HEIGHT_M) + 1;
+  const columns = Math.ceil(((box.east - box.west) * 111_320 * Math.cos((((box.north + box.south) / 2) * Math.PI) / 180)) / HEIGHT_M) + 1;
+  const heights = Buffer.alloc(rows * columns);
+  const b = { west: round(box.west), south: round(box.south), east: round(box.east), north: round(box.north) };
+  for (let j = 0; j < rows; j += 1) {
+    for (let i = 0; i < columns; i += 1) {
+      heights[j * columns + i] = Math.min(255, Math.round(elevationAt(b.west + (i / (columns - 1)) * (b.east - b.west), b.south + (j / (rows - 1)) * (b.north - b.south), HEIGHTS_ZOOM) / 8));
+    }
+  }
+  writeFileSync(path.join(out, `${id}-heights.json`), `${JSON.stringify({ ...b, width: columns, height: rows, stepM: 8, heights: heights.toString('base64') })}\n`);
   console.log(`${id}: ${size.width} x ${size.height}, highest ${Math.round(highest)} m, baked in ${Date.now() - t0} ms, KB ${JSON.stringify(sizes)}`);
 }
 
@@ -141,6 +158,7 @@ const entry = (id) => [
   `    mist: require('../../../content/mist/${id}-mist.texture'),`,
   `    coast: require('../../../content/mist/${id}-coast.texture'),`,
   `    land: require('../../../content/mist/${id}-land.texture'),`,
+  `    heights: require('../../../content/mist/${id}-heights.json'),`,
   '  },',
 ].join('\n');
 writeFileSync(
@@ -148,7 +166,8 @@ writeFileSync(
   [
     '// Written by tools/bake-mist.mjs from content/mist/: do not edit.',
     '/* eslint-disable @typescript-eslint/no-require-imports */',
-    'export const MIST_FILES: Record<string, { meta: { box: { west: number; south: number; east: number; north: number }; width: number; height: number }; mist: number; coast: number; land: number }> = {',
+    "import type { ReliefFile } from './videoRelief';",
+    'export const MIST_FILES: Record<string, { meta: { box: { west: number; south: number; east: number; north: number }; width: number; height: number }; mist: number; coast: number; land: number; heights: ReliefFile }> = {',
     ...ids.map(entry),
     '};',
     '',

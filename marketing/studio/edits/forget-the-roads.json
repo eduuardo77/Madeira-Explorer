@@ -46,16 +46,9 @@
     {
       "at": 3.0,
       "dur": 2.0,
-      "text": "Drawn while\nyou drive.",
+      "text": "Your phone draws\nthe roads you drive.",
       "slot": "hook",
       "style": "hook"
-    },
-    {
-      "at": 0,
-      "dur": 10.5,
-      "text": "Demo trip.",
-      "slot": "sea",
-      "style": "note"
     },
     {
       "at": 8.45,
@@ -63,6 +56,13 @@
       "text": "Bruma makes this video\nof your trip.",
       "slot": "hook",
       "style": "caption"
+    },
+    {
+      "at": 0,
+      "dur": 10.5,
+      "text": "Demo trip.",
+      "slot": "sea",
+      "style": "note"
     },
     {
       "at": 10.5,

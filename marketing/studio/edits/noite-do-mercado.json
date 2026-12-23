@@ -27,21 +27,21 @@
     {
       "at": 0,
       "dur": 3.2,
-      "text": "Streets by the market\nclose at 3pm.",
+      "text": "Tonight, all roads\nlead to Funchal.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 3.4,
       "dur": 2.5,
-      "text": "Funchal Market Night:\nmore close at 5pm.",
+      "text": "It’s Market Night:\ncarols at the market.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 6.1,
       "dur": 4.6,
-      "text": "It goes on\nuntil 7am.",
+      "text": "Bruma draws\nthe road you take.",
       "slot": "hook",
       "style": "hook"
     },

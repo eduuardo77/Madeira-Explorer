@@ -16,24 +16,27 @@ plane; 3 loses *It isn't snow. It's mist.* and the Seixal clip, which shows sun;
 So: no jokes that wink, no lines about feelings, no carols. Each hook is a fact or something somebody really says
 (`STRATEGY.md` §3 A, B, E). Sound is the lead's own recordings. The drafts before are in git (b9a9ab8).
 
+**Fourth draft, the same day** (*"makes no sense those texts"*): every line must make sense to somebody who has never
+heard of Market Night, Machico or Bruma.
+
 **All four in English on screen (the lead, 23 Dec: *"I prefer to have the text in English"*).**
 
-## 1. `noite-do-mercado`, 23 Dec, English, locals and visitors. Source B, one useful fact
+## 1. `noite-do-mercado`, 23 Dec, English, locals and visitors. Source E, recognition
 
-*Streets by the market close at 3pm.* / *Funchal Market Night: more close at 5pm.* / *It goes on until 7am.*
-Every road runs down to the Mercado. Facts: dnoticias.pt, 16 and 22 Dec 2026. **Post before 15:00.**
+*Tonight, all roads lead to Funchal.* / *It's Market Night: carols at the market.* / *Bruma draws the road you take.*
+Every road runs down to the Mercado. No closures, times or crowd figures: *"we are not a news outlet"* (the lead, 23 Dec). **Post before 15:00.**
 
 ## 2. `caminho-de-casa`, 24 Dec, English, families. Source E, recognition
 
-*"I've landed."* / *"Nearly there."* / *Still in Machico.* / *Santana. Merry Christmas.*
-A plane at Santa Cruz (iph-7687), then the road from the airport, which really is in Machico when the line says so.
+*Landing in Madeira for Christmas.* / *The drive home: airport to Santana.* / *Merry Christmas from Bruma.*
+A plane at Santa Cruz (iph-7687), then the road from the airport to Santana.
 
 ## 3. `white-christmas`, 25 Dec, English, visitors. Source A, the moment
 
-*This is Madeira in January.* / *Our white Christmas is just mist.* / *It clears as you drive.*
+*This is Madeira in January.* / *On our map, the island starts under mist.* / *Drive a road and it clears.* / *Merry Christmas from Madeira.*
 Seixal, filmed 11 January 2026 at 12:22 (iph-7857), then the map under its mist and the roads clearing it.
 
 ## 4. `forget-the-roads`, from 29 Dec, English, visitors. Source C, the line
 
-*A week in Madeira, in ten seconds.* / *Drawn while you drive.* / *Bruma makes this video of your trip.*
+*A week in Madeira, in ten seconds.* / *Your phone draws the roads you drive.* / *Bruma makes this video of your trip.*
 *Demo trip.* from the first frame to the app's last card.

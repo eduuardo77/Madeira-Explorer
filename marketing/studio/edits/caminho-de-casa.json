@@ -26,31 +26,23 @@
   "text": [
     {
       "at": 0,
-      "dur": 2.0,
-      "text": "“I’ve landed.”",
+      "dur": 2.6,
+      "text": "Landing in Madeira\nfor Christmas.",
       "slot": "hook",
       "style": "hook"
     },
     {
-      "at": 2.0,
-      "dur": 2.0,
-      "text": "“Nearly there.”",
+      "at": 2.75,
+      "dur": 3.2,
+      "text": "The drive home:\nairport to Santana.",
       "slot": "hook",
       "style": "hook",
       "shade": "strong"
     },
     {
-      "at": 4.05,
-      "dur": 2.0,
-      "text": "Still in\nMachico.",
-      "slot": "hook",
-      "style": "hook",
-      "shade": "strong"
-    },
-    {
-      "at": 6.6,
-      "dur": 4.6,
-      "text": "Santana.\nMerry Christmas.",
+      "at": 6.4,
+      "dur": 4.8,
+      "text": "Merry Christmas\nfrom Bruma.",
       "slot": "hook",
       "style": "hook"
     },

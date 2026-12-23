@@ -11,7 +11,7 @@ in Instagram from what the business account offers (Sound Collection), low, unde
 
 | Video | When | Language |
 | --- | --- | --- |
-| `noite-do-mercado.mp4` | **Wed 23 Dec, before 15:00** (it says the streets close at 3pm) | EN |
+| `noite-do-mercado.mp4` | **Wed 23 Dec, any time today** (it says *tonight*) | EN |
 | `caminho-de-casa.mp4` | Thu 24 Dec, about 12:00 | EN |
 | `white-christmas.mp4` | Fri 25 Dec, about 11:00 | EN |
 | `forget-the-roads.mp4` | from Tue 29 Dec, a free day | EN |
@@ -25,9 +25,9 @@ The maps are drawn on the island's real roads, for trips nobody made. Say so if 
 ## `noite-do-mercado`
 
 ```
-Tonight is Market Night in Funchal. Streets around the Mercado dos Lavradores close to traffic from 3pm, and more in the centre from 5pm. It goes on until 7am. Send this to whoever was going to drive.
+Market Night in Funchal: the night before Christmas Eve, when the island meets at the Mercado dos Lavradores to sing carols. Where are you coming from?
 
-Hoje é Noite do Mercado, no Funchal. As ruas junto ao Mercado dos Lavradores fecham às 15h, e às 17h fecham mais no centro.
+Noite do Mercado, no Funchal. De onde vens tu?
 
 Free map on Google Play, Android. Link in bio.
 
@@ -37,9 +37,9 @@ Free map on Google Play, Android. Link in bio.
 ## `caminho-de-casa`
 
 ```
-Send this to whoever always says they are nearly there. Merry Christmas.
+From the airport to Santana, on the map. Merry Christmas to everyone who came home, and to everyone who could not.
 
-Manda a quem diz sempre que está quase a chegar. Feliz Natal.
+Do aeroporto a Santana, no mapa. Feliz Natal a quem veio e a quem não pôde vir.
 
 Free map on Google Play, Android. Link in bio.
 

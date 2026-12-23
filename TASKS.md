@@ -240,7 +240,13 @@ permission, L3 privacy contact.
       a stamp lands on the geofence it was earned at, else on the drawn road at that moment (of the lead's 32
       stamps, 3 change geofence, 1 goes to the road); with no room above, it slides round the ring to the side
       with less road. 1,498 tests, every frame scanned again, 5 Dec seen right (`bruma-field-t377-stamp.apk`).
-      ⚠ The first replay after an install took 26 s to load, not looked into. **Left:** a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      ⚠ **The first replay after the app starts afresh waits 21 to 26 s (P30, 23 Dec, cause found, not fixed):**
+      `exportRoadSegments` matches the whole masked trip (6,721 fixes) again in every process and keeps it in
+      memory only, where the map's own chains are stored (`matched_chain`). The passport starts the same work
+      on opening (26 s alone, its other slow half included) and the replay starts a second copy beside it
+      instead of waiting for the first. Once done, the replay is ready in about 2 s. Not the 129 masks: on
+      this PC matching takes the same with one. T-329's 2.7 s left the matching out. Fix: share the run in
+      progress, and store the result as the map's is. **Left:** a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

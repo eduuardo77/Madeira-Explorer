@@ -242,8 +242,7 @@ permission, L3 privacy contact.
       planned cut at 2 s and the mist's own steps are left. 1,503 tests, six made-up
       trips scanned frame by frame. On the P30 (`bruma-field-t379.apk`, backup `backups/p30-2026-12-23-before-t379`):
       17 Oct's preview, two whole loops, 4.8 and 5.8% janky, 99th percentile 26 and 23 ms; the first play after
-      the install was rougher (11.6%, 125 ms). Not saved with it, so no saved file has been measured. **Left:** the lead's eye on
-      it, version 22.
+      the install was rougher (11.6%, 125 ms). Not saved with it, so no saved file has been measured. The lead, 23 Dec: "Looks right". **Left:** version 22.
 - [~] **T-377** **A day's road higher and closer, seen from the side that shows it; a calmer last card (23 Dec,
       the lead, from stills: "C for the road and A for the last card").** D-119 amended. (1) `closerToTheDay`:
       the road fills the width (at most 2.5 levels nearer) and rests above the Reels caption; the frame's top

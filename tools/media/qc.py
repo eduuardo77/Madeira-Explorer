@@ -135,6 +135,10 @@ def main():
     check('length', 'FAIL', LENGTH_RANGE[0] <= duration <= LENGTH_RANGE[1] + 0.05, f'{duration:.1f} s')
     check('has sound', 'FAIL', bool(audio), f'{len(audio)} audio stream(s)')
 
+    # A file two renders wrote at once passed every other check while its picture was rubble (23 Dec 2026).
+    broken = run([FFMPEG, '-v', 'error', '-i', str(video), '-f', 'null', '-']).stderr.strip().splitlines()
+    check('decodes cleanly', 'FAIL', not broken, broken[0] if broken else 'no errors')
+
     if audio:
         i, tp = loudness(video)
         check('loudness', 'FAIL', i is not None and LOUDNESS[0] <= i <= LOUDNESS[1], f'{i} LUFS integrated')

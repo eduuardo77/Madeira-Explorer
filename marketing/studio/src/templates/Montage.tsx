@@ -77,7 +77,8 @@ export const Montage: React.FC<EditT> = (edit) => {
         const frames = Math.round(t.dur * FPS);
         return (
           <Sequence key={`t${i}`} from={Math.round(t.at * FPS)} durationInFrames={frames} layout="none">
-            <KineticText text={t.text} slot={t.slot} style={t.style} colour={t.colour} durationInFrames={frames} />
+            <KineticText text={t.text} slot={t.slot} style={t.style} colour={t.colour} durationInFrames={frames}
+              opening={t.at === 0} shade={t.shade} />
           </Sequence>
         );
       })}
@@ -92,7 +93,7 @@ export const Montage: React.FC<EditT> = (edit) => {
       ))}
       {edit.endCard.show && (
         <Sequence from={end}>
-          <EndCard cta={edit.endCard.cta} />
+          <EndCard cta={edit.endCard.cta} language={edit.language} />
         </Sequence>
       )}
     </AbsoluteFill>

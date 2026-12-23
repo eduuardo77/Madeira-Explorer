@@ -1,0 +1,66 @@
+{
+  "slug": "caminho-de-casa",
+  "template": "Montage",
+  "language": "pt",
+  "brief": "scripts/natal-2026.md",
+  "shots": [
+    {
+      "clip": "iph-7687",
+      "in": 0.3,
+      "out": 3.0,
+      "gainDb": -8
+    },
+    {
+      "clip": "trip:casa",
+      "in": 0,
+      "out": 3.3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:casa",
+      "in": 3.3,
+      "out": 8.6,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 2.7,
+      "text": "Há quem só venha\numa vez por ano.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 2.9,
+      "dur": 2.9,
+      "text": "E ainda sabe\no caminho de cor.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 6.4,
+      "dur": 4.8,
+      "text": "Em Santana, a mesa\njá está posta.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 7.9,
+      "dur": 3.3,
+      "text": "© OpenStreetMap · relevo Governo Regional da Madeira · Sentinel-2, EOX",
+      "slot": "credit",
+      "style": "credit"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/noite-feliz.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Mapa grátis no Google Play, para Android. Link na bio."
+  }
+}

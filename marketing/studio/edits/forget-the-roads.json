@@ -1,0 +1,84 @@
+{
+  "slug": "forget-the-roads",
+  "template": "Montage",
+  "language": "en",
+  "brief": "scripts/natal-2026.md",
+  "shots": [
+    {
+      "clip": "trip:semana-limpa",
+      "in": 2.3,
+      "out": 5.3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:semana-limpa",
+      "in": 5.3,
+      "out": 7.3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:semana",
+      "in": 7.3,
+      "out": 10.7,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:semana-limpa",
+      "in": 10.7,
+      "out": 12.8,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:semana",
+      "in": 13.2,
+      "out": 14.95,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 2.9,
+      "text": "You’ll forget half these\nroads by January.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 3.0,
+      "dur": 2.0,
+      "text": "Your phone won’t.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 5.1,
+      "dur": 5.4,
+      "text": "Demo trip.",
+      "slot": "sea",
+      "style": "note"
+    },
+    {
+      "at": 8.45,
+      "dur": 2.05,
+      "text": "Bruma makes this video\nof your trip.",
+      "slot": "hook",
+      "style": "caption"
+    },
+    {
+      "at": 10.5,
+      "dur": 1.75,
+      "text": "Demo trip.",
+      "slot": "credit",
+      "style": "note"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/volta-a-ilha.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, Android. Link in bio."
+  }
+}

@@ -157,8 +157,8 @@ icon is the lead's decision.
 
 **These tools still draw the retired look: make nothing new with them until they are ported.**
 `tools/preview-carousels.mjs` (`look: 'brand'` and `'tips'`), `tools/render-brand-reels.py`,
-`tools/render-link-stories.mjs`, `tools/render-host-sheet.py`, `tools/lib/brand-kit.mjs`, and the
-studio's `EndCard.tsx`, `KineticText.tsx` and `fonts.ts`. Pieces already scheduled go out as they
+`tools/render-link-stories.mjs`, `tools/render-host-sheet.py` and `tools/lib/brand-kit.mjs`. The
+studio (`EndCard.tsx`, `KineticText.tsx`, `fonts.ts`) was ported on 23 Dec. Pieces already scheduled go out as they
 are; schedule no more in the retired look.
 
 ## 8. What we show

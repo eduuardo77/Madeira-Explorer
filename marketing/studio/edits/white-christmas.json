@@ -1,0 +1,72 @@
+{
+  "slug": "white-christmas",
+  "template": "Montage",
+  "language": "en",
+  "brief": "scripts/natal-2026.md",
+  "shots": [
+    {
+      "clip": "trip:natal",
+      "in": 0,
+      "out": 2.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:natal",
+      "in": 2.6,
+      "out": 5,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:natal",
+      "in": 5,
+      "out": 11,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 2.5,
+      "text": "White Christmas\nin Madeira.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 2.6,
+      "dur": 2.3,
+      "text": "Nobody here owns\na snow shovel.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 5.1,
+      "dur": 2.7,
+      "text": "It’s mist.\nIn Portuguese, bruma.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 8.0,
+      "dur": 2.9,
+      "text": "We named the app\nafter it.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 8.2,
+      "dur": 2.7,
+      "text": "© OpenStreetMap · relief Regional Government of Madeira · Sentinel-2, EOX",
+      "slot": "credit",
+      "style": "credit"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/deck-the-halls.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, Android. Link in bio."
+  }
+}

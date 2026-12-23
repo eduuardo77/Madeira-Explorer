@@ -78,8 +78,8 @@ at a few hundred viewers, hold swings about 6 points by chance.
 - **Hook text:** at most two lines and eight words, on screen at least 2 s. The CTA is on screen in
   the last scene, not only in the caption (wording in `BRAND.md` §6).
 - **End card 1.2 s,** the same on every video: the green field, the app icon, *Bruma*, the line and the
-  CTA (`EndCard` in the design system, `BRAND.md` §7). One shared composition. The studio's
-  `EndCard.tsx` still draws the retired one: port it before the next render.
+  CTA (`EndCard` in the design system, `BRAND.md` §7). One shared composition, ported in the studio on
+  23 Dec 2026.
 - **Covers:** a `StoreCard` from the design system, colour field and two part headline, with the
   headline inside the central 1080 x 1440 (the grid crops to 3:4).
 - **Every frame checked for counts** (x/y badges, totals) and covered or cropped before rendering.
@@ -97,6 +97,7 @@ A render fails on any of:
 | Check | Threshold |
 | --- | --- |
 | Black or frozen frames | none |
+| Decoding | no errors |
 | Loudness | -14 LUFS, -1 dBTP |
 | Stills | at most 20% of runtime |
 | Length | 10 to 15 s, end card included |

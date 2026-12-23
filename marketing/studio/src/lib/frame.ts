@@ -27,6 +27,10 @@ export const SLOTS = {
   caption: {x: 120, y: 1010, w: 840, h: 170},
   // The demo-data note under an app screen (BRAND §8: app on screen shows demo data only).
   note: {x: 120, y: 1190, w: 840, h: 50},
+  // The same note over the app's trip video: the strip of sea between its figures and the island.
+  sea: {x: 120, y: 650, w: 840, h: 50},
+  // The map's makers, under a two line hook: required wherever trip:<scene> footage shows without its own last card.
+  credit: {x: 120, y: 545, w: 840, h: 40},
 } as const satisfies Record<string, Box>;
 
 export type SlotName = keyof typeof SLOTS;
@@ -39,15 +43,15 @@ export const inside = (inner: Box, outer: Box): boolean =>
 
 // Type sizes and line limits per text style.
 export const TYPE = {
-  hook: {family: 'serif', maxSize: 104, minSize: 72, maxLines: 2},
+  hook: {family: 'headline', maxSize: 92, minSize: 64, maxLines: 2},
   caption: {family: 'sans', maxSize: 58, minSize: 44, maxLines: 2},
   note: {family: 'sans', maxSize: 30, minSize: 26, maxLines: 1},
+  credit: {family: 'sans', maxSize: 26, minSize: 20, maxLines: 1},
 } as const;
 
 export const COLOURS = {
-  trace: '#FF9A3C',
+  green: '#1F6F4A',
   ink: '#1C1C1E',
-  paper: '#F5EEDC',
   mist: '#E7E7EE',
   white: '#FFFFFF',
   gold: '#F2B820',

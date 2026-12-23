@@ -7,6 +7,8 @@ upgrade to 5). How videos are made, the gates and the thresholds: `../PRODUCTION
 
 1. Footage is catalogued first: `python tools/media/ingest.py` (or the `footage-logger` agent).
    Clips are referred to by catalogue id (`iph-7514`, `stk-garajau`), never by file name.
+   Map footage comes from the app's own video renderer, on trips nobody made: `node tools/render-trip-reel.mjs
+   <scene>` (add `--sheet` for a quick look), then `trip:<scene>` as the clip. A 10 s scene takes about a minute.
 2. Write the brief in `briefs/<slug>.md`; the lead approves it (gate 1).
 3. Write the edit list `edits/<slug>.json` (schema: `src/lib/edit.ts`).
 4. `npm run render -- <slug> --draft` for the rough cut (half size, gate 2).
@@ -24,7 +26,7 @@ upgrade to 5). How videos are made, the gates and the thresholds: `../PRODUCTION
   `transitionIn` (`cut` or `dissolve`, dissolve only for time passing), `gainDb` (the clip's own
   sound, -60 mutes it), `jcut` (seconds its sound starts before its picture, default 0.5).
 - `text`: `at`, `dur`, `text` (`\n` forces a line), `slot` (`hook`, `center`, `caption`),
-  `style` (`hook`: Inter 800 by `BRAND.md` §7, **not ported yet**: the code still sets Instrument Serif; `caption`: Inter 600). Size is fitted to the slot with the
+  `style` (`hook`: Inter 800 by `BRAND.md` §7; `caption`: Inter 600). Size is fitted to the slot with the
   real font; a text that does not fit at the minimum size fails the render: shorten it.
 - `beds`: ambient sound under everything; `sfx`: single sounds at a time.
 - `endCard`: 1.2 s, the call to action in words (say what is free).
@@ -38,3 +40,6 @@ upgrade to 5). How videos are made, the gates and the thresholds: `../PRODUCTION
 
 Measured on this machine (14 Dec, 12 cores, ingest running at the same time): a 5.3 s test took
 257 s to render including the first Chrome download. Measure again before quoting a speed.
+
+Text that starts at 0 is on screen, whole, from the first frame. `"shade": "strong"` darkens the shade behind a line
+of white text that falls on white mist.

@@ -1,0 +1,65 @@
+{
+  "slug": "noite-do-mercado",
+  "template": "Montage",
+  "language": "pt",
+  "brief": "scripts/natal-2026.md",
+  "shots": [
+    {
+      "clip": "trip:mercado",
+      "in": 0,
+      "out": 3.3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:mercado",
+      "in": 3.3,
+      "out": 6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:mercado",
+      "in": 6,
+      "out": 10.8,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 3.2,
+      "text": "Quem vem do Porto Moniz\njá vai atrasado.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 3.4,
+      "dur": 2.5,
+      "text": "Hoje é Noite\ndo Mercado.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 6.1,
+      "dur": 4.6,
+      "text": "As ruas à volta fecham às 15h.\nBoa sorte a estacionar.",
+      "slot": "hook",
+      "style": "caption"
+    },
+    {
+      "at": 7.6,
+      "dur": 3.1,
+      "text": "© OpenStreetMap · relevo Governo Regional da Madeira · Sentinel-2, EOX",
+      "slot": "credit",
+      "style": "credit"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/adeste-fideles.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Mapa grátis no Google Play, para Android. Link na bio."
+  }
+}

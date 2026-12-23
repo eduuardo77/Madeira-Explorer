@@ -36,6 +36,8 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
 - **Grid:** the 2 Dec checkerboard is back (the lead, 14 Dec), 13 posts, one a day, 15 to 27 Dec:
   `instagram/feed-plan.md`. All scheduled in Business Suite; the other queued posts moved to 1 to 9 Jan.
 - **Hook test:** 13 to 19 Dec, read in `metrics/hooks.md`.
+- **Christmas, 23 Dec:** three Reels for 23, 24 and 25 Dec and one for the trip video (live on Play since
+  22 Dec, version 1.0.4), with covers and captions: `reels/natal-2026/README.md`. The lead posts them, off the grid.
 
 ## Decisions waiting on the lead
 

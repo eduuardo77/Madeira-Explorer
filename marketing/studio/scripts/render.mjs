@@ -47,6 +47,14 @@ for (const shot of edit.shots) {
     shot.src = path.relative(MEDIA, to).split(path.sep).join('/');
     continue;
   }
+  // Map footage drawn by the app's renderer (trip:casa): tools/render-trip-reel.mjs makes the file.
+  if (shot.clip.startsWith('trip:')) {
+    shot.src = `clips/trip-${shot.clip.slice(5)}.mp4`;
+    const file = path.join(MEDIA, shot.src);
+    const dur = Number(execFileSync(ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], {encoding: 'utf8'}));
+    if (shot.out > dur + 0.01) throw new Error(`${shot.clip}: out ${shot.out} s is past its end (${dur} s)`);
+    continue;
+  }
   const clip = byId.get(shot.clip);
   if (!clip) throw new Error(`clip ${shot.clip} is not in the catalogue`);
   if (shot.out > clip.durationS + 0.01) throw new Error(`${shot.clip}: out ${shot.out} s is past its end (${clip.durationS} s)`);
@@ -54,13 +62,22 @@ for (const shot of edit.shots) {
 }
 
 fs.mkdirSync(OUT, {recursive: true});
+
+// Remotion copies its whole public folder into the bundle: with every clip in it (1.2 GB) that took longer than the
+// render. So each video gets a folder of its own with only the files it uses, hard linked, not copied.
+const PUBLIC = path.join(OUT, `${slug}.public`);
+fs.rmSync(PUBLIC, {recursive: true, force: true});
+for (const src of new Set(['brand/icon.png', ...[...edit.shots, ...(edit.beds ?? []), ...(edit.sfx ?? [])].map((x) => x.src)])) {
+  fs.mkdirSync(path.dirname(path.join(PUBLIC, src)), {recursive: true});
+  fs.linkSync(path.join(MEDIA, src), path.join(PUBLIC, src));
+}
 const props = path.join(OUT, `${slug}.props.json`);
 fs.writeFileSync(props, JSON.stringify(edit, null, 2));
 const raw = path.join(OUT, `${slug}.raw.mp4`);
 const final = path.join(OUT, draft ? `${slug}.draft.mp4` : `${slug}.mp4`);
 
 const t0 = Date.now();
-const remotion = spawnSync('npx', ['remotion', 'render', 'src/index.ts', edit.template, raw, `--props=${props}`,
+const remotion = spawnSync('npx', ['remotion', 'render', 'src/index.ts', edit.template, raw, `--props=${props}`, `--public-dir=${PUBLIC}`,
   ...(draft ? ['--scale=0.5', '--crf=23'] : [])], {cwd: STUDIO, stdio: 'inherit', shell: true});
 if (remotion.status !== 0) process.exit(remotion.status ?? 1);
 console.log(`rendered in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

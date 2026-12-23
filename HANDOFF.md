@@ -16,7 +16,8 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   hidden day, the screen on while saving), **T-374** (a day's video comes closer) **and T-375** (the video
   saves on phones that cannot encode 60 fps; a film gives back its day), **T-376 and T-377** (a day's road
   higher and closer, from the side the mountains leave open; a calmer last card; smaller stamps, landing where they were earned; an island seen end on drawn bigger)
-  **and T-378** (the first replay no longer waits 26 s; migration 6). A version 22 would carry exactly
+  **and T-378** (the first replay no longer waits 26 s; migration 6), **T-379** (the island no longer twitches
+  as the video ends). A version 22 would carry exactly
   that; not bumped, not built, the lead's word.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone

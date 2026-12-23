@@ -107,6 +107,7 @@ let loadChain = Promise.resolve();
 async function loadNow(jobData, style, iconUrl, mistUrls) {
   try {
     job = jobData;
+    planDetail(job.frames);
     icon = iconUrl ? await image(iconUrl) : null;
     // Inter before the first overlay is painted: a canvas draws with whatever is loaded.
     await loadFonts();
@@ -220,6 +221,7 @@ async function makeMap(styleIn) {
   await new Promise((resolve, reject) => { m.once('load', resolve); m.once('error', (e) => reject(e.error || e)); });
   mistSources = mist ? Object.keys(style.sources).filter((id) => /^(coast|dim|mist)-\d+$/.test(id)).map((id) => m.getSource(id)) : [];
   await settled(m, 8000);
+  glideCamera(m, job.frames);
   return m;
 }
 
@@ -541,9 +543,79 @@ function drapeMist() {
 
 // --- one frame -----------------------------------------------------------------
 
+/** The coarsest tiles the film may draw: the ground's pictures (satellite, shading) and the relief's shape. */
+let detail = null;
+
+/**
+ * ⚠ T-379 (23 Dec 2026, the lead: "it looks like it is reloading"): MapLibre
+ * picks its tiles by the zoom alone, so a camera that pulls back past a level
+ * and comes in again swapped the whole island soft and then sharp, in one frame
+ * each. The film keeps the level its nearest frame needs, at most one finer
+ * than its last card's: a day of a few streets seen from close would ask the
+ * whole island for hundreds of tiles.
+ */
+function planDetail(frames) {
+  const zooms = frames.map((f) => f[3]);
+  const [near, last] = [Math.max(...zooms), zooms[zooms.length - 1]];
+  const least = (level) => Math.min(level(near), level(last) + 1);
+  detail = { picture: least(pictureLevel), shape: least(Math.floor) };
+}
+/** The level MapLibre gives a source of 256 px pictures at `zoom`. */
+const pictureLevel = (zoom) => Math.round(zoom + 1);
+
+/**
+ * The level is asked for through the tile size, which is all MapLibre 4.7.1
+ * uses it for once a map is built. Aimed at the middle of a level: with relief
+ * the zoom MapLibre draws at is a little off the one it was given.
+ */
+function holdDetail(zoom) {
+  if (!detail) return;
+  const picture = 512 * 2 ** (zoom - Math.max(detail.picture, pictureLevel(zoom)));
+  for (const id of ['satellite', 'terrain']) { const source = map.getSource(id); if (source) source.tileSize = picture; }
+  if (!map.terrain) return;
+  const cache = map.terrain.sourceCache;
+  cache.tileSize = 512 * 2 ** (zoom - Math.max(detail.shape, Math.floor(zoom)) - 0.5);
+  cache.sourceCache.tileSize = cache.tileSize * 2 ** cache.deltaZoom;
+}
+
+/** How long either side a frame's ground height is averaged over, frames: half a second. */
+const GLIDE = 30;
+
+/**
+ * The camera's height, gliding (T-379). MapLibre rests the camera on the ground
+ * under the frame's middle, so it rode over every ridge the middle passed, up
+ * to 200 m from one frame to the next, and jumped where another level put that
+ * ground elsewhere: the whole picture stepped aside. Read once, with the whole
+ * island in view and its relief in, and smoothed; a place's own height, which
+ * `project` asks for, stays the ground's.
+ */
+function glideCamera(m, frames) {
+  if (!m.terrain) return;
+  const heightAt = m.terrain.getElevationForLngLatZoom.bind(m.terrain);
+  const ground = frames.map((f) => heightAt(new maplibregl.LngLat(f[1], f[2]), detail.shape));
+  const glide = ground.map((_, i) => {
+    let sum = 0;
+    let weight = 0;
+    for (let k = Math.max(0, i - GLIDE); k <= Math.min(ground.length - 1, i + GLIDE); k += 1) {
+      const w = 1 + Math.cos((Math.PI * (k - i)) / (GLIDE + 1));
+      sum += w * ground[k];
+      weight += w;
+    }
+    return sum / weight;
+  });
+  m.terrain.getElevationForLngLatZoom = (at, z) => {
+    const f = frames[shown];
+    return Math.abs(at.lng - f[1]) < 1e-7 && Math.abs(at.lat - f[2]) < 1e-7 ? glide[shown] : heightAt(at, z);
+  };
+}
+/** The frame on screen. */
+let shown = 0;
+
 function showFrame(i) {
+  shown = i;
   const f = job.frames[i];
   map.jumpTo({ center: [f[1], f[2]], zoom: f[3], bearing: f[4] || 0, pitch: f[5] || 0, padding: lowered(f[6] || 0) });
+  holdDetail(f[3]);
   roadsAt(f.length > 7 ? f[7] : f[0]);
 }
 

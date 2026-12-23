@@ -230,6 +230,20 @@ permission, L3 privacy contact.
       a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
       1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
       closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
+- [~] **T-379** **The island twitched in the video's last seconds (23 Dec, the lead: "it looks like it is
+      reloading").** Found in their saved video, 17 Oct: MapLibre picks its tiles by the zoom alone, and the
+      ending pulls back past a level and comes in again, so the whole ground went soft at 12.2 s and sharp at
+      14.0 s, in one frame each. `renderer.js` `planDetail`/`holdDetail`: the ground's pictures and the relief
+      keep the level the nearest frame needs, at most one finer than the last card's. Under it, a second
+      one: the camera stands on the ground under the frame's middle, so it rode over every ridge (up to 220 m
+      in one frame) and the whole picture stepped aside. `glideCamera` reads those heights once and
+      smooths them (now under 40 m a frame). Holding the height's level alone was tried first: it moved the
+      bump to other days. Measured frame against frame on three real days and two made-up trips: only the
+      planned cut at 2 s and the mist's own steps are left. 1,503 tests, six made-up
+      trips scanned frame by frame. On the P30 (`bruma-field-t379.apk`, backup `backups/p30-2026-12-23-before-t379`):
+      17 Oct's preview, two whole loops, 4.8 and 5.8% janky, 99th percentile 26 and 23 ms; the first play after
+      the install was rougher (11.6%, 125 ms). Not saved with it, so no saved file has been measured. **Left:** the lead's eye on
+      it, version 22.
 - [~] **T-377** **A day's road higher and closer, seen from the side that shows it; a calmer last card (23 Dec,
       the lead, from stills: "C for the road and A for the last card").** D-119 amended. (1) `closerToTheDay`:
       the road fills the width (at most 2.5 levels nearer) and rests above the Reels caption; the frame's top
@@ -259,7 +273,7 @@ permission, L3 privacy contact.
       with a road, 4 change (10, 17 and 18 Oct, 21 Nov); the zoom moves at most 0.82 levels a second on
       them, was 0.72. 1,503 tests, six made-up trips scanned frame by frame, 17 Oct's preview seen on the P30
       (`bruma-field-t377b.apk`, backup `backups/p30-2026-12-23-before-t377-closer`); not saved again with it.
-      **Left:** the lead on the motion, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      The lead on the motion: "Looks right". **Left:** version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

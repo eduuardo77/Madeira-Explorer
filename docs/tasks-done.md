@@ -9,6 +9,20 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
+      300 m round each day's start and end, in the video and in a recording sent to us; English and
+      Portuguese (German shows the English). In version 21, dated 2026-12-22. **Published on
+      bruma.lol 23 Dec**, once version 21 was live: 19 did not hide day ends.
+- [x] **T-371** **Version 21 (1.0.4) for the Play Store (21 Dec, the lead: "Yes, prepare the build").**
+      Version 20 plus T-367, T-369, T-370 and T-372 (**rebuilt 22 Dec** for T-372; the 21 Dec file
+      `c23155c1…` is renamed `…OLD-policy-do-not-upload`). **`bruma-1.0.4-vc21.aab`** (`Madeira-fieldwork/apks/`) from
+      7efda59, SHA-256 `25b1ee9fa7dac7d932e2ca5fc5050abf765905452f8dfd4eae39ddce2e2ad32c`, 69.6 MB, upload
+      key `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, the 17
+      permissions of 20; mapping `bruma-1.0.4-vc21-mapping.txt`. Notes `store/release-notes/vc21.txt`
+      (348, 337, 371 characters). 1,466 tests. **Smoke passed 22 Dec** on the P30, field build of the
+      same JS bundle (SHA-256 `99a4215d…`; backup `backups/p30-2026-12-22-before-vc21`, integrity ok).
+      The gate was repaired: the stamp step taps one not collected, and the trip video must get ready.
+      **Uploaded by the lead 22 Dec, live on Play 23 Dec.**
 - [x] **T-370** **The trip video stuck on *A preparar o teu vídeo* (21 Dec, seen on the P30).** The app
       had run four days in one process, the system had emptied its cache, and `prepareMapAssets`
       remembered "copied" for the life of the process, so the page read missing map packs, failed, and

@@ -6,9 +6,9 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Where the app is
 
-- **Live on Google Play since 23 Nov 2026.** Play carries **version 19 (1.0.2)**. A recorder
+- **Live on Google Play since 23 Nov 2026.** Play carries **version 21 (1.0.4)**. A recorder
   change is a store update now.
-- **Version 21 (1.0.4) was uploaded 22 Dec and is in review at Google** (T-371):
+- **Version 21 (1.0.4) is live since 23 Dec** (T-371):
   `Madeira-fieldwork/apks/bruma-1.0.4-vc21.aab` from 7efda59. It replaces version 20, which has the
   stuck video (T-370): **do not upload 20.** It has had **no real trip yet**. ⚠ It carries the wrong
   days figure in the trip video ("90 dias" for 26), fixed since in T-373.
@@ -30,7 +30,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Open, and waiting on the project lead
 
-- Once version 21 is live, publish the site's policy page (T-372).
 - T-331: short stamp names for the 11 cut on the band (`docs/stamp-band-names-draft.md`).
 - T-160a: a German speaker should read the German strings before a German listing.
 - Launch price: €2.99 until 28 Feb 2027, then **raise to €5.99 by hand on 1 March** (D-110).

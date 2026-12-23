@@ -274,21 +274,6 @@ permission, L3 privacy contact.
       older than this (version 21 has it): as that card comes in, the island is still settling and its south coast
       touches the credits for about 0.3 s. **The lead
       on the motion, 22 Dec: "Looks right".** **Left:** a store build (version 22).
-- [~] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
-      300 m round each day's start and end, in the video and in a recording sent to us; English and
-      Portuguese (German shows the English). In version 21, dated 2026-12-22. **Left, once version 21 is
-      live on Play:** `node tools/build-site.mjs` and push `site/privacy.html`. Not before: version 19
-      does not hide day ends, so the site would promise its users something untrue.
-- [ ] **T-371** **Version 21 (1.0.4) for the Play Store (21 Dec, the lead: "Yes, prepare the build").**
-      Version 20 plus T-367, T-369, T-370 and T-372 (**rebuilt 22 Dec** for T-372; the 21 Dec file
-      `c23155c1…` is renamed `…OLD-policy-do-not-upload`). **`bruma-1.0.4-vc21.aab`** (`Madeira-fieldwork/apks/`) from
-      7efda59, SHA-256 `25b1ee9fa7dac7d932e2ca5fc5050abf765905452f8dfd4eae39ddce2e2ad32c`, 69.6 MB, upload
-      key `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, the 17
-      permissions of 20; mapping `bruma-1.0.4-vc21-mapping.txt`. Notes `store/release-notes/vc21.txt`
-      (348, 337, 371 characters). 1,466 tests. **Smoke passed 22 Dec** on the P30, field build of the
-      same JS bundle (SHA-256 `99a4215d…`; backup `backups/p30-2026-12-22-before-vc21`, integrity ok).
-      The gate was repaired: the stamp step taps one not collected, and the trip video must get ready.
-      **Uploaded by the lead 22 Dec, in review at Google.** Once live: T-372.
 - [ ] **T-365** **SUPERSEDED by T-371, do not upload (21 Dec: it has T-370's stuck video).** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
       with all of this").** Carries T-313, T-314/D-117, T-322, T-328, T-331, T-361 to T-364.
       (HANDOFF had it after the lead's next drive and a SensorLogger comparison; the lead asked
@@ -430,8 +415,8 @@ permission, L3 privacy contact.
       **22 Dec: all 15 images sent to Google for review** (en, de, pt; es, fr, nl and pl show the
       English ones), AI declaration answered "do not label" by the lead. They go live by themselves
       once approved. Upload one file at a time, or Play shuffles the order.
-      Published the same day. **Left:** version 21 (T-371; panel 4 is the stamp page of 20 and later, Play
-      has 19), and the listing text.
+      Published the same day. Version 21 live 23 Dec.
+      **Left:** the listing text.
       History: `docs/task-history.md`.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).**

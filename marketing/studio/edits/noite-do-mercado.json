@@ -1,7 +1,7 @@
 {
   "slug": "noite-do-mercado",
   "template": "Montage",
-  "language": "pt",
+  "language": "en",
   "brief": "scripts/natal-2026.md",
   "shots": [
     {
@@ -27,28 +27,28 @@
     {
       "at": 0,
       "dur": 3.2,
-      "text": "Às 15h fecham as ruas\njunto ao Mercado.",
+      "text": "Streets by the market\nclose at 3pm.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 3.4,
       "dur": 2.5,
-      "text": "Noite do Mercado:\nàs 17h fecham mais.",
+      "text": "Funchal Market Night:\nmore close at 5pm.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 6.1,
       "dur": 4.6,
-      "text": "A festa vai\naté às 7h.",
+      "text": "It goes on\nuntil 7am.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 7.6,
       "dur": 3.1,
-      "text": "© OpenStreetMap · relevo Governo Regional da Madeira · Sentinel-2, EOX",
+      "text": "© OpenStreetMap · relief Regional Government of Madeira · Sentinel-2, EOX",
       "slot": "credit",
       "style": "credit"
     }
@@ -60,6 +60,6 @@
     }
   ],
   "endCard": {
-    "cta": "Mapa grátis no Google Play, para Android. Link na bio."
+    "cta": "Free map on Google Play, Android. Link in bio."
   }
 }

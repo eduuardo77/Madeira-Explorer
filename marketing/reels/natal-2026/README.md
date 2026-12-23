@@ -11,8 +11,8 @@ in Instagram from what the business account offers (Sound Collection), low, unde
 
 | Video | When | Language |
 | --- | --- | --- |
-| `noite-do-mercado.mp4` | **Wed 23 Dec, before 15:00** (it says the streets close at 15h) | PT |
-| `caminho-de-casa.mp4` | Thu 24 Dec, about 12:00 | PT |
+| `noite-do-mercado.mp4` | **Wed 23 Dec, before 15:00** (it says the streets close at 3pm) | EN |
+| `caminho-de-casa.mp4` | Thu 24 Dec, about 12:00 | EN |
 | `white-christmas.mp4` | Fri 25 Dec, about 11:00 | EN |
 | `forget-the-roads.mp4` | from Tue 29 Dec, a free day | EN |
 
@@ -25,11 +25,11 @@ The maps are drawn on the island's real roads, for trips nobody made. Say so if 
 ## `noite-do-mercado`
 
 ```
-Hoje é Noite do Mercado, no Funchal. As ruas junto ao Mercado dos Lavradores fecham ao trânsito a partir das 15h, e a partir das 17h fecham mais no centro. A festa vai até às 7h. Manda isto a quem ia levar o carro.
+Tonight is Market Night in Funchal. Streets around the Mercado dos Lavradores close to traffic from 3pm, and more in the centre from 5pm. It goes on until 7am. Send this to whoever was going to drive.
 
-Tonight is Market Night in Funchal. Streets around the market close to traffic from 3pm. More streets close from 5pm. It goes on until 7am.
+Hoje é Noite do Mercado, no Funchal. As ruas junto ao Mercado dos Lavradores fecham às 15h, e às 17h fecham mais no centro.
 
-Mapa grátis no Google Play, para Android. Link na bio.
+Free map on Google Play, Android. Link in bio.
 
 #NoiteDoMercado #Funchal #Madeira #NatalNaMadeira #MercadoDosLavradores
 ```
@@ -37,11 +37,11 @@ Mapa grátis no Google Play, para Android. Link na bio.
 ## `caminho-de-casa`
 
 ```
+Send this to whoever always says they are nearly there. Merry Christmas.
+
 Manda a quem diz sempre que está quase a chegar. Feliz Natal.
 
-“I’ve landed.” “Nearly there.” Still in Machico. Merry Christmas.
-
-Mapa grátis no Google Play, para Android. Link na bio.
+Free map on Google Play, Android. Link in bio.
 
 #Madeira #Santana #NatalNaMadeira #Emigrantes #FelizNatal
 ```

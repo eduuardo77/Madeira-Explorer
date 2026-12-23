@@ -1,7 +1,7 @@
 {
   "slug": "caminho-de-casa",
   "template": "Montage",
-  "language": "pt",
+  "language": "en",
   "brief": "scripts/natal-2026.md",
   "shots": [
     {
@@ -27,14 +27,14 @@
     {
       "at": 0,
       "dur": 2.0,
-      "text": "“Já aterrei.”",
+      "text": "“I’ve landed.”",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 2.0,
       "dur": 2.0,
-      "text": "“Estou quase aí.”",
+      "text": "“Nearly there.”",
       "slot": "hook",
       "style": "hook",
       "shade": "strong"
@@ -42,7 +42,7 @@
     {
       "at": 4.05,
       "dur": 2.0,
-      "text": "Ainda vai\nem Machico.",
+      "text": "Still in\nMachico.",
       "slot": "hook",
       "style": "hook",
       "shade": "strong"
@@ -50,14 +50,14 @@
     {
       "at": 6.6,
       "dur": 4.6,
-      "text": "Santana.\nFeliz Natal.",
+      "text": "Santana.\nMerry Christmas.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 7.9,
       "dur": 3.3,
-      "text": "© OpenStreetMap · relevo Governo Regional da Madeira · Sentinel-2, EOX",
+      "text": "© OpenStreetMap · relief Regional Government of Madeira · Sentinel-2, EOX",
       "slot": "credit",
       "style": "credit"
     }
@@ -69,6 +69,6 @@
     }
   ],
   "endCard": {
-    "cta": "Mapa grátis no Google Play, para Android. Link na bio."
+    "cta": "Free map on Google Play, Android. Link in bio."
   }
 }

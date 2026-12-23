@@ -16,14 +16,16 @@ plane; 3 loses *It isn't snow. It's mist.* and the Seixal clip, which shows sun;
 So: no jokes that wink, no lines about feelings, no carols. Each hook is a fact or something somebody really says
 (`STRATEGY.md` §3 A, B, E). Sound is the lead's own recordings. The drafts before are in git (b9a9ab8).
 
-## 1. `noite-do-mercado`, 23 Dec, Portuguese, locals. Source B, one useful fact
+**All four in English on screen (the lead, 23 Dec: *"I prefer to have the text in English"*).**
 
-*Às 15h fecham as ruas junto ao Mercado.* / *Noite do Mercado: às 17h fecham mais.* / *A festa vai até às 7h.*
+## 1. `noite-do-mercado`, 23 Dec, English, locals and visitors. Source B, one useful fact
+
+*Streets by the market close at 3pm.* / *Funchal Market Night: more close at 5pm.* / *It goes on until 7am.*
 Every road runs down to the Mercado. Facts: dnoticias.pt, 16 and 22 Dec 2026. **Post before 15:00.**
 
-## 2. `caminho-de-casa`, 24 Dec, Portuguese, families. Source E, recognition
+## 2. `caminho-de-casa`, 24 Dec, English, families. Source E, recognition
 
-*"Já aterrei."* / *"Estou quase aí."* / *Ainda vai em Machico.* / *Santana. Feliz Natal.*
+*"I've landed."* / *"Nearly there."* / *Still in Machico.* / *Santana. Merry Christmas.*
 A plane at Santa Cruz (iph-7687), then the road from the airport, which really is in Machico when the line says so.
 
 ## 3. `white-christmas`, 25 Dec, English, visitors. Source A, the moment

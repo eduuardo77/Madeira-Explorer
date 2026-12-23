@@ -18,8 +18,8 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const font = (w) => `data:font/woff2;base64,${readFileSync(path.join(root, `docs/tripvideo/fonts/Inter-${w}.woff2`)).toString('base64')}`;
 /** `y`: how far down the still the picture under the cut begins, px of 1920. */
 const COVERS = [
-  { slug: 'noite-do-mercado', field: '#1F6F4A', title: 'Noite do Mercado.<br><em>Às 15h fecham as&nbsp;ruas.</em>', clip: 'trip-mercado', at: 9.2, y: 640 },
-  { slug: 'caminho-de-casa', field: '#1F6F4A', title: '“Já aterrei.”', clip: 'iph-7687', at: 1.2, y: 300 },
+  { slug: 'noite-do-mercado', field: '#1F6F4A', title: 'Market Night.<br><em>Streets close at&nbsp;3pm.</em>', clip: 'trip-mercado', at: 9.2, y: 640 },
+  { slug: 'caminho-de-casa', field: '#1F6F4A', title: '“I’ve landed.”', clip: 'iph-7687', at: 1.2, y: 300 },
   { slug: 'white-christmas', field: '#5B3F9E', title: 'This is Madeira <em>in January.</em>', clip: 'iph-7857', at: 6.4, y: 640 },
   { slug: 'forget-the-roads', field: '#5B3F9E', title: 'A week in Madeira, <em>in ten seconds.</em>', clip: 'trip-semana', at: 9.0, phone: true },
 ];

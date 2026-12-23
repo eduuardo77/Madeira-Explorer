@@ -233,8 +233,9 @@ permission, L3 privacy contact.
       clear of *Feito com Bruma*. 1,491 tests; every frame of six made-up trips scanned: no black, no stamp
       cut or over the words. **On the P30 23 Dec** (`bruma-field-t377.apk`, with T-376; backup
       `backups/p30-2026-12-23-before-t377`): 15 Dec's preview, 2 km, 361 frames in about 6 s, 4.7% janky, 99th
-      percentile 21 ms (field build). **Left:** the lead on the motion (it comes in faster, 1.4 levels a second
-      against 1.0), a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      percentile 21 ms (field build). The lead on the motion, 23 Dec: "looks right"; **not on where the stamp pops up**:
+      stills of three other places (`tools/preview-stamp-choices.mjs`, `stamp-choices.jpg`), not chosen yet.
+      **Left:** the stamp, a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

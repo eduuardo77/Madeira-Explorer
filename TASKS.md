@@ -420,7 +420,8 @@ permission, L3 privacy contact.
       English ones), AI declaration answered "do not label" by the lead. They go live by themselves
       once approved. Upload one file at a time, or Play shuffles the order.
       Published the same day. Version 21 live 23 Dec.
-      **Left:** the listing text.
+      **23 Dec: the texts without place counts sent for review** in en, pt and de; the other four
+      already matched `store/listing/`. **Left:** see them live.
       History: `docs/task-history.md`.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).**

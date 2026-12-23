@@ -12,6 +12,8 @@ review at Google, has the old behaviour. The fixes need a version 22.
 | In-app timelapse (▶) | 3.5 | 3.5 | Unchanged: a flat map, mostly empty sea |
 | Engineering | 8 | 8 | Survives a dark screen, but has no fallback for phones without 60 fps (R1) |
 
+**What is still worth improving, in order:** [trip-video-improvements.md](trip-video-improvements.md) (23 December).
+
 The scores are one reviewer's judgement, not a measurement. Everything under "Measured" was measured.
 
 ## 0. Second run, 22 December, after T-373 and T-374

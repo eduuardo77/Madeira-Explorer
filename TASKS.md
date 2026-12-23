@@ -420,18 +420,6 @@ permission, L3 privacy contact.
       — ✅ **A close X, top right (the lead, 23 Nov, 12:20 on the P30):** the same action as
       *Agora não*, 40 dp drawn, 60 dp to the finger, said *Fechar*. Tapped on the P30: back to
       the passport.
-- [ ] **T-317** **Store screenshots from a modelled month (22 Nov, started).**
-      Store screenshots from a modelled month (`tools/make-demo-db.mjs`) are upload-ready in
-      `store/screenshots/{en,pt,de}/`; listing text rewritten in `store/listing/*.txt` (9 Dec).
-      **21 Dec: screens retaken on the P30** (version 1.0.3, demo week), green button in panel 1,
-      cream passport, no place totals. `store-shots-prepare.py`, then `render-store-shots.py`.
-      **22 Dec: all 15 images sent to Google for review** (en, de, pt; es, fr, nl and pl show the
-      English ones), AI declaration answered "do not label" by the lead. They go live by themselves
-      once approved. Upload one file at a time, or Play shuffles the order.
-      Published the same day. Version 21 live 23 Dec.
-      **23 Dec: the texts without place counts sent for review** in en, pt and de; the other four
-      already matched `store/listing/`. **Left:** see them live.
-      History: `docs/task-history.md`.
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).**
       Driven road left dark by a GPS gap: `corridorBetween` joins (MATCHER_VERSION 7), on the P30
@@ -1306,8 +1294,8 @@ Cheap answers to expensive questions. Nothing here requires the app to exist.
       T-094
 - [ ] **T-132** Collect and act on beta feedback ⇠ T-129
 - [ ] **T-133** Store listing — screenshots, copy, preview video ⇠ M6
-      Store listing. Feature graphic G2 (24 Nov) and screenshots (T-317) ready. **Left:** the lead
-      uploads them to Play.
+      Store listing. Feature graphic G2 (24 Nov) ready to upload; screenshots and
+      texts (T-317) live 23 Dec. **Left:** check whether G2 is the graphic on Play.
       History: `docs/task-history.md`.
 - [ ] **T-134** Verify ≥10 real week-long trips recorded end to end with no tracking failure
       ⇠ T-129

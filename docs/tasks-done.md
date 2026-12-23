@@ -9,6 +9,19 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-317** **Store screenshots from a modelled month (22 Nov, started).**
+      Store screenshots from a modelled month (`tools/make-demo-db.mjs`) are upload-ready in
+      `store/screenshots/{en,pt,de}/`; listing text rewritten in `store/listing/*.txt` (9 Dec).
+      **21 Dec: screens retaken on the P30** (version 1.0.3, demo week), green button in panel 1,
+      cream passport, no place totals. `store-shots-prepare.py`, then `render-store-shots.py`.
+      **22 Dec: all 15 images sent to Google for review** (en, de, pt; es, fr, nl and pl show the
+      English ones), AI declaration answered "do not label" by the lead. They go live by themselves
+      once approved. Upload one file at a time, or Play shuffles the order.
+      Published the same day. Version 21 live 23 Dec.
+      **23 Dec: the texts without place counts sent for review** in en, pt and de; the other four
+      already matched `store/listing/`. **Live 23 Dec**: all seven
+      languages on the public page match the files character for character.
+      History: `docs/task-history.md`.
 - [x] **T-372** **The privacy policy says day ends are hidden (22 Dec, the lead: "Add it and rebuild").**
       300 m round each day's start and end, in the video and in a recording sent to us; English and
       Portuguese (German shows the English). In version 21, dated 2026-12-22. **Published on

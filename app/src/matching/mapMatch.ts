@@ -491,6 +491,8 @@ export type MatchResult = {
    * none yet: at least `MOTION_CONTEXT_MS` older than the newest fix.
    */
   resumeTs: number | null;
+  /** Every such fix, in time order: `resumeTs` is the last (`exportStore.ts`). */
+  starts: number[];
 };
 
 /** A chain's worth of a pass: what it matched, and over which fixes. */
@@ -592,12 +594,7 @@ export function* matchTraceInSteps(
   const newest = usable.length === 0 ? Number.NEGATIVE_INFINITY : usable[usable.length - 1].ts;
   const inside = (ts: number) =>
     chains.some((chain) => chain.anchors[0].ts < ts && ts <= chain.anchors[chain.anchors.length - 1].ts);
-  let resumeTs: number | null = null;
-  for (const start of firstPass.starts) {
-    if (start <= newest - MOTION_CONTEXT_MS && !inside(start)) {
-      resumeTs = start;
-    }
-  }
+  const starts = firstPass.starts.filter((start) => start <= newest - MOTION_CONTEXT_MS && !inside(start));
 
   return {
     chains,
@@ -610,7 +607,8 @@ export function* matchTraceInSteps(
       chains: chains.length,
       chainsDropped: dropped,
     },
-    resumeTs,
+    resumeTs: starts[starts.length - 1] ?? null,
+    starts,
   };
 }
 

@@ -66,7 +66,7 @@ export async function loadVideoSource(tripId: number | undefined, language: Lang
 
   // A day is cut out of the whole trip's masked roads, as its film is (`souvenirPlan.ts`).
   const inRange = (ts: number) => range === undefined || (ts >= range.fromTs && ts < range.toTs);
-  const segments = (await exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M))
+  const segments = (await exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M, trip.id))
     .map((segment) => segment.fixes.filter((fix) => inRange(fix.ts)))
     .filter((fixes) => fixes.length >= 2);
   // Fewer points, the same line, and clipped again: simplifying can cut a bend back into the mask.

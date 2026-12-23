@@ -220,6 +220,16 @@ permission, L3 privacy contact.
       `keepScreenOn` follows the export: on the P30 the flag is set while saving and gone after a save, a cancel
       and leaving the screen midway; the failure path shares the same line and was not provoked. A locked
       screen during an export is still untested. 1,472 tests. **Left:** a store build (version 22), the lead's word.
+- [x] **T-378** **The first replay after a start: 21 to 26 s, now 2.3 s (P30, 23 Dec, the lead: "Build the fix").**
+      `exportRoadSegments` matched the whole masked trip again in every process, and the passport and the
+      replay each ran a copy at once. Now one at a time, and the chains are kept in `export_match`
+      (migration 6). ⚠ The map's resume rule is not enough: the masked trace also loses fixes behind it (a new
+      day's end near an old road), so each resume point carries a mark of the fixes before it
+      (`exportStore.ts`), and today's masks still cut last. The lead's trip matched evening by evening, 68
+      days, gives the same roads as from scratch (centimetre rounding), 1 to 6% of the fixes matched again on
+      a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
+      1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
+      closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
 - [~] **T-377** **A day's road higher and closer, seen from the side that shows it; a calmer last card (23 Dec,
       the lead, from stills: "C for the road and A for the last card").** D-119 amended. (1) `closerToTheDay`:
       the road fills the width (at most 2.5 levels nearer) and rests above the Reels caption; the frame's top
@@ -240,13 +250,7 @@ permission, L3 privacy contact.
       a stamp lands on the geofence it was earned at, else on the drawn road at that moment (of the lead's 32
       stamps, 3 change geofence, 1 goes to the road); with no room above, it slides round the ring to the side
       with less road. 1,498 tests, every frame scanned again, 5 Dec seen right (`bruma-field-t377-stamp.apk`).
-      ⚠ **The first replay after the app starts afresh waits 21 to 26 s (P30, 23 Dec, cause found, not fixed):**
-      `exportRoadSegments` matches the whole masked trip (6,721 fixes) again in every process and keeps it in
-      memory only, where the map's own chains are stored (`matched_chain`). The passport starts the same work
-      on opening (26 s alone, its other slow half included) and the replay starts a second copy beside it
-      instead of waiting for the first. Once done, the replay is ready in about 2 s. Not the 129 masks: on
-      this PC matching takes the same with one. T-329's 2.7 s left the matching out. Fix: share the run in
-      progress, and store the result as the map's is. **Left:** a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      The first replay's 26 s wait: T-378. **Left:** a save and a turning day on the phone, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

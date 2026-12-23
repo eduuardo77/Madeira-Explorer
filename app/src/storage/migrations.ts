@@ -287,4 +287,25 @@ export const MIGRATIONS: Migration[] = [
         );`,
     ],
   },
+  {
+    id: 6,
+    name: 'export_match',
+    statements: [
+      // ---------------------------------------------------------------------
+      // export_match — the masked trip's matched road, for the replay and the
+      // video (T-378). DERIVED, like `matched_chain`, and replaced freely. One
+      // row a trip. It was matched whole at every start of the app: 21 to 26 s
+      // on the P30. `matching/exportStore.ts` decides what of it still stands.
+      // ---------------------------------------------------------------------
+      `CREATE TABLE export_match (
+         trip_id  INTEGER PRIMARY KEY REFERENCES trip(id),
+         version  TEXT    NOT NULL,
+         -- A mark of the fixes it was matched from, and JSON: [{ts, mark}, ...]
+         -- for each point matching can resume from, and the chains.
+         whole    TEXT    NOT NULL,
+         starts   TEXT    NOT NULL,
+         chains   TEXT    NOT NULL
+       );`,
+    ],
+  },
 ];

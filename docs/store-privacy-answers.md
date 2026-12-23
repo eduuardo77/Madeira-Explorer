@@ -38,7 +38,7 @@ All in the app's own database (`madeira.db`), readable only by the app:
 |---|---|---|
 | Positions with time, accuracy and speed | `raw_fix` | The trip itself; never sent by the app |
 | Motion sensor readings and walking or driving changes | `sensor_sample`, `activity_event` | D-094 |
-| The roads matched from the positions | `matched_chain`, `match_progress` | What the map lights |
+| The roads matched from the positions | `matched_chain`, `match_progress`, `export_match` | What the map lights |
 | Trips, stamps earned and when | `trip`, `stamp_award` | |
 | Place entries and exits | `geofence_event` | |
 | A diary of whether recording worked | `recording_event` | For the day-after check (T-049) |

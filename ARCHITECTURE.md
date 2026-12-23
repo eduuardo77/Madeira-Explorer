@@ -165,7 +165,7 @@ Recompute region_progress
 
 ⚠ **As built, 2026-09-27 (D-093, `app/src/matching/`).** Matching runs when the map opens, not in
 a background burst: on the P30 it costs about a millisecond a moving fix, and only what is new since
-the last visit is matched (`matched_chain`, `match_progress`, derived and regenerable). The movement
+the last visit is matched (`matched_chain`, `match_progress`, derived and regenerable; the masked trip's in `export_match`, T-378). The movement
 bouts come from the receiver's reported speed (`motionGate.ts`); gaps are bridged by the shortest
 plausible route, which is how tunnels light; there is no barometer term and no separate levada
 corridor (levada paths and channels are in the network). The spatial index is a grid over typed

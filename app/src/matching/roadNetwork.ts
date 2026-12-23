@@ -23,12 +23,15 @@
 import { carRoadShare, type Box as CarShareBox } from './carRoadShare';
 import type { TraceSegment } from '../map/traceGeoJson';
 import * as activityEventDao from '../storage/dao/activityEventDao';
+import * as exportMatchDao from '../storage/dao/exportMatchDao';
 import * as matchedChainDao from '../storage/dao/matchedChainDao';
 import * as rawFixDao from '../storage/dao/rawFixDao';
+import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import { activitiesAt } from '../recording/activityTimeline';
 import { chainVersion, fromStored, keptBefore, resumeFrom, toStored } from './chainStore';
 import { matchTraceInSteps, MOTION_CONTEXT_MS } from './mapMatch';
 import type { MatchedChain, MatchFix, MatchStats } from './mapMatch';
+import { markFixes, mergeExport, resumeExport } from './exportStore';
 import { decodeRoadGraphInSteps } from './roadGraph';
 import type { DecodePhase, RoadFile, RoadGraph } from './roadGraph';
 import {
@@ -349,6 +352,8 @@ function startOfToday(): number {
 }
 
 let exportCached: { key: string; value: TraceSegment[] } | null = null;
+/** The export being matched now, or the last one: the next waits for it. */
+let exportRunning: Promise<unknown> = Promise.resolve();
 
 /**
  * The fixes, each labelled with what the phone's motion sensors said at the
@@ -386,11 +391,44 @@ async function withActivities(fixes: readonly MatchFix[]): Promise<MatchFix[]> {
  * `fixes` must already be the masked export trace (`getExportableTrace`);
  * `masks` are the points it was masked around (`ExportableTrace.masks`: the
  * places slept and each day's ends), and `maskRadiusM` their radius. Strokes are in time order, as the film draws them.
+ *
+ * ⚠ One at a time (T-378): the passport asks on opening and the replay a moment
+ * later, and two matchings of the same trip side by side took twice as long.
  */
-export async function exportRoadSegments(
+export function exportRoadSegments(
   fixes: readonly MatchFix[],
   masks: ReadonlyArray<{ lat: number; lon: number }>,
-  maskRadiusM: number
+  maskRadiusM: number,
+  tripId: number
+): Promise<TraceSegment[]> {
+  const run = exportRunning.then(() => exportSegmentsNow(fixes, masks, maskRadiusM, tripId));
+  exportRunning = run.catch(() => undefined);
+  return run;
+}
+
+/** The masked trace's chains, matching only what changed since they were kept (`exportStore.ts`). */
+async function exportChains(network: RoadGraph, fixes: readonly MatchFix[], tripId: number): Promise<MatchedChain[]> {
+  const version = chainVersion(network.version);
+  // Kept chains only save time: without them the trip is matched whole, as before.
+  const kept = await exportMatchDao.getKept(tripId, version).catch(() => null);
+  if (kept !== null && kept.whole === markFixes(fixes, []).whole) {
+    return kept.chains.map(fromStored);
+  }
+  const resume = resumeExport(kept, fixes);
+  const subset = await withActivities(fixes.filter((fix) => fix.ts >= resume.fromTs - MOTION_CONTEXT_MS));
+  const { value } = await runInSlices(matchTraceInSteps(network, subset, { fromTs: resume.fromTs }));
+  const next = mergeExport(version, fixes, resume, value);
+  await exportMatchDao
+    .keep(tripId, next)
+    .catch((error: unknown) => recordingEventDao.logError('keep export match', error));
+  return next.chains.map(fromStored);
+}
+
+async function exportSegmentsNow(
+  fixes: readonly MatchFix[],
+  masks: ReadonlyArray<{ lat: number; lon: number }>,
+  maskRadiusM: number,
+  tripId: number
 ): Promise<TraceSegment[]> {
   const network = await loadRoadGraph();
   // The passport asks the film planner whether there is a film on every visit
@@ -399,8 +437,7 @@ export async function exportRoadSegments(
   if (exportCached !== null && exportCached.key === key) {
     return exportCached.value;
   }
-  const { value } = await runInSlices(matchTraceInSteps(network, await withActivities(fixes)));
-  const chains = value.chains;
+  const chains = await exportChains(network, fixes, tripId);
   const segments: TraceSegment[] = [];
   for (const chain of chains) {
     // Run by run, so the film can fade tunnels and cable cars.

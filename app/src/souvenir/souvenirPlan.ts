@@ -84,7 +84,7 @@ export async function getSouvenirComposition({
       awards.reduce((latest, award) => Math.max(latest, award.awarded_ts), 0), progress.total].join(':');
     if (lastComposition !== null && lastComposition.key === key) return lastComposition.value;
 
-    const roads = (await exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M))
+    const roads = (await exportRoadSegments(trace.fixes, trace.masks, MASK_RADIUS_M, trip.id))
       .map((segment) => ({ ...segment, fixes: keepSimplified(segment.fixes.filter((fix) => inRange(fix.ts))) }))
       .filter((segment) => segment.fixes.length >= 2);
 

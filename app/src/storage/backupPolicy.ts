@@ -43,6 +43,7 @@ export const USER_TABLES = [
   'stamp_award',
   'matched_chain',
   'match_progress',
+  'export_match',
   'activity_event',
   'recording_event',
   'app_state',

@@ -27,23 +27,23 @@
     {
       "at": 0,
       "dur": 3.2,
-      "text": "Quem vem do Porto Moniz\njá vai atrasado.",
+      "text": "Às 15h fecham as ruas\njunto ao Mercado.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 3.4,
       "dur": 2.5,
-      "text": "Hoje é Noite\ndo Mercado.",
+      "text": "Noite do Mercado:\nàs 17h fecham mais.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 6.1,
       "dur": 4.6,
-      "text": "As ruas à volta fecham às 15h.\nBoa sorte a estacionar.",
+      "text": "A festa vai\naté às 7h.",
       "slot": "hook",
-      "style": "caption"
+      "style": "hook"
     },
     {
       "at": 7.6,
@@ -55,7 +55,7 @@
   ],
   "beds": [
     {
-      "src": "audio/adeste-fideles.wav",
+      "src": "audio/mar-reis-magos.wav",
       "gainDb": 0
     }
   ],

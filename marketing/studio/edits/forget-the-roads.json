@@ -39,27 +39,27 @@
     {
       "at": 0,
       "dur": 2.9,
-      "text": "You’ll forget half these\nroads by January.",
+      "text": "A week in Madeira,\nin ten seconds.",
       "slot": "hook",
       "style": "hook"
     },
     {
       "at": 3.0,
       "dur": 2.0,
-      "text": "Your phone won’t.",
+      "text": "Drawn while\nyou drive.",
       "slot": "hook",
       "style": "hook"
     },
     {
-      "at": 5.1,
-      "dur": 5.4,
+      "at": 0,
+      "dur": 10.5,
       "text": "Demo trip.",
       "slot": "sea",
       "style": "note"
     },
     {
       "at": 8.45,
-      "dur": 2.05,
+      "dur": 2.0,
       "text": "Bruma makes this video\nof your trip.",
       "slot": "hook",
       "style": "caption"
@@ -74,7 +74,7 @@
   ],
   "beds": [
     {
-      "src": "audio/volta-a-ilha.wav",
+      "src": "audio/mar-seixal.wav",
       "gainDb": 0
     }
   ],

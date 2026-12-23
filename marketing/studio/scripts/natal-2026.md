@@ -12,48 +12,26 @@ Map pictures: the app's own video renderer, on real roads, with trips nobody mad
 best line; 2 loses the privacy ending (the light dying short of home read as someone who never arrived) and the second
 plane; 3 loses *It isn't snow. It's mist.* and the Seixal clip, which shows sun; 4 gets a stake and says it is a demo.
 
-## 1. `noite-do-mercado`, 23 Dec, Portuguese, for locals. 12 s
+**Third draft, 23 Dec, after the lead watched them:** *"the text seems a bit corny. The music too. Use better hooks."*
+So: no jokes that wink, no lines about feelings, no carols. Each hook is a fact or something somebody really says
+(`STRATEGY.md` §3 A, B, E). Sound is the lead's own recordings. The drafts before are in git (b9a9ab8).
 
-See: the island under its mist. Porto Moniz lights first, then the rest, and every road runs down at once to the
-Mercado dos Lavradores as the camera closes in.
+## 1. `noite-do-mercado`, 23 Dec, Portuguese, locals. Source B, one useful fact
 
-- Hook: *Quem vem do Porto Moniz já vai atrasado.*
-- *Hoje é Noite do Mercado.*
-- *As ruas à volta fecham às 15h. Boa sorte a estacionar.*
+*Às 15h fecham as ruas junto ao Mercado.* / *Noite do Mercado: às 17h fecham mais.* / *A festa vai até às 7h.*
+Every road runs down to the Mercado. Facts: dnoticias.pt, 16 and 22 Dec 2026. **Post before 15:00.**
 
-Facts: streets by the Mercado closed to traffic from 15:00 on 23 Dec 2026, more from 17:00 (dnoticias.pt, 16 and
-22 Dec 2026). **Post before 15:00.** Sound: *Adeste Fideles*.
+## 2. `caminho-de-casa`, 24 Dec, Portuguese, families. Source E, recognition
 
-## 2. `caminho-de-casa`, 24 Dec, Portuguese, for families with someone abroad. 12 s
+*"Já aterrei."* / *"Estou quase aí."* / *Ainda vai em Machico.* / *Santana. Feliz Natal.*
+A plane at Santa Cruz (iph-7687), then the road from the airport, which really is in Machico when the line says so.
 
-See: a jet coming in at Santa Cruz (real, iph-7687). Then the map: one road leaves the airport and lights up over to
-the north coast, to Santana, and stays lit.
+## 3. `white-christmas`, 25 Dec, English, visitors. Source A, the moment
 
-- Hook, on the plane: *Há quem só venha uma vez por ano.*
-- On the road: *E ainda sabe o caminho de cor.*
-- Arriving: *Em Santana, a mesa já está posta.*
+*This is Madeira in January.* / *Our white Christmas is just mist.* / *It clears as you drive.*
+Seixal, filmed 11 January 2026 at 12:22 (iph-7857), then the map under its mist and the roads clearing it.
 
-Sound: *Noite Feliz*.
+## 4. `forget-the-roads`, from 29 Dec, English, visitors. Source C, the line
 
-## 3. `white-christmas`, 25 Dec, English, for visitors. 12 s
-
-See: white mountains, turning slowly; it reads as snow. Then the whole white island, and roads clearing it green.
-
-- Hook: *White Christmas in Madeira.*
-- *Nobody here owns a snow shovel.*
-- *It's mist. In Portuguese, bruma.*
-- On the roads: *We named the app after it.*
-
-Sound: *Deck the Halls*.
-
-## 4. `forget-the-roads`, after Christmas, English, for visitors planning. 13 s
-
-See: a road being drawn; then the video the app makes, its own words and stamps kept, to its last card.
-
-- Hook: *You'll forget half these roads by January.*
-- *Your phone won't.*
-- *Bruma makes this video of your trip.*
-- Note, throughout the app's part: *Demo trip.*
-
-Facts: free for everybody (D-119), in version 1.0.4. The stamps and km are the trip's own, never a possible total.
-Sound: an original phrase on the same music box.
+*A week in Madeira, in ten seconds.* / *Drawn while you drive.* / *Bruma makes this video of your trip.*
+*Demo trip.* from the first frame to the app's last card.

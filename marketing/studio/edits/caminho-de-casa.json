@@ -26,23 +26,31 @@
   "text": [
     {
       "at": 0,
-      "dur": 2.7,
-      "text": "Há quem só venha\numa vez por ano.",
+      "dur": 2.0,
+      "text": "“Já aterrei.”",
       "slot": "hook",
       "style": "hook"
     },
     {
-      "at": 2.9,
-      "dur": 2.9,
-      "text": "E ainda sabe\no caminho de cor.",
+      "at": 2.0,
+      "dur": 2.0,
+      "text": "“Estou quase aí.”",
       "slot": "hook",
       "style": "hook",
       "shade": "strong"
     },
     {
-      "at": 6.4,
-      "dur": 4.8,
-      "text": "Em Santana, a mesa\njá está posta.",
+      "at": 4.05,
+      "dur": 2.0,
+      "text": "Ainda vai\nem Machico.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 6.6,
+      "dur": 4.6,
+      "text": "Santana.\nFeliz Natal.",
       "slot": "hook",
       "style": "hook"
     },
@@ -56,8 +64,8 @@
   ],
   "beds": [
     {
-      "src": "audio/noite-feliz.wav",
-      "gainDb": 0
+      "src": "audio/mar-reis-magos.wav",
+      "gainDb": -3
     }
   ],
   "endCard": {

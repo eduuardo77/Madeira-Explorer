@@ -778,7 +778,7 @@ function paintOverlay(ctx, o, f) {
   // Where the stamp lands first: a name it would cover is not drawn (T-369).
   const stamp = o.stamp ? stampPlace(o.stamp) : null;
   // Two places close together would print one name over the other: the second waits.
-  const taken = stamp ? [stamp.box] : [];
+  const taken = stamp ? [stamp.box, { x0: stamp.px - STAMP_RING, x1: stamp.px + STAMP_RING, y0: stamp.py - STAMP_RING, y1: stamp.py + STAMP_RING }] : [];
   for (const l of o.labels) placeLabel(ctx, l, taken);
   if (stamp) landingStamp(ctx, o.stamp, stamp);
   if (o.mark) mark(ctx);
@@ -793,7 +793,7 @@ function paintOverlay(ctx, o, f) {
 /**
  * The frame's top fading into the sea behind the words (T-377): a day seen from
  * close has its mountains and their mist there, white on white with the km.
- * Gone by 270 points, where the day's road begins (`videoJob` DAY_ROAD_TOP).
+ * Gone by 270 points; the day's road may reach up into its thin end (`videoJob` DAY_ROAD_TOP).
  */
 function shade(ctx, share) {
   const g = ctx.createLinearGradient(0, 0, 0, 270);
@@ -932,12 +932,12 @@ function drawStamp(ctx, art, cx, cy, size) {
 
 /**
  * A place's name beside the road, `bruma-trip-label`: centred over it, kept off
- * the words at the top. Not drawn when it would cross the frame's edge or lie
+ * the words at the top, or under it (`labelBelow`). Not drawn when it would cross the frame's edge or lie
  * under the stamp (T-369): moved off its place, a name named the wrong spot.
  */
 function placeLabel(ctx, l, taken) {
   const [px, py] = project(l.lon, l.lat);
-  const y = py - 12;
+  const y = l.below ? py + 26 : py - 12;
   if (!(px > 0 && px < W && y > 240 && y < H - 8) || l.opacity <= 0.01) return;
   const size = 44 / 3;
   const w = measure(ctx, l.text, size, 600, 0);

@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { TimedRoad } from './pacedFilm.ts';
-import { stampSide, stampSpot } from './videoStampSpot.ts';
+import { labelBelow, stampSide, stampSpot } from './videoStampSpot.ts';
 
 const START = { lat: 10, lon: 20, radiusM: 250 };
 const END = { lat: 10, lon: 20.1, radiusM: 250 };
@@ -51,4 +51,16 @@ test('the frame edge outranks the road', () => {
   const camera = { lon: 0, lat: 0, zoom: 12, bearing: 0, pitch: 50 };
   const at = { lat: 0, lon: 0.04 }; // about 116 points right of the middle
   assert.equal(stampSide(at, camera, [{ coordinates: [[0, 0], [0.04, 0]] }], 360), -1);
+});
+
+test('a name goes under its place only when a ring lies where it would be written', () => {
+  const camera = { lon: 0, lat: 0, zoom: 12, bearing: 0, pitch: 0 };
+  const at = { lat: 0, lon: 0, name: 'Village' };
+  const up = (points: number) => (points * 360) / (256 * 2 ** 12);
+  assert.equal(labelBelow(at, [], camera), false);
+  assert.equal(labelBelow(at, [{ lat: up(18), lon: up(-10) }], camera), true);
+  assert.equal(labelBelow(at, [{ lat: up(-40), lon: 0 }], camera), false);
+  assert.equal(labelBelow(at, [{ lat: up(18), lon: up(120) }], camera), false);
+  // The same ring, seen from the other side, is under the place.
+  assert.equal(labelBelow(at, [{ lat: up(30), lon: 0 }], { ...camera, bearing: 180 }), false);
 });

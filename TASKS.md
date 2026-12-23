@@ -253,8 +253,13 @@ permission, L3 privacy contact.
       The first replay's 26 s wait: T-378. **A turning day saved on the P30
       (17 Oct, 124 km, 10 stamps in the database, 9 counted):** 900 frames, 1080 x 1920 at 60, in 22.6 s, no
       frame dropped, black or frozen. Seen in it, not changed: 3 of the 9 stamps land (a stamp waits for the
-      one before); *Seixal* is written over São Vicente's ring; the island is small, with much empty sea,
-      while it is seen end on (about 35 to 100 km). **Left:** version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      one before). **Changed after it, the lead from stills ("Build B"):** the road may rise to just under the
+      words (`DAY_ROAD_TOP` 205, was 262), so an island seen end on is up to about 40% bigger; and a name goes
+      under its place where a landing stamp's ring would be written over (`labelBelow`). Of the lead's 23 days
+      with a road, 4 change (10, 17 and 18 Oct, 21 Nov); the zoom moves at most 0.82 levels a second on
+      them, was 0.72. 1,503 tests, six made-up trips scanned frame by frame, 17 Oct's preview seen on the P30
+      (`bruma-field-t377b.apk`, backup `backups/p30-2026-12-23-before-t377-closer`); not saved again with it.
+      **Left:** the lead on the motion, version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
 - [~] **T-376** **The phone's three buttons covered the walk button (22 Dec, the lead, on a Xiaomi).** The app
       draws edge to edge and every foot was a fixed 24 to 40 dp, enough for the gesture line, not for a 48 dp
       button bar. `bottomClearance` takes the larger of the design and the bar plus 8 dp, the bar read from

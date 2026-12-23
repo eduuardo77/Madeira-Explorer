@@ -20,9 +20,9 @@ import type { Language } from '../i18n/languages.ts';
 import { headAt, planPacedFilm, type PacedAward, type PacedFilm, type TimedRoad } from './pacedFilm.ts';
 import { orbitBearings, verticalReach, zoomToHoldPoints } from './videoCamera.ts';
 import { drapePieces, type Box } from './videoMist.ts';
-import { stampSide } from './videoStampSpot.ts';
+import { labelBelow, stampSide } from './videoStampSpot.ts';
 import { clearestSide, shareToward, sharesRound, type Relief } from './videoRelief.ts';
-import { overlayAt, planOverlay, type OverlayFrame, type OverlayPlace, type PassedPlace } from './videoOverlay.ts';
+import { LABEL_MS, overlayAt, planOverlay, STAMP_MS, type OverlayFrame, type OverlayPlace, type PassedPlace } from './videoOverlay.ts';
 import { closenessAt, DRAW_FROM_MS, DRAW_TO_MS, NORTH_UP_MS, roadClockAt, SCENES, smoothstep, tiltAt, TRIP_VIDEO_MS } from './tripTimeline.ts';
 
 /** The video's frame, in points: 9:16, as phones show stories and reels. */
@@ -238,6 +238,12 @@ export function buildVideoJob(input: VideoJobInput, prepared: PreparedVideo = pr
     const camera = cameras[Math.min(cameras.length - 1, Math.round(s.startMs / stepMs))];
     return [s.placeId, stampSide(input.places.get(s.placeId)!, camera, paced.strokes, VIDEO_WIDTH)];
   }));
+  // A name goes under its place when above it a stamp's ring would be written over; once too, so it never jumps.
+  for (const label of plan.labels) {
+    const camera = cameras[Math.min(cameras.length - 1, Math.round(label.startMs / stepMs))];
+    const ringed = plan.stamps.filter((s) => s.startMs < label.startMs + LABEL_MS && label.startMs < s.startMs + STAMP_MS).map((s) => plan.places.get(s.placeId)!);
+    label.below = labelBelow(plan.places.get(label.placeId)!, ringed, camera);
+  }
   for (let i = 0; i < cameras.length; i += 1) {
     const t = i * stepMs;
     const c = cameras[i];
@@ -479,8 +485,13 @@ function bearingsThatSee(turn: Parameters<typeof orbitBearings>[0], road: Readon
 export const DAY_MAX_CLOSER = 2.5;
 /** Where the day's road rests: just above the Reels caption (`reel-safe-bottom`, 670 of 1920), points. */
 export const DAY_FLOOR = VIDEO_HEIGHT - 670 / 3 - 14;
-/** The highest the day's road reaches: below the shade behind the words (`renderer.js` `shade`), points. */
-export const DAY_ROAD_TOP = 262;
+/**
+ * The highest the day's road reaches: just under the words, points (the lead,
+ * 23 Dec 2026, from stills). At 262, below their shade, an island seen end on
+ * filled the height and left the width empty: a day round the north was small
+ * for half its film.
+ */
+export const DAY_ROAD_TOP = 205;
 /** The room kept at the frame's sides, points. */
 export const DAY_SIDES = 34;
 /** The camera comes in after the cut to mist, and is back on the whole island before the last card, ms. */

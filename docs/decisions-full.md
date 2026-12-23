@@ -6416,6 +6416,9 @@ streets stays a small mark, and the mist and the ground are only drawn for this 
   the words, faded into the sea there. This gives up "the island below the words" for a day's video;
   a whole trip keeps it. Rejected: raising the road alone (most days came out smaller) and the
   same camera with no fade (white mist under white words).
+  Later the same day ("Build B", from stills of a real day): the road may rise to just under the words,
+  so an island seen end on is not small in an empty sea. Rejected: letting it also run down under the
+  Reels caption (bigger still, but the caption covers the road, at times where it is being drawn).
 - **The camera looks from a side the mountains leave open.** Where under 60% of the road would be in
   sight, it makes one turn past the clearest side, whole trips included. Rejected: always turning
   (a day on the south coast is best seen from the south) and a rule by latitude like the north

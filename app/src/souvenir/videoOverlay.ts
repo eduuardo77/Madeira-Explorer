@@ -79,7 +79,7 @@ export type OverlayInput = {
 
 export type OverlayPlan = OverlayInput & {
   stamps: { startMs: number; placeId: string }[];
-  labels: { startMs: number; placeId: string }[];
+  labels: { startMs: number; placeId: string; below?: boolean }[];
   /** For each stroke, whether the head arrives at it from far away. */
   arrivesFar: boolean[];
   /** The two stamps the last card shows: the first earned and the last. */
@@ -103,7 +103,7 @@ export type OverlayFrame = {
   /** How far the top of the frame fades into the sea behind the words, 0 to 1: a close day's mountains stand there (T-377, set by `videoJob`). */
   shade: number;
   stamp: { placeId: string; lon: number; lat: number; scale: number; opacity: number; /** Where it goes with no room above its place: 1 right, -1 left (`stampSide`). */ side?: 1 | -1 } | null;
-  labels: { text: string; lon: number; lat: number; opacity: number }[];
+  labels: { text: string; lon: number; lat: number; opacity: number; /** Under its place, not over it (`labelBelow`). */ below?: boolean }[];
   head: { lon: number; lat: number; opacity: number; scale: number; tail: [number, number][] } | null;
 };
 
@@ -258,7 +258,7 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     .map((l) => {
       const place = plan.places.get(l.placeId)!;
       const u = t - l.startMs;
-      return { text: place.name, lon: place.lon, lat: place.lat, opacity: Math.min(easeOut(u / 200), 1 - easeOut((u - (LABEL_MS - 300)) / 300)) };
+      return { text: place.name, lon: place.lon, lat: place.lat, below: l.below === true, opacity: Math.min(easeOut(u / 200), 1 - easeOut((u - (LABEL_MS - 300)) / 300)) };
     });
   frame.head = headFrame(plan, t);
   return frame;

@@ -56,7 +56,7 @@ Scheduled in Meta Business Suite at 19:00, captions as in `feed-captions-2026-12
   `reels/reel-2-cover.png`, scene `collect-cover` in `tools/preview-reels.mjs`, the island map
   with the Ponta de São Lourenço, Cabo Girão and 25 Fontes stamps (none of them elsewhere in this
   grid).
-- **Nothing else is scheduled from 15 to 27 Dec.** Every other grid item would have broken the
+- **Nothing else is scheduled from 15 to 27 Dec**, except three Reels on 23, 24 and 25 Dec that the lead takes off the grid (`../reels/natal-2026/README.md`). Every other grid item would have broken the
   picture (Business Suite cannot keep a Reel off the grid), so on 15 Dec, with the lead's yes,
   these moved: Reels at 13:00 to Costa norte 1 Jan, Santa Cruz 2 Jan, Caniço 3 Jan, 3 dias
   6 Jan, Nove quilómetros 7 Jan, Porto da Cruz 8 Jan, Cabo Girão 9 Jan; the beaches photo to

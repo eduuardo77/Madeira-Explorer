@@ -37,7 +37,7 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
   `instagram/feed-plan.md`. All scheduled in Business Suite; the other queued posts moved to 1 to 9 Jan.
 - **Hook test:** 13 to 19 Dec, read in `metrics/hooks.md`.
 - **Christmas, 23 Dec:** five Reels from the lead's hooks (`hooks.md`), each showing the app's trip video in a phone,
-  with covers and captions: `reels/natal-2026/README.md`. The lead posts them, off the grid.
+  with covers and captions: `reels/natal-2026/README.md`. Scheduled on Instagram for 23, 24, 25 Dec, 11 and 13 Jan; the lead takes each off the grid once live.
   **Two posts a day allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec): the booked 19:00 posts stay.
 
 ## Decisions waiting on the lead

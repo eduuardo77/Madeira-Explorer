@@ -1,73 +1,81 @@
-# Christmas 2026: three Reels, and one for the timelapse
+# Christmas 2026: five Reels that show the app
 
-Asked for by the lead on 23 Dec 2026. Scripts, facts and the creative director's verdict:
-`marketing/studio/scripts/natal-2026.md`. Edit lists: `marketing/studio/edits/<slug>.json`. Same file for
-Instagram and TikTok. The cover is `<slug>-capa.png`.
+Hooks: the lead's Tier 1, `../../hooks.md`. Edit lists: `marketing/studio/edits/<slug>.json`. The same file for Instagram
+and TikTok (TikTok is still paused). The cover is `<slug>-capa.png`.
 
-**Post from the phone, *Mostrar na grelha do perfil* off** (Business Suite cannot keep a Reel off the grid, and
-the grid is booked to 27 Dec, `../../instagram/feed-plan.md`). The sound is real: the sea at Reis Magos and
-Seixal and the plane, from the lead's own clips. The carols are gone (the lead, 23 Dec: *corny*). To add music, pick it
-in Instagram from what the business account offers (Sound Collection), low, under the sea.
+**Two posts a day are allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec). The booked 19:00 posts stay. Post from the
+phone, *Mostrar na grelha do perfil* off: Business Suite cannot keep a Reel off the grid.
 
-| Video | When | Language |
-| --- | --- | --- |
-| `noite-do-mercado.mp4` | **Wed 23 Dec, any time today** (it says *tonight*) | EN |
-| `caminho-de-casa.mp4` | Thu 24 Dec, about 12:00 | EN |
-| `white-christmas.mp4` | Fri 25 Dec, about 11:00 | EN |
-| `forget-the-roads.mp4` | from Tue 29 Dec, a free day | EN |
+The sound is real: the sea at Seixal and Reis Magos, from the lead's own clips. To add music, pick it in Instagram from the
+Sound Collection, low, under the sea. **Nobody has listened to the finished files yet.**
 
-**Two posts a day are allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec). The booked 19:00 posts stay.
-TikTok is still paused.
+The timelapse in the phone is the app's own trip video, drawn by the app's own code, of trips nobody made. *Demo trip.* is on
+screen and in the caption, and stays.
 
-The maps are drawn on the island's real roads, for trips nobody made. Say so if someone asks. Their credits
-(OpenStreetMap, the Regional Government's relief, Sentinel-2 cloudless by EOX) are on screen and must stay.
+| Reel | When |
+| --- | --- |
+| `still-not-home.mp4` | **Wed 23 Dec**, any time today |
+| `white-christmas.mp4` | Thu 24 Dec, about 12:00 |
+| `madeira-in-january.mp4` | Fri 25 Dec, about 11:00 |
+| `forget-the-roads.mp4` | from Tue 29 Dec, a free day |
+| `week-in-ten-seconds.mp4` | the first week of January |
 
-## `noite-do-mercado`
+## `still-not-home`
 
 ```
-Market Night in Funchal: the night before Christmas Eve, when the island meets at the Mercado dos Lavradores to sing carols. Where are you coming from?
+From the airport to Santana, and the map keeps up. Send this to someone who is on the way home.
 
-Noite do Mercado, no Funchal. De onde vens tu?
+Bruma draws every road you drive in Madeira. Demo trip.
 
-Free map on Google Play, Android. Link in bio.
+Free map on Google Play, for Android. Link in bio.
 
-#NoiteDoMercado #Funchal #Madeira #NatalNaMadeira #MercadoDosLavradores
-```
-
-## `caminho-de-casa`
-
-```
-From the airport to Santana, on the map. Merry Christmas to everyone who came home, and to everyone who could not.
-
-Do aeroporto a Santana, no mapa. Feliz Natal a quem veio e a quem não pôde vir.
-
-Free map on Google Play, Android. Link in bio.
-
-#Madeira #Santana #NatalNaMadeira #Emigrantes #FelizNatal
+#Madeira #MadeiraIsland #HomeForChristmas #Santana #TravelMap
 ```
 
 ## `white-christmas`
 
 ```
-Seixal, 11 January, around midday. Merry Christmas from Madeira.
+No snow, but the island starts out white. On Bruma’s map the mist clears along every road you drive.
 
-The white on the map is mist. In Portuguese that is bruma, which is also the name of our app: the map clears along the roads you take.
+Merry Christmas from Madeira. Feliz Natal. Demo trip.
 
-Seixal, 11 de janeiro, por volta do meio-dia. Feliz Natal.
-
-Free map on Google Play, Android. Link in bio.
+Free map on Google Play, for Android. Link in bio.
 
 #Madeira #WhiteChristmas #MadeiraIsland #VisitMadeira #FelizNatal
+```
+
+## `madeira-in-january`
+
+```
+Seixal, 11 January, around midday. Then the map: the fog lifts where you have been.
+
+Merry Christmas from Madeira. Demo trip.
+
+Free map on Google Play, for Android. Link in bio.
+
+#Madeira #Seixal #MadeiraIsland #WinterSun #VisitMadeira
 ```
 
 ## `forget-the-roads`
 
 ```
-Leave Bruma recording while you travel and it makes this video of your trip: the roads you took, the places where you earned a stamp. No dates in it, and the start and end of each day stay hidden. This one is a demo trip.
+Three days round the west of Madeira, recorded by the phone in your pocket. Then Bruma makes the video.
 
-O Bruma faz este vídeo da tua viagem. Sem datas, e com o início e o fim de cada dia escondidos.
+Demo trip.
 
-Free map on Google Play, Android. Link in bio.
+Free map on Google Play, for Android. Link in bio.
+
+#Madeira #MadeiraRoadTrip #TravelMap #MadeiraIsland #VisitMadeira
+```
+
+## `week-in-ten-seconds`
+
+```
+Seven days of roads in Madeira, and the video Bruma makes of them. No dates in it, and where each day starts and ends stays hidden.
+
+Demo trip.
+
+Free map on Google Play, for Android. Link in bio.
 
 #Madeira #MadeiraRoadTrip #TravelMap #MadeiraIsland #VisitMadeira
 ```

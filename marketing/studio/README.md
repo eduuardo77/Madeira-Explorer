@@ -41,5 +41,9 @@ upgrade to 5). How videos are made, the gates and the thresholds: `../PRODUCTION
 Measured on this machine (14 Dec, 12 cores, ingest running at the same time): a 5.3 s test took
 257 s to render including the first Chrome download. Measure again before quoting a speed.
 
+The template `Phone` plays the app's own trip video (`trip:app-<type>`, `tools/render-trip-reel.mjs`) in a phone under the
+hook, and goes into the screen at `phone.open` and back out at `phone.close`. Never put another map in that phone: it would
+be a screen the app does not have.
+
 Text that starts at 0 is on screen, whole, from the first frame. `"shade": "strong"` darkens the shade behind a line
 of white text that falls on white mist.

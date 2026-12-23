@@ -31,7 +31,14 @@ export const SLOTS = {
   sea: {x: 120, y: 650, w: 840, h: 50},
   // The map's makers, under a two line hook: required wherever trip:<scene> footage shows without its own last card.
   credit: {x: 120, y: 545, w: 840, h: 40},
+  // On the colour field above the phone (template Phone): left aligned, two lines, the second quieter.
+  field: {x: 86, y: 275, w: 860, h: 215},
+  // The demo-data note between them.
+  demo: {x: 86, y: 500, w: 860, h: 40},
 } as const satisfies Record<string, Box>;
+
+// The phone's screen in the template Phone, before the camera goes into it.
+export const PHONE = {x: 160, y: 585, w: 760, bezel: 20, radius: 84} as const;
 
 export type SlotName = keyof typeof SLOTS;
 

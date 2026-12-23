@@ -48,6 +48,8 @@ knows someone). Every post is made for **one** of them and says so in `posts.csv
 
 ## 3. Where hooks come from
 
+**The lead's own list comes first since 23 Dec 2026: `hooks.md`** (English first, the app on screen with the hook).
+
 A hook is not a category from a list. It comes from **something true about Madeira or Bruma that
 one of our audiences cares about**, said the way `BRAND.md` §5 says Bruma talks: calm, precise,
 local, a dry smile. Six sources follow from the business. Each one names its audience and pillar,

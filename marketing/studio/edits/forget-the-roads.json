@@ -1,72 +1,85 @@
 {
   "slug": "forget-the-roads",
-  "template": "Montage",
+  "template": "Phone",
   "language": "en",
-  "brief": "scripts/natal-2026.md",
+  "brief": "../hooks.md",
+  "phone": {
+    "field": "purple",
+    "enter": 0,
+    "open": 2.7,
+    "close": 9.4
+  },
   "shots": [
     {
-      "clip": "trip:semana-limpa",
-      "in": 2.3,
-      "out": 5.3,
+      "clip": "trip:app-west",
+      "in": 2.2,
+      "out": 5.2,
       "gainDb": -60
     },
     {
-      "clip": "trip:semana-limpa",
-      "in": 5.3,
-      "out": 7.3,
+      "clip": "trip:app-west",
+      "in": 5.2,
+      "out": 8.2,
       "gainDb": -60
     },
     {
-      "clip": "trip:semana",
-      "in": 7.3,
-      "out": 10.7,
+      "clip": "trip:app-west",
+      "in": 8.2,
+      "out": 10.2,
       "gainDb": -60
     },
     {
-      "clip": "trip:semana-limpa",
-      "in": 10.7,
-      "out": 12.8,
+      "clip": "trip:app-west",
+      "in": 13.1,
+      "out": 14.9,
       "gainDb": -60
     },
     {
-      "clip": "trip:semana",
-      "in": 13.2,
-      "out": 14.95,
+      "clip": "trip:app-map",
+      "in": 0,
+      "out": 2.2,
       "gainDb": -60
     }
   ],
   "text": [
     {
       "at": 0,
-      "dur": 2.9,
-      "text": "A week in Madeira,\nin ten seconds.",
-      "slot": "hook",
+      "dur": 2.8,
+      "text": "You’ll forget the roads.\nYour phone won’t.",
+      "slot": "field",
       "style": "hook"
-    },
-    {
-      "at": 3.0,
-      "dur": 2.0,
-      "text": "Your phone draws\nthe roads you drive.",
-      "slot": "hook",
-      "style": "hook"
-    },
-    {
-      "at": 8.45,
-      "dur": 2.0,
-      "text": "Bruma makes this video\nof your trip.",
-      "slot": "hook",
-      "style": "caption"
     },
     {
       "at": 0,
-      "dur": 10.5,
+      "dur": 2.8,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    },
+    {
+      "at": 3.3,
+      "dur": 4.7,
       "text": "Demo trip.",
       "slot": "sea",
       "style": "note"
     },
     {
-      "at": 10.5,
-      "dur": 1.75,
+      "at": 9.8,
+      "dur": 2.15,
+      "text": "It records them\nwhile you drive.",
+      "slot": "field",
+      "style": "hook"
+    },
+    {
+      "at": 9.8,
+      "dur": 2.15,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    },
+    {
+      "at": 8.05,
+      "dur": 1.35,
       "text": "Demo trip.",
       "slot": "credit",
       "style": "note"
@@ -79,6 +92,6 @@
     }
   ],
   "endCard": {
-    "cta": "Free map on Google Play, Android. Link in bio."
+    "cta": "Free map on Google Play, for Android. Link in bio."
   }
 }

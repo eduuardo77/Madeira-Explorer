@@ -1,0 +1,82 @@
+{
+  "slug": "madeira-in-january",
+  "template": "Phone",
+  "language": "en",
+  "brief": "../hooks.md",
+  "phone": {
+    "field": "teal",
+    "enter": 1.1,
+    "open": 3.3,
+    "close": 8.05,
+    "backdrop": {
+      "clip": "iph-7857",
+      "in": 0.3,
+      "out": 4.4
+    }
+  },
+  "shots": [
+    {
+      "clip": "trip:app-north",
+      "in": 1.95,
+      "out": 5.0,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-north",
+      "in": 5.0,
+      "out": 8.2,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-north",
+      "in": 8.2,
+      "out": 10.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-north",
+      "in": 12.9,
+      "out": 14.9,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 3.3,
+      "text": "This is Madeira\nin January.",
+      "slot": "hook",
+      "style": "hook"
+    },
+    {
+      "at": 4.0,
+      "dur": 4.05,
+      "text": "Demo trip.",
+      "slot": "sea",
+      "style": "note"
+    },
+    {
+      "at": 8.45,
+      "dur": 2.15,
+      "text": "The fog lifts\nwhere you’ve been.",
+      "slot": "field",
+      "style": "hook"
+    },
+    {
+      "at": 8.45,
+      "dur": 2.15,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/mar-seixal.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, for Android. Link in bio."
+  }
+}

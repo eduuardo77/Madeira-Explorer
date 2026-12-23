@@ -56,6 +56,7 @@ export const KineticText: React.FC<Props> = ({text, slot, style, colour = 'white
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
   });
   let wordIndex = 0;
+  const onField = slot === 'field' || slot === 'demo';
   // The shade comes in with the first word, never before it.
   const shadeIn = opening ? 1 : interpolate(frame, [0, 5], [0, 1], {extrapolateRight: 'clamp'});
   const k = shade === 'strong' ? 1.7 : 1;
@@ -64,12 +65,12 @@ export const KineticText: React.FC<Props> = ({text, slot, style, colour = 'white
   return (
     <div style={{
       position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h,
-      display: 'flex', flexDirection: 'column', justifyContent: align, alignItems: 'center',
+      display: 'flex', flexDirection: 'column', justifyContent: align, alignItems: onField ? 'flex-start' : 'center',
       opacity: fadeOut,
     }}>
       <div style={{position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center',
         width: '100%'}}>
-      {colour === 'white' && slot !== 'sea' && slot !== 'credit' && (
+      {colour === 'white' && slot !== 'sea' && slot !== 'credit' && !onField && (
         // A soft shade behind white text, so it reads over cloud and sea without a visible box.
         <div style={{position: 'absolute', inset: '-60px -40px', opacity: shadeIn,
           background: `radial-gradient(ellipse closest-side, rgba(0,0,0,${0.34 * k}), rgba(0,0,0,${0.18 * k}) 55%, rgba(0,0,0,0) 100%)`}} />
@@ -77,11 +78,11 @@ export const KineticText: React.FC<Props> = ({text, slot, style, colour = 'white
       {text.split('\n').map((line, li) => (
         <div key={li} style={{
           fontFamily: font.family, fontWeight: font.weight, fontSize: layout.size,
-          lineHeight: style === 'hook' ? 1.08 : 1.2, textAlign: 'center', position: 'relative',
-          color: colour === 'ink' ? COLOURS.ink : COLOURS.white,
+          lineHeight: style === 'hook' ? 1.08 : 1.2, textAlign: onField ? 'left' : 'center', position: 'relative',
+          color: colour === 'ink' ? COLOURS.ink : onField && li > 0 ? 'rgba(255,255,255,0.72)' : COLOURS.white,
           opacity: style === 'note' ? 0.85 : style === 'credit' ? 0.72 : 1,
           letterSpacing: style === 'hook' ? '-0.026em' : '0',
-          textShadow: colour === 'ink' ? 'none' : '0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)',
+          textShadow: colour === 'ink' || onField ? 'none' : '0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)',
           width: '100%', textWrap: 'balance',
         }}>
           {line.split(' ').map((word, wi) => {

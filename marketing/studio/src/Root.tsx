@@ -6,6 +6,7 @@ import {FPS, H, W} from './lib/frame.ts';
 import {Edit, type EditT} from './lib/edit.ts';
 import {totalFrames} from './lib/timeline.ts';
 import {Montage} from './templates/Montage.tsx';
+import {Phone} from './templates/Phone.tsx';
 
 const sample: EditT = Edit.parse({
   slug: 'sample', template: 'Montage', language: 'pt',
@@ -14,18 +15,22 @@ const sample: EditT = Edit.parse({
   endCard: {cta: 'Mapa grátis no Google Play, para Android. Link na bio.'},
 });
 
+const TEMPLATES = {Montage, Phone};
+const samplePhone: EditT = {...sample, template: 'Phone', phone: {field: 'green', enter: 0, open: 2}};
+
 export const Root: React.FC = () => (
-  <Composition
-    id="Montage"
-    component={Montage}
+  <>{(['Montage', 'Phone'] as const).map((id) => <Composition
+    key={id}
+    id={id}
+    component={TEMPLATES[id]}
     width={W}
     height={H}
     fps={FPS}
     durationInFrames={totalFrames(sample.shots, true)}
-    defaultProps={sample}
+    defaultProps={id === 'Phone' ? samplePhone : sample}
     calculateMetadata={({props}) => {
       const edit = Edit.parse(props);
       return {durationInFrames: totalFrames(edit.shots, edit.endCard.show), props: edit};
     }}
-  />
+  />)}</>
 );

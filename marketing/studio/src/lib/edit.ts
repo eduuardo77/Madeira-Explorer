@@ -26,7 +26,7 @@ export const TextBeat = z.object({
   at: seconds,
   dur: z.number().min(0.6),
   text: z.string().min(1),
-  slot: z.enum(['hook', 'center', 'caption', 'note', 'sea', 'credit']),
+  slot: z.enum(['hook', 'center', 'caption', 'note', 'sea', 'credit', 'field', 'demo']),
   style: z.enum(['hook', 'caption', 'note', 'credit']),
   colour: z.enum(['white', 'ink']).default('white').describe('ink over light screens such as the app map'),
   shade: z.enum(['soft', 'strong']).default('soft').describe('strong behind white text over white mist'),
@@ -42,13 +42,20 @@ export const Sfx = z.object({src: z.string(), at: seconds, gainDb: z.number().de
 
 export const Edit = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
-  template: z.enum(['Montage']),
+  template: z.enum(['Montage', 'Phone']),
   language: z.enum(['pt', 'en']),
   brief: z.string().optional().describe('Path to the approved brief'),
   shots: z.array(Shot).min(1),
   text: z.array(TextBeat).default([]),
   beds: z.array(Bed).default([]),
   sfx: z.array(Sfx).default([]),
+  phone: z.object({
+    field: z.enum(['green', 'teal', 'blue', 'purple']).default('green'),
+    enter: seconds.default(0).describe('When the phone rises over the backdrop; 0 is there from the first frame'),
+    open: seconds.describe('When the camera goes into the screen'),
+    close: seconds.optional().describe('When it comes back out'),
+    backdrop: z.object({clip: z.string(), src: z.string().optional(), in: seconds, out: seconds}).optional(),
+  }).optional().describe('Template Phone only; the shots play on its screen'),
   endCard: z.object({show: z.boolean().default(true), cta: z.string()}),
 });
 

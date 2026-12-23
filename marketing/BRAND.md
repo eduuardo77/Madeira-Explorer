@@ -76,10 +76,10 @@ Madeira* / *I live in Madeira*, never *madeirense* or *from Madeira*, for him or
 - **Emoji: none on screen.** At most one in a caption, and only if it adds meaning.
 - **Words to avoid:** *download* on its own, *hidden gem*, *paradise*, *breathtaking*,
   *must-see*, *ultimate*, *secret*, *you won't believe*.
-- **Language follows the audience:** visitor pieces lead in English, local pieces in Portuguese,
+- **English first on every new Reel** (the lead, 23 Dec 2026, `hooks.md`). Elsewhere, language follows the audience: visitor pieces lead in English, local pieces in Portuguese,
   the other language in the caption. German where tourists will read it. One language on screen.
 - **Where to get it**, on screen in the last scene and at the end of every caption: *Mapa grátis
-  no Google Play, para Android. Link na bio.* / *Free map on Google Play, Android. Link in bio.*
+  no Google Play, para Android. Link na bio.* / *Free map on Google Play, for Android. Link in bio.*
   Never a bare *Grátis/Free* without saying what is free.
 
 ### What we may claim, and what we may not

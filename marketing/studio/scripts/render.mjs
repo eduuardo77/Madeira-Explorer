@@ -36,7 +36,8 @@ const byId = new Map(catalog.clips.map((c) => [c.id, c]));
 
 // An app screen recording (app:v18/film.mp4) is copied into the media folder Remotion serves.
 const ffprobe = path.join(path.dirname(ffmpeg), 'ffprobe.exe');
-for (const shot of edit.shots) {
+const backdrop = edit.phone?.backdrop ? [edit.phone.backdrop] : [];
+for (const shot of [...edit.shots, ...backdrop]) {
   if (shot.clip.startsWith('app:')) {
     const rel = shot.clip.slice(4);
     const from = path.join(ROOT, 'marketing', 'app-screens', rel);
@@ -67,7 +68,7 @@ fs.mkdirSync(OUT, {recursive: true});
 // render. So each video gets a folder of its own with only the files it uses, hard linked, not copied.
 const PUBLIC = path.join(OUT, `${slug}.public`);
 fs.rmSync(PUBLIC, {recursive: true, force: true});
-for (const src of new Set(['brand/icon.png', ...[...edit.shots, ...(edit.beds ?? []), ...(edit.sfx ?? [])].map((x) => x.src)])) {
+for (const src of new Set(['brand/icon.png', ...[...edit.shots, ...backdrop, ...(edit.beds ?? []), ...(edit.sfx ?? [])].map((x) => x.src)])) {
   fs.mkdirSync(path.dirname(path.join(PUBLIC, src)), {recursive: true});
   fs.linkSync(path.join(MEDIA, src), path.join(PUBLIC, src));
 }

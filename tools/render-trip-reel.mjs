@@ -11,7 +11,11 @@
  * Santana), natal (the white island, then roads clearing it), semana (the
  * app's video of a made-up week, its own words kept, in English).
  *
- * Not a preview of the app except `semana`: the other scenes give the renderer
+ * app-<type>: the app's own video of a made-up trip, words and stamps kept, for the phone in the
+ * studio's `Phone` template. Jobs first:
+ *     node tools/preview-trip-video.mjs --types round,home,west,north --language en --jobs tools/out/trip-reel/app
+ *
+ * Not a preview of the app except `semana` and app-<type>: the other scenes give the renderer
  * their own camera and pen. For the app's video itself use `preview-trip-video.mjs`,
  * whose `job-round.json` (`--types round --language en`), copied to
  * `tools/out/trip-reel/week.json`, is what `semana` draws.
@@ -33,7 +37,7 @@ const scene = process.argv[2];
 const sheet = process.argv.includes('--sheet');
 const FPS = 30;
 /** A port and files of its own for each scene, so several can render at once. */
-const PORT = 8140 + ['mercado', 'casa', 'natal', 'semana', 'semana-limpa'].indexOf(scene);
+const PORT = 8140 + ['mercado', 'casa', 'natal', 'semana', 'semana-limpa', 'app-round', 'app-home', 'app-west', 'app-north', 'app-south'].indexOf(scene);
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 const { decodeRoadGraph } = await load('matching/roadGraph.ts');
@@ -220,6 +224,7 @@ const out = path.join(root, 'tools/out/trip-reel');
 mkdirSync(out, { recursive: true });
 
 function makeJob() {
+  if (scene.startsWith('app-')) return JSON.parse(readFileSync(path.join(out, `app/job-${scene.slice(4)}.json`), 'utf8'));
   if (scene === 'semana' || scene === 'semana-limpa') {
     const week = JSON.parse(readFileSync(path.join(root, 'tools/out/trip-reel/week.json'), 'utf8'));
     // `limpa`: the same week with its road and nothing written, for a hook to go over.

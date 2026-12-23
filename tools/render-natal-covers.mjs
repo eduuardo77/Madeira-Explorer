@@ -18,10 +18,11 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const font = (w) => `data:font/woff2;base64,${readFileSync(path.join(root, `docs/tripvideo/fonts/Inter-${w}.woff2`)).toString('base64')}`;
 /** `y`: how far down the still the picture under the cut begins, px of 1920. */
 const COVERS = [
-  { slug: 'noite-do-mercado', field: '#1F6F4A', title: 'Tonight, all roads <em>lead to&nbsp;Funchal.</em>', clip: 'trip-mercado', at: 9.2, y: 640 },
-  { slug: 'caminho-de-casa', field: '#1F6F4A', title: 'Landing in Madeira <em>for Christmas.</em>', clip: 'iph-7687', at: 1.2, y: 300 },
-  { slug: 'white-christmas', field: '#5B3F9E', title: 'This is Madeira <em>in January.</em>', clip: 'iph-7857', at: 6.4, y: 640 },
-  { slug: 'forget-the-roads', field: '#5B3F9E', title: 'A week in Madeira, <em>in ten seconds.</em>', clip: 'trip-semana', at: 9.0, phone: true },
+  { slug: 'forget-the-roads', field: '#5B3F9E', title: 'You’ll forget the roads. <em>Your phone won’t.</em>', clip: 'trip-app-west', at: 6.8, phone: true },
+  { slug: 'madeira-in-january', field: '#12807A', title: 'This is Madeira <em>in January.</em>', clip: 'iph-7857', at: 6.4, y: 640 },
+  { slug: 'white-christmas', field: '#1F6F4A', title: 'Our white Christmas <em>is just mist.</em>', clip: 'trip-app-south', at: 5.6, phone: true },
+  { slug: 'week-in-ten-seconds', field: '#5B3F9E', title: 'A week in Madeira, <em>in ten seconds.</em>', clip: 'trip-app-round', at: 8.0, phone: true },
+  { slug: 'still-not-home', field: '#1F6F4A', title: 'I landed an hour ago. <em>I’m still not home.</em>', clip: 'trip-app-home', at: 6.6, phone: true },
 ];
 for (const c of COVERS) {
   const tmp = path.join(os.tmpdir(), `bruma-capa-${c.slug}`);

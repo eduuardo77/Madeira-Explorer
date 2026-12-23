@@ -1,79 +1,84 @@
 {
   "slug": "white-christmas",
-  "template": "Montage",
+  "template": "Phone",
   "language": "en",
-  "brief": "scripts/natal-2026.md",
+  "brief": "../hooks.md",
+  "phone": {
+    "field": "green",
+    "enter": 0,
+    "open": 2.9,
+    "close": 8.25
+  },
   "shots": [
     {
-      "clip": "iph-7857",
-      "in": 0.3,
-      "out": 3.1,
+      "clip": "trip:app-south",
+      "in": 2.15,
+      "out": 5.2,
       "gainDb": -60
     },
     {
-      "clip": "iph-7857",
-      "in": 5.4,
-      "out": 7.6,
+      "clip": "trip:app-south",
+      "in": 5.2,
+      "out": 8.4,
       "gainDb": -60
     },
     {
-      "clip": "trip:natal",
-      "in": 0,
-      "out": 2.6,
+      "clip": "trip:app-south",
+      "in": 8.4,
+      "out": 11.0,
       "gainDb": -60
     },
     {
-      "clip": "trip:natal",
-      "in": 5,
-      "out": 10,
+      "clip": "trip:app-south",
+      "in": 12.9,
+      "out": 14.9,
       "gainDb": -60
     }
   ],
   "text": [
     {
       "at": 0,
-      "dur": 4.9,
-      "text": "This is Madeira\nin January.",
-      "slot": "hook",
+      "dur": 3.0,
+      "text": "Our white Christmas\nis just mist.",
+      "slot": "field",
       "style": "hook"
     },
     {
-      "at": 5.05,
-      "dur": 2.5,
-      "text": "On our map, the island\nstarts under mist.",
-      "slot": "hook",
-      "style": "hook",
-      "shade": "strong"
+      "at": 0,
+      "dur": 3.0,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
     },
     {
-      "at": 7.7,
-      "dur": 2.4,
-      "text": "Drive a road\nand it clears.",
-      "slot": "hook",
+      "at": 3.6,
+      "dur": 4.65,
+      "text": "Demo trip.",
+      "slot": "sea",
+      "style": "note"
+    },
+    {
+      "at": 8.65,
+      "dur": 2.15,
+      "text": "It clears\nas you drive.",
+      "slot": "field",
       "style": "hook"
     },
     {
-      "at": 10.2,
-      "dur": 2.3,
-      "text": "Merry Christmas\nfrom Madeira.",
-      "slot": "hook",
-      "style": "hook"
-    },
-    {
-      "at": 8.4,
-      "dur": 4.1,
-      "text": "© OpenStreetMap · relief Regional Government of Madeira · Sentinel-2, EOX",
-      "slot": "credit",
-      "style": "credit"
+      "at": 8.65,
+      "dur": 2.15,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
     }
   ],
   "beds": [
     {
-      "src": "audio/mar-seixal.wav",
+      "src": "audio/mar-reis-magos.wav",
       "gainDb": 0
     }
   ],
   "endCard": {
-    "cta": "Free map on Google Play, Android. Link in bio."
+    "cta": "Free map on Google Play, for Android. Link in bio."
   }
 }

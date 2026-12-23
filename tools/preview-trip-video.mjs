@@ -34,6 +34,9 @@
  * the real share of the island's roads for cars the route lit (D-119). Nobody's
  * data: safe to show anywhere.
  *
+ * --jobs <folder>: write the jobs there and stop, no server (`render-trip-reel.mjs app-<type>`
+ * draws them as marketing footage).
+ *
  * Serves the repository read-only and takes POSTs of its own output. Not
  * shipped; the phone runs the same renderer in its WebView.
  */
@@ -152,7 +155,7 @@ function levadaLine(placeId) {
 const TOWN = {
   funchal: [32.65, -16.908], canico: [32.6505, -16.84], machico: [32.718, -16.766], santana: [32.805, -16.881],
   vicente: [32.805, -17.044], moniz: [32.866, -17.17], calheta: [32.72, -17.176], ribeira: [32.672, -17.063],
-  poiso: [32.714, -16.888], camacha: [32.679, -16.844], camara: [32.654, -16.976],
+  aeroporto: [32.6925, -16.7765], poiso: [32.714, -16.888], camacha: [32.679, -16.844], camara: [32.654, -16.976],
   lido: [32.6365, -16.9345], monte: [32.6745, -16.902], se: [32.6475, -16.9085],
   furadoA: [32.7352, -16.8863], furadoB: [32.7395, -16.847],
   baleira: [33.0593, -16.3337], calhetaPS: [33.0247, -16.38], camachaPS: [33.085, -16.331], portela: [33.0663, -16.3174],
@@ -178,6 +181,9 @@ const TYPES = {
   nostamps: { days: SOUTH, mode: DRIVE, island: 'ilha-da-madeira', stamps: false },
   // One day like the lead's 21 Nov 2026: east, up to the north coast, back over the middle; no stamp earned.
   north: { days: [[['funchal', 'machico'], ['machico', 'santana'], ['santana', 'poiso'], ['poiso', 'funchal']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: false },
+  // Marketing: from the airport home to Santana, and three days round the west.
+  home: { days: [[['aeroporto', 'machico'], ['machico', 'santana']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
+  west: { days: [[['funchal', 'ribeira'], ['ribeira', 'calheta']], [['calheta', 'moniz']], [['moniz', 'vicente'], ['vicente', 'ribeira']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
 };
 const wanted = arg('types', Object.keys(TYPES).join(',')).split(',');
 
@@ -284,7 +290,8 @@ function makeTrip(name) {
   return { job, island: type.island, summary };
 }
 
-const out = path.join(root, 'tools/out/trip-video');
+const jobsOnly = arg('jobs', null);
+const out = path.resolve(root, jobsOnly ?? 'tools/out/trip-video');
 mkdirSync(out, { recursive: true });
 const summaries = {};
 for (const name of wanted) {
@@ -293,6 +300,7 @@ for (const name of wanted) {
   writeFileSync(path.join(out, `job-${name}.json`), JSON.stringify(job));
 }
 writeFileSync(path.join(out, 'types.json'), JSON.stringify(summaries));
+if (jobsOnly) process.exit(0);
 
 // --- the style, as the app builds it (`videoSource.ts`) ------------------------------
 

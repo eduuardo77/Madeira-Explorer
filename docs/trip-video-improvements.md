@@ -115,3 +115,19 @@ in the stills for item 3. If it looks poor, leave it.
 
 Items 1 and 2 need no design. Items 3, 4 and 7 can share **one sheet of stills**, so the lead chooses once.
 If those work, the saved video should reach about 16 / 20.
+
+**The stills, 23 December** (`tools/preview-video-options.mjs`, made-up trips on real roads, nothing in the
+app changed): [the road's height](../tools/out/trip-video/options-framing.jpg) and
+[the last card](../tools/out/trip-video/options-card.jpg). At the still's moment, 8.2 s, the road's share of
+the frame's width:
+
+| | Today | A, higher | B and C, higher and closer |
+|---|---|---|---|
+| Funchal | 18% | 13% | 45% |
+| Levada do Furado | 14% | 11% | 34% |
+| South coast | 61% | 40% | 65% |
+| Across the island | 44% | 45% | 73% |
+
+A shrinks most days. B puts mist behind the words, which D-119 refused; C fades the top into the sea, so they
+can be read. Recommended: C, and card A. **The lead has not chosen.** Movement, the P30's speed and other
+moments of the film are not checked.

@@ -1,0 +1,49 @@
+<pt-PT>
+• O vídeo de um dia chega mais perto das tuas estradas, e a ilha já não treme no fim.
+• No vídeo, os carimbos são mais pequenos e aparecem junto ao lugar certo.
+• O vídeo conta bem os dias da viagem.
+• O primeiro timelapse depois de abrir a app começa muito mais depressa.
+• Os botões do telemóvel já não tapam o botão para começar um passeio.
+</pt-PT>
+<en-GB>
+• The video of one day comes closer to your roads, and the island no longer shakes at the end.
+• In the video, stamps are smaller and appear next to the right place.
+• The video counts the days of your trip correctly.
+• The first timelapse after opening the app starts much faster.
+• The phone's own buttons no longer cover the button that starts a walk.
+</en-GB>
+<de-DE>
+• Das Video eines Tages kommt Ihren Straßen näher, und die Insel ruckelt am Ende nicht mehr.
+• Im Video sind die Stempel kleiner und erscheinen neben dem richtigen Ort.
+• Das Video zählt die Tage Ihrer Reise richtig.
+• Der erste Zeitraffer nach dem Öffnen der App startet viel schneller.
+• Die Tasten des Telefons verdecken nicht mehr die Schaltfläche, die einen Spaziergang startet.
+</de-DE>
+<es-ES>
+• El vídeo de un día se acerca más a tus carreteras, y la isla ya no tiembla al final.
+• En el vídeo, los sellos son más pequeños y aparecen junto al lugar correcto.
+• El vídeo cuenta bien los días de tu viaje.
+• El primer timelapse tras abrir la app empieza mucho más rápido.
+• Los botones del teléfono ya no tapan el botón para empezar un paseo.
+</es-ES>
+<fr-FR>
+• La vidéo d'une journée s'approche de vos routes, et l'île ne tremble plus à la fin.
+• Dans la vidéo, les tampons sont plus petits et apparaissent près du bon endroit.
+• La vidéo compte correctement les jours de votre voyage.
+• Le premier timelapse après l'ouverture de l'app démarre bien plus vite.
+• Les boutons du téléphone ne cachent plus le bouton qui lance une balade.
+</fr-FR>
+<nl-NL>
+• De video van één dag komt dichter bij je wegen, en het eiland schokt niet meer aan het eind.
+• In de video zijn de stempels kleiner en verschijnen ze naast de juiste plek.
+• De video telt de dagen van je reis goed.
+• De eerste timelapse na het openen van de app start veel sneller.
+• De knoppen van de telefoon bedekken de knop om een wandeling te starten niet meer.
+</nl-NL>
+<pl-PL>
+• Film z jednego dnia pokazuje Twoje drogi z bliska, a wyspa nie drga już na końcu.
+• Pieczątki w filmie są mniejsze i pojawiają się przy właściwym miejscu.
+• Film poprawnie liczy dni podróży.
+• Pierwszy timelapse po otwarciu aplikacji uruchamia się znacznie szybciej.
+• Przyciski telefonu nie zasłaniają już przycisku rozpoczynania spaceru.
+</pl-PL>

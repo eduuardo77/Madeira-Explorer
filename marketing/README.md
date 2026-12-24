@@ -39,8 +39,8 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
 - **Christmas, 23 Dec:** five Reels from the lead's hooks (`hooks.md`), each showing the app's trip video in a phone,
   with covers and captions: `reels/natal-2026/README.md`. Scheduled on Instagram for 23, 24, 25 Dec, 11 and 13 Jan; the lead takes each off the grid once live.
   **Two posts a day allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec): the booked 19:00 posts stay.
-- **Second half of January, 24 Dec:** five English pieces (three Reels, a carousel, a photo post) for Instagram and TikTok,
-  made and **not scheduled**: `reels/january-2027/README.md`. New stills come from `tools/render-posts.mjs`.
+- **The grid after 27 Dec, 24 Dec:** 13 squares to 28 Jan, colour then photo, in English. Order and what has to move:
+  `instagram/feed-plan.md`. Nine new pieces, made and **not scheduled**: `reels/january-2027/README.md`. New stills come from `tools/render-posts.mjs`.
 - ⚠ **`media/audio/mar-seixal.wav` seems to have people's voices in it** (the reviewer and Gemini, 24 Dec; nobody has
   listened). It is in three booked Reels: `madeira-in-january` (25 Dec), `forget-the-roads`, `week-in-ten-seconds`.
 

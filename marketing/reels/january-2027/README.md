@@ -1,23 +1,19 @@
-# January 2027, second half: five pieces in English
+# January 2027: nine pieces in English for the grid
 
-Made 24 Dec 2026. Three Reels, one carousel, one photo post, for Instagram and TikTok. **Nothing here is scheduled.**
+Made 24 Dec 2026. Three Reels, one carousel, five single posts, for Instagram and TikTok. **Nothing here is scheduled.**
 Reels: `<slug>.mp4` with `<slug>-cover.jpg` in this folder (edit lists: `marketing/studio/edits/`). Carousel:
-`../../carousels/madeira-by-weather/`. Photo: `../../photography/drive-to-1818/`. In those two, `instagram-NN.jpg` is for the
-grid and `tiktok-NN.jpg` for TikTok photo mode. Stills are drawn by `tools/render-posts.mjs`.
+`../../carousels/madeira-by-weather/`. `instagram-NN.jpg` is for the grid and `tiktok-NN.jpg` for TikTok photo mode. Areeiro on TikTok:
+`../../photography/drive-to-1818/tiktok-01.jpg`. Stills are drawn by `tools/render-posts.mjs`.
 
-The dates are a proposal: Instagram is booked to 13 Jan, and Fridays (stamps), Wed 20 and Wed 27 are taken.
-
-| Piece | Hook | Proposed, 19:00 |
-| --- | --- | --- |
-| Photo `drive-to-1818` | 1,818 metres up. You can drive there. | Thu 14 Jan |
-| Reel `before-you-land` | Save this before you land in Madeira. | Sat 16 Jan |
-| Reel `north-in-cloud` | Funchal is sunny. The north is in cloud. Drive anyway. | Tue 19 Jan |
-| Carousel `madeira-by-weather` | Cloudy in Madeira? Try the other side. | Sat 23 Jan |
-| Reel `one-beach` | The plan: one beach. The day: half the island. | Tue 26 Jan |
+**Dates and order are in `../../instagram/feed-plan.md`** (*Next: 28 Dec to 28 Jan*): the pieces were first planned by date, with three
+green covers, and the lead asked for the grid plan. Each Reel now has its own colour, the carousel opens on full blue on
+Instagram, and four squares were added in `../../instagram/january-2027/` (`-tiktok.jpg` for TikTok photo mode).
 
 **Checks, 24 Dec.** `qc.py` passes on all three Reels. The reviewer failed the first cuts (voices in the Seixal sea, the
-*Demo trip.* note over cloud, no plane sound); all three points were fixed. Gemini heard the new north cut: no voices. It has not
-heard the final airport cut or the new beach cut, and **no person has listened to any of them**.
+*Demo trip.* note over cloud, no plane sound); all three points were fixed. `one-beach` and `north-in-cloud` were
+then rendered again only to change the colour, and `qc.py` passed again. Gemini heard no voices in the north cut, but still
+marks it and the beach cut down: no app sounds, and the sea ends abruptly. It has not heard the final airport cut, and
+**no person has listened to any of them**.
 
 **Sound.** The files carry real sea recorded in Madeira and work as they are. If music goes on top, keep it low.
 Instagram: Sound Collection only, searching for *acoustic*, *indie* or *chill*, with a light guitar and a steady beat.
@@ -105,3 +101,53 @@ Free map on Google Play, for Android. Link in bio.
 ```
 
 TikTok: `The plan was Calheta. Demo trip. Free map on Google Play, for Android. Link in bio. #madeira #roadtrip #calheta #madeiraisland`
+
+## `get-the-stamp`
+
+```
+Cabo Girão: a 580 m sea cliff with a glass platform on top. Go up, and the stamp is yours.
+
+Every place worth going to in Bruma has its own.
+
+Free map on Google Play, for Android. Link in bio.
+
+#Madeira #CaboGirao #MadeiraIsland #VisitMadeira #MadeiraTravel
+```
+
+TikTok: `Cabo Girão, 580 m above the sea. Go up and the stamp is yours. Free map on Google Play, for Android. Link in bio. #madeira #cabogirao #madeiraisland #traveltok`
+
+## `camara-de-lobos`
+
+```
+Câmara de Lobos. Winston Churchill painted here in 1950.
+
+Free map on Google Play, for Android. Link in bio.
+
+#Madeira #CamaraDeLobos #MadeiraIsland #VisitMadeira
+```
+
+TikTok: `Câmara de Lobos. Churchill painted here in 1950. Free map on Google Play, for Android. Link in bio. #madeira #camaradelobos #madeiraisland #travel`
+
+## `open-the-day`
+
+```
+Nobody remembers which day was which. Open it on the map: the roads you took and the stamps you got.
+
+Demo trip. Free map on Google Play, for Android. Link in bio.
+
+#Madeira #MadeiraTravel #MadeiraRoadTrip #MadeiraIsland
+```
+
+TikTok: `Every day of the trip, on the map. Demo trip. Free map on Google Play, for Android. Link in bio. #madeira #madeiratravel #roadtrip #travelapp`
+
+## `stamp-monte-palace`
+
+```
+Stamp of the week: Monte Palace, in Monte, above Funchal. A garden with tile panels, ponds and a mineral collection. And flamingos.
+
+Free map on Google Play, for Android. Link in bio.
+
+#Madeira #MontePalace #Funchal #MadeiraIsland #VisitMadeira
+```
+
+TikTok: `Stamp of the week: Monte Palace. Tile panels, ponds and flamingos. Free map on Google Play, for Android. Link in bio. #madeira #funchal #montepalace #madeiraisland`

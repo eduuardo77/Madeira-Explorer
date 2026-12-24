@@ -61,3 +61,34 @@ Scheduled in Meta Business Suite at 19:00, captions as in `feed-captions-2026-12
   these moved: Reels at 13:00 to Costa norte 1 Jan, Santa Cruz 2 Jan, Caniço 3 Jan, 3 dias
   6 Jan, Nove quilómetros 7 Jan, Porto da Cruz 8 Jan, Cabo Girão 9 Jan; the beaches photo to
   4 Jan 19:00. The posts already on 28 Dec and after stay where they were.
+
+## Next: 28 Dec to 28 Jan, in English (made 24 Dec, nothing new scheduled)
+
+The same rule: after the sand square of 27 Dec comes a photo, then a colour. Every colour square has its own colour until all
+the fields are used. A square is **all colour or all photo**: the half colour, half photo card (`../BRAND.md` §7) reads as neither at
+grid size, so here it stays inside carousels and on TikTok. Preview: `january-2027/grid-preview.jpg`, redrawn by
+`node tools/render-posts.mjs grid` (keep its `squares` list in step with this table).
+
+| # | Date, 19:00 | Post | Kind | State |
+| --- | --- | --- | --- | --- |
+| 1 | Mon 28 Dec | Carousel `fireworks-where-to-watch` | photo | booked |
+| 2 | Tue 29 Dec | Carousel `madeira-by-weather`, "Cloudy in Madeira? Try the other side." | blue | made |
+| 3 | Mon 4 Jan | Carousel `where-the-sand-is` | photo | booked |
+| 4 | Tue 5 Jan | `january-2027/get-the-stamp.jpg`, "Go there. Get the stamp." | orange | made |
+| 5 | Sun 10 Jan | Carousel `before-you-go` | photo | **booked 29 Dec, has to move** |
+| 6 | Tue 12 Jan | Reel `before-you-land`, "Save this before you land in Madeira." | green | made |
+| 7 | Thu 14 Jan | Carousel `levada-what-to-bring` | photo | **booked 5 Jan, has to move** |
+| 8 | Sat 16 Jan | Reel `one-beach`, "The plan: one beach. The day: half the island." | teal | made |
+| 9 | Tue 19 Jan | `january-2027/camara-de-lobos.jpg` | photo | made |
+| 10 | Thu 21 Jan | `january-2027/open-the-day.jpg`, "What did we do on Monday? Open the day and see." | purple | made |
+| 11 | Sat 23 Jan | `january-2027/stamp-monte-palace.jpg`, stamp of the week | photo | made |
+| 12 | Tue 26 Jan | Reel `north-in-cloud`, "The north is in cloud. Drive anyway." | blue | made |
+| 13 | Thu 28 Jan | `january-2027/drive-to-1818.jpg`, Pico do Areeiro | photo | made |
+
+Captions: `../reels/january-2027/README.md`; the four booked carousels keep theirs. Seen in the planner on 24 Dec:
+
+- **Two bookings break the order** (photo next to photo): `before-you-go` and `levada-what-to-bring`, moved as above.
+- **Every 13:00 Reel from 28 Dec to 13 Jan has to come off the grid** once live, or it lands between two squares. Only the
+  lead can do it, in the app: *Remove from profile grid*.
+- **The task `bruma-schedule-carousels-jan-feb` (Tue 19 Jan) would break it too:** it books photo covers in the retired
+  serif look for Wed 20 and 27 Jan, then February. Pause it before then.

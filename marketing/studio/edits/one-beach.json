@@ -4,7 +4,7 @@
   "language": "en",
   "brief": "../hooks.md",
   "phone": {
-    "field": "green",
+    "field": "teal",
     "enter": 1.9,
     "open": 4.6,
     "close": 10.1,

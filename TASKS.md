@@ -239,7 +239,8 @@ permission, L3 privacy contact.
       `store/release-notes/vc22.txt`, seven languages, 341 to 383 characters. 1,503 tests. **Smoke passed
       24 Dec** on the P30 (backup `backups/p30-2026-12-24-before-vc22`, integrity ok): every screen, the trip video ready. `bruma-field-vc22.apk` (same JS bundle, SHA-256 `72e10d74…`) differs from the build
       the P30 has run since 23 Dec (T-379) only in the manifest and `app.config`, the version.
-      **Left:** the lead uploads.
+      **Uploaded by the lead 24 Dec.** **Left:** live on Play
+      (not seen yet), then the walk button on the lead's Xiaomi (T-376).
 - [~] **T-379** **The island twitched in the video's last seconds (23 Dec, the lead: "it looks like it is
       reloading").** Found in their saved video, 17 Oct: MapLibre picks its tiles by the zoom alone, and the
       ending pulls back past a level and comes in again, so the whole ground went soft at 12.2 s and sharp at

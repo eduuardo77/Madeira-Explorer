@@ -31,6 +31,8 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
   install. The bio link goes straight to Google Play (10 Dec, no tag).
 - **Live on Instagram:** the pinned demo Reel (Post 1) and the passport carousel (Post 2), both
   11 Dec. Post 3 (how it works) is made; it was not on Instagram by 13 Dec.
+- **Post 2 redrawn, 24 Dec:** the pinned passport carousel in the current look, in English, made and **not posted**:
+  `instagram/pinned-passport/README.md` has the caption and how to swap it.
 - **Production:** the new stack (`PRODUCTION.md`) was built on 14 Dec (Phase 0); Phase 1 is next. The 30 day calendar to 9 Jan
   (`archive/plan-30-dias-2026-12-11.md`) still names the pieces booked; new pieces start from a brief.
 - **Grid:** the 2 Dec checkerboard is back (the lead, 14 Dec), 13 posts, one a day, 15 to 27 Dec:

@@ -52,6 +52,21 @@ const SETS = {
       { name: 'drive-to-1818', only: 'instagram', full: true, photo: 'IMG_0766', where: 'Pico do Areeiro, 1,818 m', focus: '50% 80%' },
     ],
   },
+  // The pinned passport carousel. `stamps`: [place, size, left, top, turn], real stamps over a full colour cover.
+  'pinned-passport': {
+    dir: 'marketing/instagram/pinned-passport', field: 'blue', only: 'instagram', slides: [
+      { title: 'Collect Madeira <em>like a passport.</em>', size: 116, stamps: [
+        ['levada-do-caldeirao-verde', 370, 45, 500, -9], ['porto-da-cruz', 370, 665, 480, 9], ['praia-da-calheta', 370, 660, 925, -7],
+        ['cabo-girao', 370, 50, 930, 8], ['pico-do-areeiro', 520, 280, 640, -4]] },
+      { title: 'Reach a viewpoint. <em>Get its stamp.</em>', photo: 'IMG_2640', where: 'Pico do Areeiro', focus: '50% 70%', stamp: 'pico-do-areeiro' },
+      { title: 'Walk a levada. <em>Get its stamp.</em>', photo: 'IMG_2771', where: 'Levada do Alecrim', focus: '50% 60%', stamp: 'levada-do-alecrim' },
+      { title: 'Stop in a village. <em>That counts too.</em>', photo: 'IMG_1207', where: 'Santana', focus: '50% 60%', stamp: 'santana' },
+      { title: 'Gold: been there. <em>Grey: still to go.</em>', screen: 'marketing/app-screens/v20/en/3.png', phoneTop: 358, bar: '#f5eedc' },
+      { title: 'The roads you take <em>draw themselves.</em>', screen: 'marketing/app-screens/v20/en/1.png', phoneTop: 358, bar: '#92dbee' },
+      { title: 'Porto Santo has <em>its own passport.</em>', photo: 'IMG_0134', where: 'Porto Santo', focus: '50% 80%', stamp: 'praia-do-porto-santo' },
+      { end: true },
+    ],
+  },
   'areeiro': {
     dir: 'marketing/photography/drive-to-1818', field: 'green', only: 'tiktok', slides: [
       { title: '1,818 metres up. <em>You can drive there.</em>', photo: 'IMG_0766', where: 'Pico do Areeiro', focus: '50% 80%' },
@@ -78,10 +93,14 @@ em{display:block;font-style:normal;color:rgba(255,255,255,.72)}
 .where{position:absolute;z-index:3;right:86px;font:600 38px/64px Inter}
 .note{position:absolute;z-index:2;left:86px;font:600 34px/1.3 Inter;color:rgba(255,255,255,.72)}
 .phone{position:absolute;left:150px;width:780px;height:1693px;border:20px solid #111;border-radius:109px;background:#0a375c;overflow:hidden;box-shadow:0 86px 173px -52px rgba(0,0,0,.35)}.phone img{width:100%;display:block}
+.bar{position:absolute;left:0;right:0;top:0;height:65px;color:#1c1c1e}.bar b{position:absolute;left:63px;top:21px;font:600 26px/1 Inter}.bar svg{position:absolute;right:60px;top:21px;height:25px}
 .stamp{position:absolute;z-index:2;left:0;right:0;display:flex;justify-content:center;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}.stamp.corner{left:auto;right:72px}
 .badge{position:absolute;z-index:3;left:86px;padding:16px 30px;border-radius:40px;background:#fff;color:#13202b;font:600 34px/1.2 Inter}
 .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 110px}.end img{width:260px;height:260px;border-radius:60px}
 .brand{margin-top:46px;font:800 110px/1.1 Inter;letter-spacing:-3px}.claim{margin-top:26px;font:800 48px/1.25 Inter;text-wrap:balance}.cta{margin-top:60px;font:600 34px/1.4 Inter;color:#f5c542}`;
+
+// The phone's own status bar (notification icons) goes under a clean one, as in `store-shots.html`. `bar`: the screen's top colour.
+const STATUS = '<svg viewBox="0 0 96 28" fill="currentColor"><path d="M0 9a22 22 0 0 1 32 0L16 26z"/><path d="M62 2v24H38z"/><rect x="74" y="4" width="16" height="22" rx="3"/><rect x="78" y="1" width="8" height="5" rx="1"/></svg>';
 
 function still(s) {
   const to = path.join(os.tmpdir(), `bruma-post-${process.pid}-${s.clip}-${s.at}.png`);
@@ -105,13 +124,14 @@ function html(s, field, tall, cover) {
   if (s.plain) {
     return `${flat}<h1 style="top:${tall ? 520 : 330}px;font-size:${s.size ?? 124}px;letter-spacing:-3.6px;line-height:1.06">${s.title}${s.plain === true ? '' : `<span class="explain">${s.plain}</span>`}</h1>${cover ? '' : mark}`;
   }
-  if (s.stamp) return `${flat}${title}<div class="stamp" style="top:${top + 380}px">${stamp(s.stamp, 640)}</div>${mark}`;
-  if (s.screen) return `${flat}${title}<div class="note" style="top:${top + 310}px">${s.note}</div><div class="phone" style="top:${top + 398}px"><img src="${file(s.screen)}"></div>`;
+  if (s.stamps) return `${flat}<h1 style="top:${top + 40}px;font-size:${s.size}px;letter-spacing:-3.4px;line-height:1.06">${s.title}</h1>${s.stamps.map(([id, size, x, y, turn]) => `<div class="stamp" style="left:${x}px;right:auto;top:${y}px;transform:rotate(${turn}deg)">${stamp(id, size)}</div>`).join('')}`;
+  if (s.stamp && !s.photo) return `${flat}${title}<div class="stamp" style="top:${top + 380}px">${stamp(s.stamp, 640)}</div>${mark}`;
+  if (s.screen) return `${flat}${title}${s.note ? `<div class="note" style="top:${top + 310}px">${s.note}</div>` : ''}<div class="phone" style="top:${s.phoneTop ?? top + 398}px"><img src="${file(s.screen)}">${s.bar ? `<div class="bar" style="background:${s.bar}"><b>9:41</b>${STATUS}</div>` : ''}</div>`;
   if (s.clip) {
     return `${head}<div class="band" style="height:${cover ? '100%' : `${Math.round(H * 0.558)}px`};background:${c}"></div>${title}${s.note ? `<div class="note" style="top:${top + 214}px">${s.note}</div>` : ''}<div class="phone" style="top:${cover ? 541 + 40 : top + 328}px"><img src="${pathToFileURL(s.stillFile).href}"></div>`;
   }
   const split = (s.high ? 580 : 470) + (tall ? 198 : 0);
-  return `${head}<div class="band" style="height:${split}px;background:${c}"></div>${title}<img class="photo" style="height:${H - split}px;object-position:${s.focus ?? '50% 50%'}" src="${file(`tools/out/photos/${s.photo}.jpg`)}"><div class="shade" style="height:${low + 290}px"></div><div class="mark" style="bottom:${low}px"><img src="${ICON}">Bruma</div><div class="where" style="bottom:${low}px">${s.where}</div>`;
+  return `${head}<div class="band" style="height:${split}px;background:${c}"></div>${title}<img class="photo" style="height:${H - split}px;object-position:${s.focus ?? '50% 50%'}" src="${file(`tools/out/photos/${s.photo}.jpg`)}"><div class="shade" style="height:${low + 290}px"></div><div class="mark" style="bottom:${low}px"><img src="${ICON}">Bruma</div><div class="where" style="bottom:${low}px">${s.where}</div>${s.stamp ? `<div class="stamp corner" style="top:${split - 150}px">${stamp(s.stamp, 380)}</div>` : ''}`;
 }
 
 async function shoot(markup, H, to) {

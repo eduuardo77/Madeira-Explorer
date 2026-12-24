@@ -230,6 +230,16 @@ permission, L3 privacy contact.
       a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
       1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
       closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
+- [~] **T-380** **Version 22 (1.0.5) for the Play Store (24 Dec, the lead: "Build version 22").** Version 21 plus
+      T-373 to T-379. **`bruma-1.0.5-vc22.aab`** (`Madeira-fieldwork/apks/`) from 6ae4b76, SHA-256
+      `6223ad93b5384f1478e8ddab72726af7e9dcec91fcebe1cd8d8d1426c61d1e2e`, 70.2 MB, upload key
+      `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, permissions as 21;
+      mapping `bruma-1.0.5-vc22-mapping.txt`. Built with three uncommitted files of another session in
+      `app/src`: comments only, their code compared with the commit's and the same. Notes
+      `store/release-notes/vc22.txt`, seven languages, 341 to 383 characters. 1,503 tests. ⚠ **Smoke not run:** the
+      P30 was not connected. `bruma-field-vc22.apk` (same JS bundle, SHA-256 `72e10d74…`) differs from the build
+      the P30 has run since 23 Dec (T-379) only in the manifest and `app.config`, the version.
+      **Left:** the smoke on the P30, then the lead uploads.
 - [~] **T-379** **The island twitched in the video's last seconds (23 Dec, the lead: "it looks like it is
       reloading").** Found in their saved video, 17 Oct: MapLibre picks its tiles by the zoom alone, and the
       ending pulls back past a level and comes in again, so the whole ground went soft at 12.2 s and sharp at

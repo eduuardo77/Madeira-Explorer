@@ -1,7 +1,8 @@
 # The pinned passport carousel, redrawn 24 Dec 2026
 
 Replaces Post 2 (11 Dec, `tools/render-post2.py`), which was in the look retired on 16 Dec. Eight slides,
-`instagram-01.jpg` to `instagram-08.jpg`, drawn by `node tools/render-posts.mjs pinned-passport`. **Not posted.**
+`instagram-01.jpg` to `instagram-08.jpg`, drawn by `node tools/render-posts.mjs pinned-passport`. 
+**Live since 24 Dec 2026, 13:48:** https://www.instagram.com/p/DhVWMtEJR7w/ (the lead's yes, a third post that day).
 
 The cover is the lead's hook (`../../hooks.md`) over real stamps, not an explained screen: the old one got 0 saves from
 218 views (`../../metrics/learnings.md`, L12). Places first, the app on slides 5 and 6. App screens: `../../app-screens/v20/en/`.
@@ -29,8 +30,8 @@ Free map on Google Play, for Android. Link in bio.
 
 Alt text, cover: Five Bruma stamps on blue: Pico do Areeiro, Caldeirão Verde, Porto da Cruz, Cabo Girão and Calheta.
 
-## Swapping it in
+## Still to do, by the lead, in the phone app
 
-Instagram cannot change the pictures of a live post, so this goes up as a new one. On a day with no other post: publish,
-pin it, then **archive** the old one (not delete: archiving keeps its likes and comments). Left unpinned but live, the old one
-would drop back among the 11 Dec posts and shift the checkerboard by one square.
+Pin the new post, then **archive** the old one (not delete: archiving keeps its likes and comments). Instagram's website and
+Business Suite have neither option (checked 24 Dec). Left unpinned but live, the old one would drop back among the 11 Dec
+posts and shift the checkerboard by one square; until the new one is pinned, it sits in the grid as an extra square.

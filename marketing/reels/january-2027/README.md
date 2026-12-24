@@ -1,7 +1,8 @@
 # January 2027: nine pieces in English for the grid
 
 Made 24 Dec 2026. Three Reels, one carousel, five single posts, for Instagram and TikTok. **On Instagram six are booked and
-three are left** (`north-in-cloud`, `stamp-monte-palace`, `drive-to-1818`); TikTok: none.
+three are left** (`north-in-cloud`, `stamp-monte-palace`, `drive-to-1818`); TikTok: the same six,
+at the same times, and the same three left.
 Reels: `<slug>.mp4` with `<slug>-cover.jpg` in this folder (edit lists: `marketing/studio/edits/`). Carousel:
 `../../carousels/madeira-by-weather/`. `instagram-NN.jpg` is for the grid and `tiktok-NN.jpg` for TikTok photo mode. Areeiro on TikTok:
 `../../photography/drive-to-1818/tiktok-01.jpg`. Stills are drawn by `tools/render-posts.mjs`.

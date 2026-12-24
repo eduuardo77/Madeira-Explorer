@@ -26,7 +26,7 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
 
 - **Accounts:** Instagram @bruma.madeira, 707 followers on 14 Dec; TikTok @bruma.madeira, 14
   followers, **paused** since 11 Dec (11 posts were still scheduled in TikTok Studio for 14 to 19
-  Dec; whether they stay is the lead's call). Site: bruma.lol. Facebook and YouTube not claimed.
+  Dec; whether they stay is the lead's call). On 24 Dec the lead had the January pieces booked there too: six in, three on 30 Dec. Site: bruma.lol. Facebook and YouTube not claimed.
 - **Funnel:** the week to 13 Dec gave 7 bio link taps from 764 profile visits and no Play
   install. The bio link goes straight to Google Play (10 Dec, no tag).
 - **Live on Instagram:** the pinned demo Reel (Post 1) and the passport carousel (Post 2), both

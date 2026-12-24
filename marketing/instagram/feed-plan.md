@@ -90,6 +90,8 @@ Captions: `../reels/january-2027/README.md`; the four booked carousels keep thei
 - **Three are left:** Business Suite takes 29 days at most, so Monte Palace can go in from 25 Dec, the Reel `north-in-cloud`
   from 28 Dec and Areeiro from 30 Dec. The one-time task `bruma-schedule-grid-23-to-28-jan`
   books all three on Wed 30 Dec at 19:30 (the lead's yes, 24 Dec). If the order changes before then, change the task too.
+- **TikTok, same dates and time** (the lead, 24 Dec): the six new pieces to 21 Jan are booked in TikTok Studio with no added sound;
+  the same task books the other three there on 30 Dec.
 - The Reels were booked with their own cover and no music (Business Suite only offers the licensed library).
 - **Every 13:00 Reel from 28 Dec to 13 Jan has to come off the grid** once live, or it lands between two squares. Only the
   lead can do it, in the app: *Remove from profile grid*.

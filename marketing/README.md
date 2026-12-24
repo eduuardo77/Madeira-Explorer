@@ -29,10 +29,10 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
   Dec; whether they stay is the lead's call). On 24 Dec the lead had the January pieces booked there too: six in, three on 30 Dec. Site: bruma.lol. Facebook and YouTube not claimed.
 - **Funnel:** the week to 13 Dec gave 7 bio link taps from 764 profile visits and no Play
   install. The bio link goes straight to Google Play (10 Dec, no tag).
-- **Live on Instagram:** the pinned demo Reel (Post 1) and the passport carousel (Post 2), both
-  11 Dec. Post 3 (how it works) is made; it was not on Instagram by 13 Dec.
-- **Post 2 redrawn, 24 Dec:** the pinned passport carousel in the current look, in English, **live, not yet pinned**. The lead
-  pins it and archives the old one in the phone app: `instagram/pinned-passport/README.md`.
+- **Live on Instagram:** the pinned demo Reel (Post 1, 11 Dec) and the pinned passport carousel (Post 2, redrawn
+  24 Dec). Post 3 (how it works) is made; it was not on Instagram by 13 Dec.
+- **Post 2 redrawn, 24 Dec:** the pinned passport carousel in the current look, in English, **live and pinned**; the old one
+  is archived: `instagram/pinned-passport/README.md`.
 - **Production:** the new stack (`PRODUCTION.md`) was built on 14 Dec (Phase 0); Phase 1 is next. The 30 day calendar to 9 Jan
   (`archive/plan-30-dias-2026-12-11.md`) still names the pieces booked; new pieces start from a brief.
 - **Grid:** the 2 Dec checkerboard is back (the lead, 14 Dec), 13 posts, one a day, 15 to 27 Dec:

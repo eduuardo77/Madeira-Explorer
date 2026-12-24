@@ -30,8 +30,7 @@ Free map on Google Play, for Android. Link in bio.
 
 Alt text, cover: Five Bruma stamps on blue: Pico do Areeiro, Caldeirão Verde, Porto da Cruz, Cabo Girão and Calheta.
 
-## Still to do, by the lead, in the phone app
+## Pinned
 
-Pin the new post, then **archive** the old one (not delete: archiving keeps its likes and comments). Instagram's website and
-Business Suite have neither option (checked 24 Dec). Left unpinned but live, the old one would drop back among the 11 Dec
-posts and shift the checkerboard by one square; until the new one is pinned, it sits in the grid as an extra square.
+The lead pinned it and archived the old Post 2 on 24 Dec, in the phone app; seen on the profile the same day. Instagram's
+website and Business Suite have neither option.

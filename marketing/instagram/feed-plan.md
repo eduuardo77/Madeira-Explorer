@@ -62,7 +62,7 @@ Scheduled in Meta Business Suite at 19:00, captions as in `feed-captions-2026-12
   6 Jan, Nove quilómetros 7 Jan, Porto da Cruz 8 Jan, Cabo Girão 9 Jan; the beaches photo to
   4 Jan 19:00. The posts already on 28 Dec and after stay where they were.
 
-## Next: 28 Dec to 28 Jan, in English (made 24 Dec, nothing new scheduled)
+## Next: 28 Dec to 28 Jan, in English (10 of 13 booked on 24 Dec)
 
 The same rule: after the sand square of 27 Dec comes a photo, then a colour. Every colour square has its own colour until all
 the fields are used. A square is **all colour or all photo**: the half colour, half photo card (`../BRAND.md` §7) reads as neither at
@@ -72,23 +72,25 @@ grid size, so here it stays inside carousels and on TikTok. Preview: `january-20
 | # | Date, 19:00 | Post | Kind | State |
 | --- | --- | --- | --- | --- |
 | 1 | Mon 28 Dec | Carousel `fireworks-where-to-watch` | photo | booked |
-| 2 | Tue 29 Dec | Carousel `madeira-by-weather`, "Cloudy in Madeira? Try the other side." | blue | made |
+| 2 | Tue 29 Dec | Carousel `madeira-by-weather`, "Cloudy in Madeira? Try the other side." | blue | booked 24 Dec |
 | 3 | Mon 4 Jan | Carousel `where-the-sand-is` | photo | booked |
-| 4 | Tue 5 Jan | `january-2027/get-the-stamp.jpg`, "Go there. Get the stamp." | orange | made |
-| 5 | Sun 10 Jan | Carousel `before-you-go` | photo | **booked 29 Dec, has to move** |
-| 6 | Tue 12 Jan | Reel `before-you-land`, "Save this before you land in Madeira." | green | made |
-| 7 | Thu 14 Jan | Carousel `levada-what-to-bring` | photo | **booked 5 Jan, has to move** |
-| 8 | Sat 16 Jan | Reel `one-beach`, "The plan: one beach. The day: half the island." | teal | made |
-| 9 | Tue 19 Jan | `january-2027/camara-de-lobos.jpg` | photo | made |
-| 10 | Thu 21 Jan | `january-2027/open-the-day.jpg`, "What did we do on Monday? Open the day and see." | purple | made |
-| 11 | Sat 23 Jan | `january-2027/stamp-monte-palace.jpg`, stamp of the week | photo | made |
-| 12 | Tue 26 Jan | Reel `north-in-cloud`, "The north is in cloud. Drive anyway." | blue | made |
-| 13 | Thu 28 Jan | `january-2027/drive-to-1818.jpg`, Pico do Areeiro | photo | made |
+| 4 | Tue 5 Jan | `january-2027/get-the-stamp.jpg`, "Go there. Get the stamp." | orange | booked 24 Dec |
+| 5 | Sun 10 Jan | Carousel `before-you-go` | photo | booked, moved from 29 Dec |
+| 6 | Tue 12 Jan | Reel `before-you-land`, "Save this before you land in Madeira." | green | booked 24 Dec |
+| 7 | Thu 14 Jan | Carousel `levada-what-to-bring` | photo | booked, moved from 5 Jan |
+| 8 | Sat 16 Jan | Reel `one-beach`, "The plan: one beach. The day: half the island." | teal | booked 24 Dec |
+| 9 | Tue 19 Jan | `january-2027/camara-de-lobos.jpg` | photo | booked 24 Dec |
+| 10 | Thu 21 Jan | `january-2027/open-the-day.jpg`, "What did we do on Monday? Open the day and see." | purple | booked 24 Dec |
+| 11 | Sat 23 Jan | `january-2027/stamp-monte-palace.jpg`, stamp of the week | photo | **not booked**, too far ahead |
+| 12 | Tue 26 Jan | Reel `north-in-cloud`, "The north is in cloud. Drive anyway." | blue | **not booked**, too far ahead |
+| 13 | Thu 28 Jan | `january-2027/drive-to-1818.jpg`, Pico do Areeiro | photo | **not booked**, too far ahead |
 
 Captions: `../reels/january-2027/README.md`; the four booked carousels keep theirs. Seen in the planner on 24 Dec:
 
-- **Two bookings break the order** (photo next to photo): `before-you-go` and `levada-what-to-bring`, moved as above.
+- **Three are left:** Business Suite takes 29 days at most, so Monte Palace can go in from 25 Dec, the Reel `north-in-cloud`
+  from 28 Dec and Areeiro from 30 Dec. All three in one go: from Wed 30 Dec, 19:00. The lead said yes to all on 24 Dec.
+- The Reels were booked with their own cover and no music (Business Suite only offers the licensed library).
 - **Every 13:00 Reel from 28 Dec to 13 Jan has to come off the grid** once live, or it lands between two squares. Only the
   lead can do it, in the app: *Remove from profile grid*.
-- **The task `bruma-schedule-carousels-jan-feb` (Tue 19 Jan) would break it too:** it books photo covers in the retired
-  serif look for Wed 20 and 27 Jan, then February. Pause it before then.
+- **The task `bruma-schedule-carousels-jan-feb` (19 Jan) is paused** since 24 Dec: it books photo covers in the retired serif
+  look on Wednesdays from 20 Jan to 17 Feb. Those five need a new look and a place in the order before they go in.

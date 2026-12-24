@@ -51,9 +51,9 @@ stamps. The Instagram order also keeps each away from the Friday stamp of the sa
 | --- | --- | --- | --- | --- |
 | `vilas-a-beira-mar/`, 7 slides | Sat 2 Jan, scheduled 6 Dec | Wed 9 Dec | orange | (Sittin' On) The Dock of the Bay, Otis Redding |
 | `praias/`, 8 slides | Wed 6 Jan, by the 12 Dec task | Wed 16 Dec | purple | Summer Breeze, Seals and Crofts |
-| `costa-norte/`, 8 TikTok, 7 Instagram (brand) | Wed 20 Jan, by the 19 Jan task | Wed 23 Dec | teal on TikTok, photo on Instagram | Take Me Home, Country Roads, John Denver |
-| `miradouros/`, 8 TikTok, 7 Instagram (brand) | Wed 3 Feb, by the 19 Jan task | Wed 30 Dec | blue on TikTok, photo on Instagram | Viva La Vida, Coldplay |
-| `caminhar/`, 7 TikTok, 6 Instagram (brand) | Wed 17 Feb, by the 19 Jan task | Wed 6 Jan | green on TikTok, photo on Instagram | Walking On A Dream, Empire of the Sun |
+| `costa-norte/`, 8 TikTok, 7 Instagram (brand) | Wed 20 Jan, the 19 Jan task is paused | Wed 23 Dec | teal on TikTok, photo on Instagram | Take Me Home, Country Roads, John Denver |
+| `miradouros/`, 8 TikTok, 7 Instagram (brand) | Wed 3 Feb, the 19 Jan task is paused | Wed 30 Dec | blue on TikTok, photo on Instagram | Viva La Vida, Coldplay |
+| `caminhar/`, 7 TikTok, 6 Instagram (brand) | Wed 17 Feb, the 19 Jan task is paused | Wed 6 Jan | green on TikTok, photo on Instagram | Walking On A Dream, Empire of the Sun |
 
 App posts 8 and 9 moved to Wed 27 Jan and Wed 10 Feb, so on Instagram carousel and app post
 Wednesdays alternate. From the week of 11 Jan the Sunday task (`../trends/weekly.md`) adds one new

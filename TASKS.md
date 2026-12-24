@@ -236,10 +236,10 @@ permission, L3 privacy contact.
       `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, permissions as 21;
       mapping `bruma-1.0.5-vc22-mapping.txt`. Built with three uncommitted files of another session in
       `app/src`: comments only, their code compared with the commit's and the same. Notes
-      `store/release-notes/vc22.txt`, seven languages, 341 to 383 characters. 1,503 tests. ⚠ **Smoke not run:** the
-      P30 was not connected. `bruma-field-vc22.apk` (same JS bundle, SHA-256 `72e10d74…`) differs from the build
+      `store/release-notes/vc22.txt`, seven languages, 341 to 383 characters. 1,503 tests. **Smoke passed
+      24 Dec** on the P30 (backup `backups/p30-2026-12-24-before-vc22`, integrity ok): every screen, the trip video ready. `bruma-field-vc22.apk` (same JS bundle, SHA-256 `72e10d74…`) differs from the build
       the P30 has run since 23 Dec (T-379) only in the manifest and `app.config`, the version.
-      **Left:** the smoke on the P30, then the lead uploads.
+      **Left:** the lead uploads.
 - [~] **T-379** **The island twitched in the video's last seconds (23 Dec, the lead: "it looks like it is
       reloading").** Found in their saved video, 17 Oct: MapLibre picks its tiles by the zoom alone, and the
       ending pulls back past a level and comes in again, so the whole ground went soft at 12.2 s and sharp at

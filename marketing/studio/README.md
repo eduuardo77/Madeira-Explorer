@@ -45,5 +45,8 @@ The template `Phone` plays the app's own trip video (`trip:app-<type>`, `tools/r
 hook, and goes into the screen at `phone.open` and back out at `phone.close`. Never put another map in that phone: it would
 be a screen the app does not have.
 
+`phone.backdrops` plays several clips behind the phone, cut one after the other. `phone.demoNote` writes *Demo trip.* on the
+phone's screen for as long as the map is there: use it instead of a `sea` text, which lands on cloud when the island turns.
+
 Text that starts at 0 is on screen, whole, from the first frame. `"shade": "strong"` darkens the shade behind a line
 of white text that falls on white mist.

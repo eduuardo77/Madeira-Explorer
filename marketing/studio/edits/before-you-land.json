@@ -1,0 +1,85 @@
+{
+  "slug": "before-you-land",
+  "template": "Phone",
+  "language": "en",
+  "brief": "../hooks.md",
+  "phone": {
+    "field": "green",
+    "enter": 1.8,
+    "open": 3.9,
+    "close": 10.1,
+    "backdrops": [
+      {
+        "clip": "iph-3477",
+        "in": 2.0,
+        "out": 7.0
+      }
+    ],
+    "demoNote": "Demo trip."
+  },
+  "shots": [
+    {
+      "clip": "trip:app-arrive",
+      "in": 0,
+      "out": 3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-arrive",
+      "in": 3,
+      "out": 6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-arrive",
+      "in": 6,
+      "out": 8.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-arrive",
+      "in": 8.6,
+      "out": 10.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-arrive",
+      "in": 12.9,
+      "out": 14.9,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 3.8,
+      "text": "Save this before\nyou land in Madeira.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 10.5,
+      "dur": 2.1,
+      "text": "The map starts\nat the airport.",
+      "slot": "field",
+      "style": "hook"
+    },
+    {
+      "at": 10.5,
+      "dur": 2.1,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/aviao-santa-cruz.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, for Android. Link in bio."
+  }
+}

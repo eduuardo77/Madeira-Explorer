@@ -1,0 +1,98 @@
+{
+  "slug": "north-in-cloud",
+  "template": "Phone",
+  "language": "en",
+  "brief": "../hooks.md",
+  "phone": {
+    "field": "green",
+    "enter": 1.9,
+    "open": 4.9,
+    "close": 10.1,
+    "backdrops": [
+      {
+        "clip": "stk-garajau",
+        "in": 10.6,
+        "out": 11.9
+      },
+      {
+        "clip": "stk-porto-da-cruz-1416",
+        "in": 4.6,
+        "out": 8.6
+      }
+    ],
+    "demoNote": "Demo trip."
+  },
+  "shots": [
+    {
+      "clip": "trip:app-cloud",
+      "in": 0,
+      "out": 3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-cloud",
+      "in": 3,
+      "out": 6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-cloud",
+      "in": 6,
+      "out": 8.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-cloud",
+      "in": 8.6,
+      "out": 10.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-cloud",
+      "in": 12.9,
+      "out": 14.9,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 2.8,
+      "text": "Funchal is sunny.\nThe north is in cloud.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 2.9,
+      "dur": 2.05,
+      "text": "Drive anyway.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 10.5,
+      "dur": 2.1,
+      "text": "Every road ends up\non your map.",
+      "slot": "field",
+      "style": "hook"
+    },
+    {
+      "at": 10.5,
+      "dur": 2.1,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/mar-reis-magos.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, for Android. Link in bio."
+  }
+}

@@ -184,6 +184,10 @@ const TYPES = {
   // Marketing: from the airport home to Santana, and three days round the west.
   home: { days: [[['aeroporto', 'machico'], ['machico', 'santana']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
   west: { days: [[['funchal', 'ribeira'], ['ribeira', 'calheta']], [['calheta', 'moniz']], [['moniz', 'vicente'], ['vicente', 'ribeira']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
+  // Marketing, January 2027: from Funchal over to the north coast and back; the airport to Calheta; a beach that became the west.
+  cloud: { days: [[['funchal', 'ribeira'], ['ribeira', 'vicente'], ['vicente', 'santana'], ['santana', 'poiso'], ['poiso', 'funchal']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
+  arrive: { days: [[['aeroporto', 'funchal'], ['funchal', 'camara'], ['camara', 'ribeira'], ['ribeira', 'calheta']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
+  beach: { days: [[['funchal', 'ribeira'], ['ribeira', 'calheta'], ['calheta', 'moniz'], ['moniz', 'vicente'], ['vicente', 'funchal']]], mode: DRIVE, island: 'ilha-da-madeira', stamps: true },
 };
 const wanted = arg('types', Object.keys(TYPES).join(',')).split(',');
 

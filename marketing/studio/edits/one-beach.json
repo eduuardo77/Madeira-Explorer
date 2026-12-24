@@ -1,0 +1,93 @@
+{
+  "slug": "one-beach",
+  "template": "Phone",
+  "language": "en",
+  "brief": "../hooks.md",
+  "phone": {
+    "field": "green",
+    "enter": 1.9,
+    "open": 4.6,
+    "close": 10.1,
+    "backdrops": [
+      {
+        "clip": "stk-calheta",
+        "in": 13.6,
+        "out": 19.4
+      }
+    ],
+    "demoNote": "Demo trip."
+  },
+  "shots": [
+    {
+      "clip": "trip:app-beach",
+      "in": 0,
+      "out": 3,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-beach",
+      "in": 3,
+      "out": 6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-beach",
+      "in": 6,
+      "out": 8.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-beach",
+      "in": 8.6,
+      "out": 10.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-beach",
+      "in": 12.9,
+      "out": 14.9,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 2.2,
+      "text": "The plan:\none beach.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 2.4,
+      "dur": 2.2,
+      "text": "The day:\nhalf the island.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "strong"
+    },
+    {
+      "at": 10.5,
+      "dur": 2.1,
+      "text": "Phone in your pocket.\nThe map fills in.",
+      "slot": "field",
+      "style": "hook"
+    },
+    {
+      "at": 10.5,
+      "dur": 2.1,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/mar-reis-magos.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, for Android. Link in bio."
+  }
+}

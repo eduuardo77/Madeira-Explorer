@@ -36,7 +36,7 @@ const byId = new Map(catalog.clips.map((c) => [c.id, c]));
 
 // An app screen recording (app:v18/film.mp4) is copied into the media folder Remotion serves.
 const ffprobe = path.join(path.dirname(ffmpeg), 'ffprobe.exe');
-const backdrop = edit.phone?.backdrop ? [edit.phone.backdrop] : [];
+const backdrop = edit.phone?.backdrops ?? (edit.phone?.backdrop ? [edit.phone.backdrop] : []);
 for (const shot of [...edit.shots, ...backdrop]) {
   if (shot.clip.startsWith('app:')) {
     const rel = shot.clip.slice(4);

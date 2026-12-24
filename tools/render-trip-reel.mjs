@@ -37,7 +37,7 @@ const scene = process.argv[2];
 const sheet = process.argv.includes('--sheet');
 const FPS = 30;
 /** A port and files of its own for each scene, so several can render at once. */
-const PORT = 8140 + ['mercado', 'casa', 'natal', 'semana', 'semana-limpa', 'app-round', 'app-home', 'app-west', 'app-north', 'app-south'].indexOf(scene);
+const PORT = 8140 + ['mercado', 'casa', 'natal', 'semana', 'semana-limpa', 'app-round', 'app-home', 'app-west', 'app-north', 'app-south', 'app-cloud', 'app-arrive', 'app-beach'].indexOf(scene);
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 const { decodeRoadGraph } = await load('matching/roadGraph.ts');

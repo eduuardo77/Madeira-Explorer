@@ -55,6 +55,9 @@ export const Edit = z.object({
     open: seconds.describe('When the camera goes into the screen'),
     close: seconds.optional().describe('When it comes back out'),
     backdrop: z.object({clip: z.string(), src: z.string().optional(), in: seconds, out: seconds}).optional(),
+    demoNote: z.string().optional().describe('Written on the phone\'s screen from its first frame until the camera comes back out'),
+    backdrops: z.array(z.object({clip: z.string(), src: z.string().optional(), in: seconds, out: seconds})).optional()
+      .describe('Several clips behind the phone, cut one after the other; the last one stays until the screen opens'),
   }).optional().describe('Template Phone only; the shots play on its screen'),
   endCard: z.object({show: z.boolean().default(true), cta: z.string()}),
 });

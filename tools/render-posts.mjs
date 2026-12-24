@@ -53,16 +53,18 @@ const SETS = {
     ],
   },
   // The pinned passport carousel. `stamps`: [place, size, left, top, turn], real stamps over a full colour cover.
+  // `split`: `PostScreen` as the template has it, white under the cut. `scroll`: capture pixels scrolled off the top;
+  // `hide`: [x0, y0, x1, y1, colour] in capture pixels, for counts.
   'pinned-passport': {
     dir: 'marketing/instagram/pinned-passport', field: 'blue', only: 'instagram', slides: [
-      { title: 'Collect Madeira <em>like a passport.</em>', size: 116, stamps: [
-        ['levada-do-caldeirao-verde', 370, 45, 500, -9], ['porto-da-cruz', 370, 665, 480, 9], ['praia-da-calheta', 370, 660, 925, -7],
-        ['cabo-girao', 370, 50, 930, 8], ['pico-do-areeiro', 520, 280, 640, -4]] },
+      { title: 'Collect Madeira <em>like a passport.</em>', size: 92, stamps: [
+        ['levada-do-caldeirao-verde', 390, 45, 390, -9], ['porto-da-cruz', 390, 645, 380, 9], ['praia-da-calheta', 390, 640, 890, -7],
+        ['cabo-girao', 390, 50, 900, 8], ['pico-do-areeiro', 580, 250, 545, -4]] },
       { title: 'Reach a viewpoint. <em>Get its stamp.</em>', photo: 'IMG_2640', where: 'Pico do Areeiro', focus: '50% 70%', stamp: 'pico-do-areeiro' },
       { title: 'Walk a levada. <em>Get its stamp.</em>', photo: 'IMG_2771', where: 'Levada do Alecrim', focus: '50% 60%', stamp: 'levada-do-alecrim' },
       { title: 'Stop in a village. <em>That counts too.</em>', photo: 'IMG_1207', where: 'Santana', focus: '50% 60%', stamp: 'santana' },
-      { title: 'Gold: been there. <em>Grey: still to go.</em>', screen: 'marketing/app-screens/v20/en/3.png', phoneTop: 358, bar: '#f5eedc' },
-      { title: 'The roads you take <em>draw themselves.</em>', screen: 'marketing/app-screens/v20/en/1.png', phoneTop: 358, bar: '#92dbee' },
+      { title: 'Gold: been there. <em>Grey: still to go.</em>', screen: 'marketing/app-screens/v20/en/3.png', split: true, scroll: 750, hide: [[40, 1405, 340, 1490, '#f5eedc']], bar: '#f5eedc' },
+      { title: 'The roads you take <em>draw themselves.</em>', screen: 'marketing/app-screens/v20/en/1.png', split: true, hide: [[60, 1290, 420, 1640, '#92dbee']], bar: '#92dbee' },
       { title: 'Porto Santo has <em>its own passport.</em>', photo: 'IMG_0134', where: 'Porto Santo', focus: '50% 80%', stamp: 'praia-do-porto-santo' },
       { end: true },
     ],
@@ -124,14 +126,19 @@ function html(s, field, tall, cover) {
   if (s.plain) {
     return `${flat}<h1 style="top:${tall ? 520 : 330}px;font-size:${s.size ?? 124}px;letter-spacing:-3.6px;line-height:1.06">${s.title}${s.plain === true ? '' : `<span class="explain">${s.plain}</span>`}</h1>${cover ? '' : mark}`;
   }
-  if (s.stamps) return `${flat}<h1 style="top:${top + 40}px;font-size:${s.size}px;letter-spacing:-3.4px;line-height:1.06">${s.title}</h1>${s.stamps.map(([id, size, x, y, turn]) => `<div class="stamp" style="left:${x}px;right:auto;top:${y}px;transform:rotate(${turn}deg)">${stamp(id, size)}</div>`).join('')}`;
+  if (s.stamps) return `${flat}<h1 style="top:${top}px;font-size:${s.size}px;letter-spacing:-2.4px;line-height:1.08">${s.title}</h1>${s.stamps.map(([id, size, x, y, turn]) => `<div class="stamp" style="left:${x}px;right:auto;top:${y}px;transform:rotate(${turn}deg)">${stamp(id, size)}</div>`).join('')}`;
   if (s.stamp && !s.photo) return `${flat}${title}<div class="stamp" style="top:${top + 380}px">${stamp(s.stamp, 640)}</div>${mark}`;
-  if (s.screen) return `${flat}${title}${s.note ? `<div class="note" style="top:${top + 310}px">${s.note}</div>` : ''}<div class="phone" style="top:${s.phoneTop ?? top + 398}px"><img src="${file(s.screen)}">${s.bar ? `<div class="bar" style="background:${s.bar}"><b>9:41</b>${STATUS}</div>` : ''}</div>`;
+  if (s.split) {
+    const k = 740 / 1080;
+    const hide = (s.hide ?? []).map(([x0, y0, x1, y1, fill]) => `<div style="position:absolute;left:${x0 * k}px;top:${(y0 - (s.scroll ?? 0)) * k}px;width:${(x1 - x0) * k}px;height:${(y1 - y0) * k}px;background:${fill}"></div>`).join('');
+    return `${head}<div class="band" style="height:753px;background:${c}"></div>${title}<div class="phone" style="top:420px"><img style="margin-top:${-(s.scroll ?? 0) * k}px" src="${file(s.screen)}">${hide}<div class="bar" style="background:${s.bar}"><b>9:41</b>${STATUS}</div></div>`;
+  }
+  if (s.screen) return `${flat}${title}<div class="note" style="top:${top + 310}px">${s.note}</div><div class="phone" style="top:${top + 398}px"><img src="${file(s.screen)}"></div>`;
   if (s.clip) {
     return `${head}<div class="band" style="height:${cover ? '100%' : `${Math.round(H * 0.558)}px`};background:${c}"></div>${title}${s.note ? `<div class="note" style="top:${top + 214}px">${s.note}</div>` : ''}<div class="phone" style="top:${cover ? 541 + 40 : top + 328}px"><img src="${pathToFileURL(s.stillFile).href}"></div>`;
   }
   const split = (s.high ? 580 : 470) + (tall ? 198 : 0);
-  return `${head}<div class="band" style="height:${split}px;background:${c}"></div>${title}<img class="photo" style="height:${H - split}px;object-position:${s.focus ?? '50% 50%'}" src="${file(`tools/out/photos/${s.photo}.jpg`)}"><div class="shade" style="height:${low + 290}px"></div><div class="mark" style="bottom:${low}px"><img src="${ICON}">Bruma</div><div class="where" style="bottom:${low}px">${s.where}</div>${s.stamp ? `<div class="stamp corner" style="top:${split - 150}px">${stamp(s.stamp, 380)}</div>` : ''}`;
+  return `${head}<div class="band" style="height:${split}px;background:${c}"></div>${title}<img class="photo" style="height:${H - split}px;object-position:${s.focus ?? '50% 50%'}" src="${file(`tools/out/photos/${s.photo}.jpg`)}"><div class="shade" style="height:${low + 290}px"></div><div class="mark" style="bottom:${low}px"><img src="${ICON}">Bruma</div><div class="where" style="bottom:${low}px">${s.where}</div>${s.stamp ? `<div class="stamp corner" style="top:${split - 140}px">${stamp(s.stamp, 330)}</div>` : ''}`;
 }
 
 async function shoot(markup, H, to) {

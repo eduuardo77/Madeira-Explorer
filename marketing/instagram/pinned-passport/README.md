@@ -6,6 +6,9 @@ Replaces Post 2 (11 Dec, `tools/render-post2.py`), which was in the look retired
 The cover is the lead's hook (`../../hooks.md`) over real stamps, not an explained screen: the old one got 0 saves from
 218 views (`../../metrics/learnings.md`, L12). Places first, the app on slides 5 and 6. App screens: `../../app-screens/v20/en/`.
 
+Checked against the design system: slides 2, 3, 4 and 7 are `PostPhoto`, 5 and 6 `PostScreen`, 8 `EndCard`. The cover has no
+template: a full blue field, so the grid square is all colour. The passport is shown scrolled down, and its counts are covered.
+
 ## Caption
 
 ```

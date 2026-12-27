@@ -1,5 +1,8 @@
 # Brief: porto-da-cruz-ao-sol (weekly review of 21 Dec, decision 1)
 
+> **Withdrawn, 27 Dec 2026** (review `metrics/reviews/2026-12-21.md`, decision 3): its opening shot, `stk-porto-da-cruz-1453`,
+> already opens `porto-da-cruz-dia-de-mar`, booked on Instagram for 8 Jan. Do not make it.
+
 - **Why:** L1 and the best current bet, a motion opener with a named place for visitors
   (`metrics/learnings.md`; review `metrics/reviews/2026-12-14.md`, decision 1). On TikTok the
   10 motion openers hold a median 24% against 19% for 11 stills. Porto da Cruz was posted once

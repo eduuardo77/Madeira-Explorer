@@ -1,5 +1,8 @@
 # Brief: trial-espera-pelo-ultimo (weekly review of 21 Dec, decision 2, test T-2026-12-21)
 
+> **On hold, 27 Dec 2026** (review `metrics/reviews/2026-12-21.md`, decision 3): one test at a time, and the lead's hook list of
+> 23 Dec asks for English and the app on screen within 2 s. Rewrite before making it.
+
 - **Why:** L14, a hypothesis from one post: a promise held to the last shot (open loop) holds
   better than naming the place. `espera-pelo-ultimo` (TikTok, 17 Dec) held 3.84 s of 8.4 s and
   TikTok showed it to 251 people against 54 to 87 for every other post of the week. One post

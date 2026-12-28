@@ -18,7 +18,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,585 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,606 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead
@@ -32,8 +32,10 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Known open faults
 
-- The recorder's last layer (`ExpoLocationProvider`, `recordingSink`, `recorder.ts`, `geofenceManager`) has no
-  tests of its own. The five files above it do since T-385, on `recording/fakePhone.ts`.
+- Recorder files with no tests of their own: `ExpoLocationProvider`, `recorder.ts`, `geofenceManager`. The
+  rest have them since 28 Dec: `fakePhone.ts` (calls and their order), `fakeDatabase.ts` (real SQLite).
+- The diary overcounts a batch retried after a released handle (*4 fixes* for 3): `insertFixes` counts the
+  undone try too. The fixes themselves are stored once. Found by T-386, not fixed.
 - Only one phone ever measured: the lead's Huawei P30, Android 10 (EMUI 12).
 - Content: Risco and Alecrim levada starts sit 0 m apart (a geofence warning).
 

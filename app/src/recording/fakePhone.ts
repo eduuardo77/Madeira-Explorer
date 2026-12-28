@@ -11,14 +11,8 @@
  * ⚠ Import it before anything it fakes, and load the module under test with
  * `await import(...)`: a static import would be resolved before the hooks exist.
  *
- * Each fake is checked by `tsc` against the module it stands for. A module
- * neither faked nor pure stops the test by name rather than being guessed at.
+ * Each fake is checked by `tsc` against the module it stands for.
  */
-
-import { existsSync } from 'node:fs';
-import { registerHooks } from 'node:module';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import type {
   GeofenceEventType, RawFix, RecordingEvent, RecordingEventKind, SensorSample, StampAward, Trip,
@@ -27,6 +21,7 @@ import type { TraceRow } from '../storage/traceCache.ts';
 import type { Gap } from '../storage/dao/rawFixDao.ts';
 import type { TripProgress } from '../progress/tripProgress.ts';
 import type { GeofenceStatus } from './geofenceManager.ts';
+import { installFakes } from './fakeModules.ts';
 import type { CoarsePosition, GeofenceTransition, LocationSample, PermissionLevel, SamplingProfile } from './LocationProvider.ts';
 
 type Task = (body: { data: unknown; error: { message: string } | null }) => Promise<void>;
@@ -222,28 +217,4 @@ const FAKES: Record<string, object> = {
   'expo-location': { GeofencingEventType: { Enter: 1, Exit: 2 } },
   'expo-task-manager': { defineTask: (name: string, task: Task) => tasks.set(name, task) },
 };
-Object.assign(globalThis, { phoneFakes: FAKES });
-
-registerHooks({
-  resolve(specifier, context, next) {
-    const name = path.basename(specifier).replace(/\.ts$/, '');
-    if (name in FAKES) return { url: `fake:${name}`, shortCircuit: true };
-    if (specifier.startsWith('node:')) return next(specifier, context);
-    if (!specifier.startsWith('.')) {
-      // The test runner's own entry comes with no parent; only imports are judged.
-      if (context.parentURL === undefined || /^(file:|[A-Za-z]:|\/)/.test(specifier)) return next(specifier, context);
-      throw new Error(`fakePhone: ${specifier} needs a phone and has no fake (from ${context.parentURL})`);
-    }
-    // Metro adds a missing extension and Node does not.
-    const url = new URL(`${specifier}.ts`, context.parentURL).href;
-    return next(existsSync(fileURLToPath(url)) ? url : specifier, context);
-  },
-  load(url, context, next) {
-    if (!url.startsWith('fake:')) return next(url, context);
-    const name = url.slice('fake:'.length);
-    const source = Object.keys(FAKES[name])
-      .map((key) => `export const ${key} = globalThis.phoneFakes['${name}'].${key};`) // i18n-exempt: generated code, read by Node in tests only
-      .join('\n');
-    return { format: 'module', source, shortCircuit: true };
-  },
-});
+installFakes(FAKES);

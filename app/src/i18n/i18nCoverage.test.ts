@@ -299,6 +299,8 @@ const DIARY_ONLY: Record<string, string> = {
     'the silence verdict detail, whose only reader is the debug screen (recorderHealth)',
   'recording/movementPolicy.ts': 'sampling decisions, written to the diary only',
   'recording/motionWakePolicy.ts': 'still check reasons (T-286), written to the diary only',
+  'recording/fakeModules.ts': 'module source generated for Node, in tests only',
+  'recording/fakeDatabase.ts': 'SQL for a database in memory, in tests only',
   'recording/locationProbe.ts': 'the location probe behind a debug-screen button',
   'recording/ExpoLocationProvider.ts': 'recorder warnings, written to the diary only',
   'recording/recordingSink.ts': 'batch diary lines, written to the diary only',

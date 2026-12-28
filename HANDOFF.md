@@ -18,7 +18,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,627 unit tests** (one marked *todo*: T-389's fault, failing on purpose), strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,629 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead
@@ -34,7 +34,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 - Recorder files with no tests of their own: `ExpoLocationProvider`, `recorder.ts`. The
   rest have them since 28 Dec: `fakePhone.ts` (calls and their order), `fakeDatabase.ts` (real SQLite).
-- Stopping the recorder can leave the places watched (T-389): rare, found by a test, not seen on a phone.
 - Only one phone ever measured: the lead's Huawei P30, Android 10 (EMUI 12).
 - Content: Risco and Alecrim levada starts sit 0 m apart (a geofence warning).
 

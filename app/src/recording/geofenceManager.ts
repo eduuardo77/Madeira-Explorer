@@ -319,6 +319,32 @@ export function handleAnchorExit(): Promise<void> {
   return refreshGeofences('anchor exit');
 }
 
+/** Why the window should be built again around `at`, for the diary, or null to leave it alone. */
+async function backstopReason(at: Coordinate): Promise<string | null> {
+  const state = await readState();
+
+  // ⚠ Never built. `startTrip` asks for a window the moment recording
+  // starts, and on a cold install that arrives before the provider has any
+  // position to build one around — `refreshGeofences` logs "rebuild
+  // deferred" and there is nothing left to retry it. This fix *is* the
+  // position it was waiting for (T-145).
+  //
+  // Distinct from an empty state, which `stopGeofences` writes deliberately:
+  // that one is non-null with a null anchor, and must stay unmonitored.
+  if (state === null) {
+    return 'first position after recording started';
+  }
+
+  if (state.anchor === null) {
+    // The whole catalogue fits, so nothing can go stale. Or we were stopped.
+    return null;
+  }
+  if (Date.now() - state.updatedTs < MIN_BACKSTOP_INTERVAL_MS) {
+    return null;
+  }
+  return shouldRebuild(state.anchor, at) ? 'moved away from the anchor' : null;
+}
+
 /**
  * The backstop, fed by recorded fixes.
  *
@@ -329,37 +355,13 @@ export function handleAnchorExit(): Promise<void> {
  */
 export async function noteRecordedPosition(at: Coordinate): Promise<void> {
   try {
-    // Decided OUTSIDE the queue, deliberately. This runs on every batch of
+    // Asked OUTSIDE the queue first, deliberately. This runs on every batch of
     // fixes and almost always concludes there is nothing to do — one memoised
     // read and one haversine. Inside `serialise` it would instead wait for
     // whatever rebuild happens to be in flight, so the common case would pay
     // for a catalogue sort and twenty region registrations it did not ask for,
     // out of the location callback's execution budget.
-    const state = await readState();
-
-    // ⚠ Never built. `startTrip` asks for a window the moment recording
-    // starts, and on a cold install that arrives before the provider has any
-    // position to build one around — `refreshGeofences` logs "rebuild
-    // deferred" and there is nothing left to retry it. This fix *is* the
-    // position it was waiting for (T-145).
-    //
-    // Distinct from an empty state, which `stopGeofences` writes deliberately:
-    // that one is non-null with a null anchor, and must stay unmonitored.
-    if (state === null) {
-      await serialise(() =>
-        rebuildAround(at, 'first position after recording started')
-      );
-      return;
-    }
-
-    if (state.anchor === null) {
-      // The whole catalogue fits, so nothing can go stale.
-      return;
-    }
-    if (Date.now() - state.updatedTs < MIN_BACKSTOP_INTERVAL_MS) {
-      return;
-    }
-    if (!shouldRebuild(state.anchor, at)) {
+    if ((await backstopReason(at)) === null) {
       return;
     }
   } catch (error) {
@@ -369,7 +371,16 @@ export async function noteRecordedPosition(at: Coordinate): Promise<void> {
 
   // Only a real rebuild joins the queue, where it belongs — it ends in
   // `startGeofencing`, which replaces the whole region set.
-  await serialise(() => rebuildAround(at, 'moved away from the anchor'));
+  //
+  // ⚠ T-389: and it asks again there. The first answer may be older than a stop
+  // that was under way, and acting on it watched the places again after the
+  // user had turned recording off.
+  await serialise(async () => {
+    const reason = await backstopReason(at);
+    if (reason !== null) {
+      await rebuildAround(at, reason);
+    }
+  });
 }
 
 /** What the debug screen shows, and what T-076 is checked against in the field. */

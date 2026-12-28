@@ -9,12 +9,25 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-389** **A stop that a late fix could undo.** Done 2026-12-28, on `main` only: not on the P30, not
+      in Play. `noteRecordedPosition` still asks outside the queue, so a batch never waits for nothing, and
+      asks again inside it before rebuilding (`backstopReason`). Moving the whole question inside was
+      rejected: every batch would wait for any rebuild under way. Three tests, seen failing first. Two
+      batches at once now rebuild once, not twice. The fault as found:
+      **28 Dec 2026, found by T-388.** `noteRecordedPosition` decides outside the queue on purpose (every batch
+      asks, and must not wait for a rebuild). If `stopGeofences` is under way, it still reads the old anchor, and
+      its rebuild queues behind the stop. It needs a batch in flight as recording stops (the switch turned off, or
+      an outing ended with automatic off), the user past 75% of the anchor's radius, and a minute since the last
+      rebuild. **What it costs:** the places stay watched with recording off; an arrival would open a trip and could
+      award a stamp for a walk the user chose not to record (D-010). A launch does not clear it: with nothing
+      allowed and no task registered, `recordingAction` is `none`. From reading the code; not seen on a phone.
+
 - [x] **T-388** **Tests for which places are watched.** Done 2026-12-28; no app code changed. 21 tests on
       `geofenceManager`, on `fakeDatabase.ts` with the OS's region list added; a relaunch is a fresh copy
       of the module on the same database. Held: a failure never empties what is watched, stopped stays
       stopped across launches, a missed anchor exit is repaired, the later of two rebuilds wins. 26 breaks
       in a scratch copy: 25 caught, one changes nothing (`shouldRebuild` repeats the null anchor check).
-      **Found, not fixed: T-389**, kept as a failing *todo* test so it cannot be forgotten.
+      **Found: T-389**, fixed the same day.
 
 - [x] **T-387** **The diary counts a retried batch once.** Done 2026-12-28, on `main` only: not on the P30,
       not in Play. After a released handle `insertFixes` runs its transaction again, and the count kept

@@ -1264,17 +1264,6 @@ Same phone, same trip, field build `9ada811`.
       deduping on rounded coordinates left pairs "0 m apart" that the validator flagged. Ranking
       is now per-category and dedupe is by name plus 150 m.
 
-### T-389
-
-**28 Dec 2026, found by T-388.** `noteRecordedPosition` decides outside the queue on purpose (every batch
-asks, and must not wait for a rebuild). If `stopGeofences` is under way, it still reads the old anchor, and
-its rebuild queues behind the stop. It needs a batch in flight as recording stops (the switch turned off, or
-an outing ended with automatic off), the user past 75% of the anchor's radius, and a minute since the last
-rebuild. **What it costs:** the places stay watched with recording off; an arrival would open a trip and could
-award a stamp for a walk the user chose not to record (D-010). A launch does not clear it: with nothing
-allowed and no task registered, `recordingAction` is `none`. From reading the code; not seen on a phone.
-**Fix:** keep the cheap look outside, and look again at the state inside `serialise` before rebuilding.
-
 ### T-067a
 
 **28 Dec 2026: the "Bug, not fixed" note below was stale.** The pop-up has counted the stamp's own

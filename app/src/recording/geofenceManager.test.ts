@@ -292,7 +292,7 @@ test('a fix with nothing to rebuild does not wait for a rebuild under way', asyn
   await slow;
 });
 
-test('a fix that arrives while recording is being stopped does not start the watching again', { todo: 'fails: noteRecordedPosition decides before the stop is done and rebuilds after it' }, async () => {
+test('T-389: a fix that arrives while recording is being stopped does not start the watching again', async () => {
   fresh();
   const manager = await launch();
   await manager.refreshGeofences('test');
@@ -305,6 +305,29 @@ test('a fix that arrives while recording is being stopped does not start the wat
   release();
   await Promise.all([stop, late]);
   assert.deepEqual(watched(), []);
+});
+
+test('T-389: nor when the places had never been chosen', async () => {
+  fresh({ systemFix: null });
+  const manager = await launch();
+  const release = holdFirst();
+  const stop = manager.stopGeofences();
+  await settle();
+  const late = manager.noteRecordedPosition(HOME);
+  await settle();
+  release();
+  await Promise.all([stop, late]);
+  assert.deepEqual(watched(), []);
+});
+
+test('T-389: of two fixes far from the anchor at once, only the first rebuilds', async () => {
+  fresh();
+  const manager = await launch();
+  await manager.refreshGeofences('test');
+  mock.timers.setTime(T0 + 5 * MIN);
+  await Promise.all([manager.noteRecordedPosition(east(20_000)), manager.noteRecordedPosition(east(20_010))]);
+  assert.equal(watched()[0], 'p40');
+  assert.equal(diary().length, 2);
 });
 
 test('the status says what is watched, how far the user has drifted, and nothing it does not know', async () => {

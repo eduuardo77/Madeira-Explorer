@@ -33,7 +33,7 @@ index e7b12c8..cc2dd1a 100644
          view.selectMarker(id, options)
        }
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
-index 82450b6..42c0d0e 100644
+index 82450b6..eac0439 100644
 --- a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 +++ b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 @@ -3,6 +3,9 @@ package expo.modules.maps
@@ -541,7 +541,7 @@ index 82450b6..42c0d0e 100644
      return marker.icon?.let { icon ->
        val bitmap = if (icon.`is`(toKClass<SharedRef<Drawable>>())) {
          icon.get(toKClass<SharedRef<Drawable>>()).ref.toBitmap()
-@@ -457,3 +761,190 @@ private fun MapCircles(
+@@ -457,3 +761,192 @@ private fun MapCircles(
      )
    }
  }
@@ -685,6 +685,8 @@ index 82450b6..42c0d0e 100644
 +    val argb = IntArray(w * stripRows)
 +    val rowBytes = 1 + w * 4 // the row's filter, none, then its pixels
 +    val raw = ByteArray(stripRows * rowBytes)
++    // Copied over `raw` to clear it: `fill` is a loop in Java, 240 ms of a zoom.
++    val blank = ByteArray(raw.size)
 +    val deflater = java.util.zip.Deflater(java.util.zip.Deflater.BEST_SPEED)
 +    val zipped = java.io.ByteArrayOutputStream(64 * 1024)
 +    val buffer = ByteArray(64 * 1024)
@@ -692,7 +694,7 @@ index 82450b6..42c0d0e 100644
 +    while (y < h) {
 +      val rows = minOf(stripRows, h - y)
 +      bitmap.getPixels(argb, 0, w, 0, y, w, rows) // unpremultiplied, as PNG wants
-+      raw.fill(0)
++      System.arraycopy(blank, 0, raw, 0, raw.size)
 +      for (row in 0 until rows) {
 +        var o = row * rowBytes + 1
 +        for (i in row * w until (row + 1) * w) {

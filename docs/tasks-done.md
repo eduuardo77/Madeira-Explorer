@@ -9,13 +9,19 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-387** **The diary counts a retried batch once.** Done 2026-12-28, on `main` only: not on the P30,
+      not in Play. After a released handle `insertFixes` runs its transaction again, and the count kept
+      the undone try (*4 fixes* for 3). Reset inside the transaction; the T-142 test failed first. Stored
+      fixes were always right. `insertSamples` has the same shape, left alone: nothing calls it in v1
+      (D-050) and its count is not read.
+
 - [x] **T-386** **Tests for how positions are saved.** Done 2026-12-28; no app code changed. 21 tests on
       `recordingSink`: nothing lost, stored twice or filed in the wrong trip, through bursts, an erase, a
       full disk and a released handle. `recording/fakeDatabase.ts` runs the shipped migrations, DAOs and
       queue on Node's SQLite, because table fakes would have hidden the SQL, where much of the rule lives;
       every statement yields, so overlap is real. The lapsed trip path is off as shipped (D-088), so it is
       tested with the old three days switched on. 28 breaks in a scratch copy, all caught.
-      **Found, not fixed:** the diary overcounts a retried batch (`insertFixes`). **It cannot show**
+      **Found:** the diary overcounted a retried batch (`insertFixes`), fixed in T-387. **It cannot show**
       `expo-sqlite`'s own faults on a phone. ⚠ A batch that fails to write is dropped with a diary
       line and not tried again, as designed; the tests hold that it is all or nothing.
 

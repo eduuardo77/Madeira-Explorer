@@ -35,6 +35,8 @@ export async function insertFixes(fixes: RawFixInput[]): Promise<number> {
   let inserted = 0;
 
   await db.withTransactionAsync(async () => {
+    // T-387: this runs again after a released handle, with the first try undone.
+    inserted = 0;
     // T-179: `withStatement`, never `prepareAsync` — it keeps the statement
     // reachable until it is finalized (see `storage/keepAlive.ts`).
     await withStatement(

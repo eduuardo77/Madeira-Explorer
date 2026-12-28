@@ -164,7 +164,7 @@ test('T-142: a released handle in the middle of a batch is retried, and stores e
   await sink.onLocations([sample(0), sample(5), sample(10)]);
   assert.deepEqual(seconds(), [0, 5, 10]);
   assert.deepEqual(diary('error'), []);
-  // ⚠ Not asserted: the diary then says *4 fixes* (`insertFixes` counts the undone try too).
+  assert.deepEqual(diary('batch'), ['3 fixes'], 'the undone try is not counted (T-387)');
 });
 
 test('a failed look at the open trip costs no fix', async () => {

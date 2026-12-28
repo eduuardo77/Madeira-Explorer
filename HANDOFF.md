@@ -34,8 +34,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 - Recorder files with no tests of their own: `ExpoLocationProvider`, `recorder.ts`, `geofenceManager`. The
   rest have them since 28 Dec: `fakePhone.ts` (calls and their order), `fakeDatabase.ts` (real SQLite).
-- The diary overcounts a batch retried after a released handle (*4 fixes* for 3): `insertFixes` counts the
-  undone try too. The fixes themselves are stored once. Found by T-386, not fixed.
 - Only one phone ever measured: the lead's Huawei P30, Android 10 (EMUI 12).
 - Content: Risco and Alecrim levada starts sit 0 m apart (a geofence warning).
 

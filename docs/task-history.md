@@ -14,6 +14,33 @@ every entry was shortened and its full text moved here, unchanged.
 
 ---
 
+### T-384
+
+**Performance review and step 1 (28 Dec 2026, the lead: "assess the app", then "start step 1").**
+All on the P30, field build (debuggable, so slower than Play's), trip 31 with 56,560 fixes.
+
+**Where the time goes.** Pan 59.1 fps, no stall: nothing to win there. From launch (`app_launch` in the
+diary) the roads are current at ~5.2 s, of which the road network's decode is ~2.6 s (about 1.2 s of
+work, the rest yielding). The passport's first opening freezes ~0.5 s (491 and 568 ms), later ones
+~0.14 s. Zoom: smooth in motion, a hitch of ~0.2 s at the start of some gestures. At rest, 24 to 28 Dec,
+94 h on battery: no GPS, about 3% of the phone's use by batterystats' estimate.
+
+**Step 1.** `sameRoads` (`chainStore.ts`) compares the matched stretches; the same roads hand back the
+same array (`linesFor`), so the map redraws nothing and stores no snapshot. The roads load before the
+stamp pass, in a `finally` so that a road failure cannot cost a stamp.
+
+| | Before | After |
+|---|---|---|
+| Return to the map with a new fix, app CPU over 4 s | 1,250 ms (one run) | 1,210, 1,080, 1,090 ms |
+| of it, JavaScript | 580 ms (one run) | 450, 400, 440 ms |
+| Lines rebuilt on that return | every time | never (3 of 3 "kept"); a build costs ~135 ms |
+| Snapshot of 198 KB stored | every launch, every new fix | once in 6 launches |
+| Launch to current roads, median | 5.2 s (5 runs) | 5.5 s (6 runs, some just after the install) |
+
+⚠ **The launch did not get faster**: before the network step it is 2.5 s both ways, so the stamp pass
+was not what held the roads up. The order is kept, it costs nothing seen, but the gain is in step 2.
+A launch now looks for newly earned stamps after the roads, so a few seconds later than before.
+
 ### T-367
 
 - [ ] **T-367** **The trip video: a map with life in it, and motion that eases (15 Dec, the lead: "the map looks

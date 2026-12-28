@@ -20,6 +20,10 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ## In progress and recent
 
+- [ ] **T-391** Recording does not start when the outing's note cannot be stored. Found by T-390's tests, never
+      seen on a phone. `buildOptions` awaits `setOutingAwakeApplied` unguarded before asking Android; every
+      read beside it is guarded. A launch retries. **Left:** guard it, then drop `todo` from its test in
+      `ExpoLocationProvider.test.ts`.
 - [~] **T-384** Faster opening. Steps 1 to 5 on `main` and the P30 (28 Dec): roads current 2.4 s after
       launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom drops fewer
       frames on the first pass over a town.

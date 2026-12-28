@@ -15,8 +15,18 @@ import { registerHooks } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** `fakes` maps a module's file name without extension, or a package, to its exports. */
-export function installFakes(fakes: Record<string, object>): void {
+const fakes: Record<string, object> = {};
+let hooked = false;
+
+/**
+ * `more` maps a module's file name without extension, or a package, to its
+ * exports. Called again, it adds to the fakes or replaces them. A module that
+ * is faked is still reached as itself with a query: `./thing.ts?real`.
+ */
+export function installFakes(more: Record<string, object>): void {
+  Object.assign(fakes, more);
+  if (hooked) return;
+  hooked = true;
   Object.assign(globalThis, { moduleFakes: fakes });
 
   registerHooks({

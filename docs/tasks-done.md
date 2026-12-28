@@ -9,6 +9,13 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-390** **Tests for what is asked of the phone's location.** Done 2026-12-28; no app code changed. 21
+      tests on `ExpoLocationProvider`: each profile's figures as Android and an iPhone receive them, a running
+      recorder replaced and never stopped, every permission path, regions and their limit. `expo-location`
+      and `react-native` are stand-ins, the settings and tables are real; `installFakes` can now be added to.
+      30 breaks in a scratch copy, all caught (one after adding a case). **Found, not fixed: T-391**, a
+      failing *todo* test. **It cannot show** what a phone does with the options: only a phone can.
+
 - [x] **T-389** **A stop that a late fix could undo.** Done 2026-12-28, on `main` only: not on the P30, not
       in Play. `noteRecordedPosition` still asks outside the queue, so a batch never waits for nothing, and
       asks again inside it before rebuilding (`backstopReason`). Moving the whole question inside was

@@ -68,6 +68,8 @@ export async function requestActivityPermission(): Promise<boolean> {
     if (answer === PermissionsAndroid.RESULTS.GRANTED) {
       started = false; // register with the new permission
       await ensureActivityUpdates();
+      // T-395: a wake armed before the answer listens to the sensor alone.
+      if (armedTask !== null) await ensureMotionWake(armedTask);
       return true;
     }
     return false;
@@ -113,14 +115,26 @@ export async function ensureActivityUpdates(nowMs: number = Date.now()): Promise
   if (lastLogged !== started) {
     lastLogged = started;
     const detail = started ? 'transitions registered' : 'transitions refused'; // i18n-exempt: written to the recording diary, never shown on a screen
-    await recordingEventDao.log('activity', detail);
+    await note(detail);
   }
   return started;
 }
 
+/** A line in the diary, and never worth the answer it is about (T-394). */
+async function note(detail: string): Promise<void> {
+  try {
+    await recordingEventDao.log('activity', detail);
+  } catch (error) {
+    await recordingEventDao.logError('activity note', error);
+  }
+}
+
 let lastLogged: boolean | null = null;
 
-let motionWakeStarted = false;
+/** The task the motion wake runs, once armed in this process; null when it is not. */
+let armedTask: string | null = null;
+/** Whether Google's activity updates were asked for with it: they need the permission. */
+let armedWithLabels = false;
 
 /**
  * Whether the motion wake can tell this phone has started to move (D-106): it
@@ -140,25 +154,37 @@ export function motionWakeAvailable(): boolean {
  * Arm the motion wake (D-106, `MotionWakeTaskConsumer`), once per process: the
  * significant-motion sensor always, Google's activity updates when the motion
  * permission is given. Registering again is harmless; the native side also
- * re-arms on its own whenever the process starts. Logged once per process.
+ * re-arms on its own whenever the process starts. Logged when it is done.
+ *
+ * ⚠ T-395: and once more when the permission came after the first arming. A
+ * first install arms on the way back from the *always* screen, before the
+ * motion permission is asked, and Google's labels then never came.
  */
 export async function ensureMotionWake(taskName: string): Promise<boolean> {
-  if (motionWakeStarted || native?.startMotionWake === undefined) {
-    return motionWakeStarted;
+  if (native?.startMotionWake === undefined) {
+    return false;
   }
+  const labels = activityPermitted();
+  if (armedTask !== null && (armedWithLabels || !labels)) {
+    return true;
+  }
+  let armed = false;
   try {
-    motionWakeStarted = await native.startMotionWake(taskName);
+    armed = await native.startMotionWake(taskName);
   } catch {
-    motionWakeStarted = false;
+    // Refused, as below. An earlier arming still stands.
   }
-  const detail = motionWakeStarted ? 'motion wake armed' : 'motion wake refused'; // i18n-exempt: written to the recording diary, never shown on a screen
-  await recordingEventDao.log('activity', detail);
-  return motionWakeStarted;
+  if (armed) {
+    armedTask = taskName;
+    armedWithLabels = labels;
+  }
+  await note(armed ? 'motion wake armed' : 'motion wake refused'); // i18n-exempt: written to the recording diary, never shown on a screen
+  return armedTask !== null;
 }
 
 /** Disarm the motion wake: automatic recording was switched off. */
 export async function stopMotionWake(taskName: string): Promise<void> {
-  motionWakeStarted = false;
+  armedTask = null;
   try {
     await native?.stopMotionWake?.(taskName);
   } catch {

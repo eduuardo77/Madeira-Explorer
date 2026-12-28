@@ -18,7 +18,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,681 unit tests** (one marked *todo*: T-394's fault, failing on purpose), strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,685 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead
@@ -32,8 +32,6 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Known open faults
 
-- Two small faults in the motion sensors' wrapper: an unguarded diary line (T-394, seen in a test) and a motion
-  permission given after the wake is armed, which looks like every first install (T-395, read in the code). Neither seen on a phone.
 - Since 28 Dec the main recorder files have tests of their own: `fakePhone.ts` (calls and their order), `fakeDatabase.ts` (real SQLite).
 - With no database write possible at all, recording starts but `startRecording`'s own diary line throws, so
   `startTrip` stops before the places are watched. Seen in a test (T-391), left: nothing could be stored then.

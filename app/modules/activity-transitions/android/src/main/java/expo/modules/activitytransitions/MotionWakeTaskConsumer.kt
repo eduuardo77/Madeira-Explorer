@@ -71,6 +71,15 @@ class MotionWakeTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtil
     requestActivityUpdates()
   }
 
+  /**
+   * JavaScript armed it again. Expo registers a task that is already there by
+   * calling this and never `didRegister`, so a motion permission given in
+   * between is picked up here (T-395). Asking twice replaces the first request.
+   */
+  override fun setOptions(options: Map<String, Any>?) {
+    requestActivityUpdates()
+  }
+
   override fun didUnregister() {
     disarmSignificantMotion()
     removeActivityUpdates()

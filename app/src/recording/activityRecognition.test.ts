@@ -230,10 +230,53 @@ test('the queue comes out in order, without what cannot be read, and then is emp
   assert.deepEqual(it.activityDiagnostics(), { deliveries: 3 });
 });
 
-const T394 = { todo: 'T-394: the diary line after a registration is not guarded' };
-test('T-394: a diary that cannot be written costs the line, never the answer', T394, async () => {
+test('T-394: a diary that cannot be written costs the line, never the answer', async () => {
   const it = await launch(whole, { permitted: false });
   lockDiary();
   assert.equal(await it.requestActivityPermission(), true, 'the person did give it');
   assert.equal(await it.ensureMotionWake(TASK), true);
+  assert.equal(await it.ensureMotionWake(TASK), true);
+  assert.deepEqual(calls('start', 'startMotionWake'), ['start', `startMotionWake ${TASK}`], 'and neither is asked twice');
+});
+
+test('T-395: a permission given after the wake was armed arms it again, at once and only once', async () => {
+  const it = await launch(whole, { permitted: false });
+  await it.ensureMotionWake(TASK);
+  assert.equal(await it.requestActivityPermission(), true);
+  assert.deepEqual(calls('dialog', 'startMotionWake').map((line) => line.split(' ')[0]), ['startMotionWake', 'dialog', 'startMotionWake']);
+  await it.ensureMotionWake(TASK);
+  assert.equal(calls('startMotionWake').length, 2);
+  assert.deepEqual(calls('startMotionWake')[1], `startMotionWake ${TASK}`);
+});
+
+test('T-395: the same when it was given in the phone\'s settings, at the next launch or return', async () => {
+  const it = await launch(whole, { permitted: false });
+  await it.ensureMotionWake(TASK);
+  phone.permitted = true;
+  assert.equal(await it.ensureMotionWake(TASK), true);
+  assert.equal(await it.ensureMotionWake(TASK), true);
+  assert.equal(calls('startMotionWake').length, 2);
+});
+
+test('T-395: a permission given with the wake never armed, or switched off, arms nothing', async () => {
+  let it = await launch(whole, { permitted: false });
+  await it.requestActivityPermission();
+  assert.deepEqual(calls('startMotionWake'), [], 'automatic recording has not started it');
+
+  it = await launch(whole, { permitted: false });
+  await it.ensureMotionWake(TASK);
+  await it.stopMotionWake(TASK);
+  await it.requestActivityPermission();
+  assert.equal(calls('startMotionWake').length, 1);
+});
+
+test('T-395: a second arming that fails leaves the first one standing, and is tried again', async () => {
+  const it = await launch(whole, { permitted: false });
+  await it.ensureMotionWake(TASK);
+  phone.permitted = true;
+  phone.arms = false;
+  assert.equal(await it.ensureMotionWake(TASK), true, 'the sensor is still armed');
+  phone.arms = true;
+  assert.equal(await it.ensureMotionWake(TASK), true);
+  assert.equal(calls('startMotionWake').length, 3);
 });

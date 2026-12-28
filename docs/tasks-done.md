@@ -9,11 +9,27 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-395** **A motion permission given after the wake was armed is used at once.** Done 2026-12-28, on
+      `main` only: not on the P30, not in Play. A first install arms the wake on the way back from the
+      *always* screen and asks for motion next; the consumer asked Google for labels only in `didRegister`,
+      and Expo calls `setOptions` for a task already there. So no *still* label came, and a stop on driving
+      could not sleep, until the process restarted. Now `ensureMotionWake` arms again once the permission is
+      there (on the dialog's yes, or at the next return when given in Android's settings), and `setOptions`
+      asks Google. Both halves are needed. **Seen on the emulator** (Android 14), a first install each time,
+      in `dumpsys activity intents`: before, no `madeira-motion-wake` request after the yes, and one after a
+      restart; fixed, it is there at once in the same process, and a *still* label began a still check 1 s
+      later. Four tests. **Not measured:** the battery it cost, or any real phone.
+
+- [x] **T-394** **A diary that cannot be written no longer costs the motion permission's answer.** Done
+      2026-12-28, on `main` only. `ensureActivityUpdates` and `ensureMotionWake` wrote their line unguarded;
+      a locked database read a yes as a refusal and could end *Começar passeio* in an error. Test turned on.
+      With T-395: 41 breaks in a scratch copy, all caught.
+
 - [x] **T-393** **Tests for the motion sensors' wrapper.** Done 2026-12-28; no app code changed. 15 tests on
       `activityRecognition.ts`: an iPhone, a build without the module and a native side that breaks all answer
       no; when the permission is asked; registering again every two minutes; the wake armed once; alarms; the
       queue. The native module is a stand-in, the diary is real. 32 breaks in a scratch copy, all caught.
-      **Found, not fixed: T-394** (a failing *todo* test) and **T-395** (read in the code). **It cannot
+      **Found: T-394 and T-395**, fixed the same day. **It cannot
       show** what the Kotlin half or Play services do.
 
 - [x] **T-392** **Tests for how the recorder is joined to the phone.** Done 2026-12-28; no app code changed. 15

@@ -230,6 +230,23 @@ permission, L3 privacy contact.
       a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
       1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
       closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
+- [ ] **T-382** **A calmer passport page (28 Dec, the lead: "Write the task"; not built).** Picture:
+      `tools/out/passport-declutter-sketch.png`, drawn over P30 captures of 1.0.5; its map and island are
+      placeholders. **Passport:** (1) the five-piece bar goes (the rows repeat its counts); (2) *Ver tudo*
+      becomes an arrow, the whole row title opens the category, in normal letters; (3) less air in the stamp
+      cards, same stamp size, and at the top; (4) the founder stamp is the first medal in the shelf, no card of
+      its own, its full sentence on tap; (5) short dates on medals (*22 nov 2026*); (6) *Último carimbo*,
+      *Viagens* and *Terminar viagem* leave the page, which ends at Porto Santo. **Trip viewer:** *Dia 26 de 26*
+      gets an arrow and opens a sheet: the trips (`listedTrips`, short dates, a tick on the one shown), then
+      *Terminar viagem* in `bad` red, only while a trip is open, same confirmation.
+      ⚠ **Watch:** the row title keeps 60 dp to tap (D-015); `CategoryRow` is shared with `MedalSetSheet`; the
+      open grid still needs its way to close (*Ver menos* today); *Viagem* shows only when the trip on show can
+      be watched (`canWatch`), so with nothing to play it must open the last trip that has something, or older
+      trips are unreachable; the viewer must cope with its trip ending under it.
+      **Reverses:** the bar (T-325) and its labels (6 Dec), the *Viagens* section (T-261), where *Terminar
+      viagem* sits (D-088, T-204): record that as a decision when it is built. **Not drawn:** the unlock banner
+      and the "did you walk it?" card, both above *Miradouros*; the opened category; the open island.
+
 - [~] **T-381** **An ended trip's roads are finished before anyone reads them (28 Dec, the lead: "Fix both").**
       The first shared totals (26 Dec, 1.0.2) said 19 stamps and 8.9 km. Stored chains stop where the map last
       matched, and two readers took them for the whole trip: the totals question, asked while the map was still

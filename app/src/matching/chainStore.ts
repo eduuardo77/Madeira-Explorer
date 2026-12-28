@@ -89,6 +89,20 @@ export function resumeFrom(progress: MatchProgress | null, version: string): num
   return progress.resumeTs;
 }
 
+/**
+ * An ended trip's resume point once all of it is matched: just past its last
+ * fix (T-381). While a trip runs the point always trails the newest fix, so
+ * this alone says there is nothing left to match, and needs no new column.
+ */
+export function finishedPoint(lastFixTs: number): number {
+  return lastFixTs + 1;
+}
+
+/** Whether matching reached the trip's last fix, under this version. */
+export function isFinished(progress: MatchProgress | null, version: string, lastFixTs: number): boolean {
+  return resumeFrom(progress, version) > lastFixTs;
+}
+
 /** The kept chains that stand: those that began before the resume point. */
 export function keptBefore(stored: readonly StoredChain[], fromTs: number): StoredChain[] {
   return stored.filter((chain) => chain.firstTs < fromTs);

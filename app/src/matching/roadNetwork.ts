@@ -28,7 +28,7 @@ import * as matchedChainDao from '../storage/dao/matchedChainDao';
 import * as rawFixDao from '../storage/dao/rawFixDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import { activitiesAt } from '../recording/activityTimeline';
-import { chainVersion, fromStored, keptBefore, resumeFrom, toStored } from './chainStore';
+import { chainVersion, finishedPoint, fromStored, isFinished, keptBefore, resumeFrom, toStored } from './chainStore';
 import { matchTraceInSteps, MOTION_CONTEXT_MS } from './mapMatch';
 import type { MatchedChain, MatchFix, MatchStats } from './mapMatch';
 import { markFixes, mergeExport, resumeExport } from './exportStore';
@@ -198,21 +198,24 @@ export async function roadLinesFor(
   }
 
   const version = chainVersion(network.version);
-  const fromTs = resumeFrom(await matchedChainDao.getProgress(tripId), version);
-  const kept = keptBefore(await matchedChainDao.getChains(tripId, version), fromTs);
+  const { kept, fresh, run } = await oneMatching(async () => {
+    const fromTs = resumeFrom(await matchedChainDao.getProgress(tripId), version);
+    const kept = keptBefore(await matchedChainDao.getChains(tripId, version), fromTs);
 
-  // The minute before the resume point is context for the motion gate, not
-  // matched again.
-  const subset = await withActivities(fixes.filter((fix) => fix.ts >= fromTs - MOTION_CONTEXT_MS));
-  const run = await runInSlices(matchTraceInSteps(network, subset, { fromTs }));
-  const fresh = run.value.chains;
-  await matchedChainDao.saveFrom(
-    tripId,
-    version,
-    fromTs,
-    fresh.map(toStored),
-    run.value.resumeTs ?? fromTs
-  );
+    // The minute before the resume point is context for the motion gate, not
+    // matched again.
+    const subset = await withActivities(fixes.filter((fix) => fix.ts >= fromTs - MOTION_CONTEXT_MS));
+    const run = await runInSlices(matchTraceInSteps(network, subset, { fromTs }));
+    const fresh = run.value.chains;
+    await matchedChainDao.saveFrom(
+      tripId,
+      version,
+      fromTs,
+      fresh.map(toStored),
+      run.value.resumeTs ?? fromTs
+    );
+    return { kept, fresh, run };
+  });
 
   const chains = [...kept.map(fromStored), ...fresh];
   // T-314 C: a road driven on two trips is one road, so the trips are merged
@@ -243,36 +246,69 @@ export async function roadLinesFor(
 let earlierCached: { key: string; chains: MatchedChain[] } | null = null;
 
 /**
- * The other trips' matched chains (T-314 C). They are over, so what matching
- * stored for them stands, and is read once per network version. A trip never
- * matched in this version (never opened since a matcher change) is matched
- * here once and stored, as the map would have done for it.
+ * The other trips' matched chains (T-314 C), each finished first and then read
+ * once per network version.
  */
 async function earlierChains(network: RoadGraph, tripIds: readonly number[]): Promise<MatchedChain[]> {
-  const version = chainVersion(network.version);
-  const key = `${version}:${tripIds.join(',')}`;
+  const key = `${chainVersion(network.version)}:${tripIds.join(',')}`;
   if (earlierCached !== null && earlierCached.key === key) {
     return earlierCached.chains;
   }
   const chains: MatchedChain[] = [];
   for (const tripId of tripIds) {
-    // ⚠ By the version, not the resume point: a trip matched to nothing keeps
-    // a resume point of minus infinity, and was matched again on every launch
-    // (the P30's 29 August test trips, seen 9 Dec).
-    const progress = await matchedChainDao.getProgress(tripId);
-    if (progress !== null && progress.version === version) {
-      chains.push(...(await matchedChainDao.getChains(tripId, version)).map(fromStored));
-      continue;
-    }
-    const fromTs = resumeFrom(progress, version);
-    const fixes = await rawFixDao.getTraceFixes(tripId);
-    if (fixes.length === 0) continue;
-    const run = await runInSlices(matchTraceInSteps(network, await withActivities(fixes), { fromTs }));
-    await matchedChainDao.saveFrom(tripId, version, fromTs, run.value.chains.map(toStored), run.value.resumeTs ?? fromTs);
-    chains.push(...run.value.chains);
+    chains.push(...(await finishTripRoads(tripId)));
   }
   earlierCached = { key, chains };
   return chains;
+}
+
+/**
+ * All of an **ended** trip's chains, matching and storing what is missing.
+ *
+ * ⚠ Stored chains are not the whole trip (T-381): they stop where the map last
+ * matched, and a trip mostly ends in the background. Taking any stored chain as
+ * a finished trip sent 8.9 km for a trip of 19 stamps, and left the rest of an
+ * ended trip dark on the map once a new one began.
+ *
+ * Matched once: a finished trip, even one matched to nothing, is known by its
+ * resume point (`isFinished`) and only read after that.
+ */
+export async function finishTripRoads(tripId: number): Promise<MatchedChain[]> {
+  const network = await loadRoadGraph();
+  const version = chainVersion(network.version);
+  return oneMatching(async () => {
+    const lastFix = await rawFixDao.getLastFix(tripId);
+    if (lastFix === null) {
+      return [];
+    }
+    const progress = await matchedChainDao.getProgress(tripId);
+    const stored = await matchedChainDao.getChains(tripId, version);
+    if (isFinished(progress, version, lastFix.ts)) {
+      return stored.map(fromStored);
+    }
+    const fromTs = resumeFrom(progress, version);
+    // The whole trace, not the minute before `fromTs`: a speed the phone copied
+    // is only known by its first appearance, which may be days back
+    // (`staleSpeed.ts`). Only what follows `fromTs` is matched.
+    const fixes = await withActivities(await rawFixDao.getTraceFixes(tripId));
+    const { chains } = (await runInSlices(matchTraceInSteps(network, fixes, { fromTs }))).value;
+    await matchedChainDao.saveFrom(tripId, version, fromTs, chains.map(toStored), finishedPoint(lastFix.ts));
+    return [...keptBefore(stored, fromTs).map(fromStored), ...chains];
+  });
+}
+
+let matchingRunning: Promise<unknown> = Promise.resolve();
+
+/**
+ * One matching at a time, from reading the resume point to storing the next:
+ * the map and the totals question start together on the same trip, and the
+ * second then finds the first one's work done.
+ * ⚠ Never call it from inside itself: it would wait for itself.
+ */
+function oneMatching<T>(work: () => Promise<T>): Promise<T> {
+  const run = matchingRunning.then(work);
+  matchingRunning = run.catch(() => undefined);
+  return run;
 }
 
 /**

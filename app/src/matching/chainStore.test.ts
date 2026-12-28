@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { fromStored, keptBefore, resumeFrom, toStored, type StoredChain } from './chainStore.ts';
+import { finishedPoint, fromStored, isFinished, keptBefore, resumeFrom, toStored, type StoredChain } from './chainStore.ts';
 import { matchTrace, MOTION_CONTEXT_MS, type MatchedChain, type MatchFix } from './mapMatch.ts';
 import { decodeRoadGraph, pointAt, type RoadFile } from './roadGraph.ts';
 import { visitedEdges } from './visitedRoads.ts';
@@ -44,6 +44,14 @@ test('no progress, or progress under another version: match from the beginning',
 test('the chains kept are those begun before the resume point', () => {
   const row = (firstTs: number) => ({ firstTs, lastTs: firstTs + 1, confidence: 1, pieces: '[]', anchors: '[]' });
   assert.deepEqual(keptBefore([row(0), row(10), row(20)], 20).map((r) => r.firstTs), [0, 10]);
+});
+
+test('a trip is finished only once matching passed its last fix, under this version (T-381)', () => {
+  assert.equal(isFinished(null, 'v2', 5000), false);
+  assert.equal(isFinished({ version: 'v2', resumeTs: 4000 }, 'v2', 5000), false, 'some of it matched is not all');
+  assert.equal(isFinished({ version: 'v2', resumeTs: 5000 }, 'v2', 5000), false);
+  assert.equal(isFinished({ version: 'v2', resumeTs: finishedPoint(5000) }, 'v2', 5000), true);
+  assert.equal(isFinished({ version: 'v1', resumeTs: finishedPoint(5000) }, 'v2', 5000), false, 'a new matcher starts again');
 });
 
 /** The shipped network, for a realistic trip. */

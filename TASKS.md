@@ -230,6 +230,15 @@ permission, L3 privacy contact.
       a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
       1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
       closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
+- [~] **T-381** **An ended trip's roads are finished before anyone reads them (28 Dec, the lead: "Fix both").**
+      The first shared totals (26 Dec, 1.0.2) said 19 stamps and 8.9 km. Stored chains stop where the map last
+      matched, and two readers took them for the whole trip: the totals question, asked while the map was still
+      matching, and `earlierChains`, which left an ended trip's last stretch dark once a new trip began. Both now
+      go through `finishTripRoads` (`roadNetwork.ts`): it matches what is missing, once, and marks the trip by a
+      resume point past its last fix, so no migration. `endedTripRoads.test.ts` runs the real code with only the
+      database stubbed. ⚠ Not proved to be what that user had: a recorder gap would look the same, so leave
+      that report out of averages. ⚠ Seen, not changed: the open trip's map resumes with a minute of context, so
+      a copied speed first seen earlier (`staleSpeed.ts`) can pass as measured. **Left:** the P30, a store build.
 - [~] **T-380** **Version 22 (1.0.5) for the Play Store (24 Dec, the lead: "Build version 22").** Version 21 plus
       T-373 to T-379. **`bruma-1.0.5-vc22.aab`** (`Madeira-fieldwork/apks/`) from 6ae4b76, SHA-256
       `6223ad93b5384f1478e8ddab72726af7e9dcec91fcebe1cd8d8d1426c61d1e2e`, 70.2 MB, upload key

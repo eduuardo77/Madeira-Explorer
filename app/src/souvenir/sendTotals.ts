@@ -12,6 +12,7 @@ import Constants from 'expo-constants';
 
 import { getContentPack } from '../content/poiCatalogue';
 import type { Category } from '../content/contentPack';
+import { finishTripRoads } from '../matching/roadNetwork';
 import { STATS_INBOX_URL } from '../statsInbox';
 import * as appStateDao from '../storage/dao/appStateDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
@@ -49,6 +50,9 @@ export async function pendingTotalsQuestion(nowMs: number = Date.now()): Promise
     if (tripId === null) return null;
 
     const trip = await tripDao.getTrip(tripId);
+    // ⚠ Finished first (T-381): the map is matching the trip's last stretch at
+    // this same opening, and what is stored until then is short of it.
+    await finishTripRoads(tripId);
     const view = await loadTripView(tripId, 'stored', nowMs);
     if (trip === null || trip.ended_ts === null || view === null) return null;
 

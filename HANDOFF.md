@@ -1,14 +1,14 @@
 # Session Handoff
 
-**Updated 2026-12-24.** Current state only, kept short on purpose: replace a line when it goes
+**Updated 2026-12-28.** Current state only, kept short on purpose: replace a line when it goes
 stale rather than adding a dated section above it. The dated log until 11 Dec is
 `docs/handoff-history.md` (99 KB: grep it, never read it whole). **Mode: EXECUTION.**
 
 ## Where the app is
 
-- **Live on Google Play since 23 Nov 2026.** Play carries **version 21 (1.0.4)**. A recorder
+- **Live on Google Play since 23 Nov 2026.** Play carries **version 22 (1.0.5)**, live since 24 Dec. A recorder
   change is a store update now.
-- **Version 21 (1.0.4) is live since 23 Dec** (T-371):
+- **Version 21 (1.0.4) went live 23 Dec** (T-371):
   `Madeira-fieldwork/apks/bruma-1.0.4-vc21.aab` from 7efda59. It replaces version 20, which has the
   stuck video (T-370): **do not upload 20.** It has had **no real trip yet**. ⚠ It carries the wrong
   days figure in the trip video ("90 dias" for 26), fixed since in T-373.
@@ -19,11 +19,13 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   **and T-378** (the first replay no longer waits 26 s; migration 6), **T-379** (the island no longer twitches
   as the video ends). **Version 22 (1.0.5) is built
   and carries exactly that** (T-380, `bruma-1.0.5-vc22.aab`, 24 Dec): smoke passed on the P30, which now runs it;
-  **uploaded by the lead 24 Dec**, not yet seen live. No real trip on it yet.
+  **live since 24 Dec** (Play Console, read 28 Dec). No real trip on it yet.
+- **T-381 (28 Dec) is on `main` only**, not on the P30 nor in Play: an ended trip's missing roads, on the map and
+  in the totals people share.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,503 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,507 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - Everything from T-313 to T-372 is in version 21.
 - **T-376 (22 Dec) is on `main` and the P30, not in version 21:** the phone's three buttons no longer
   cover the walk button. ⚠ It adds a native module: run `npm install` in `app/` before the next build.

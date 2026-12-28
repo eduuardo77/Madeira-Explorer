@@ -230,11 +230,11 @@ permission, L3 privacy contact.
       a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
       1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
       closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
-- [~] **T-382** **A calmer passport page (28 Dec; built the same day, on `main` only).** Decision: D-120. Sketch:
+- [~] **T-382** **A calmer passport page (28 Dec; built the same day, on `main` and the P30).** Decision: D-120. Sketch:
       `tools/out/passport-declutter-sketch.png`; before and after: `tools/out/passport-t382-*.png`. Seen on the
-      emulator only (360 dp): three languages, few and many stamps, before and after buying, one, two and ten
-      trips, an empty current trip, the levada question, both navigation bars, 130% text. **Left:** see it on the
-      P30 (ask first), then the next store version.
+      emulator (360 dp): three languages, few and many stamps, before and after buying, one, two and ten
+      trips, an empty current trip, the levada question, both navigation bars, 130% text. Installed on the P30 on
+      28 Dec over 1.0.5, data kept; passport, viewer and sheet opened there. **Left:** the next store version.
       Found on the way: a sheet sized in % inside a `Modal` jumps taller on the first touch (`TripSheet` uses a
       number); the frost on locked stamps sat 5 dp off its padlock since T-364, now about 2 (`frostSize`).
 - [~] **T-381** **An ended trip's roads are finished before anyone reads them (28 Dec, the lead: "Fix both").**

@@ -21,7 +21,8 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 ## In progress and recent
 
 - [~] **T-384** Faster opening. Steps 1 to 5 on `main` and the P30 (28 Dec): roads current 2.4 s after
-      launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom's pause about halved, not gone.
+      launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom drops fewer
+      frames on the first pass over a town.
       **Left:** the next store version.
 - [~] **T-383** Overall polish: video, timelapse and medal screens. On `main` and the P30 (28 Dec).
       Not seen: a locked medal's sheet, a phone that cannot save, English, German. **Left:** the

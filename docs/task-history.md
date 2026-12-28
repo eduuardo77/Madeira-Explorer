@@ -67,10 +67,16 @@ Same phone, same trip, field build `9ada811`.
   measurements, never verdicts. On trip 31, 61 passes gave the same readings as the whole trip each time.
 - **5.** `expo-maps` patch: one shared pin picture (no gain seen alone), pins added four a frame, and a lit
   tile's empty pixels skipped. ⚠ `ByteArray.fill` is a slow loop on Android 10: it cost 240 ms of a zoom
-  until replaced by `System.arraycopy`. **Partly fixed:** the first zoom into town level still pauses,
-  because every tile there is painted for the first time on all of Google's threads. Fewer threads would
-  ease it but bring back the lines vanishing at a zoom (T-355), so not done. One run of the 8 had
-  two 215 ms stalls in motion; not seen again, cause not found.
+  until replaced by `System.arraycopy`. ⚠ **The "worst gap" row misleads, see below.**
+- **The zoom stutter, found the same day: it was the test, not the app** (`tools/zoom-finger.sh`, which logs
+  each fake touch). (a) The two 215 ms stalls: that stroke kept all its frames (39; others 31 to 37) and
+  ended about 0.6 s late. Freezing the test's finger for 0.2 s on purpose gives the same mark (36 frames,
+  late); freezing the app gives the opposite (18 frames, on time). Inferred, as that run logged no touches;
+  why the phone paused the finger is not known. (b) The gaps at the start of gesture 2, logged in 3 fresh
+  runs: the map redraws for new pins and tiles **before it starts to move**, then moves 125 to 160 ms into
+  the drag, against 85 to 140 ms for most strokes. A still map, not a freeze. So "worst gap" did not
+  measure a visible pause, before or after. What step 5 did: frames shown in that first zoom out,
+  median 24 before (3 runs) and 32 after (16 runs), where about 33 is a full stroke.
 - Checked after: 389,207 m lit in 1,094 lines, as before; 33 stamps and every fix kept against the backup;
   no error in the diary; recorder in the foreground; pins, passport and a pin's card seen.
 

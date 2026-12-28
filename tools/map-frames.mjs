@@ -17,6 +17,9 @@
 //   others and then stillness until the next gesture.
 // The fps and interval lines count everything, as before; the stall line
 // leaves both out, and every gap over 50 ms is listed with its kind.
+// ⚠ T-384, 2026-12-28: a STALL can be the test's own finger pausing, and a
+// start gap in gesture 2 is a still map redrawing for pins and tiles. Before
+// blaming the app, log the touches with `tools/zoom-finger.sh`.
 import { readFileSync } from 'node:fs';
 
 const IDLE_MS = 250;

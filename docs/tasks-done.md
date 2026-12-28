@@ -9,6 +9,16 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-385** **Tests for the recorder's glue.** Done 2026-12-28; no app code changed. 54 tests on
+      `samplingGate`, `tripRecording`, `backgroundTasks`, `walkSession` and `recorderHealth`, which own
+      the order of calls, where T-145, T-173 and T-174 hid. `recording/fakePhone.ts` replaces only the
+      provider, the tables and the OS, each fake typed against its module, and logs every call; the
+      five files and the pure modules are the real ones. Chosen over passing the phone in as an
+      argument (as `recorderCore` does), which would have meant editing the recorder. Checked by
+      breaking the code 37 ways in a scratch copy: every break failed a test. No bug found.
+      **It cannot show** that Android or the P30 behaves as the fake does, and
+      `ExpoLocationProvider`, `recordingSink`, `recorder.ts` and `geofenceManager` still have none.
+
 - [x] **T-331** **Short stamp names for the 11 cut on the band (draft for the lead, 1 Dec).** From
       the polish walk on the P30 (`tools/out/polish-walk-2026-12-01-*.png`, item 7). Two viewpoints
       fixed in code (`bandLabel` drops *Miradouro da* only when the name would be cut, tested).

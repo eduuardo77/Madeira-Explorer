@@ -57,7 +57,7 @@ a store-configuration build; outdoors; a Play install; a purchase; the film watc
 | Smoke test | ✅ Every screen opened, nothing crashed | `smoke-release.mjs --internal` |
 | Tests | ✅ **1,162 pass** (was 1,156), `tsc` clean, content valid: 81 places, why-go 81 of 81, 5 warnings | ran today |
 | Field | ❌ **No day out since 18 Oct.** Fixes per day since: 3 to 176, all at home. No new stamp | database copy |
-| Store | ⚠ **Version 11 built 21 Oct, no record of an upload.** The closed track needs Google's review now, gated by the T-123 video and a foreground-service declaration (drafted in `docs/closed-testing.md`) | `HANDOFF.md`, `TASKS.md` T-129 |
+| Store | ⚠ **Version 11 built 21 Oct, no record of an upload.** The closed track needs Google's review now, gated by the T-123 video and a foreground-service declaration (drafted in `docs/archive/closed-testing.md`) | `HANDOFF.md`, `TASKS.md` T-129 |
 | Porto Santo | ◐ D-107: it comes with the one purchase. Four questions recorded as open, not answered | `DECISIONS.md` |
 
 ## 3. The strict rubric
@@ -107,7 +107,7 @@ D-107 settles the Porto Santo offer in principle but leaves four questions open.
 
 | # | Finding | Evidence | Severity |
 |---|---|---|---|
-| R1 | **The closed track: still no upload recorded.** First flagged 9 Oct. Version 11 waits on the T-123 video, which gates the closed review | `HANDOFF.md`, `docs/closed-testing.md` | **P1**, carried |
+| R1 | **The closed track: still no upload recorded.** First flagged 9 Oct. Version 11 waits on the T-123 video, which gates the closed review | `HANDOFF.md`, `docs/archive/closed-testing.md` | **P1**, carried |
 | N10 | **Pan freezes came back in 2 of 4 runs**: one gap of 199 ms and one of 165 ms, the frame rate otherwise 57 to 59. 19 Oct: none over 33 ms in two runs. Not explained; may be a collection pause, may be the medals or the strip window, which are new since. ✅ **Closed 23 Oct, not real (T-280):** a trace showed the map at rest in each gap (the wait for the next swipe, or a glide's last lone frame); the probe now tells them apart, and 18 runs show no stall over 100 ms | `measure-map-frames.sh` ×4 | P3 |
 | N11 | **The stamp card's *Próximo carimbo* box runs into the button row:** its last line sits on the buttons' top edge with no gap | screenshot, Praia Formosa | P3 |
 | N12 | **The map's place card is light grey on a dark app**, and the place is a generic red Google pin, while the passport and stamp card are Bruma's own dark design. Reads as two apps. ✅ **Fixed 25 Oct (T-282):** the trophy's violet and gold, a gold pin, a shorter card | screenshot | P3 |
@@ -146,7 +146,7 @@ order below puts the lead first.
 ## 2. The lead, first
 
 1. **T-123 shot 3** on the P30, then **version 11 on the closed track** with the 12 testers opted
-   in (`docs/closed-testing.md`). Nothing else on this list has a clock.
+   in (`docs/archive/closed-testing.md`). Nothing else on this list has a clock.
 2. **F5:** a quiet day on the desk off the cable, then a day out with stops, the app never opened,
    SensorLogger from the door (field log, *Next test*). Pass: no Huawei warning, the route near 90%.
    Then D-106 can be Accepted.

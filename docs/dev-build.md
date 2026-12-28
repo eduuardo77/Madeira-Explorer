@@ -196,7 +196,7 @@ in about 55 seconds. ⚠ Note the reporting quirk: Windows still says
 *Historical note, kept because it cost a week:* it would not start until CPU virtualization was
 enabled in the BIOS — measured on this
 machine and switched off there. That is a one-time firmware toggle no program can make;
-**[emulator-setup.md](emulator-setup.md)** has the exact ASUS menu path and the driver step
+**[emulator-setup.md](archive/emulator-setup.md)** has the exact ASUS menu path and the driver step
 that follows it. Roughly five minutes, and nothing else in Path A works before it.
 
 The install deliberately skips the native build toolchain (NDK, CMake — another ~5 GB): EAS

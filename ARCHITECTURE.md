@@ -1,12 +1,13 @@
 # Architecture
 
-System design for the Proa app.
+System design for Bruma (called Proa when this was written).
 
-**Document date:** 2026-08-06
-**Updated:** 2026-08-08 — §2 diagram corrected for D-022/D-026/D-027; status corrected.
-**Status:** Design. **Partly implemented and wholly unverified** — the storage layer (§4) and
-the recording subsystem (§2) exist in `app/src`, but no line of the app has ever executed on
-hardware. Everything from §8 onward is unbuilt.
+> **Read with care (28 Dec 2026).** This is the design of August 2026, and the shipped app differs in
+> places: the map is Google's (D-057), roads are matched on the phone (D-093), the video is drawn from
+> our own map (D-112, D-119), and a trip's totals can be sent if the person chooses to (D-116). Where
+> this and a decision disagree, the decision wins.
+
+**Document date:** 2026-08-06, last revised 2026-08-08.
 
 ---
 

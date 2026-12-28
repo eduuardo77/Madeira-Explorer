@@ -10,7 +10,7 @@ for research, not a decision. Nothing here changes the app.
 
 **How to start the new chat:**
 
-> Read `HANDOFF.md`, then `docs/map-lines-problem.md` in full. We are researching the map's
+> Read `HANDOFF.md`, then `docs/archive/map-lines-problem.md` in full. We are researching the map's
 > highlighted lines. Do not change the app until we decide.
 
 ---
@@ -117,7 +117,7 @@ arrive in August they were dense (every 3 s, 60 to 100 m apart, ±3 to 4 m).
 already in the project and readable offline (§6), so it can be measured without sending a single
 coordinate anywhere.
 
-### Two causes recorded earlier (`docs/trace-fidelity.md`)
+### Two causes recorded earlier (`docs/archive/trace-fidelity.md`)
 
 - **Fixed 2026-09-22 (T-167):** for a month the map drew the *uncleaned* trace.
 - **Not fixed (T-168):** Google's polyline uses **miter joints**, so a sharp corner in the line
@@ -156,7 +156,7 @@ These are directions to research, not recommendations.
 
 - **The renderer** (`expo-maps` polylines): only points, colour (alpha works), width in pixels
   and geodesic. **No dash pattern, no joint type, no caps, no zIndex** (`GoogleMapsView.kt:158`).
-  A casing drawn as two polylines once rendered wrong on the device. `docs/trace-fidelity.md` §5.
+  A casing drawn as two polylines once rendered wrong on the device. `docs/archive/trace-fidelity.md` §5.
 - **No Madeira knowledge in `app/` (D-017, absolute).** Road or path data would ship as content,
   like `content/levadas.json` (18 courses today), built by a tool in `tools/`.
 - **Offline data already in the project:**
@@ -201,7 +201,7 @@ These are directions to research, not recommendations.
 
 | | |
 |---|---|
-| `docs/trace-fidelity.md` | The 2026-09-22 analysis: four causes, the renderer's limits, why levada-only snapping |
+| `docs/archive/trace-fidelity.md` | The 2026-09-22 analysis: four causes, the renderer's limits, why levada-only snapping |
 | `docs/field-notes.md` | Measured facts, including the 2026-09-26 section behind §3 |
 | `docs/decisions-full.md` | `grep -A60 "^## D-032"` and `grep -A70 "^## D-082"` |
 | `TASKS.md` | T-167 (done), T-168, T-169, T-170, T-244 (the holes, done) |

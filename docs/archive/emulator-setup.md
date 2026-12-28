@@ -82,7 +82,7 @@ bash tools/run-emulator.sh
 ```
 
 A virtual Pixel 6 should boot. From there the app needs an APK, which needs a free Expo
-account — see [dev-build.md](dev-build.md) Path A.
+account — see [dev-build.md](../dev-build.md) Path A.
 
 ---
 
@@ -94,5 +94,5 @@ GPX route through the emulator's location controls — the whole recorder, inclu
 gate (T-034) and the geofence reshuffle (T-039, T-076).
 
 **Does not:** battery (T-054), OEM background killers, force-quit relaunch, barometer, real GPS
-noise, or anything iOS. Those need real hardware — see [dev-build.md](dev-build.md) paths B
+noise, or anything iOS. Those need real hardware — see [dev-build.md](../dev-build.md) paths B
 and C. CONTEXT §6.6 is unchanged by any of this.

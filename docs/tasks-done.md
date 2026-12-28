@@ -9,6 +9,309 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-331** **Short stamp names for the 11 cut on the band (draft for the lead, 1 Dec).** From
+      the polish walk on the P30 (`tools/out/polish-walk-2026-12-01-*.png`, item 7). Two viewpoints
+      fixed in code (`bandLabel` drops *Miradouro da* only when the name would be cut, tested).
+      The other 11 need a chosen name: drafted in `docs/archive/stamp-band-names-draft.md`, each checked with
+      `labelFitsBand`; awaits the lead's veto, then a `bandName` content field.
+      **9 Dec, the lead: "All as drafted".** `bandName` on the 11 in `content/pois.json`, parsed
+      as decoration by `contentPack`, carried by `designFor`'s fourth argument into the design and
+      printed by `stampElements` before `bandLabel`. The app reaches it through `ui/placeDesign.ts`
+      (`getBandName` in `poiCatalogue`), so `designFor` stays content free (D-017); the paywall's
+      samples count these names as whole. `validate-content.mjs` warns when one is still cut or not
+      needed (both seen firing on a scratch copy). 1,408 tests. `tools/preview-band-names.mjs`
+      draws the 11 before and after by what ships: all print whole (*PORTO MONIZ*, *SÃO VICENTE*
+      take the band's smaller second line). **On the P30 9 Dec 15:26** as a field build of c175703
+      (backup `p30-2026-12-09-before-t331`, integrity ok): the Tornos trophy's Funchal medal reads
+      *MONTE PALACE* and *JARDIM BOTÂNICO*, both cut that morning
+      (`tools/out/t331-band-names-trophy-p30.png`). Not in Play. **Left:** a store build.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-358** **Trip totals in one tap (8 Dec, the lead: "Yes, go ahead"; D-116).** Asked over the
+      map once per ended trip; one POST of totals to `server/stats-inbox/` (Cloudflare Worker + D1),
+      with a stats page for the lead. Pure payload `souvenir/tripTotals.ts`, sender
+      `souvenir/sendTotals.ts`, card `ui/TotalsAsk.tsx`. Privacy policy rewritten. Worker deployed 8 Dec at
+      `bruma-stats-inbox.slimiedu.workers.dev` (password in `server/stats-inbox/.stats-key`,
+      not in git), tested: report 204, extra key 400, page 401 without password. Data safety
+      updated 8 Dec (App activity, Other actions: collected, optional, analytics, not shared),
+      sent for review on its own. **Seen 9 Dec on the emulator** (field build of 13ba0ac, its test
+      trip ended an hour back with `sqlite3`): the card over the map reads *Estradas acesas: 155 km.
+      Carimbos: 37. Dias: 6.*, the test data's figures; *Agora não* closed it, stored
+      `askedTripIds: [2]`, and a cold start did not ask again (`tools/out/t358-totals-card-emulator.png`).
+      *Partilhar* not tapped there, so the emulator's test totals stay out of the real inbox.
+      **On the P30 9 Dec 10:32** as a field build of 13ba0ac (backup `p30-2026-12-09-before-t358`,
+      integrity ok), smoke passes. ⚠ **The P30 will not show it:** its trip 31 has been open since
+      November (the lead lives here), and the card asks only about an ended trip. The first real
+      ask comes from a visitor's phone. **Left:** a store build.
+      **Closed 28 Dec 2026:** live since version 21 at the latest; the first real report came on 26 Dec (T-381).
+- [x] **T-369** **TripVideo: the island turns under the mist (16 Dec, the lead approved the look).** Spec,
+      prompts and prototype in `docs/tripvideo/` (reference frames kept out of git). Supersedes T-368;
+      decision D-119 (**Provisional**). Phase 1 done 16 Dec: spec checked against the code, plan below.
+      Plan: (2) look in the browser: sea, ground, mist, glowing route, orbit camera, timing in pure
+      modules, contact sheet beside the approved frames; (3) words in three languages, Inter, stamps,
+      safe area, no dates, credits, privacy tests (line and mist), every trip type; (4) P30 field build,
+      export time and APK size measured. Spec errors found: see D-119. All four spec decisions answered 16 Dec (D-119).
+      **Phase 2 done 16 Dec, browser only, no APK:** timing in `tripTimeline.ts`, the turn in
+      `videoCamera.orbitBearings` (one way or a 30 degree swing, 55 deg/s cap, north up by 14.2 s) and
+      `zoomToHoldPoints` (holds turned), mist in `videoMist.ts`, baked per island by `tools/bake-mist.mjs`
+      into `content/mist/`, the dark sea in `videoPalette.applyTripLook`, the renderer drapes and clears it.
+      Contact sheets beside the approved frames: `node tools/preview-trip-video.mjs [--shape south]`.
+      Old words off but the credit; the save screen's choices still there (phase 3). Not wired on the phone:
+      the app does not pass the mist textures yet. Open: the close holds the trip, not the whole island
+      (a south trip's close crops the west); the ridge rule is not checked; mist PNG 1 MB.
+      **Phase 3 done 16 and 17 Dec, browser only:** overlay (`videoOverlay.ts`, Inter in the renderer,
+      words in three languages, EN/DE drafts), stamps as SVG from `stampSvg.ts`, no dates (file name
+      `videoFileName.ts`), credits on the last card only (the lead, 17 Dec), road share
+      `carRoadShare.ts`, privacy tests incl. the mist (`videoPrivacy.test.ts`, found a 0.9 m leak).
+      Camera holds the whole island, swings gently, never stalls (D-119). Renderer: short trips' roads
+      vanished at island scale, overlapping loads made two maps; both fixed. Checks: all 7 trip types
+      in one page, `node tools/preview-trip-video.mjs` (safe area and a road in every shot, in
+      report.json); motion, `node tools/video-motion-check.mjs --jobs tools/out/trip-video` or `--db`.
+      **Phase 4, 17 Dec: on the P30** as field build `bruma-field-t369-7235c41.apk` (backup
+      `p30-2026-12-17-before-t369`, integrity ok; video sheet `tools/out/trip-video/p30/`). The app
+      passes the mist (`mistFiles.generated.ts`, written by `bake-mist.mjs`). Found on the phone
+      over DevTools: ⚠ a `.png` asset ships as a drawable, which expo-asset gives as a name, not a
+      file, and the copy failed silently, so the textures are `.texture` (PNG inside) and
+      `ensureCopied` throws now; the road source's `tolerance: 0` kept all 52,853 of the whole trip's
+      segments and its preview fell to 19 fps; pieces are now joined to outlast the default
+      simplification (`renderer.buildRoads`). Measured against T-367j, same phone, both field builds:
+      preview, whole trip 29.2/29.1 fps to 52.9/53.6 (stalls over 100 ms 26 to 2 in 20 s), the 8 Dec
+      day 56.2/55.3 to 56.2/55.3, none over 100 ms; export, whole trip 1,093 frames in 56.1 s to
+      900 in 38.6 s, the day 657 in 32.1 s to 900 in 19.7 s; APK 43.64 to 44.30 MB (mist 0.63 MB after
+      zeroing colour under transparent pixels). Checked on the lead's trips (all 24 days with road and
+      the whole trip): pieces too short for MapLibre are dropped (0 to 42 a day, 253 on the trip) but
+      every one lies within 150 m (a pixel) of kept road, and side by side with no simplification no
+      road breaks. **The lead's yes 21 Dec; in version 21 (T-371).** D-118 no
+      longer blocks a store build (the lead, 16 Dec).
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec. Refined by T-373 to T-379.
+- [x] **T-368** **The trip video recomposed: reverted (16 Dec). Superseded by T-369.** Two passes, a "travel film" (pushed, made on
+      the P30) and a feed layout (contact sheets only), both rejected by the lead; every commit reverted, the
+      video back to T-367 (b2beeca). The lead's reactions, not decisions: the island must be the biggest
+      thing in every frame (about 90% of the width, measured on the island's body, not São Lourenço's spit);
+      no cards over the map; no "of" counts; the orange route must lead. The frame is 9:16 and the island
+      about 2:1, so at 90% width it still fills only a band: the lead's call on what gives (crop, turn, or
+      follow the pen) is open. Work again only on the lead's word, contact sheet first.
+      **Closed 28 Dec 2026:** superseded by T-369.
+- [x] **T-367** **The trip video: a map with life in it, and motion that eases (15 Dec, the lead: "the map looks
+      really bland... it should be something appealing to the eye"; "the video movement is still a bit choppy, you
+      can easily tell it's AI").**
+      Field build on the P30 (`bruma-field-t367j.apk`), not in Play. Look in `map/videoPalette.ts`
+      (**Provisional**), satellite ground (Sentinel-2 cloudless, EOX), map revision 4. Traps found:
+      a missing tile inside a raster pack hangs the WebView; stale same-revision copies; Gradle kept
+      the old pack. **For the lead:** watch the three videos and judge the look.
+      History: `docs/task-history.md`.
+      **Closed 28 Dec 2026:** superseded by T-369, which is live.
+- [x] **T-362** **The app's name on the trophy picture (9 Dec, the lead).** A small *BRUMA*
+      closes the captured view in `TrophyCard.tsx`, from `APP_NAME`, set like the video's mark
+      (capitals, spaced 3, 14 px, muted text at 70%), so a repost without the caption still says
+      where it came from. ⚠ It shows on screen too, under the medal: view-shot photographs what is
+      drawn, and showing it only while capturing would flash; **the lead kept it on screen, 9 Dec.**
+      ⚠ The 70% is in the colour, not
+      `opacity`, which the entrance animation owns. 1,406 tests, tsc clean. **On the P30 9 Dec
+      11:52** as a field build of dc9e4e5 (backup `p30-2026-12-09-before-t362`, integrity ok): the
+      PNG that Partilhar sends, pulled from the cache, ends in BRUMA under the medal
+      (`tools/out/t362-trophy-picture-shared-p30.png`). Not in Play. **Left:** a store build.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-363** **Polish: the stamp celebration and the opening splash (11 Dec, the lead).**
+      `StampNewsCard.tsx`: the stamp presses into the page as it lands (scale to 0.93 and back);
+      the postmark lands softer (back 1.6 from 1.8x, was back 3 from 2.4x) with its own light
+      12 ms tap; the set's bar grows from where the set stood before this stamp (was always from
+      75%); the beats no longer overlap (the rank arrived while the counter turned over); title
+      grows from 0.6, not 0; name, rank and buttons ease in with a little rise; confetti in three
+      sizes and turning over as it falls. ⚠ **The buttons were pressable while invisible**: a tap
+      during the drop could open the unlock sheet unseen; they now take touches only once shown
+      (2.9 s, at once with remove animations on). `AnimatedSplash.tsx`: the name follows the road
+      over its second half, rising 6 dp, instead of fading from the first frame; the waiting
+      breath dims to 0.55, not 0.35, which read as a flicker. tsc clean, 1,414 tests. **Not yet
+      seen on a phone**: timing is judged by eye. **On the P30 11 Dec 08:54** as a field build of
+      3c454ab (backup `p30-2026-12-11-before-t363`, integrity ok; APK kept as
+      `Madeira-fieldwork/apks/bruma-field-3c454ab-t363.apk`): launches, no crash, data kept. The
+      lead to look at the splash and the next stamp. Not in Play.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-373** **Three faults of the trip video, from the review of 22 Dec (B1, B2, B3).** Fixed in 6164a39,
+      field build `bruma-field-6164a39-t373.apk` on the P30 since 22 Dec 10:15 (backup
+      `backups/p30-2026-12-22-before-t373`, integrity ok). (B1) the days are the viewer's own count, a required
+      field of the job: the whole trip's preview says 26 dias at the opening and on the last card, as the viewer
+      and the passport do; a day's file says 1 dia. (B2) a day whose road the masks took whole says so
+      (`share.refusal.ends.day`), seen on 1 Dec; nothing recorded keeps its message, by test only. (B3)
+      `keepScreenOn` follows the export: on the P30 the flag is set while saving and gone after a save, a cancel
+      and leaving the screen midway; the failure path shares the same line and was not provoked. A locked
+      screen during an export is still untested. 1,472 tests. **Left:** a store build (version 22), the lead's word.
+      **Closed 28 Dec 2026:** live in version 22 (1.0.5), 24 Dec.
+- [x] **T-378** **The first replay after a start: 21 to 26 s, now 2.3 s (P30, 23 Dec, the lead: "Build the fix").**
+      `exportRoadSegments` matched the whole masked trip again in every process, and the passport and the
+      replay each ran a copy at once. Now one at a time, and the chains are kept in `export_match`
+      (migration 6). ⚠ The map's resume rule is not enough: the masked trace also loses fixes behind it (a new
+      day's end near an old road), so each resume point carries a mark of the fixes before it
+      (`exportStore.ts`), and today's masks still cut last. The lead's trip matched evening by evening, 68
+      days, gives the same roads as from scratch (centimetre rounding), 1 to 6% of the fixes matched again on
+      a typical day. P30: nothing kept yet 9.8 s, then 2.3 s; the passport's slow half 26 to about 5 s.
+      1,502 tests. ⚠ Installing by script: wait for the install to settle before `am start`, or EMUI
+      closes the app and its recording. `bruma-field-t378.apk`, backup `p30-2026-12-23-before-t378`.
+      **Closed 28 Dec 2026:** live in version 22 (1.0.5), 24 Dec.
+- [x] **T-380** **Version 22 (1.0.5) for the Play Store (24 Dec, the lead: "Build version 22").** Version 21 plus
+      T-373 to T-379. **`bruma-1.0.5-vc22.aab`** (`Madeira-fieldwork/apks/`) from 6ae4b76, SHA-256
+      `6223ad93b5384f1478e8ddab72726af7e9dcec91fcebe1cd8d8d1426c61d1e2e`, 70.2 MB, upload key
+      `87:5F:7F…47:61`, four ABIs, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, permissions as 21;
+      mapping `bruma-1.0.5-vc22-mapping.txt`. Built with three uncommitted files of another session in
+      `app/src`: comments only, their code compared with the commit's and the same. Notes
+      `store/release-notes/vc22.txt`, seven languages, 341 to 383 characters. 1,503 tests. **Smoke passed
+      24 Dec** on the P30 (backup `backups/p30-2026-12-24-before-vc22`, integrity ok): every screen, the trip video ready. `bruma-field-vc22.apk` (same JS bundle, SHA-256 `72e10d74…`) differs from the build
+      the P30 has run since 23 Dec (T-379) only in the manifest and `app.config`, the version.
+      **Uploaded by the lead 24 Dec.** **Left:** live on Play
+      (not seen yet), then the walk button on the lead's Xiaomi (T-376).
+      **Closed 28 Dec 2026:** live on Play since 24 Dec. The Xiaomi check is in T-376.
+- [x] **T-379** **The island twitched in the video's last seconds (23 Dec, the lead: "it looks like it is
+      reloading").** Found in their saved video, 17 Oct: MapLibre picks its tiles by the zoom alone, and the
+      ending pulls back past a level and comes in again, so the whole ground went soft at 12.2 s and sharp at
+      14.0 s, in one frame each. `renderer.js` `planDetail`/`holdDetail`: the ground's pictures and the relief
+      keep the level the nearest frame needs, at most one finer than the last card's. Under it, a second
+      one: the camera stands on the ground under the frame's middle, so it rode over every ridge (up to 220 m
+      in one frame) and the whole picture stepped aside. `glideCamera` reads those heights once and
+      smooths them (now under 40 m a frame). Holding the height's level alone was tried first: it moved the
+      bump to other days. Measured frame against frame on three real days and two made-up trips: only the
+      planned cut at 2 s and the mist's own steps are left. 1,503 tests, six made-up
+      trips scanned frame by frame. On the P30 (`bruma-field-t379.apk`, backup `backups/p30-2026-12-23-before-t379`):
+      17 Oct's preview, two whole loops, 4.8 and 5.8% janky, 99th percentile 26 and 23 ms; the first play after
+      the install was rougher (11.6%, 125 ms). Not saved with it, so no saved file has been measured. The lead, 23 Dec: "Looks right". **Left:** version 22.
+      **Closed 28 Dec 2026:** live in version 22 (1.0.5), 24 Dec.
+- [x] **T-377** **A day's road higher and closer, seen from the side that shows it; a calmer last card (23 Dec,
+      the lead, from stills: "C for the road and A for the last card").** D-119 amended. (1) `closerToTheDay`:
+      the road fills the width (at most 2.5 levels nearer) and rests above the Reels caption; the frame's top
+      fades into the sea behind the words (`shade`). Every day's video, never a whole trip's. (2) **The levada
+      behind the mountains (the lead):** the camera knew where a road was, not the ground round it. The
+      Levada do Furado is on a north face, south of the island's middle, so it was seen from the south, 49%
+      of it in sight. `videoRelief.ts` walks the sight lines over a 150 m grid of heights
+      (`content/mist/*-heights.json`, `bake-mist.mjs`); under 60% in sight, the camera makes one turn past
+      the clearest side. Now 92%; six of the 18 levadas gain the turn, none stays under 67% (on the finest relief). A
+      200 m grid missed the Furado. Applies to whole trips too. (3) "Por onde andei" on one line, the island
+      clear of *Feito com Bruma*. 1,491 tests; every frame of six made-up trips scanned: no black, no stamp
+      cut or over the words. **On the P30 23 Dec** (`bruma-field-t377.apk`, with T-376; backup
+      `backups/p30-2026-12-23-before-t377`): 15 Dec's preview, 2 km, 361 frames in about 6 s, 4.7% janky, 99th
+      percentile 21 ms (field build). The lead on the motion, 23 Dec: "looks right"; **not on where the stamp pops up**:
+      stills of three other places (`tools/preview-stamp-choices.mjs`, `stamp-choices.jpg`); chosen: A, 88 pt (was 151), just above its
+      ring. Seen on the P30 on a real day (5 Dec), which the made-up trips had hidden: the Levada dos Tornos
+      landed on its first geofence, 5.4 km from where it was earned, half off the frame. `videoStampSpot.ts`:
+      a stamp lands on the geofence it was earned at, else on the drawn road at that moment (of the lead's 32
+      stamps, 3 change geofence, 1 goes to the road); with no room above, it slides round the ring to the side
+      with less road. 1,498 tests, every frame scanned again, 5 Dec seen right (`bruma-field-t377-stamp.apk`).
+      The first replay's 26 s wait: T-378. **A turning day saved on the P30
+      (17 Oct, 124 km, 10 stamps in the database, 9 counted):** 900 frames, 1080 x 1920 at 60, in 22.6 s, no
+      frame dropped, black or frozen. Seen in it, not changed: 3 of the 9 stamps land (a stamp waits for the
+      one before). **Changed after it, the lead from stills ("Build B"):** the road may rise to just under the
+      words (`DAY_ROAD_TOP` 205, was 262), so an island seen end on is up to about 40% bigger; and a name goes
+      under its place where a landing stamp's ring would be written over (`labelBelow`). Of the lead's 23 days
+      with a road, 4 change (10, 17 and 18 Oct, 21 Nov); the zoom moves at most 0.82 levels a second on
+      them, was 0.72. 1,503 tests, six made-up trips scanned frame by frame, 17 Oct's preview seen on the P30
+      (`bruma-field-t377b.apk`, backup `backups/p30-2026-12-23-before-t377-closer`); not saved again with it.
+      The lead on the motion: "Looks right". **Left:** version 22. ⚠ Found, not touched: Porto Santo's opening has land up at the title.
+      **Closed 28 Dec 2026:** live in version 22 (1.0.5), 24 Dec.
+- [x] **T-374** **A closer camera for a day's video (22 Dec, the lead, shown the sheet: "Build it").** D-119
+      amended. `videoJob.closerToTheDay`, on when the video is one day of a trip (`oneDay`, from `videoSource`).
+      The lead's 24 days, `node tools/day-camera-check.mjs <db copy> 31`: road's share of the frame median 28 to
+      49%, 5 unchanged. Layout scan of the four day types: no black, no stamp cut or over the words. Sheets
+      `tools/out/trip-video/closer-*.jpg` (`preview-trip-video.mjs --compare`, then `/?compare=1`). ⚠ The Browser
+      pane draws nothing while another session is on screen: open the page in headless Chrome. 1,477 tests.
+      **On the P30 22 Dec** as `bruma-field-b5395b2-t374.apk` (backup `backups/p30-2026-12-22-before-t374`): 23 Nov's
+      preview at 55 fps (field build, `gfxinfo`, as day videos ran before), 15 Dec exported in 20.4 s (18.6 before).
+      Fixed after a first look there: the day camera came up to 9 points late into the last card. ⚠ Not fixed, and
+      older than this (version 21 has it): as that card comes in, the island is still settling and its south coast
+      touches the credits for about 0.3 s. **The lead
+      on the motion, 22 Dec: "Looks right".** **Left:** a store build (version 22).
+      **Closed 28 Dec 2026:** live in version 22 (1.0.5), 24 Dec.
+- [x] **T-365** **SUPERSEDED by T-371, do not upload (21 Dec: it has T-370's stuck video).** **Version 20 (1.0.3) for the Play Store (11 Dec, the lead: "Build the version 20 AAB
+      with all of this").** Carries T-313, T-314/D-117, T-322, T-328, T-331, T-361 to T-364.
+      (HANDOFF had it after the lead's next drive and a SensorLogger comparison; the lead asked
+      for it now.) **`bruma-1.0.3-vc20.aab`** (`Madeira-fieldwork/apks/`) from 2eab596, SHA-256
+      `7c1faff7…e004549e7`, 64.8 MB, upload key `87:5F:7F…47:61`, four ABIs, R8 on (DEX 12 MB),
+      both keep rules hold; mapping `bruma-1.0.3-vc20-mapping.txt`; permissions identical to 19's
+      (17 read the same way). Notes `store/release-notes/vc20.txt` (409, 365, 394 characters).
+      1,414 tests. Field build of the same JS bundle (SHA-256 `ce45d647…`) on the P30 09:57.
+      ⚠ **Smoke not passed yet:** it ran while another session was filming a reel on the P30 with
+      **demo data in the database**; the two uiautomators clashed and the stamp step failed
+      (uiautomator's own crash, not Bruma's). The backup taken at 09:56 is demo data, renamed
+      `p30-2026-12-11-before-vc20-DEMO-DATA-not-the-leads`; the lead's real copy is
+      `Madeira-fieldwork/p30-2026-12-11-before-demo-recording` (the reel session's).
+      **Smoke passed 11 Dec ~10:05** on the lead's restored data (31 trips, integrity ok, location
+      on; backup `p30-2026-12-11-before-vc20-smoke`): every screen, the stamp page and the trophy
+      included, no crash. **Left: the lead uploads.**
+      **Closed 28 Dec 2026:** superseded by version 21 (T-371), never uploaded.
+- [x] **T-361** **The trophy's Partilhar back on (9 Dec, the lead: "turn the picture share back
+      on").** `SHOW_SHARE = true` in `TrophyCard.tsx`; T-327 had hidden it 24 Nov, code kept. Since
+      T-359 the picture goes with *Feito com o Bruma: https://bruma.lol*. 1,406 tests, tsc clean.
+      **On the P30 9 Dec 11:30** as a field build of 8768a9b (backup `p30-2026-12-09-before-t361`,
+      integrity ok): the Levada dos Tornos trophy shows Partilhar, the share sheet holds the picture
+      and the caption (`tools/out/t361-trophy-share-caption-p30.png`), and Gmail's compose received
+      `Bruma-2026-12-09.png` (489 KB) with the caption as its body (draft discarded, nothing sent).
+      ⚠ The picture itself names no app (the caption is the only branding), and the privacy
+      policy's *When you share your trip* still speaks of a map picture: both untouched. ⚠ The
+      install cut the T-360 session's memory measurement (T-197); tell that session before the
+      next P30 install. Not in Play: version 19 was uploaded without it. **Left:** a store build.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-356** **Lit pieces touching nothing: the matcher's hops drawn (8 Dec, the lead: "Yes,
+      go ahead").** From T-355's finding: 19 of 1,110 lit lines touched no other (2.7 km). Re-matching
+      trip 31 off the device (it reproduces the app's 19) showed two causes. **(a) Hops:** 11 of the
+      15 left after (b) end at a hop (`HOP_MAX_M`), a chain stepping 25 to 50 m between roads the
+      network does not join, nearly always a footway or path (a square, steps). Drawn as roads only,
+      the piece beyond touched nothing. Now `hopLines` (`visitedRoads.ts`) draws each hop as a
+      short straight link, ends snapped like `visitedLines`'s; `roadLinesFor` adds them to the
+      drawn lines only, lengths unchanged; no matcher change, nothing rematched. Lone lines 19 to
+      **5** (0.89 km). On all 21 iPhone days precision and recall at 30 m are **identical**
+      (`tools/compare-sensorlogger.mjs` now draws the links too). **(b) Rejected: joining a slow
+      walk's breaks** (5 to 15 min, road at most 400 m, every fix in a corridor). Recall rose on
+      three days (22 Nov 96.0 to 96.7%) but precision fell on four, 24 Nov 99.3 to 98.5%: about
+      480 m lit on the street beside the one walked. A tighter corridor did not help: at 60 m the
+      wrong join stays, at 40 m nothing joins. The fixes cannot tell neighbouring streets apart, so
+      the 5 left (e.g. 478 m on the Avenida do Mar, 31 Oct, next stretch 6.6 min and 291 m on) stay
+      as recorded. Tests: a link drawn between unjoined roads, meeting both lines exactly; none
+      along joined roads. 1,397 tests. **On the P30 8 Dec** as a field build (backup
+      `p30-2026-12-08-before-t356`, integrity ok, recording on, no crash). ⚠ Not in Play. To see:
+      the old town by hand.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-355** **Lit roads as map tiles painted on the phone (7 Dec, the lead: "continue
+      researching other ways to draw the roads", then "build it").**
+      Lit roads painted as tiles on the phone (`LitTiles` in the expo-maps patch): 55 to 56 fps on
+      zoom runs, no stall. Lone pieces come from the matcher (gaps past `MAX_BRIDGE_S`), not the
+      tiles. Not in Play.
+      History: `docs/task-history.md`.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-319** **A more visual unlock sheet (23 Nov, sketches).** The lead: today's sheet has
+      too much text and too little picture. Six directions drawn with the real art in
+      `tools/out/paywall-options.html` (`tools/preview-paywall-options.mjs`): A the reveal, B
+      before and after, C the collection grid, D your island, E founder, F the sets. Awaits the
+      lead's choice; the chosen one is built in `UnlockSheetView` and seen on the P30.
+      — **Round 2, same day:** the lead liked A, B, D, E and F (not today's, not C), so one
+      swipeable sheet: a fixed bottom (dots, launch price, button, *Agora não*) under four pages,
+      one picture and one line each: your stamps (B when opened from a tapped stamp, A otherwise),
+      your island, the sets, founder (only while its window is open).
+      `tools/out/paywall-carousel.html`.
+      — ✅ **Built 23 Nov, on the P30 13:25** (D-097 amended): `UnlockSheetView` rewritten, pages
+      from `unlockSheetModel().pages`, the island from `passport/islandMapArt.ts` (5 tests), the
+      tapped stamp passed as `focusId` from the passport card and the new-stamp pop-up. Seen on the
+      P30: reveal, island (30 of 81, *E Porto Santo também*), medals, founder; the tapped-stamp
+      page seen in the workbench only (the place card on the map has no unlock to reach it).
+      Found on the phone: the orbit stamps needed blur 7, not 3.4, at their size; the sketch's
+      category medals do not exist in content. 1,304 tests.
+      **Closed 28 Dec 2026:** live in version 21 (1.0.4), 23 Dec.
+- [x] **T-310** **Version 13 for the testers.** **Built 2026-11-02** from the commit that sets
+      versionCode 13 (`Madeira-fieldwork/apks/bruma-0.1.0-vc13.aab`, SHA-256 `2b31e89c…87b6`):
+      store build (not beta), upload key (SHA-1 `87:5F:7F:…:47:61`), `debuggable` false, four ABIs,
+      T-309 in the bundle. Its JavaScript is byte-identical to the x86_64 APK's and the P30's field
+      build's. `smoke-release.mjs --internal` **passes on the P30** (field build vc13, `install -r`,
+      backup `p30-2026-11-02-before-vc13-smoke`; recorder stationary after). Not on the emulator:
+      another session's probe held it. Replaces 12, which was never uploaded (or is superseded).
+      **Open:** the lead uploads it to the closed track (`docs/archive/closed-testing.md` §3).
+      **Closed 28 Dec 2026:** superseded: the app is public since 23 Nov.
+- [x] **T-298** **Version 12 for the testers, A1 of the fix plan.** **Built 2026-10-31** from
+      `b84d14e` (`Madeira-fieldwork/apks/bruma-0.1.0-vc12.aab`, SHA-256 `c33f1f8f…a800`): store build
+      (not beta), upload key (SHA-1 `87:5F:7F:…:47:61`), versionCode 12, `debuggable` false on the
+      matching x86_64 APK, whose JavaScript is byte-identical to the AAB's. 1,244 tests.
+      `smoke-release.mjs --internal` **passes on the emulator** (not on the P30: its data and field
+      build stay as they are). The first run of it **failed** at *Privacy, and back*, with no crash:
+      the emulator's 64 dp status bar (hole-punch camera) covered the top half of `BackBar`'s arrow,
+      fixed 32 dp from the top, so a tap at its centre went to Android. Fixed in the same commit the
+      passport's way (`StatusBar.currentHeight`); version 11 has the fault. The all-refused first
+      run seen (T-297). **Open:** the lead uploads it to the closed track (B4); then close this.
+      **Closed 28 Dec 2026:** superseded: the app is public since 23 Nov.
 - [x] **T-317** **Store screenshots from a modelled month (22 Nov, started).**
       Store screenshots from a modelled month (`tools/make-demo-db.mjs`) are upload-ready in
       `store/screenshots/{en,pt,de}/`; listing text rewritten in `store/listing/*.txt` (9 Dec).
@@ -166,7 +469,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       capacity; it draws courses, which this does not touch.
 
 - [x] **T-287** **N23 (P0): refusing location crashed the app on every launch.** **Fixed 2026-10-27**
-      (review `docs/bruma-score-and-plan-2026-10-27.md`). Google's blue dot is on only when location
+      (review `docs/archive/bruma-score-and-plan-2026-10-27.md`). Google's blue dot is on only when location
       is granted (`map/myLocation.ts`, `showsMyLocation`, tested), read with the recorder's state
       every 10 s and again when the app comes back to the front. Emulator, clean install, every
       permission refused: no crash on three launches, *Allow location* shown; location granted in
@@ -383,7 +686,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       within a mean pixel difference of 2.6 to 5.9 (a 170 px shift reads 16.2). Run 1 started from
       the island view, run 2 from Funchal at the anchor. Monkey takes 333 to 641 ms from marker to
       first frame, not the 0.45 s measured for `input`.
- `docs/fix-plan-2026-10-30.md`: with no location at all, the map's
+ `docs/archive/fix-plan-2026-10-30.md`: with no location at all, the map's
       notice asks for location while using the app, not *Permitir sempre*.** Built 2026-10-31: a
       new notice kind `needs-location` for `denied` and `undetermined` (dismissible, like
       `needs-always`); its lines come from `permissionNoticeLines(permission, language)`, tested per
@@ -515,7 +818,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 - [x] **T-353** ✅ **What the lit roads cost the map's speed (7 Dec, the lead: "continue researching
       solutions", performance first).** Plain builds on the P30, three zoom runs each; table and
-      reading in `docs/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56
+      reading in `docs/archive/lit-roads-look-research-2026-12-07.md` §8. Without lit roads the zoom is 56
       fps, today 45.6, all of them as **one polyline 51**; points and width make no difference;
       thousands of gaps or Google's dash pattern halve it. ⚠ **Found on the way:** a probe script
       of mine first ran 16 readings on the installed field build because adb could not read a
@@ -590,7 +893,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       `tools/out/t344-location-card.png`.
 
 - [x] **T-343** ✅ **Seen 5 Dec, 20:40, on the emulator (Android 14) and the P30 (Android 10, no
-      change).** **Approximate location went unnoticed** (`docs/first-run-review-2026-12-05.md`,
+      change).** **Approximate location went unnoticed** (`docs/archive/first-run-review-2026-12-05.md`,
       item 1; the lead: "fix it"). Android 12+ lets the user grant *Approximate* only, good to a
       few kilometres; the first run ended on *Ready to go* and the map said *Recording
       automatically*. Now: (1) the location card's copy of the dialog shows *Precise* picked
@@ -655,7 +958,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       (`tools/out/t339-side-p30.png`). The trip's west end in the whole trip video (review
       item 6) is not this: there the frame centres on the drawn roads, untouched.
 
-- [x] **T-338** ✅ **Seen on the P30 5 Dec, 19:30** (field build, R8, over T-337's). **Three day video defects from the content review** (`docs/content-polish-review-2026-12-05.md`,
+- [x] **T-338** ✅ **Seen on the P30 5 Dec, 19:30** (field build, R8, over T-337's). **Three day video defects from the content review** (`docs/archive/content-polish-review-2026-12-05.md`,
       items 2 to 4; the lead: "Yes, fix them"). (1) The free BRUMA mark sat at two thirds of the
       height, on the day's road around Caniço; it now has a band of its own low in the frame
       (`FREE_MARK_Y`: 576 with *Discreta* and *Nenhuma*, 462 with *Completa*, between the road and
@@ -692,7 +995,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       with (25 Nov's 28 s was the whole trip). **Not in version 17's bundle:** it ships in the next
       store build.
 
-- [x] **T-336** ✅ **Seen on the P30 5 Dec** (field build of version 17, a934024, with R8). **Three small fixes from the 5 Dec polish review** (`docs/polish-review-2026-12-05.md`,
+- [x] **T-336** ✅ **Seen on the P30 5 Dec** (field build of version 17, a934024, with R8). **Three small fixes from the 5 Dec polish review** (`docs/archive/polish-review-2026-12-05.md`,
       items 1 to 3; the lead: "can you still do the fix?"). Desk only: **not built, not on the P30**,
       which carries the R8 build for its trips. (1) A free stamp's trophy card drew the locked
       stamps of its medal row in full colour (Cabo Girão on Câmara de Lobos's card), giving away
@@ -1107,7 +1410,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       *Começar passeio* no longer forces Preciso (`effectiveQuality` gone); it keeps
       `effectiveProfile`, never stationary during an outing. The outing's notification and
       screen-reader line no longer promise "more detail". Decided on measurement 3 of
-      `docs/recording-modes-proposal-2026-10-25.md`. 1,159 tests (the tier tests went with the
+      `docs/archive/recording-modes-proposal-2026-10-25.md`. 1,159 tests (the tier tests went with the
       tiers). On the P30 the same evening: Settings without the picker, recorder running.
 
 - [x] **T-282** The map's place card and pin in Bruma's own design (N12). **Done 2026-10-25,
@@ -1520,11 +1823,11 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       Google's purchase time) paid only, **tilt and shine** on every stamp, the video's limit in v1.1
       (medium mark + 2 s end card on free). Storyboard review (Q3) dropped. ✅ The app has the new
       allowance since T-232 (2026-09-26).
-      → **The build: `docs/monetization-execution-plan.md` (2026-09-25).** Tasks **T-232 to T-239**
+      → **The build: `docs/archive/monetization-execution-plan.md` (2026-09-25).** Tasks **T-232 to T-239**
       and **T-156a to T-156e**, reserved there; each is added here when it starts. Its nine
       questions (OQ-1 to OQ-9) were **all answered 2026-09-25**: every recommendation accepted.
       *As opened:* **The monetisation study — D-089 (Provisional)** ⇠ nothing; ⚠ must finish before
-      D-084's public release. Plan: `docs/monetization-study-plan.md`. The project lead's
+      D-084's public release. Plan: `docs/archive/monetization-study-plan.md`. The project lead's
       hypothesis, 2026-09-24: very few free stamps, the video free with a huge watermark, the map
       unlimited. Desk work first (Q1 itinerary model, Q4 watermark mock-ups, Q6 price, Q8 library
       check). The lead decides N, video path A/B and the price. **No `app/` change until D-089 is
@@ -1650,7 +1953,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 - [x] **T-244** ✅ **Superseded by T-245.** The map no longer draws fixes, so neither the drift nor
       the chords can reach it. `MAX_DRAWN_STEP_M` stays for the film's fallback path.
 
-### The monetisation build (`docs/monetization-execution-plan.md`, D-089, D-091)
+### The monetisation build (`docs/archive/monetization-execution-plan.md`, D-089, D-091)
 
 - [x] **T-232** ✅ **Seen on the P30 2026-09-26.** **Free allowance 10 → 5, plus the first levada** (D-089 rules 2, 3; OQ-1).
       ✅ **Code 2026-09-26:** `FREE_STAMP_ALLOWANCE = 5`, at most 6 shown. Comments that stated ten,
@@ -1872,7 +2175,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       a Python loop calling `adb -s emulator-5554 emu geo fix` every 2 s kept time.
       **Closed 2026-12-16** (the lead), finished by its own notes.
 
-### The second review's findings, as tasks (`docs/app-review-2026-09-24.md`, 6.7/20)
+### The second review's findings, as tasks (`docs/archive/app-review-2026-09-24.md`, 6.7/20)
 
 - [x] **T-215** **Accessibility from source (N4), and the rules that hold it.** The language rows
       were 32 dp against D-015's 60, not Android's 48 as the review had it; both radio groups
@@ -2606,12 +2909,12 @@ options as language rows; it did not search plural labels). Fixed in the script.
       — ⚠ **The riskiest entries are the two kept on no evidence at all** — *Achada do Marques*
       and *Chão da Ribeira* — and one cut for the same reason, *Parque Ecológico do Funchal*,
       which I believe burned. Those three are where this pack is most likely to be wrong.
-      — Notes: `docs/curation-draft.md` is the sheet as proposed. ⇠ T-066, D-064
+      — Notes: `docs/archive/curation-draft.md` is the sheet as proposed. ⇠ T-066, D-064
 
 - [x] **T-066b** ✅ **Seven more levadas, 2026-09-22 (D-078) — 11 → 18, 67 places.** Drafted on
       the official PR network and applied as drafted: *Risco* (PR 6.1), *Alecrim* (PR 6.2),
       *Moinho* (PR 7), *Fajã do Rodrigues* (PR 16), *Barreiro* (PR 4), *Tornos* and *Caniçal*.
-      Sheet: `docs/curation-draft-levadas.md`.
+      Sheet: `docs/archive/curation-draft-levadas.md`.
       — **Courses come from the route relation, not the name** (`COURSE_FROM_ROUTE` in
       `build-levadas.mjs`): *Levada do Moinho* names two levadas 20 km apart, and Risco and
       Barreiro carry 1 km and 0.1 km of named path on 3 km and 5 km routes. The eleven older
@@ -2641,7 +2944,7 @@ options as language rows; it did not search plural labels). Fixed in the script.
       as drafted: Eira do Serrado, Boca da Encumeada, Véu da Noiva, Ilhéus da Ribeira da Janela ·
       Porto da Cruz, Jardim do Mar, Paul do Mar · Fajã dos Padres · Jardim Botânico, Sé do
       Funchal, Mercado dos Lavradores, Farol da Ponta do Pargo, Museu CR7, Teleférico das Achadas
-      da Cruz. Sheet: `docs/curation-draft-others.md`.
+      da Cruz. Sheet: `docs/archive/curation-draft-others.md`.
       — **Why the list could grow at all:** August's candidates came from the tile pack's labels,
       which never held the Botanical Garden, the Sé or the market. This one queried OSM directly
       and dropped anything inside an existing stamp's circle.
@@ -2923,7 +3226,7 @@ options as language rows; it did not search plural labels). Fixed in the script.
       cleaning first once moved a stamp cue to the start of the draw. The test asserts that
       exception too, so a later tidy-up cannot quietly "fix" it.
       — **644 tests, `tsc` strict clean.** ⚠ Causes B, C and D from
-      `docs/trace-fidelity.md` are untouched: T-168, T-169, T-170.
+      `docs/archive/trace-fidelity.md` are untouched: T-168, T-169, T-170.
 
 - [x] **T-168** ✅ *(2026-09-27, T-245: expo-maps patched to round joints and caps; the miter question is gone rather than measured)* **Settle what the renderer will actually draw — one emulator session** ⇠ T-167
       — ⚠ **`expo-maps@57.0.1` passes only `points`, `color`, `geodesic`, `width` to the polyline**
@@ -2965,7 +3268,7 @@ options as language rows; it did not search plural labels). Fixed in the script.
       — ⚠⚠ **DO NOT BUILD THIS WITHOUT A FIXTURE.** `tools/fixtures/` is empty; a corridor width
       chosen today is the class of guess this project has already paid for. **One Sensor Logger
       walk on one levada unblocks it** — the same fixture T-018/T-019/T-020/T-021 all wait on.
-      — **Costing and rejected alternatives:** `docs/trace-fidelity.md`, D-082.
+      — **Costing and rejected alternatives:** `docs/archive/trace-fidelity.md`, D-082.
 
 - [x] ✅ **T-171** **Leaving the archipelago put the recorder in a trip-creation loop — fixed 2026-09-22.**
       ⇠ T-100 ⚠ **measured on real hardware 2026-09-22** — `docs/field-notes.md`
@@ -3197,7 +3500,7 @@ options as language rows; it did not search plural labels). Fixed in the script.
       is pointing ⇠ T-059, T-104
       — Notes: `docs/task-notes.md` (T-105a)
 
-- [x] **T-105c** ✅ **Answered 2026-08-18 — `docs/video-encoder-research.md`.** ⇠ D-051, D-063
+- [x] **T-105c** ✅ **Answered 2026-08-18 — `docs/archive/video-encoder-research.md`.** ⇠ D-051, D-063
       — **Recommendation: a small Expo local module over Android's own `MediaCodec` + `MediaMuxer`,
       adding no third party.** The D-043 network audit it owes is the shortest this project will
       write: system APIs only, no package added, **nothing to audit and T-117's verdict unchanged**.
@@ -3473,7 +3776,7 @@ Task IDs are stable — reference them in commits and never renumber. Dependenci
 as `⇠ T-xxx`. A task must not start until all its dependencies are done.
 
 This list is kept current as work happens and as decisions change the plan — see the
-maintenance protocol in [CONTEXT.md §9](CONTEXT.md). A decision that changes the architecture
+maintenance protocol in [CONTEXT.md §9](../CONTEXT.md). A decision that changes the architecture
 almost always changes tasks and dependencies here too.
 
 Legend: `[x]` done · `[ ]` not started · `[~]` in progress · `[!]` blocked

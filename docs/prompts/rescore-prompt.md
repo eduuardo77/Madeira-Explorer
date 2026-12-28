@@ -6,7 +6,7 @@ compares with the earlier reviews, and write the order of work to reach **15 / 2
 ## Read first, and cheaply
 
 1. `CLAUDE.md` (loaded automatically) and **`HANDOFF.md`**, whose top section is the latest state.
-2. **`docs/bruma-score-and-plan-2026-10-09.md`**: the last review (11.9 / 20). Copy its method,
+2. **`docs/archive/bruma-score-and-plan-2026-10-09.md`**: the last review (11.9 / 20). Copy its method,
    its eight areas, weights and anchors **exactly**, and its two-part layout (Part 1 the score,
    Part 2 the plan). Earlier scores: 6.7 (24 Sep), 9.1 (6 Oct), 11.9 (9 Oct).
 3. **`docs/field-test-log.md`**: every real-life test on the lead's phone, with the plan of what is

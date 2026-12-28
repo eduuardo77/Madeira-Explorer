@@ -42,7 +42,7 @@ same sentence. German comes after the veto, so nothing is translated twice.
 | `[k]` | My own knowledge from training data, **not checked here** | Likely right for well-known facts |
 | `⚠` | I am unsure of the fact itself (usually a number or a date) | **Check these first** |
 
-⚠ **Trail numbers (PR) are from `docs/levada-routes-draft.md`** (OpenStreetMap), not from the
+⚠ **Trail numbers (PR) are from `docs/archive/levada-routes-draft.md`** (OpenStreetMap), not from the
 parks service (IFCN). Walk lengths and times are left out on purpose: the official figures are a
 separate step in T-201, and a guessed number breaks the project's first honesty rule.
 

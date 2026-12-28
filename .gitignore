@@ -58,15 +58,10 @@ Thumbs.db
 # reproducible from the script, never committed.
 tools/android-sdk/
 
-# Emulator screenshots (tools/screenshot.sh). Throwaway and ~1.3 MB each; the
-# deliberate artefacts in tools/out/ are committed individually instead.
-tools/out/shots/
-# uiautomator hierarchy dumps (throwaway diagnostics)
-tools/out/ui*.xml
+# What the tools produce: screenshots, sheets, frames, gigabytes of them. The few a
+# document points to are committed one by one, with `git add -f`.
+tools/out/
 
-# Gradle build logs, written by `npx expo run:android > tools/out/build.log
-tools/out/metro.log`.
-tools/out/build.log
 
 # The POI triage list is generated (tools/poi-candidates.mjs) and is not content.
 # `content/pois.json` — the curated result — IS committed.

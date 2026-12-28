@@ -36,16 +36,16 @@ most of what the eye is objecting to.
 `traceCleanup.ts` removes spikes, collapses standing-still scribble and simplifies jitter. It has
 its own test file. **The map screen did not call it.**
 
-- [`NativeMapScreen.tsx`](../app/src/map/NativeMapScreen.tsx) called `splitIntoSegments` — raw.
-- The cleaned entry point is `drawableSegments` ([`traceGeoJson.ts:314`](../app/src/map/traceGeoJson.ts)).
-- The guard is now [`traceDrawn.test.ts`](../app/src/map/traceDrawn.test.ts), verified by
+- [`NativeMapScreen.tsx`](../../app/src/map/NativeMapScreen.tsx) called `splitIntoSegments` — raw.
+- The cleaned entry point is `drawableSegments` ([`traceGeoJson.ts:314`](../../app/src/map/traceGeoJson.ts)).
+- The guard is now [`traceDrawn.test.ts`](../../app/src/map/traceDrawn.test.ts), verified by
   reintroducing the bug and watching exactly one test fail.
 
 **How it happened.** `10fa42a` (Aug 14) wrote the Google screen against `splitIntoSegments`.
 `98796d8` (Aug 16, T-150/D-066) added the cleanup and wired it into `buildTrace` — and the screen
 calling `buildTrace` at that moment was the MapLibre one, which is now in `app/attic/` and still
 calls it today. The cleanup shipped into the retired screen, the souvenir card
-([`shareTrip.ts:75`](../app/src/souvenir/shareTrip.ts)) and every preview tool. Not into the live map.
+([`shareTrip.ts:75`](../../app/src/souvenir/shareTrip.ts)) and every preview tool. Not into the live map.
 
 **This is the T-145 shape.** No test covered `NativeMapScreen`, so 644 passing tests could not see
 it — the project lead found it by looking at the running app.

@@ -26,6 +26,7 @@ grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the wa
 - `TASKS.md` — the open tasks, each with its current state in a few lines. A long task's full
   working notes are in `docs/task-history.md`; finished tasks in `docs/tasks-done.md`;
   post-mortems in `docs/task-notes.md`. All three: grep only.
+- `docs/README.md` — the map of `docs/`. `docs/archive/` is finished work: history, not instructions.
 - `CONTEXT.md` — the *why*. **§6 conventions** and **§9 the doc protocol** before writing code;
   the rest on demand.
 

@@ -9,7 +9,7 @@ Everything below is sourced. Where a number is a guess it says so.
 ⚠ **Outcome, 2026-09-25: D-089 Accepted.** Free on Play, the map unlimited, 5 stamps plus the first
 levada free, **€5.99 once** for all of Madeira. This document is the research behind it; the
 decision is in `docs/decisions-full.md` and the study that led there in
-`docs/monetization-study-plan.md`.
+`docs/archive/monetization-study-plan.md`.
 
 ---
 
@@ -104,7 +104,7 @@ This matters more here than in a normal app, because of what this project has pr
   stay literally true. That was already false when written.** D-057 moved the app to Google's map,
   which streams tiles — its own text says *"the app makes no network requests at all, and that is no
   longer true."* The narrow point survives (billing adds requests **on our account**, tied to a
-  purchase); the absolute claim was spent in August. See `docs/marketing-plan.md` §0.
+  purchase); the absolute claim was spent in August. See `marketing/archive/marketing-plan.md` §0.
 - **Any IAP** means Play Billing and StoreKit inside the app. StoreKit 2 can validate on-device
   via JWS with no server of ours ([Qonversion](https://qonversion.io/blog/storekit-2-capabilities-deep-dive)),
   which is genuinely good news for D-001 — but Play's `queryPurchasesAsync` **makes a network call

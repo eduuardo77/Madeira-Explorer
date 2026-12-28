@@ -236,7 +236,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
 ### T-351
 
 - [ ] **T-351** **Lit roads: tunnels dashed again, and a white edge (7 Dec, the lead: "build it").**
-      From `docs/lit-roads-look-research-2026-12-07.md` (Calheta: the orange ran beside Google's
+      From `docs/archive/lit-roads-look-research-2026-12-07.md` (Calheta: the orange ran beside Google's
       road because it was a tunnel, drawn solid since T-278). Home map only: `packLitRoads` lays
       tunnels in as gaps, so every round end stays where T-278 put it, and draws them as one dashed
       line; an edge in `TRACE_PAINT`'s casing colour (white 0.9 light, dark 0.7 night) at twice the
@@ -428,7 +428,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
 - [ ] **T-320** **A first-run tutorial with a selling point (idea, 23 Nov).** The lead's idea:
       three or four picture steps before the permission cards, the last one the founder stamp and
       the launch price. Written up with its constraints (Play's disclosure order, no gate, D-110)
-      and four open questions in `docs/first-run-tutorial-idea.md`.
+      and four open questions in `docs/archive/first-run-tutorial-idea.md`.
       **Built 1 Dec (D-113, the lead's answers: show only, real screens, once plus Settings).**
       `onboarding/tourModel.ts` (pure, 4 tests: counts from content and `FREE_STAMP_ALLOWANCE`, the
       founder page only while its window is open, in the unlock sheet's own words, the launch price
@@ -516,7 +516,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
 
 - [ ] **T-313** **A driven road left dark by a GPS bad patch (21 Nov, Poiso to above Parque
       Ecológico, 1.8 km).** The lead: treat it seriously. Research in
-      `docs/research-broken-line-2026-11-21.md`: a join along the road when every fix between two
+      `docs/archive/research-broken-line-2026-11-21.md`: a join along the road when every fix between two
       chains lies within 150 m of it fixes this case and changes nothing else on 16 iPhone days.
       **Built 2026-11-22** (the lead: "Yes, build it"): `corridorBetween` in `mapMatch.ts`, joined
       after the tunnel test in `joinAcrossBreaks`; every usable fix in the gap counts, stopped
@@ -549,13 +549,13 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
 
 ### T-314
 
-- [ ] **T-314** **When should a trip end?** (`docs/trip-ending-question.md`). Trip 31 ended by
+- [ ] **T-314** **When should a trip end?** (`docs/archive/trip-ending-question.md`). Trip 31 ended by
       three quiet days on 21 Nov and the lead read it as data lost; folded back by hand the same
       evening. **B done 2026-11-22** (the lead: "Yes, do that too"): `INACTIVITY_END_MS` null,
       silence never ends a trip; tests rewritten to keep the rule's shape for when a silence
       comes back. On the P30 since 10:49 (backup `p30-2026-11-22-before-t314`). Still open: C,
       everything adding up across trips. **9 Dec: C drafted for the lead to veto** (the lead: "Yes,
-      draft it"), five questions with recommendations in `docs/trip-ending-question.md`.
+      draft it"), five questions with recommendations in `docs/archive/trip-ending-question.md`.
       **The lead: "All as recommended" (D-117). Built 9 Dec:** `acrossTrips` (pure, `freeTier.ts`,
       4 tests) and `progress/everyTrip.ts` feed the passport, map button and pins, progress, medals
       and unlock sheet; `runAwardPass` writes a revisit but does not announce it or ask about it;
@@ -939,7 +939,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
 
 - [~] **T-201** ✅ **Content in: 80 of 80 places have a line, in en, pt and de.** 76 on 2026-10-07:
       the lead approved the draft whole; every `⚠` fact was checked on the web first and five lines
-      changed (the list is at the top of `docs/why-go-draft.md`). The four blanks on 2026-10-08,
+      changed (the list is at the top of `docs/archive/why-go-draft.md`). The four blanks on 2026-10-08,
       proposed with sources and kept by the lead ("keep all"); Levada das Faias rests on one
       source. Seen on the P30: Pico do Areeiro's card. **Left:** the German read by a native speaker (T-160a); practical information (length, time)
       from IFCN's official figures. ~~Mechanism done 2026-09-24; the content waits on the veto.~~
@@ -949,7 +949,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       (0 / 80 today) and warns on missing languages and on lines over 140 characters (measured:
       about 3–4 lines on the card). The passport now dims behind the card, and a tap on the
       dimmed page closes it. The map does not dim, because that would hide the ring the card is
-      about. **Next: the veto of `docs/why-go-draft.md`** (80 English lines, 4 left blank, ⚠
+      about. **Next: the veto of `docs/archive/why-go-draft.md`** (80 English lines, 4 left blank, ⚠
       on the facts I am unsure of), then pt/de, then into `pois.json`. Practical information
       (length, time, difficulty) is **not** drafted: it comes from IFCN's official PR figures,
       not from memory.
@@ -976,7 +976,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       points an hour** while carried, not the 0.5 the "quarter" implied (that was a share of
       Android's estimated total). The radios cost at most 0.45 an hour (17 against 18 Oct). A
       stop replay (`tools/replay-stops.mjs`) finds about 20 more GPS minutes a day at most.
-      Detail: `docs/recording-modes-proposal-2026-10-25.md`. ⚠ The raw batterystats of 16 to 18 Oct
+      Detail: `docs/archive/recording-modes-proposal-2026-10-25.md`. ⚠ The raw batterystats of 16 to 18 Oct
       were never saved: save the dump to `Madeira-fieldwork` next time.
       ⏱ **Run started 2026-10-07 16:57:** `dumpsys batterystats --reset` at 100%, still on USB, recorder
       running; the lead unplugs and uses the phone normally (a rainy day, no ride). Read on re-plug.
@@ -1071,7 +1071,7 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
         it). Seen in the workbench (*Passport with an island card*, *Island passport page*, with
         an invented island). **Nothing shows in the app until Porto Santo has places:** the card
         and the paywall line wait for at least one, and the island medal for three.
-        **Places added 2026-10-26** (`docs/curation-draft-porto-santo.md`, all eight kept plus
+        **Places added 2026-10-26** (`docs/archive/curation-draft-porto-santo.md`, all eight kept plus
         Pico Branco e Terra Chã): 9 places, the beach with five circles, the island medal
         `region-porto-santo`. **Seen on the P30 the same day** (field build, `install -r`, data
         kept): the card under the number (*Porto Santo, 0 de 9 lugares*), Madeira still 26 / 81,
@@ -1561,13 +1561,13 @@ history here, not to `TASKS.md`, once a task's entry there passes about ten line
       t)` turns the storyboard into what is on screen — eased camera, the trace drawn so far, the
       stamps landed and how long ago, the finale's numbers — plus `frameTimes` for the encoder's
       schedule and `projector` for lat/lon → pixels. **The remaining half of T-105b is the encoder
-      itself**, which needs Kotlin and a device (`docs/video-encoder-research.md`).
+      itself**, which needs Kotlin and a device (`docs/archive/video-encoder-research.md`).
       — ⚠ **It is deliberately not a bet on the video.** The same `frameAt` drives an in-app
       **replay** from a wall clock — see **OD-12**, which the project lead opened the same day.
       — ✅ **`tools/preview-film.mjs` draws a contact sheet**, because nobody had ever seen a frame.
       — ⚠⚠ **THE TARGET CHANGED 2026-08-18 (D-076): the film is the map now**, so encoding it means
       encoding **Google's map**, not frames this app draws. That makes the encoder half *less*
-      certain than `docs/video-encoder-research.md` assumed — a native map renders on its own
+      certain than `docs/archive/video-encoder-research.md` assumed — a native map renders on its own
       surface, `captureRef` over it is not reliable, and the Maps SDK's `snapshot()` is slow and
       may not be exposed by `expo-maps`. **Treat the exported video as an open spike again.**
       — ⚠⚠ **AND THERE IS NOW A LICENCE TO OBEY.** Google's Geo Guidelines permit Maps imagery in

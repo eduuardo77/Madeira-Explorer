@@ -266,7 +266,7 @@ the lead's trace.
 ### The lead's console
 
 1. **L7: version 10 on the closed track** and the 12 testers opted in. The clock starts then.
-2. **Approve the listing copy** (`docs/marketing-plan.md` §4); then desk F.
+2. **Approve the listing copy** (`marketing/archive/marketing-plan.md` §4); then desk F.
 3. **Data safety** from `docs/store-privacy-answers.md`, after desk G.
 4. **T-123**: film shot 3 on the P30, then submit.
 5. **T-160a**: a native German reader.

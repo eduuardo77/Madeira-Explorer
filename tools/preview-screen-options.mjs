@@ -49,7 +49,7 @@ const pack = JSON.parse(readFileSync(path.join(here, '..', 'content', 'pois.json
 const place = (id) => pack.places.find((candidate) => candidate.id === id);
 
 const AREEIRO = place('pico-do-areeiro');
-/** The draft why-go line (docs/why-go-draft.md), put into Portuguese for the mock. */
+/** The draft why-go line (docs/archive/why-go-draft.md), put into Portuguese for the mock. */
 const WHY =
   'O terceiro pico mais alto da ilha, e o início do trilho até ao Pico Ruivo. Venha ver o nascer do sol acima das nuvens.';
 

@@ -3514,7 +3514,7 @@ P30; with them went the tap that opened a place's card. The map shows the lit ro
 is reached from the passport (*Ver no mapa*), and the stamp button shows the latest one. Whether
 the home should point to a place to go next is decision L4, still open.
 
-⚠ **Amended 2026-10-31 (the lead's answer to Q1 of `docs/fix-plan-2026-10-30.md`, option c;
+⚠ **Amended 2026-10-31 (the lead's answer to Q1 of `docs/archive/fix-plan-2026-10-30.md`, option c;
 T-303):** the island view still draws no place, but **once zoomed in to a town (zoom 13, hidden
 again below 12.5) every place has a faint pin**, the same for collected and not, and a tap opens
 its card as *Ver no mapa* does. The place on show keeps the gold pin (N12). The zoom is a
@@ -3632,7 +3632,7 @@ emulator only ever loads the LEGACY renderer, so that exact combination cannot b
 ## D-072 — Paid up front, one price, no in-app purchases. Android first.
 
 **Status:** Provisional — needs the project lead's confirmation · **Date:** 2026-08-17 ·
-**Resolves:** OD-4 · **Full research:** [`docs/monetization-options.md`](monetization-options.md)
+**Resolves:** OD-4 · **Full research:** [`docs/archive/monetization-options.md`](archive/monetization-options.md)
 
 ### The goal it is answering
 
@@ -4049,7 +4049,7 @@ promise.
 
 ## D-075 — A stamp you earned but have not paid to see is **locked**, never "not collected"
 
-⚠ **Amended 2026-10-31, accepted by the lead the same day after seeing it on the P30** (*"we can keep it as it is, I'm liking it"*), name hidden under the frost included. **(A9 of `docs/fix-plan-2026-10-30.md`, T-305): a locked stamp in
+⚠ **Amended 2026-10-31, accepted by the lead the same day after seeing it on the P30** (*"we can keep it as it is, I'm liking it"*), name hidden under the frost included. **(A9 of `docs/archive/fix-plan-2026-10-30.md`, T-305): a locked stamp in
 the passport is the artwork in colour under frost, with a padlock in its middle**, as the new-stamp
 pop-up (E3), the medals and the unlock sheet already drew it; it was the muted drawing of a place
 never visited with a 12 dp lock in a corner, and on the P30 the two read the same (the 30 Oct
@@ -4173,7 +4173,7 @@ permission — a user posting their own holiday is squarely that. But:
 - ⚠ **Our own marketing video is a different case and needs Google's approval.** Promotional use
   is explicitly not covered by the free-use clause. That lands on T-133/T-161, not on the app.
 
-**Technically it is harder than the old plan.** `docs/video-encoder-research.md` assumed frames
+**Technically it is harder than the old plan.** `docs/archive/video-encoder-research.md` assumed frames
 could be drawn by the app and fed to `MediaCodec`. A native map renders on its own surface, which
 the app cannot simply photograph frame by frame — `captureRef` over a map view is not reliable,
 and the Maps SDK's own `snapshot()` is slow and may not be exposed by `expo-maps`. **The encoder
@@ -4533,7 +4533,7 @@ trade rather than changing it.
 ## D-082 — The trace is cleaned, weighted honestly, and snapped only to levadas we ship
 
 **Status:** **Superseded by D-093** (2026-09-27): the map now lights matched roads and paths. ⚠ **Provisional** — recommended 2026-09-22, not confirmed by the project lead.
-Research and costing: [`docs/trace-fidelity.md`](trace-fidelity.md).
+Research and costing: [`docs/archive/trace-fidelity.md`](archive/trace-fidelity.md).
 
 **What prompted it:** the project lead, looking at the running app — *"sometimes the app makes
 lines in random places which looks a bit odd. I want the app to only highlight the real roads
@@ -4658,7 +4658,7 @@ visitors, if one is ever run.
 
 **The problem.** The build locks stamp 11 onward (T-155, D-075), and nothing lets a user pay
 (T-156). A padlock with no purchase screen reads as a broken reward
-(`docs/app-review-2026-09-22.md`, P0-3).
+(`docs/archive/app-review-2026-09-22.md`, P0-3).
 
 **The decision.** No public release until billing works end to end: purchase, restore (offline
 after the first sync), and refunds. Closed-beta builds carry the entitlement open, so testers
@@ -4845,7 +4845,7 @@ waits three days for a souvenir. Ending the trip and leaving the recorder runnin
 trip the user just finished.
 
 **Amended 2026-11-22: silence no longer ends a trip** (the lead: "Yes, do that too", choice B
-of `docs/trip-ending-question.md`). On 21 Nov the P30's first fix after nine quiet days ended
+of `docs/archive/trip-ending-question.md`). On 21 Nov the P30's first fix after nine quiet days ended
 the lead's seven-week trip; the map and passport showed one day and they read it as all their
 data lost. `INACTIVITY_END_MS` is null; `detectTripEnd` and `tripHasLapsed` skip the silence
 rule, which stays in the code for when a silence comes back. A trip now ends at the airport, on
@@ -4859,7 +4859,7 @@ all (choice C) is open, T-314.
 first**; the text between here and there is the Provisional hypothesis of 2026-09-24, kept because
 the final version answers it point by point. It **supersedes D-072 in part** (the allowance and the
 price) and **supersedes T-159** (the video is no longer entirely free). The study behind it is
-`docs/monetization-study-plan.md`.
+`docs/archive/monetization-study-plan.md`.
 
 *As written on 2026-09-24:* **Status: Provisional.** This is the project lead's working hypothesis,
 and it is being studied, not built. D-072 and T-159 stay in force until this entry is Accepted.
@@ -4980,7 +4980,7 @@ critical path.
 
 #### Answered 2026-09-25, for the execution plan
 
-The plan (`docs/monetization-execution-plan.md` §3) put nine questions, each with a recommendation;
+The plan (`docs/archive/monetization-execution-plan.md` §3) put nine questions, each with a recommendation;
 the project lead accepted all nine:
 - **OQ-1** Rank thresholds stay 1 / 10 / 25 / all; the rank counts what was collected, locked
   included, so it needs no link to the allowance.
@@ -5012,7 +5012,7 @@ like WalkNYC, but very subtle."* ⚠ **The drawing itself is Provisional**: the 
 wording, and no percentage are the assistant's choices, and nobody has looked at them on the phone
 yet.
 
-**The problem.** The second review (`docs/app-review-2026-09-24.md`, N1) found the home map at 0
+**The problem.** The second review (`docs/archive/app-review-2026-09-24.md`, N1) found the home map at 0
 stamps saying nothing about what there is to collect. D-083 had taken the count off the passport
 button, and D-085's rings came off the map the same day. D-085 wanted the map *"as quiet as
 WalkNYC's"*, but WalkNYC's home is not silent: it keeps *"0 / 86 638 blocks · 0,0%"* and a bar
@@ -5253,7 +5253,7 @@ data, never on a real outing on Madeira (T-246 is that outing).
 
 **What prompted it.** Asked three times: *"I want the app to only highlight the real roads which you
 can see on Google Maps"* (2026-09-22); *"the highlighted lines are just random and not on the
-street"* (2026-09-26). The store listing promises it. `docs/map-lines-problem.md` measured why the
+street"* (2026-09-26). The store listing promises it. `docs/archive/map-lines-problem.md` measured why the
 GPS line could not: a phone at rest drifts smoothly 20 to 110 m along lines nobody walked (0.8 km
 drawn in one night on the desk), holes are bridged by chords, and a line of fixes is at best as close
 to the street as the GPS was. The lead pointed at **WalkNYC**, which is this product for New York:
@@ -5559,7 +5559,7 @@ map (rejected for covering the product itself); a purchase notification after N 
 uninstall risk, and D-011's budget).
 
 
-**Amended 2026-10-31 (the lead's answers of 30 Oct to Q2 and Q3 of `docs/fix-plan-2026-10-30.md`):**
+**Amended 2026-10-31 (the lead's answers of 30 Oct to Q2 and Q3 of `docs/archive/fix-plan-2026-10-30.md`):**
 - **R2, the gold count on the map's passport button, is drawn, not a button** (Q3 b, T-301). It was
   its own 31 × 26 dp target opening the unlock sheet, on the corner of the passport button, so a
   tap there was a guess between two things. Now a tap anywhere on the stamp, badge included, opens
@@ -5672,7 +5672,7 @@ reopen the patch for it.
 
 ## D-101 — One distance: road lit, each road once
 
-**Status:** Accepted — the project lead, 2026-10-09 (L6 in `docs/bruma-score-and-plan-2026-10-09.md`):
+**Status:** Accepted — the project lead, 2026-10-09 (L6 in `docs/archive/bruma-score-and-plan-2026-10-09.md`):
 *"show only km de estradas acesas"*.
 
 **The problem.** The app showed two distances. The passport said *47 km de estradas acesas* (each
@@ -6021,7 +6021,7 @@ built it. A or B ends D-024's hiding, and the arrival check built in T-067a goes
 **Status: Accepted** — 2026-10-25, the project lead: *"at least two modes, if you can make two
 worth it; if not, only one"*, then, after measurement 3, *"record one mode as the decision and
 build it, with Começar passeio recording the same way as Settings"*. Supersedes D-060; amends
-D-087 §2. The case is `docs/recording-modes-proposal-2026-10-25.md`.
+D-087 §2. The case is `docs/archive/recording-modes-proposal-2026-10-25.md`.
 
 **The decision.** The three tiers (Poupança, Equilibrado, Preciso) go. The app records one way,
 today's Equilibrado. Settings keeps the one choice with a real difference: record with the app
@@ -6127,7 +6127,7 @@ the same day** (the video never asks for more): APK 63.4 MB, the frames unchange
 ## D-113 — A short tutorial before the first run's cards, showing, not selling
 
 **Status: Provisional 2026-12-01.** The project lead answered the four open questions of
-`docs/first-run-tutorial-idea.md` (T-320): show only, real screens, once plus Settings; no
+`docs/archive/first-run-tutorial-idea.md` (T-320): show only, real screens, once plus Settings; no
 preference on Porto Santo, so the default (left out).
 
 **The decision.** On a fresh install, before the welcome card, three or four swiped pages, each a
@@ -6226,7 +6226,7 @@ high. The stats page shows the count of reports beside every average.
 ## D-117 — Every trip adds up; a trip is a chapter
 
 **Status: Accepted 2026-12-09** (the project lead, on the draft in
-`docs/trip-ending-question.md`: "All as recommended"). Amends D-088's consequence that the map
+`docs/archive/trip-ending-question.md`: "All as recommended"). Amends D-088's consequence that the map
 and passport show the current trip only; how a trip ends is unchanged.
 
 **The decision.** The map's lit roads and km, the passport (both islands), the medals, the

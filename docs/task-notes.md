@@ -113,7 +113,7 @@ grep -A30 "^### T-052a" docs/task-notes.md
       — **SDK, system image and the `madeira` AVD installed 2026-08-10.**
       — [!] **Blocked on a BIOS setting.** `Virtualization Enabled In Firmware: No` on this
       machine (i5-10400F / ASUS PRIME H410M-R); the CPU supports it, the firmware disables it.
-      No program can change that. Exact steps in **`docs/emulator-setup.md`** — ~5 minutes,
+      No program can change that. Exact steps in **`docs/archive/emulator-setup.md`** — ~5 minutes,
       then a one-command driver install. Google's hypervisor driver is already downloaded.
       — Settles T-063 (offline cold start), the migrations, the permission dialogs, and — via
       GPX route replay — the recorder end-to-end including T-034 and T-076's reshuffle.

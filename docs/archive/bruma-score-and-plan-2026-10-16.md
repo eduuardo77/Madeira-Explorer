@@ -280,7 +280,7 @@ NOT TUNED notes that F2 exercises get cited.
 
 1. **L7: version 9 on the closed track,** if it is not there, and the 12 testers opted in. The
    clock is 14 days from then.
-2. **Approve the listing copy** (`docs/marketing-plan.md` §4); then desk E.
+2. **Approve the listing copy** (`marketing/archive/marketing-plan.md` §4); then desk E.
 3. **Data safety** submitted from `docs/store-privacy-answers.md`, after desk F.
 4. **T-123**: film shot 3 on the P30 (a day's roads with the app closed is now available), then
    submit.

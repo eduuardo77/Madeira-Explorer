@@ -312,7 +312,7 @@ dimmed, on the home and the viewer. Options page first, as for every visual chan
 **G. The packet capture (T-264 / T-117b)** · S. ◐ **Partly 2026-10-09:** socket tables sampled over a smoke run: Bruma's uid talked to one Google LLC address only (TASKS T-264 has the limits); a full capture would need PCAPdroid on the P30. A launch, a map pan, the purchase sheet; only Google
 hosts expected. The Data safety answers rest on it, so before the lead submits.
 
-**H. Levada practical information (T-201 left)** · M. ✅ **Done 2026-10-09:** the eleven PR levadas show their published figures on the card (`docs/levada-practical-draft.md`, the lead's choices: distance as published, no price); every levada card says to check the trail is open (option a; PR7 and PR28 were closed that day). Length and time from IFCN's official figures
+**H. Levada practical information (T-201 left)** · M. ✅ **Done 2026-10-09:** the eleven PR levadas show their published figures on the card (`docs/archive/levada-practical-draft.md`, the lead's choices: distance as published, no price); every levada card says to check the trail is open (option a; PR7 and PR28 were closed that day). Length and time from IFCN's official figures
 for the 18 levadas, on the place card. Only published figures, each sourced (D-041's rule applies to
 facts as much as to battery).
 
@@ -320,7 +320,7 @@ facts as much as to battery).
 
 1. **Upload version 4** (`Madeira-fieldwork/apks/bruma-0.1.0-vc4.aab`) to internal testing, after
    adding Google's re-signing SHA-1 to the Maps key.
-2. **Approve the listing copy** (`docs/marketing-plan.md` §4); then I produce **6 screenshots per
+2. **Approve the listing copy** (`marketing/archive/marketing-plan.md` §4); then I produce **6 screenshots per
    language** from the demo drive (`tools/make-demo-route.mjs`), PT and DE as well as EN.
 3. **Data safety** submitted from `docs/store-privacy-answers.md`, after G.
 4. **T-123**: film shot 3 on the P30 after F1 (a day's roads with the app closed is exactly F1's

@@ -98,7 +98,7 @@ const POSTS = [
 
 /**
  * Posts for later dates, outside the opening nine: extra.html?extra=<id>, rendered to
- * marketing/instagram/post-<id>.png. Their dates are in marketing/feed-plan.md.
+ * marketing/instagram/post-<id>.png. Their dates are in marketing/archive/feed-plan.md.
  */
 const EXTRA = {
   // The week of 22 Feb 2027: the launch price ends on 28 February (site/index.html says the same).

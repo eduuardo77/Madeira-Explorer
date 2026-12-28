@@ -198,7 +198,7 @@ The core loop is: record → reach a place → earn a stamp → trip ends → so
 | Background-location declaration and demo video (T-123) | Open | Play's strictest review. Rejection is common, and each cycle can take days |
 | Data Safety form (T-122 marked done: "no data collected") | Conflicts with T-117c | The release APK contains the Maps SDK, Firebase Cloud Messaging (`c2dm.permission.RECEIVE`) and the Play install referrer. Play counts data collected by third-party SDKs, so an inaccurate form is a policy violation |
 | Release signing key (T-117e) | Not created | Once it exists, Google's re-signing SHA-1 must be added to the Maps key, or **the map is grey for every store user** while working in every internal build |
-| Store listing assets (T-133) | Open | No screenshots, feature graphic or preview video. The listing text is drafted in `docs/marketing-plan.md` |
+| Store listing assets (T-133) | Open | No screenshots, feature graphic or preview video. The listing text is drafted in `marketing/archive/marketing-plan.md` |
 | Trademark search on "Proa" (D-074) | Open | Renaming after launch costs reviews, installs and search ranking |
 
 ### P0-7 — Privacy text makes claims the project's own rules forbid

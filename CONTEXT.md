@@ -10,7 +10,7 @@
 > - **"Zero network" is now "the trip never leaves the phone".** No account, no server of ours, no
 >   analytics — but Google sees which tiles the phone requests.
 >
-> Our MapLibre map is kept and still works (`app/src/map/MapLibreScreen.tsx`). Read D-057 before
+> Our MapLibre map is kept and still works (`app/attic/MapLibreScreen.tsx`). Read D-057 before
 > changing anything that depends on either statement.
 
 
@@ -19,17 +19,10 @@ anything in this project, including the reasoning behind decisions that look arb
 the outside.
 
 **Document date:** 2026-08-06
-**Updated:** 2026-08-11 — the souvenir composition (T-105a, D-042), the dependency audit
-(T-117, D-043), the privacy policy (T-124, D-044), the battery exemption (T-046, D-045) and
-the stamp artwork (T-070, D-046). Contrast is now enforced by test (T-113). Previously 2026-08-10 (v1
-feature-complete in code) and 2026-08-08 (design session, D-026/D-027/D-028).
-**Repository state:** Git repository, 59 commits. Planning documents plus the **whole v1
-chain** in `app/` — 70 source files and 23 test files, ~18,100 lines. **It has never run on a
-phone**, though since 2026-08-12 it records, stores and draws a replayed route on an emulator
-(D-047); 310 unit tests and a browser workbench (D-038) are the rest of the verification. Phase 0
-is half done: the tile pack is built, the field runs are not.
-
-**Read `HANDOFF.md` for what to do next.** This document is the *why*; that one is the state.
+**Updated:** 2026-12-28. Most of it was written in August 2026, before the app had run on a phone, and
+its present tense is August's. The app has been on Google Play since 23 November: the current state is
+[HANDOFF.md](HANDOFF.md), and the later decisions (D-057 the map, D-093 the roads, D-106 recording
+with the app closed, D-119 the video) win over anything here.
 
 ---
 
@@ -383,7 +376,7 @@ revise them deliberately as Phase 1 is verified, and update this section when yo
 
 ### 6.1 Structure
 
-- The layout in [README.md](README.md) is the target: `app/src/{recording, matching, progress,
+- The layout: `app/src/{recording, matching, progress,
   map, souvenir, storage, platform, ui}`, plus `content/`, `tiles/` and `tools/`.
 - **The `content/` rule is absolute:** no Madeira-specific knowledge in `app/`. POI lists,
   region boundaries, levada corridors, tunnel portals, stamp artwork and tile packs all live

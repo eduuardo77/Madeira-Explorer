@@ -21,7 +21,7 @@ says why). Any user-facing mention of the name, such as the video's end card, co
 
 Paste something like this into the new chat:
 
-> Read `HANDOFF.md`, then `docs/monetization-execution-plan.md` in full. We are starting Phase N.
+> Read `HANDOFF.md`, then `docs/archive/monetization-execution-plan.md` in full. We are starting Phase N.
 > Before writing code, restate the phase's tasks, the files you expect to touch, and the tests
 > that must fail if the change is reverted.
 
@@ -150,7 +150,7 @@ are therefore unparked **for this plan only**. Other parked items stay parked.
 | **OQ-3** | **Which sets earn a medal?** Places per municipality today: Porto Moniz 15, Funchal 14, Santana 12, Machico 11, Calheta 9, São Vicente 6, Câmara de Lobos 4, Ribeira Brava 4, Santa Cruz 4, **Ponta do Sol 1**, Porto Santo 0. | **One seal per municipality with at least 3 places** (9 seals; Ponta do Sol's single place would be a medal for one stop), **plus one "all levadas" medal** (18). Other category medals (all 19 viewpoints, and so on) are easy to add later as content, and adding is never a rug pull. The minimum of 3 is a content rule the validator enforces. | Phase 4 |
 | **OQ-4** | **Where does the tilt and shine appear?** | **On the place card's stamp** (T-218, where one stamp is shown large) and on the **unlock screen's hero stamp.** The passport grid gets a **static** sheen (no sensor): 80 stamps moving at once is noise, and a sensor running while you scroll a grid costs battery for nothing. | Phase 5 |
 | **OQ-5** | **Promo codes, testers and the founder stamp.** A redeemed Play promo code is a purchase with a purchase time, and so is a license tester's purchase before launch. | **Both count**, including purchases made before the launch date: they go to testers and friends, the people who were there first. So the rule is simply *bought before the window closes*. | Phase 3 |
-| **OQ-6** | **The price in the store listing text.** `docs/marketing-plan.md` §4 says "EUR 5.99", but D-089 accepts Play's regional prices, so a British visitor sees pounds. | **Say "one payment" without a number** in every listing language, and let Play show the price. The number stays in the euro listings only if the project lead prefers it there. | Phase 6 |
+| **OQ-6** | **The price in the store listing text.** `marketing/archive/marketing-plan.md` §4 says "EUR 5.99", but D-089 accepts Play's regional prices, so a British visitor sees pounds. | **Say "one payment" without a number** in every listing language, and let Play show the price. The number stays in the euro listings only if the project lead prefers it there. | Phase 6 |
 | **OQ-7** | **"Erase all" and the purchase.** `Apagar tudo` (T-125) erases the app's data. Should it erase the local copy of the unlock? | **Yes, erase it.** The purchase lives in the Google account and comes back at the next launch with a network. The cost: after erasing, while offline, the passport shows locked until the phone next sees a network. Say so in the confirmation text. | Phase 2 |
 | **OQ-8** | **The wording of the lock, the offer and the pending state** (T-157). The storyboard review with 3 people was dropped. | **The project lead reads the Portuguese aloud** before the commit that ships it. English and German follow the Portuguese. | Phase 2 (T-156d) |
 | **OQ-9** | **Medal and founder artwork.** Both need a design, and this project judges artwork by eye (CLAUDE.md). | Drawn **in-house from the stamp art system** (D-086), shown to the project lead through the preview renderer (`tools/preview-stamps.mjs`), approved or vetoed before the UI commit. | Phase 3, 4 |
@@ -548,7 +548,7 @@ app's network behaviour is restated, **not quietly failed**:
   the answer and its source in the document.
 - **T-117b and T-127** (zero outbound connections): restate them as "no outbound connections
   except Google's map and Google Play Billing", and say what a packet capture should see.
-- **Store listing** (`docs/marketing-plan.md` §4): the free and paid lines per OQ-6; the founder
+- **Store listing** (`marketing/archive/marketing-plan.md` §4): the free and paid lines per OQ-6; the founder
   line during the window only, removed the day it closes (write the removal date into TASKS).
 - **Permissions shown on the listing** now include billing: expected, nothing to explain.
 
@@ -618,7 +618,7 @@ app); `run-as` only works on the field build, so `app_state` on a store build is
 | T-233 | D-089 (OQ-2, OQ-5 answers), `content/README.md` (the founder window field) |
 | T-234, T-235 | D-089 (OQ-3), `content/README.md` (medals.json), `docs/design-brief.md` (medals in the passport) |
 | T-236, T-237 | `docs/design-brief.md` (the sheen), D-089 (OQ-4) |
-| T-238 | `docs/privacy-policy.md` (generated), `docs/store-privacy-answers.md`, `docs/marketing-plan.md`, TASKS T-117b, T-122, T-127 |
+| T-238 | `docs/privacy-policy.md` (generated), `docs/store-privacy-answers.md`, `marketing/archive/marketing-plan.md`, TASKS T-117b, T-122, T-127 |
 | T-239 | D-091 (the refund observation, V13), TASKS Gate R3, HANDOFF |
 
 When the plan is complete, add one line at the top of this file: **Completed on (date)**, with the

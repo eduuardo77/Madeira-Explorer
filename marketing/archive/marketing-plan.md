@@ -25,7 +25,7 @@ sheet review before delivery.
 changes marketing completely: there is now a single channel worth working, it is free, and it is
 learnable — which is what the project lead asked for.
 
-⚠ **Read `docs/distribution-options.md` (OD-10) alongside this.** That document asks *which channels
+⚠ **Read `docs/archive/distribution-options.md` (OD-10) alongside this.** That document asks *which channels
 exist*; this one is *what to actually do* on the one that is live.
 
 ---

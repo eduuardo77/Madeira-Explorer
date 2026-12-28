@@ -8,7 +8,7 @@
  *     carousels.html?set=<id>&n=<0..>&h=1920   TikTok photo mode, 1080 x 1920
  *
  * The cover is a flat colour, in the app posts' palette, so in the grid a carousel counts as a
- * colour post and the checkerboard holds (marketing/feed-plan.md): the colour posts ran out in
+ * colour post and the checkerboard holds (marketing/archive/feed-plan.md): the colour posts ran out in
  * January, the stamps did not. Then one place per slide, and Bruma last.
  * Every line on a slide says only what its photo plainly shows.
  */

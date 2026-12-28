@@ -1,14 +1,11 @@
 # Project Plan
 
-Implementation roadmap for the Proa app.
+> **History, not the current plan (28 Dec 2026).** Bruma (then called Proa) shipped on Google Play on
+> 23 November 2026. This is the roadmap it was built from, kept for its reasoning. The work now is in
+> [HANDOFF.md](HANDOFF.md) and [TASKS.md](TASKS.md). Some of what is deferred below was built after
+> all: road matching on the phone (D-093) and the video (D-112, D-119).
 
-**Document date:** 2026-08-06
-**Updated:** 2026-08-10 — the geofence backbone (T-039) built and pulled forward out of Phase 3;
-D-033 recorded. Previously 2026-08-08 — D-026/D-027/D-028 folded in; status corrected.
-**Status:** **Phase 0 half done** — the tile pack is built (T-026, D-030), the field runs are
-not, and after D-032 they no longer block v1. Phase 1 is largely implemented and entirely
-unverified on hardware; the geofence selection logic is the only part covered by tests. See
-TASKS.md for task-level status and HANDOFF.md for what exists.
+**Document date:** 2026-08-06, last revised 2026-08-10.
 
 ---
 
@@ -522,7 +519,7 @@ is anybody to send a walk.
 (T-105d) goes first and is unblocked; the video (T-105b) returns as a spike, not a promise, and
 needs the physical Android. **What is still open is the channel** — even a shareable image needs
 somebody to see it, and the partner routes below are untouched.
-⚠ **OPTIONS WRITTEN 2026-08-16: [`docs/distribution-options.md`](docs/distribution-options.md).**
+⚠ **OPTIONS WRITTEN 2026-08-16: [`docs/archive/distribution-options.md`](docs/archive/distribution-options.md).**
 Six of them, with a recommendation and the two facts that decide most of it — **this app has to be
 installed on day one of a trip to have anything to show on day seven**, which makes arrival the
 only moment worth buying and partner routes the only channel that fires there; and **a
@@ -566,7 +563,7 @@ batch.
 
 ### ~~OD-4 — Monetisation~~ → **RESOLVED 2026-08-17**
 **Accepted as D-072**, after a long debate with the project lead. Research:
-[`docs/monetization-options.md`](docs/monetization-options.md).
+[`docs/archive/monetization-options.md`](docs/archive/monetization-options.md).
 
 > **Free on Google Play. The trace and the recorder are free forever. The first levada is free.
 > Ten stamps free. Then €4.99 unlocks the rest, and every stamp already earned stays earned.**

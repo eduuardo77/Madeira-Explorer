@@ -20,7 +20,7 @@ alternative: `docs/decisions-full.md`, **D-089 FINAL**.
 levada kept. Q3: storyboard review **dropped** by the project lead; the wording is T-157's. Q4:
 **medium** mark plus end card, not huge; the "would you post it" survey moves with the video. Q5:
 **path A**. Q6: **€5.99, one product**, Play's regional prices. Q7: the listing lines are redrafted
-in `docs/marketing-plan.md` §4. Q8: `expo-iap`. Q9: still follows the billing build. Q10: not done;
+in `marketing/archive/marketing-plan.md` §4. Q8: `expo-iap`. Q9: still follows the billing build. Q10: not done;
 modelled numbers would change no decision.
 
 **Not a monthly subscription**, **no tip jar, no second product**. Rare stamp variants, a printable
@@ -40,7 +40,7 @@ no cost. After it, anything taken away from free users is the rug pull D-072 exi
 the worst reviews available"* (`decisions-full.md`, D-072 / T-159). **This study has one deadline:
 the public release that D-084 gates on billing.**
 
-**What was decided before this** (full story in `docs/monetization-options.md`):
+**What was decided before this** (full story in `docs/archive/monetization-options.md`):
 
 | When | What | Where |
 |---|---|---|
@@ -301,7 +301,7 @@ Recommendation, for the project lead's call:
 Write the three most likely 1-star reviews for the hypothesis, e.g. *"only 3 stamps free, then
 pay"* and *"the video is covered in a watermark"*. Then check that the store listing already
 answers each one: what is free is stated in the first line, and the free map is the headline.
-**Output:** the listing's free/paid lines, drafted into `docs/marketing-plan.md`.
+**Output:** the listing's free/paid lines, drafted into `marketing/archive/marketing-plan.md`.
 
 ### Q8 — Billing library ✅ Accepted 2026-09-25 as D-091 (`expo-iap`)
 
@@ -392,7 +392,7 @@ When D-089 is Accepted (CONTEXT §9):
 | `CONTEXT.md` §8 | The OD-4 row gets the new free tier |
 | `TASKS.md` | T-213 closed. Build tasks opened: allowance constant, N+1 moment, watermark (T-106), billing (T-156) |
 | `app/src/entitlement/freeTier.ts` | `FREE_STAMP_ALLOWANCE` and `GUARANTEED_CATEGORY` — the only constants the allowance lives in |
-| `docs/marketing-plan.md` | The listing says exactly what is free |
+| `marketing/archive/marketing-plan.md` | The listing says exactly what is free |
 | `docs/privacy-policy.md`, `store-privacy-answers.md` | Q9 |
 | `HANDOFF.md` | One line |
 

@@ -1,17 +1,32 @@
 # Store privacy answers
 
-> ### Status, 2026-10-07 (T-264)
-> **The inventory just below is current for the Android release** and is the source for the Play
-> Data safety form (T-268). It replaces the August banner, which warned that the app had started
-> talking to Google Maps; that is now answered row by row. **The Apple section further down is still
-> the August text** and must be redone before any iOS build. **Not legal advice.**
+> ### Status, corrected 2026-12-11
+> **The inventory below is stale and must be revalidated.** It dates from 2026-10-07 (T-264,
+> version code 3 tree); the app has since been published and was updated on 2026-12-09.
+> Permissions and SDKs may have changed. **TODO: re-run the inventory against the current
+> release APK and date the revalidation here** before relying on any answer below.
+> **Packet capture (T-117b) is overdue:** it was owed *before* submission, the app is now
+> live, and there is no record in this document that it was done. Until it is recorded as
+> done (date, build, hosts observed), the central claim "the only hosts are Google's" rests
+> on code reading and Google's disclosures, not observation.
+> **Apple section: answers removed 2026-12-11** (see below) — it must be redone from scratch
+> before any iOS build; do not copy answers from older versions of this file.
+> **Data safety submission: last changed 2026-12-08** — see the submission record in the
+> Google Play section. **Trader status declaration pending, deadline 2027-02-01** — see
+> "Play Console — other declarations" below. **Not legal advice.**
+>
+> Previous status, 2026-10-07 (T-264): the inventory was current for the Android release and
+> the source for the Play Data safety form (T-268).
 
-## Inventory: what the app asks for, keeps and sends (T-264, 2026-10-07)
+## Inventory: what the app asks for, keeps and sends (T-264, 2026-10-07 — STALE, revalidate)
 
 Built from the release APK (`aapt2 dump permissions`, version code 3 tree, 2026-10-07), the
-manifest merger report, and the code. ⚠ **Not yet done: a packet capture** over a launch, a map pan
-and the purchase sheet, which T-264 asks for to confirm the only hosts are Google's (T-117b). Until
-then the "leaves the phone" table rests on the code and Google's own disclosures.
+manifest merger report, and the code. ⚠ **Overdue: a packet capture** over a launch, a map pan
+and the purchase sheet, which T-264 asks for to confirm the only hosts are Google's (T-117b).
+It was owed before submission; the app is published and this document records no completion,
+so treat it as **overdue post-publication debt** until recorded otherwise. Until then the
+"leaves the phone" table rests on the code and Google's own disclosures.
+**TODO: record packet capture — date, build/version, flows covered, hosts observed.**
 
 ### Every permission, and why
 
@@ -104,19 +119,15 @@ TASKS.md.
 
 ## Apple — App Privacy (T-120)
 
-In App Store Connect → App Privacy.
-
-| Question | Answer |
-|---|---|
-| Do you or your third-party partners collect data from this app? | **No — "Data Not Collected"** |
-| Does this app use data for tracking? | **No** |
-
-There is nothing further to fill in: choosing *Data Not Collected* ends the questionnaire.
-
-**Consistency check.** This must agree with the privacy manifest, which already states it in
-Apple's own vocabulary (T-118, `ios.privacyManifests` in `app.json`):
-`NSPrivacyTracking: false`, `NSPrivacyTrackingDomains: []`, `NSPrivacyCollectedDataTypes: []`.
-If one is ever changed, change both in the same piece of work.
+> ⚠ **Answers removed 2026-12-11. This section must be redone from scratch before any iOS
+> build.** The previous August answers were written before the app started talking to Google
+> Maps and are no longer safe to copy: if an iOS build uses a Maps SDK with telemetry similar
+> to Android's, the old answer would be wrong. Nothing in older versions of this file should
+> be pasted into App Store Connect.
+>
+> TODO before any iOS submission: inventory the iOS build's SDKs and network behaviour,
+> redo the App Privacy answers from that evidence, and check them against the privacy
+> manifest (`ios.privacyManifests` in `app.json`, T-118) in the same piece of work.
 
 ---
 
@@ -125,8 +136,19 @@ If one is ever changed, change both in the same piece of work.
 > ### ⚠ READY 2026-10-07 (T-268): both calls decided (D-100); the project lead submits
 > Built from the inventory above (T-264) and Google's text as read on 2026-10-07. **Not legal
 > advice.** Two answers are judgement calls and are marked as such; everything else follows from
-> Google's own words, quoted. The packet capture (T-264, T-117b) is still owed before submission:
-> until then "the only hosts are Google's" rests on the code and Google's disclosure.
+> Google's own words, quoted. The packet capture (T-264, T-117b) is **overdue**: owed before
+> submission, app now live, no completion recorded — until then "the only hosts are Google's"
+> rests on the code and Google's disclosure.
+>
+> **Submission record (TODO — fill in from Play Console, do not guess):**
+>
+> | Field | Value |
+> |---|---|
+> | Data safety form submitted? | Yes. Last change: the trip totals (D-116), collected, optional, for analytics, not shared (T-358) |
+> | Date submitted | 2026-12-08, that change |
+> | Submitted by | TODO |
+> | Play Console outcome (accepted / changes requested) | TODO |
+> | Inventory revalidated against current APK (date, version) | TODO — inventory is from 2026-10-07, app updated 2026-12-09 |
 
 ### What each SDK in the release APK sends, and the evidence
 
@@ -214,9 +236,29 @@ assertion:
   permission is not collecting data, and the two forms ask different questions.
 
 **And one honest gap:** every claim above is *static* — T-117 established that nothing calls the
-networked libraries that ship, not that nothing did, because there is no device.
-**T-117b is the packet capture that turns this from an argument into an observation**, and it
-should be run before submission, not after.
+networked libraries that ship, not that nothing did.
+**T-117b is the packet capture that turns this from an argument into an observation.** It
+should have been run before submission; the app is live and it is now **overdue
+post-publication debt** until recorded as done at the top of this document.
+
+---
+
+## Play Console — other declarations (added 2026-12-11)
+
+One checklist so store obligations do not fall between documents. Status is TODO wherever
+this document has no evidence; fill in from Play Console, do not guess.
+
+| Declaration | Status / deadline |
+|---|---|
+| **Trader status** | **Pending. Deadline 2027-02-01.** Bruma charges for an unlock, which points to trader. **Decision needed before declaring:** on a personal account, trader status can mean public exposure of address/phone — decide how to handle that exposure (and whether an organisation account is warranted) before submitting. Do not declare non-trader if the criteria say trader; a false declaration risks removal. TODO: record decision and date declared. |
+| Background location (T-123) | TODO: status, date, outcome |
+| Battery exemption (T-266) | TODO: status, date, outcome |
+| Activity recognition | TODO: declaration needed? status |
+| Ads declaration | App has no ads; TODO: confirm declared as such, date |
+| Target audience / content rating | TODO: status, date |
+| Data safety (T-268) | Submitted, last changed 2026-12-08; outcome not recorded, see above |
+| Privacy policy languages | Policy exists in EN/PT; the store listing is PT/EN/DE. **TODO: check whether a German privacy policy is required or expected, and add one if so.** |
+| Store listing counts | Listing text still shows place/levada counts, against the no-counts rule (D-114); removal pending Eduardo's decision (noted 2026-12-11). Not a privacy item, tracked here so it is not lost. |
 
 ---
 
@@ -225,6 +267,6 @@ should be run before submission, not after.
 Change one, change all of them in the same piece of work:
 
 1. `ios.privacyManifests` in `app/app.json` (T-118)
-2. Apple's App Privacy answers (this document, T-120)
+2. Apple's App Privacy answers (this document, T-120 — currently removed, to be redone before any iOS build)
 3. Google's Data safety answers (this document, T-122)
 4. `app/src/legal/privacyPolicy.ts` → `docs/privacy-policy.md` (T-124, D-044)

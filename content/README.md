@@ -250,7 +250,7 @@ Shown on the place card under the name, **in the phone's language only**. A lang
 shows no line in that language, never another language's line. At most 140 characters (about
 three lines on the card). A malformed `why` is dropped and the place is kept, and the
 validator reports it. It counts how many places have a line. The draft to veto is
-`docs/why-go-draft.md`.
+`docs/archive/why-go-draft.md`.
 
 ---
 

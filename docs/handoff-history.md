@@ -55,7 +55,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **7 Dec, 16:44: T-351 on the P30 as a field build** (tunnels dashed again, a white edge under
   the lit roads; backup `p30-2026-12-07-before-t351`). Looks right, but the island view pans at
   19 fps against 57 (TASKS T-351 has every variant measured). Not for Play until a zoom floor
-  keeps the dashes and edge off the island view. Research: `docs/lit-roads-look-research-2026-12-07.md`.
+  keeps the dashes and edge off the island view. Research: `docs/archive/lit-roads-look-research-2026-12-07.md`.
 - **7 Dec: version 18 (1.0.1) built** (T-350) from afc6c3f, `bruma-1.0.1-vc18.aab`, SHA-256
   `6e0ed133…4bef40`, R8, upload key; carries T-337 to T-349. Smoke passes on the P30 (field build,
   backup `p30-2026-12-07-before-vc18`). Notes `store/release-notes/vc18.txt`. **Uploaded by the lead 7 Dec.**
@@ -65,7 +65,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **6 Dec, 16:50: T-348 on the P30 as a field build**, not in Play:
   Google's place pins off on every map (D-102 amended by the lead, `'none'`), and a locked stamp's
   card leads with the gold unlock button. Check-up the same day: smoke passes, 1,392 tests, no
-  crash; the remaining polish list is in the session's reply and `docs/polish-review-2026-12-05.md`.
+  crash; the remaining polish list is in the session's reply and `docs/archive/polish-review-2026-12-05.md`.
 - **5 Dec: version 17 (1.0.0) LIVE on Play, built with R8 for good** (T-333): R8 now lives in `app.json`, so a prebuild
   keeps it. `bruma-1.0.0-vc17.aab` (version name 1.0.0 from now), SHA-256 `81bfadfa…a7af9a`, from ae10050,
   smoke passes on the P30.
@@ -97,7 +97,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **1 Dec, a day of polish, all field builds on the P30, none in Play:** video colours fixed (T-329,
   range probe); the buy button's hanging dot (T-307); a first-run tutorial (T-320, D-113), seen on
   a fresh emulator install and on the P30; the battery card's broken badge; the walk's items 1 to 8
-  (T-332). Open for the lead: 11 stamp short names (T-331, `docs/stamp-band-names-draft.md`), the
+  (T-332). Open for the lead: 11 stamp short names (T-331, `docs/archive/stamp-band-names-draft.md`), the
   *Ver tudo* order (kept, D-058). The P30 is **not battery-exempt**; automatic recording was turned
   on at 09:46 while the app sat on its prompt, and the lead keeps it on.
 - **24 Nov, evening out, the first trip of T-315 and T-321** (field log): **94.1% of the route
@@ -196,8 +196,8 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   home case lowers itself within 10 to 30 min, not a night. Backup `p30-2026-11-22-after-cinema`.
 - **21 Nov, evening:** trip 31 had ended by three quiet days (D-088) and the lead thought their
   data lost; **trip 33 folded back into 31 on the P30** (backup `p30-2026-11-21-before-merge`),
-  26/81 again. Open for the lead: T-314 (`docs/trip-ending-question.md`) and T-313, a road left
-  dark by a GPS bad patch (`docs/research-broken-line-2026-11-21.md`, prototype on branch
+  26/81 again. Open for the lead: T-314 (`docs/archive/trip-ending-question.md`) and T-313, a road left
+  dark by a GPS bad patch (`docs/archive/research-broken-line-2026-11-21.md`, prototype on branch
   `t313-corridor-prototype`).
 - **21 Nov, afternoon: sightseeing day on version 14, automatic** (field log): **87.9% of the
   route within 10 m**, by car 90.4%, on foot 51.5%; 6 stamps with the app closed; recording
@@ -225,7 +225,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   at 19:43. **Fixed the same evening** (`f87a19b`, the span runs from the wake), on the P30 since
   19:53, backup `p30-2026-11-01-before-t308`; a real stop with it still to see. Minor: a late batch 4 min 40 s old raised a stop to walking; a 600 m hop
   labelled *still* not lit.
-- **31 Oct, afternoon: Phase 0 of `docs/fix-plan-2026-10-30.md` (the lead approved the plan and
+- **31 Oct, afternoon: Phase 0 of `docs/archive/fix-plan-2026-10-30.md` (the lead approved the plan and
   answered Q1 to Q4).** **T-297 (A2):** with no location at all the map's banner asks for location
   while in use, not *Permitir sempre*; refused twice, its tap and the main button open the app's
   settings page (D-095 amended). **T-298 (A1): version 12 built** from `b84d14e`,
@@ -233,7 +233,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   smoke test passes on the emulator, and the all-refused first run is clean there, cold relaunch
   included. The smoke test found the back arrow of Settings, Privacy and Licences half under a
   64 dp status bar; fixed in 12, present in 11. **Waiting on the lead: upload 12 (B4,
-  `docs/closed-testing.md` §3).** The P30 was not touched. Next: Phase 1 (A4, A3, ...) on the
+  `docs/archive/closed-testing.md` §3).** The P30 was not touched. Next: Phase 1 (A4, A3, ...) on the
   lead's word.
 - **31 Oct, Phase 1 begun. A4 (T-299): the zoom does not stall; the 30 Oct 182 ms was the
   probe** counting each stroke's start (double tap, pause, drag) as a stall. Marked per-stroke
@@ -245,7 +245,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   Seven fixes reverted one at a time, each caught. On the emulator all three paths run through the
   new wiring; the still check's alarm is inexact on Android 12+ (8 min 46 s there). 1,257 tests.
   ⚠ Read backups from copies: SQLite rewrites `-shm` even read only.
-- **31 Oct, evening: Phase 1's desk work done** (`docs/fix-plan-2026-10-30.md`). A7 (T-301) the gold
+- **31 Oct, evening: Phase 1's desk work done** (`docs/archive/fix-plan-2026-10-30.md`). A7 (T-301) the gold
   badge is drawn, a tap opens the passport; A8 (T-302) *Desbloquear o passaporte · 5,99 €*, offline
   *É preciso internet para comprar* (unproven on a phone: which Play code an offline phone gets);
   A6 (T-303) faint pins from zoom 13, a tap opens the card; A11 (T-304) the map opens on the whole
@@ -276,7 +276,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   **T-296:** the 10:33 label was wrong (the lead on foot on floor -1); one *in vehicle* guess no
   longer raises a walk, a second within 9 min does.
 - **30 Oct evening, an in-depth evaluation: 11.9 / 20** on a new 16-KPI rubric (not comparable
-  with 13.3): `docs/bruma-score-and-plan-2026-10-30.md`. New: no place pins on the map for a new
+  with 13.3): `docs/archive/bruma-score-and-plan-2026-10-30.md`. New: no place pins on the map for a new
   user (E1), zoom worst gap 182 ms (E2), the recorder's profile-switching glue has no tests (E3),
   the only real phone is Android 10 (E4). Nothing changed on the P30 or the emulator.
 - **30 Oct, car to a shopping centre (parking on floor -3) with the iPhone:** 93.5% of the route
@@ -313,7 +313,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   pop-up opens in its own window, which the text dumps cannot see. Also the
   film's last frame cuts the island (N25), a divider through *no subscription* at 160% (N26).
   §5 of the review. Not fixed.
-- **Review, 27 Oct:** `docs/bruma-score-and-plan-2026-10-27.md`, morning pass **13.6 / 20** (13.63,
+- **Review, 27 Oct:** `docs/archive/bruma-score-and-plan-2026-10-27.md`, morning pass **13.6 / 20** (13.63,
   was 13.33). Up for closed testing running, the first run seen again (emulator, clean), German
   read, N12 and Porto Santo. ⚠ **N15, P1:** the P30 has asked for GPS every 5 s at home since the
   26 Oct 20:37 install: recording restarted on the stored *driving* profile, and T-286's still
@@ -338,7 +338,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   Madeira's passport from day one, its own count apart from the 81, one free stamp, named on the
   paywall. The hiding is switched off by content (`hiddenIslands` empty). Invisible in the app
   until Porto Santo has places. **Places added the same day:** 9 on Porto Santo (draft and veto,
-  `docs/curation-draft-porto-santo.md`) and its medal, so the card now shows.
+  `docs/archive/curation-draft-porto-santo.md`) and its medal, so the card now shows.
 - **26 Oct, the Porto Santo gate (T-067a, D-107 answered):** built and unit tested, not run on a
   phone. The island opens on arrival for everyone (a recorded fix inside its outline), stamps
   padlocked until paid and never in the free five; the paywall names it only after arrival.
@@ -350,14 +350,14 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   10 minutes, then walking on (T-285 in TASKS).
 - **25 Oct, one way of recording (D-108, T-284):** the lead's rule, *two modes if both can be
   worth it, otherwise one*; Preciso's points lit the same route within 0 to 2 points as
-  Equilibrado's (measurement 3 in `docs/recording-modes-proposal-2026-10-25.md`), so the three
+  Equilibrado's (measurement 3 in `docs/archive/recording-modes-proposal-2026-10-25.md`), so the three
   tiers are gone and *Começar passeio* records the same way (it only never sleeps at stops).
   Also measured from the desk: Bruma about 1 to 1.3% an hour on the P30; `tools/replay-stops.mjs`
   finds about 20 GPS minutes a day at stops, not worth building. **On the P30 since
   20:55 (field build, `install -r`, data kept):** Settings shows only *Registar com a aplicação
   fechada* (on), the outing button's spoken line is the new one, the recorder service runs, and in
   the background Bruma asks for no GPS at home. An outing's notification not yet seen.
-- **Review, 23 Oct:** `docs/bruma-score-and-plan-2026-10-23.md`, strict **13.3 / 20** (13.33,
+- **Review, 23 Oct:** `docs/archive/bruma-score-and-plan-2026-10-23.md`, strict **13.3 / 20** (13.33,
   was 13.25). Every 19 Oct desk item verified on the P30 (probe 79 of 79 drawn, memory 358 MB was
   420, cold start 0.9 to 1.2 s); the score is held by no upload and no field day since 18 Oct.
   New: two pan freezes over 100 ms in four runs (N10); *Próximo carimbo* box touching the buttons
@@ -396,7 +396,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **21 Oct, closed testing:** **version 11** built from `09a6591` (`Madeira-fieldwork/apks/
   bruma-0.1.0-vc11.aab`, upload key, `debuggable` false, 1,160 tests), for the closed track in place
   of 7 (still there) and 10 (never uploaded). Not smoke-tested on a phone. The lead has 12 testers;
-  the click order and what to paste is `docs/closed-testing.md`. ⚠ The background-location video
+  the click order and what to paste is `docs/archive/closed-testing.md`. ⚠ The background-location video
   (T-123 shot 3) gates the review, and a foreground-service declaration nobody had drafted is now
   in that file.
 - **19 Oct, the map at 60 fps (T-278):** `gfxinfo` could not see the map's lag; the new probe
@@ -449,7 +449,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 - **Next tests (the lead):** a day out with stops after a quiet day at home, then an airplane-mode
   day for Bruma's own battery share. Both in `docs/field-test-log.md`, *Next test*.
 - **Open for the lead:** the new place's why-lines; whether the app states ~2 points an hour (D-041).
-- **Review, 19 Oct evening:** `docs/bruma-score-and-plan-2026-10-19.md`, strict **13.3 / 20** (was
+- **Review, 19 Oct evening:** `docs/archive/bruma-score-and-plan-2026-10-19.md`, strict **13.3 / 20** (was
   12.9). First in its plan: version 10 on the closed track (R1, ten days waiting). Found: the
   blank-map probe counts time the map is covered (N1, 104 false *not drawn* since 18 Oct, so
   T-177's count is unreadable until fixed); memory 420 MB on the field build (N2); the passport's
@@ -503,7 +503,7 @@ genuinely blocked. Grep the reference docs; do not read them whole.
   couple of days without Huawei's warning. The lead sources the 12 testers (T-129).
 - **Next test (the lead):** a second carried day on Equilibrado, started below 100%, the app never
   opened, SensorLogger all day. A levada is not possible for now.
-- **Review, 16 Oct evening:** `docs/bruma-score-and-plan-2026-10-16.md`, strict **12.9 / 20** (was
+- **Review, 16 Oct evening:** `docs/archive/bruma-score-and-plan-2026-10-16.md`, strict **12.9 / 20** (was
   11.9). First in its plan: confirm version 9, not 7, is on the closed track (R1). Re-measure cold
   start (2.3 s) and memory (356 MB) the next morning before believing either (R3, R4).
 - **Traps:** the P30 has no mobile data ("Só emergência"); if adb does not see it, `adb kill-server`
@@ -511,15 +511,15 @@ genuinely blocked. Grep the reference docs; do not read them whole.
 
 ## ⚠⚠⚠ 2026-10-09: interim review, 11.9 / 20
 
-`docs/bruma-score-and-plan-2026-10-09.md`: strict **11.9** (was 9.1), a shippable beta. Its Part 2
+`docs/archive/bruma-score-and-plan-2026-10-09.md`: strict **11.9** (was 9.1), a shippable beta. Its Part 2
 is the order for what remains. **First:** a ride on automatic recording with no outing and the app
 never opened (its F1); the 8 Oct successes were both outings, and automatic failed on 6 Oct.
 Then the desk items A to H there, and the lead's console steps.
 
 ## ⚠⚠⚠ 2026-10-06: START HERE, the execution plan
 
-**Work from `docs/execution-plan-2026-10.md`, in its order.** It came from the third review
-(`docs/app-review-2026-10-06.md`, strict **9.1 / 20**, WalkNYC ≈ 14) and aims at ≥ 15. Its §0 says
+**Work from `docs/archive/execution-plan-2026-10.md`, in its order.** It came from the third review
+(`docs/archive/app-review-2026-10-06.md`, strict **9.1 / 20**, WalkNYC ≈ 14) and aims at ≥ 15. Its §0 says
 how to use it, §3 the three decisions to ask the lead first, §7 the working notes and traps. State
 at hand-off: all work committed and pushed (`0842c22` and after), 1045 tests, the P30 on a field
 build (version code 3) with the lead's real data, the version 3 AAB built for internal testing
@@ -569,7 +569,7 @@ installed 21:51), data kept.
 
 ## ⚠⚠ 2026-10-05: where the last session ended — read this first
 
-**Monetisation (`docs/monetization-execution-plan.md`).** Phase 0 done (app in Play Console, upload
+**Monetisation (`docs/archive/monetization-execution-plan.md`).** Phase 0 done (app in Play Console, upload
 key, payments, testers, `passport_madeira` active at €5.99 (⚠ €2.99 launch price until 2027-02-28, D-110, T-318), Maps key carries the Play and upload
 SHA-1s). Phase 1 done. **Phase 2 done (T-156a to e)**: `expo-iap` 5.8.2 behind `storeBilling.ts`,
 `billingSync.ts` (saved, then acknowledged), the unlock sheet, the Settings rows. **The first real
@@ -770,7 +770,7 @@ fails the build if a new table is missing from the copy. A byte-exact pull of th
 
 ## Where the release plan stands — `TASKS.md`, top section (T-182 to T-212)
 
-The review (`docs/app-review-2026-09-22.md`, scored 7/20) became the plan. Status on 2026-09-24:
+The review (`docs/archive/app-review-2026-09-22.md`, scored 7/20) became the plan. Status on 2026-09-24:
 
 **Decided:** T-182 (D-084: billing in public v1, beta unlocked, now built), T-183 (D-087: the
 WalkNYC-style outing, pause and summary; all three of its Provisional choices accepted), T-184
@@ -795,7 +795,7 @@ induced on the P30, so the proof is a natural pre-started launch with a map. Loo
 for a launch without a `createClassLoader … com.proa` line.
 
 **Waiting on the project lead:**
-1. **T-201:** veto `docs/why-go-draft.md` (80 English "why go" lines, about 20 marked ⚠, 4
+1. **T-201:** veto `docs/archive/why-go-draft.md` (80 English "why go" lines, about 20 marked ⚠, 4
    blank). Then translate to pt/de and fill `why` in `content/pois.json`.
 2. **T-122:** three calls in `docs/store-privacy-answers.md` (shared or not; deletion "No"; one
    sentence for the privacy policy in three languages).
@@ -805,7 +805,7 @@ for a launch without a `createClassLoader … com.proa` line.
    not decided.
 5. **D-089 study:** N (Q2), the watermark A/B (Q5), the price (Q6), and people for Q3/Q4.
 
-**The second review (`docs/app-review-2026-09-24.md`, 6.7/20) is now tasks T-214 to T-224**, a
+**The second review (`docs/archive/app-review-2026-09-24.md`, 6.7/20) is now tasks T-214 to T-224**, a
 section of its own in `TASKS.md` with the project lead's answers. Done in code 2026-09-24/25:
 T-215 (accessibility, and 7 more label-in-name failures than the review saw), T-216 (the policy's
 seven untrue claims), T-217 (replay without a stamp), T-218 (stamp on its card, album palette),
@@ -822,10 +822,10 @@ says; a quieter *Centrar*), and whether Settings rows may drop below D-015's 60 
 Memory (N9) measured: no leak; the gap to WalkNYC is the map view and the React Native baseline.
 
 **Next for the assistant: the monetisation build, T-251 (the collected stamp as a trophy, T1 layout A, picked) and T-250 (first run, after WalkNYC), then Phase 3 (T-233) of
-`docs/monetization-execution-plan.md`**; T-249 (sheet A, reminders R1/R2, celebrations E2/E3, D-097) is built and seen on the emulator, not yet on the P30, which now runs the Play install; Phase 0, Phase 1 and T-156a to T-156e are done. ⚠ **The purchase is refused (`item-unavailable`) on a build installed by cable**: Google sells only to the copy it signs. Version code 2 goes to internal testing; the P30 then moves to the Play install, its trip carried by *Guardar cópia* / *Restaurar cópia*. ⚠ The next build on the P30 is signed with the upload key and needs an uninstall: its database is backed up in `Madeira-fieldwork/p30-2026-10-04/`; restore it through `run-as` on a field build. Phase 0 is done up to the first upload (app created, upload key, payments, testers; 2026-10-04). ✅ **The study is finished (2026-09-25): D-089
-Accepted**, the outcome at the top of `docs/monetization-study-plan.md`. Billing is **`expo-iap`, D-091** (RevenueCat rejected).
+`docs/archive/monetization-execution-plan.md`**; T-249 (sheet A, reminders R1/R2, celebrations E2/E3, D-097) is built and seen on the emulator, not yet on the P30, which now runs the Play install; Phase 0, Phase 1 and T-156a to T-156e are done. ⚠ **The purchase is refused (`item-unavailable`) on a build installed by cable**: Google sells only to the copy it signs. Version code 2 goes to internal testing; the P30 then moves to the Play install, its trip carried by *Guardar cópia* / *Restaurar cópia*. ⚠ The next build on the P30 is signed with the upload key and needs an uninstall: its database is backed up in `Madeira-fieldwork/p30-2026-10-04/`; restore it through `run-as` on a field build. Phase 0 is done up to the first upload (app created, upload key, payments, testers; 2026-10-04). ✅ **The study is finished (2026-09-25): D-089
+Accepted**, the outcome at the top of `docs/archive/monetization-study-plan.md`. Billing is **`expo-iap`, D-091** (RevenueCat rejected).
 The build (allowance, billing T-156, set medals, founder stamp, tilt and shine) is planned in
-**`docs/monetization-execution-plan.md`**: read it whole before starting. Its nine questions are
+**`docs/archive/monetization-execution-plan.md`**: read it whole before starting. Its nine questions are
 all answered (2026-09-25). ⚠ **The app is renamed Bruma, titled *Bruma: Madeira Walk Tracker*
 (D-092, 2026-09-25); renamed in code the same day (T-240), package kept as `com.proa.madeira`; the name under the icon needs a new build. Domain: `bruma.lol` (T-206).** ✅ The trademark search (T-187) is done and Bruma is kept
 (D-092), so nothing about the name blocks the first Play upload. ✅ **The app exists in Play Console (2026-10-04, free), and `com.proa.madeira` is fixed for good:** Play asked for it at creation. Outside monetisation: T-197
@@ -876,8 +876,8 @@ integrity ok).
 | **D-076** | **The souvenir film IS the map, played back** — Google's own basemap, camera following the walk, trace growing behind it. ⚠ Recording it means recording Google's map: allowed for a user's own holiday, attribution must stay visible. |
 | **D-075** | ✅ **Accepted 2026-09-25 with D-089.** A stamp you earned but have not paid to see is **locked** — padlock, muted drawing, *"collected — unlock to see this stamp"* — and **never** "not collected". The hero and the row counts keep counting what was earned. One boolean overrules it. |
 
-**Research written today:** [`docs/monetization-options.md`](docs/monetization-options.md) (three
-parts, 14 options costed) and [`marketing/archive/marketing-plan.md`](marketing/archive/marketing-plan.md) (the store listing
+**Research written today:** [`docs/archive/monetization-options.md`](archive/monetization-options.md) (three
+parts, 14 options costed) and [`marketing/archive/marketing-plan.md`](../marketing/archive/marketing-plan.md) (the store listing
 is drafted and ready to paste).
 
 ## What blocks v1
@@ -1040,7 +1040,7 @@ gradient.
 ## Next tasks, in the order that makes sense
 
 ⚠⚠ **Superseded 2026-09-23 by *Release readiness* at the top of `TASKS.md`** (T-182–T-208),
-the plan from `docs/app-review-2026-09-22.md` (7/20). **The six decisions T-182–T-187 are the
+the plan from `docs/archive/app-review-2026-09-22.md` (7/20). **The six decisions T-182–T-187 are the
 project lead's and gate most of it.** The list below still stands, placed inside that plan:
 T-156 waits on T-182, and T-158 is parked until Gate R1.
 
@@ -1071,7 +1071,7 @@ T-156 waits on T-182, and T-158 is parked until Gate R1.
   ⚠ **The lesson outlives the fix:** when a pure module is replaced by a different renderer,
   check what the *new* screen calls — the old one keeps the correct call and keeps passing.
   ⚠ **Three causes remain and are NOT fixed** — miter joints, the hairline's false precision,
-  and no snapping: `docs/trace-fidelity.md`, **D-082 (Provisional)**, T-168/T-169/T-170.
+  and no snapping: `docs/archive/trace-fidelity.md`, **D-082 (Provisional)**, T-168/T-169/T-170.
 - ⚠ **`expo-maps` polylines take four properties and no more** — `points`, `color`, `geodesic`,
   `width` (`GoogleMapsView.kt:158`). **No dash pattern** (so the dashed-bridge idea in
   `traceGeoJson.ts:112` is not buildable), no joint type (miter, which turns a 1.3° corner into a
@@ -1172,7 +1172,7 @@ node tools/preview-tour.mjs            # ⭐ THE WHOLE PRODUCT ON ONE PAGE — s
 | `PROJECT_PLAN.md` | Phases, and the open questions **OD-5/8/9/10/11** (OD-4 is resolved) |
 | `docs/field-notes.md` | ⚠ What real walks taught. The only measured facts in the project |
 | `docs/design-brief.md` | Read before touching anything that renders. §7 is the name |
-| `docs/monetization-options.md` | OD-4's research, three parts |
+| `docs/archive/monetization-options.md` | OD-4's research, three parts |
 | `marketing/archive/marketing-plan.md` | ASO, and the drafted store listing |
 
 **Read D-032 before starting anything large** — it cuts map matching from v1.

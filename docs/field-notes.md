@@ -70,7 +70,7 @@ end-of-day, fast case.
 walk**. The generosity is therefore larger than it looked when the number was
 chosen, and still the right shape: a per-levada threshold would demand most from the
 long remote levadas, which are exactly where canopy costs fixes. The draft in
-[`docs/levada-routes-draft.md`](levada-routes-draft.md) argues for leaving the
+[`docs/archive/levada-routes-draft.md`](archive/levada-routes-draft.md) argues for leaving the
 threshold alone and shipping the durations as **content on the place card** instead.
 
 **Why the crowding observation is not just colour — and what it does not break.**
@@ -98,7 +98,7 @@ slightly shorter line than it was.
   accuracy rules are still guesses (T-018).
 - ~~**What a typical completion time is per levada.**~~ **Partly answered
   2026-08-17**: one measured walk (PR18, above) plus OSM's signed distances give
-  derived times for six of eleven — see `docs/levada-routes-draft.md`. ⚠ Still one
+  derived times for six of eleven — see `docs/archive/levada-routes-draft.md`. ⚠ Still one
   pace figure from one walk, and five levadas have no signed distance at all.
 
 ---

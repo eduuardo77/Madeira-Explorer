@@ -1266,6 +1266,11 @@ Same phone, same trip, field build `9ada811`.
 
 ### T-067a
 
+**28 Dec 2026: the "Bug, not fixed" note below was stale.** The pop-up has counted the stamp's own
+island since 27 Oct (`f5294f0`, T-291, `celebrationOnIsland`, with a test) and version 22 carries it.
+Only this entry was never updated. The locked card's *others waiting* still counts both islands, on
+purpose: one purchase opens both. Not seen on a phone.
+
 **Entry in `TASKS.md` until 28 Dec 2026:**
 
 - [ ] **T-067a** Porto Santo lock/unlock gate (D-024): hidden from map, region list and UI ⇠ T-039, T-067, T-073

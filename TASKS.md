@@ -280,9 +280,9 @@ are kept, at the lead's instruction, in case offline or privacy ever outranks lo
 
 - [~] **T-066** The places on Madeira: 83, vetoed by the lead one by one (D-064) ⇠ T-015, T-016d. **Left:**
       hand verification of each.
-- [ ] **T-067a** Porto Santo's own passport (D-109) works ⇠ T-039, T-067, T-073. ⚠ **Bug, not fixed:** the
-      new-stamp pop-up counts both islands (`stampAnnouncer.ts` passes every place to `celebrationFor`).
-      **Left:** that, and a real trip there.
+- [ ] **T-067a** Porto Santo's own passport (D-109) works ⇠ T-039, T-067, T-073. The new-stamp
+      pop-up counts each island apart since 27 Oct (T-291, tested, in version 22). **Left:** a real trip
+      there, which would also show the pop-up on a phone.
 - [~] **T-158** Make the stamps worth buying. Rank by count is in (D-078). **Next, the lead:** choose the
       seal in `tools/out/rank.html`. Then the pure module, the date on the stamp, 3D later. No SVG filters.
 - [ ] **T-164** Import walks the app did not record ⇠ T-021, T-104, D-040. GPX is the cheap one; the

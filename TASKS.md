@@ -27,8 +27,10 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 - [ ] **T-395** A motion permission given after the motion wake was armed is not used by it until the app's process
       restarts: `MotionWakeTaskConsumer` asks for Google's activity updates only in `didRegister`, and Expo's
       `registerTask` on a task that exists only calls `setOptions`. The significant-motion sensor still wakes
-      it; the *still* labels (T-286) do not come. A first install arms after onboarding, so it is spared.
-      Read in the code, not reproduced. **Left:** ask again in `setOptions` and re-arm on a grant; needs a phone.
+      it; the *still* labels (T-286) do not come. ⚠ A first install looks like the usual case:
+      coming back from the *always* screen starts recording and arms the wake (`App.tsx`, `onReturnToFront`),
+      and the motion permission is asked next. So a stop while driving may not sleep, and uses more battery,
+      until the process restarts. Read in the code, not reproduced. **Left:** ask again in `setOptions` and re-arm on a grant; needs a phone.
 - [~] **T-384** Faster opening. Steps 1 to 5 on `main` and the P30 (28 Dec): roads current 2.4 s after
       launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom drops fewer
       frames on the first pass over a town.

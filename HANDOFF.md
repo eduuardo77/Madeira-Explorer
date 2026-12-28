@@ -33,7 +33,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 ## Known open faults
 
 - Two small faults in the motion sensors' wrapper: an unguarded diary line (T-394, seen in a test) and a motion
-  permission given late (T-395, read in the code). Neither seen on a phone.
+  permission given after the wake is armed, which looks like every first install (T-395, read in the code). Neither seen on a phone.
 - Since 28 Dec the main recorder files have tests of their own: `fakePhone.ts` (calls and their order), `fakeDatabase.ts` (real SQLite).
 - With no database write possible at all, recording starts but `startRecording`'s own diary line throws, so
   `startTrip` stops before the places are watched. Seen in a test (T-391), left: nothing could be stored then.

@@ -9,6 +9,13 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-393** **Tests for the motion sensors' wrapper.** Done 2026-12-28; no app code changed. 15 tests on
+      `activityRecognition.ts`: an iPhone, a build without the module and a native side that breaks all answer
+      no; when the permission is asked; registering again every two minutes; the wake armed once; alarms; the
+      queue. The native module is a stand-in, the diary is real. 32 breaks in a scratch copy, all caught.
+      **Found, not fixed: T-394** (a failing *todo* test) and **T-395** (read in the code). **It cannot
+      show** what the Kotlin half or Play services do.
+
 - [x] **T-392** **Tests for how the recorder is joined to the phone.** Done 2026-12-28; no app code changed. 15
       tests on `recorder.ts`: a batch is stored before anything else looks at it, the profile and a still
       check survive the app being killed, wake looks by alarm or timer, a GPS that never answers, a refused

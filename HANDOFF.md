@@ -21,11 +21,12 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   and carries exactly that** (T-380, `bruma-1.0.5-vc22.aab`, 24 Dec): smoke passed on the P30, which now runs it;
   **live since 24 Dec** (Play Console, read 28 Dec). No real trip on it yet.
 - **T-381 (28 Dec) is on `main` only**, not on the P30 nor in Play: an ended trip's missing roads, on the map and
-  in the totals people share.
+  in the totals people share. **So is T-382** (28 Dec, D-120): the calmer passport page, with the trips and
+  *Terminar viagem* now behind *Dia X de Y* in the trip viewer. Checked on the emulator only.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,507 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,519 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - Everything from T-313 to T-372 is in version 21.
 - **T-376 (22 Dec) is on `main` and the P30, not in version 21:** the phone's three buttons no longer
   cover the walk button. ⚠ It adds a native module: run `npm install` in `app/` before the next build.

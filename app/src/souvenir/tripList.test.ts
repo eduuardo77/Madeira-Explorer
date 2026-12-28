@@ -45,3 +45,10 @@ test('F4: a listed trip that lit nothing and stamped nothing is not shown; one n
     [30, 31],
   );
 });
+
+test('T-382: the trip on show is kept however little it recorded', () => {
+  assert.deepEqual(
+    listedTrips([trip(7, 12_000), trip(8, 40), trip(9, 12)], 8).map((t) => t.id),
+    [8, 7],
+  );
+});

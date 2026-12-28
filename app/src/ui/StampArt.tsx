@@ -147,5 +147,11 @@ export const FROST_PIXELS_PER_BLUR = 0.8;
 /** The tiny drawing's size in dp: never larger than the stamp itself. */
 export function frostSize(size: number, blur: number, viewBoxSize: number): number {
   const pixelsAcross = (FROST_PIXELS_PER_BLUR * viewBoxSize) / (2 * blur);
-  return Math.min(size, pixelsAcross / PixelRatio.get());
+  // Whole pixels, and even with the room around it: a part of a pixel left over
+  // here is enlarged with the rest, and set the frost 5 dp off the padlock (T-382).
+  // About 2 dp, half an enlarged pixel, is still left.
+  const room = Math.round(size * PixelRatio.get());
+  const whole = Math.max(1, Math.round(pixelsAcross));
+  const even = (room - whole) % 2 === 0 ? whole : whole + 1;
+  return Math.min(size, even / PixelRatio.get());
 }

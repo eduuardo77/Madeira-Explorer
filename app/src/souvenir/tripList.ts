@@ -1,5 +1,5 @@
 /**
- * Which trips the passport lists (T-261): WalkNYC's *Show Walks*, done our way.
+ * Which trips are listed, in the trip viewer's sheet since T-382 (T-261): WalkNYC's *Show Walks*, done our way.
  *
  * ⚠ **Not every row in `trip` is a trip a person would recognise.** On the
  * P30 (2026-10-07) there were 31: two holidays' worth of real recording (6,509
@@ -30,9 +30,9 @@ export function withSomethingToShow(trips: readonly TripSummary[], days: Readonl
   return trips.filter((trip) => (days.get(trip.id) ?? 1) > 0);
 }
 
-/** The trips worth listing, newest first. */
-export function listedTrips(trips: readonly TripSummary[]): TripSummary[] {
+/** The trips worth listing, newest first; `keepId`, the trip on show, however little it recorded (T-382). */
+export function listedTrips(trips: readonly TripSummary[], keepId?: number): TripSummary[] {
   return trips
-    .filter((trip) => trip.stamp_count > 0 || trip.fix_count >= MIN_FIXES_TO_LIST)
+    .filter((trip) => trip.id === keepId || trip.stamp_count > 0 || trip.fix_count >= MIN_FIXES_TO_LIST)
     .sort((a, b) => b.started_ts - a.started_ts);
 }

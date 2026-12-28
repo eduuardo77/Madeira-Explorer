@@ -611,7 +611,6 @@ export const STRINGS = {
   // its work (the project lead, 2026-10-04: "still a bit unsure if the app is
   // recording"). {distance} is formatDistance's, e.g. "14 km".
   'map.status.today': s('{distance} today', '{distance} hoje', 'heute {distance}'),
-  'passport.stats.total': s('{distance} on all trips', '{distance} em todas as viagens', '{distance} auf allen Reisen'),
   // ⚠ Says what was measured — nothing arrived — and not that the recorder is
   // dead, which the app cannot see (recorderSilence.ts). Not dismissible (T-174).
   'notice.silent': s(
@@ -675,10 +674,8 @@ export const STRINGS = {
   'passport.island.freeUsed': s('The other stamps with the passport', 'Os outros carimbos com o passaporte', 'Die anderen Stempel mit dem Reisepass'),
   'passport.island.a11y.open': s('Open the {island} passport', 'Abrir o passaporte de {island}', 'Den Reisepass {island} öffnen'),
   'passport.island.a11y.back': s('Back to the passport', 'Voltar ao passaporte', 'Zurück zum Reisepass'),
-  'passport.seeAll': s('See all', 'Ver tudo', 'Alle ansehen'),
-  // T-202: under the rows, the date of the newest stamp.
-  'passport.lastStamp': s('Last stamp: {date}', 'Último carimbo: {date}', 'Letzter Stempel: {date}'),
-  'passport.showLess': s('Show less', 'Ver menos', 'Weniger anzeigen'),
+  // T-382: beside the count and an arrow, so German keeps to one word.
+  'passport.showLess': s('Show less', 'Ver menos', 'Weniger'),
   'passport.share': s('Share', 'Partilhar', 'Teilen'),
   'passport.share.failedTitle': s('Could not share', 'Não foi possível partilhar', 'Teilen nicht möglich'),
   // T-190: the title of the phone's own share sheet. It was English on every phone.
@@ -775,7 +772,9 @@ export const STRINGS = {
   // The lead, 17 Oct 2026: the film of the day shown, or of the whole trip.
   'trip.replay.day': s('This day', 'Este dia', 'Dieser Tag'),
   'trip.replay.trip': s('The whole trip', 'Toda a viagem', 'Die ganze Reise'),
-  // T-261: the passport's list of trips.
+  // T-382: what *Dia X de Y* opens, the sheet with the trips and *Terminar viagem*.
+  'trip.a11y.trips': s('Shows your trips', 'Mostra as tuas viagens', 'Zeigt Ihre Reisen'),
+  // T-261: the list of trips, in that sheet since T-382.
   'passport.trips': s('Trips', 'Viagens', 'Reisen'),
   'passport.trips.a11y.open': s('Opens this trip on the map', 'Abre esta viagem no mapa', 'Öffnet diese Reise auf der Karte'),
   'trip.a11y.back': s('Back to the passport', 'Voltar ao passaporte', 'Zurück zum Reisepass'),
@@ -942,6 +941,14 @@ export const STRINGS = {
   'placeCard.didYouKnow': s('Did you know?', 'Sabias?', 'Schon gewusst?'),
   // 2026-09-25: two dates joined by a word, never a dash (shareCard.formatDateRange).
   'date.range': s('{start} to {end}', '{start} a {end}', '{start} bis {end}'),
+  // T-382: short dates (`shortDate.ts`). German's full stops are part of its months.
+  'date.short': s('{day} {month} {year}', '{day} {month} {year}', '{day}. {month} {year}'),
+  'date.shortNoYear': s('{day} {month}', '{day} {month}', '{day}. {month}'),
+  'date.monthsShort': s(
+    'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec',
+    'jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez',
+    'Jan.,Feb.,März,Apr.,Mai,Juni,Juli,Aug.,Sept.,Okt.,Nov.,Dez.'
+  ),
   // 2026-09-25: the status line under the name on the passport's card.
   'placeCard.status.notYet': s('Not visited yet', 'Ainda por visitar', 'Noch nicht besucht'),
   // Review H (2026-10-09): an official walk's figures as published, and on

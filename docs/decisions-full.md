@@ -4825,7 +4825,7 @@ residents, long stays and a phone that is off on the flight never reach a depart
 - **Silence.** A trip with no evidence for three days ends (`INACTIVITY_END_MS`, `tripEnd.ts`). It
   existed, but could not fire once recording resumed after a gap. T-195 fixed that
   (`closeLapsedTrip`).
-- **A button.** *Terminar viagem*, at the bottom of the passport, behind a confirmation. It judges
+- **A button.** *Terminar viagem*, at the bottom of the passport, behind a confirmation. (*Moved to the trip viewer's sheet, D-120.*) It judges
   stamps, closes the trip as `manual` and sends **no** reveal notification: the reveal exists to
   get somebody to open the app, and they are already in it.
 
@@ -6429,3 +6429,27 @@ streets stays a small mark, and the mist and the ground are only drawn for this 
   trip, under the Reels caption) and small beside the words (nothing ties it to its place).
   Its place is the geofence it was earned at, or the drawn road at that moment (a levada is earned
   anywhere along it); where the words leave no room above, it goes beside, on the side with less road.
+
+## D-120 — The passport page is the stamps; the trips and "End trip" live where a trip is watched
+
+**Status: Accepted 2026-12-28** by the project lead, on a sketch (`tools/out/passport-declutter-sketch.png`).
+T-382. Reverses parts of T-325 (the five-piece bar), T-261 (the list of trips on the passport), T-204 and
+D-088 (*Terminar viagem* at the bottom of the passport). When and how a trip ends does not change.
+
+**The decision.** The passport is the number, *Viagem*, the stamps, the medals and Porto Santo, and nothing
+after it. The bar went because the five rows under it repeat its counts. A category opens from its whole
+title, 60 dp tall with an arrow, instead of two small words; open, it says *Ver menos* with the arrow up. The
+founder stamp is the first medal in the shelf, with its sentence on a tap. Dates on the page are short,
+written by hand per language (`shortDate.ts`) because Hermes' own are not reliable.
+
+**The trips.** *Dia X de Y* in the viewer opens a sheet: the trips, a tick on the one shown, and *Terminar
+viagem* in red while a trip is open, with the same confirmation. It ends the open trip whichever trip is on
+screen; the viewer stays on the page it was on and the button leaves the sheet.
+
+**Two rules that keep trips reachable** (`tripChoices.ts`): *Viagem* opens the trip on show or, when that has
+nothing to play, the newest one that has; and the sheet always lists the trip on screen.
+
+**The cost, accepted with the sketch.** The kilometres of all trips together, a line in the old *Viagens*
+section, are shown nowhere now. With an open trip that has nothing to show and no older trip, there is no
+*Viagem* button, so no *Terminar viagem* either; there is nothing to end yet, and automatic recording can
+still be turned off in Settings.

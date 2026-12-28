@@ -127,7 +127,7 @@ function AppScreens({ onShown }: { onShown: () => void }) {
    * place the user has forgotten about.
    */
   const [focusPlace, setFocusPlace] = useState<FocusPlace | null>(null);
-  /** The trip the viewer shows: one from the passport's list, or null for the trip on show (T-261). */
+  /** The trip the viewer opens on (T-261), or null for the trip on show. */
   const [viewedTripId, setViewedTripId] = useState<number | null>(null);
   /** The timelapse's day, when the viewer asked for one (17 Oct 2026); the whole trip when null. */
   const [replayRange, setReplayRange] = useState<{ fromTs: number; toTs: number } | null>(null);
@@ -135,11 +135,6 @@ function AppScreens({ onShown }: { onShown: () => void }) {
   const [viewerDay, setViewerDay] = useState<number | undefined>(undefined);
   // Stable, so the kept passport does not draw its page again each time the
   // screen changes (`PassportView` is memoised).
-  const watchTrip = useCallback(() => {
-    setViewedTripId(null);
-    setViewerDay(undefined);
-    setScreen('replay');
-  }, []);
   const openTrip = useCallback((tripId: number) => {
     setViewedTripId(tripId);
     setViewerDay(undefined);
@@ -324,7 +319,6 @@ function AppScreens({ onShown }: { onShown: () => void }) {
         <View style={screen === 'passport' ? styles.root : styles.hidden}>
           <PassportScreen
             active={screen === 'passport'}
-            onWatch={watchTrip}
             onOpenTrip={openTrip}
             onClose={closePassport}
             onShowOnMap={showOnMap}

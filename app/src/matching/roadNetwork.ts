@@ -343,8 +343,6 @@ export type StoredRoads = {
   runs: Map<number, TimedRun[]>;
   /** Each trip's road lit, each stretch counted once, metres. */
   litM: Map<number, number>;
-  /** Road lit by all of them together, each stretch counted once, metres. */
-  totalLitM: number;
 };
 
 /**
@@ -359,14 +357,12 @@ export async function storedRoadsFor(tripIds: readonly number[]): Promise<Stored
   const version = chainVersion(graph.version);
   const runs = new Map<number, TimedRun[]>();
   const litM = new Map<number, number>();
-  const all: MatchedChain[] = [];
   for (const tripId of tripIds) {
     const chains = (await matchedChainDao.getChains(tripId, version)).map(fromStored);
     runs.set(tripId, chains.flatMap((chain) => chainTimedRuns(graph, chain)));
     litM.set(tripId, visitedLengthM(visitedEdges(graph, chains)));
-    all.push(...chains);
   }
-  return { runs, litM, totalLitM: visitedLengthM(visitedEdges(graph, all)) };
+  return { runs, litM };
 }
 
 /**

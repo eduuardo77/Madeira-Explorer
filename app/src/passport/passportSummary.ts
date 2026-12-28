@@ -1,5 +1,5 @@
 /**
- * The passport's trip line and its *Ver a tua viagem*, as last worked out,
+ * The passport's trip line and its *Viagem*, as last worked out,
  * kept so the page opens with them in place (2026-10-18).
  *
  * Both wait on slow work: the line on the stored roads, the film's offer on
@@ -18,13 +18,12 @@
 export type PassportSummary = {
   /** The trip on show it describes: another trip's is never shown. */
   tripId: number;
-  /** Road lit on that trip, and on all trips, in metres. */
+  /** Road lit on that trip, in metres. */
   tripLitM: number;
-  totalLitM: number;
   /** The trip viewer's days for that trip. */
   days: number;
-  /** Whether the film has anything to play (T-217). */
-  canWatch: boolean;
+  /** The trip *Viagem* opens, or null when none has anything to show (`tripToWatch`, T-382). */
+  watchTripId: number | null;
 };
 
 export function encodePassportSummary(summary: PassportSummary): string {
@@ -51,17 +50,15 @@ export function decodePassportSummary(raw: string | null, tripId: number): Passp
   if (
     value.tripId !== tripId ||
     !isCount(value.tripLitM) ||
-    !isCount(value.totalLitM) ||
     !isCount(value.days) ||
-    typeof value.canWatch !== 'boolean'
+    !(value.watchTripId === null || isCount(value.watchTripId))
   ) {
     return null;
   }
   return {
     tripId,
     tripLitM: value.tripLitM,
-    totalLitM: value.totalLitM,
     days: value.days,
-    canWatch: value.canWatch,
+    watchTripId: value.watchTripId,
   };
 }

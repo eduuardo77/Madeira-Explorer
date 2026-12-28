@@ -9,9 +9,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { deviceLanguage, n, t } from '../i18n';
 import { DATE_LOCALES, type Language } from '../i18n/languages';
+import { shortDate } from '../i18n/shortDate';
 import type { StringKey } from '../i18n/strings';
 import type { WalkedEvidence } from '../progress/levadaCoverage';
-import { ActivityIndicator, Alert, InteractionManager, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, InteractionManager, Pressable, StyleSheet, Text, View } from 'react-native';
 import { readTripViewAhead } from '../souvenir/tripViewerData';
 import type { Category, Place } from '../content/contentPack';
 import { getContentPack } from '../content/poiCatalogue';
@@ -41,16 +42,14 @@ import { everyTripStamps } from '../progress/everyTrip';
 import * as tripDao from '../storage/dao/tripDao';
 import type { StampAward } from '../storage/types';
 import { getSouvenirComposition } from '../souvenir/souvenirPlan';
-import { formatDateRange } from '../souvenir/shareCard';
-import { listedTrips, withSomethingToShow } from '../souvenir/tripList';
-import { localStartOfDay, tripDayCount } from '../souvenir/tripDays';
+import { tripToWatch } from '../souvenir/tripChoices';
+import { readTripChoices, viewerDaysOf } from '../souvenir/tripChoicesData';
 import { storedRoadsFor } from '../matching/roadNetwork';
 import PassportView, {
   PASSPORT_BAR_TOP,
   type FounderCard,
   type MedalTile,
   type PassportStamp,
-  type PassportTripRow,
 } from './PassportView';
 import { medalProgress, type MedalProgress } from '../progress/medals';
 import { getIslandProgress, getLockedRegionIds } from '../progress/currentProgress';
@@ -69,6 +68,7 @@ import type { IslandCard } from './PassportView';
 import { medalSetName, medalTitleFor, setMedalWordsFor } from '../passport/medalView';
 import PlaceCardView from './PlaceCardView';
 import UnlockSheet from './UnlockSheet';
+import FounderSheet from './FounderSheet';
 import MedalSetSheet from './MedalSetSheet';
 import TrophyCard from './TrophyCard';
 import { trophyFacts } from '../places/trophy';
@@ -79,7 +79,6 @@ import {
   encodePassportSummary,
   type PassportSummary,
 } from '../passport/passportSummary';
-import { finishTrip } from '../recording/finishTrip';
 import { unlessSame } from './unlessSame';
 import { useBackHandler } from './useBackHandler';
 import ChevronMark from './ChevronMark';
@@ -88,7 +87,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useBottomClearance } from './useBottomClearance';
 
 /**
- * The founder stamp's card when this phone's purchase earned one (T-233), else
+ * The founder stamp when this phone's purchase earned one (T-233), else
  * null. Google's purchase time against the pack's window; a beta build has no
  * purchase, so no founder (plan V15).
  */
@@ -101,6 +100,7 @@ function founderCard(boughtMs: number | null, language: Language): FounderCard |
       destination: pack.destination,
       year: founderYear(pack.founderWindow),
     },
+    boughtShort: shortDate(boughtMs, language),
     boughtOn: new Date(boughtMs).toLocaleDateString(DATE_LOCALES[language], {
       day: 'numeric',
       month: 'long',
@@ -118,22 +118,18 @@ function medalTiles(progress: readonly MedalProgress[], language: Language): Med
   return [...progress]
     .sort((a, b) => finished(a) - finished(b))
     .map((medal): MedalTile => {
+      const completed = medal.state === 'complete' && medal.completedTs !== null ? shortDate(medal.completedTs, language) : null;
       const detail =
         medal.state === 'locked'
           ? t('medal.set.locked')
-          : medal.state === 'complete' && medal.completedTs !== null
-            ? t('medal.set.complete', {
-                date: new Date(medal.completedTs).toLocaleDateString(DATE_LOCALES[language], {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                }),
-              })
+          : completed !== null
+            ? completed
             : t('medal.set.progress', { collected: medal.collected, total: medal.total });
       return {
         id: medal.id,
         name: medalSetName(medal.rule),
         detail,
+        spokenDetail: completed === null ? undefined : t('medal.set.complete', { date: completed }),
         locked: medal.state === 'locked',
         words: setMedalWordsFor(medal),
         placeIds: medal.placeIds,
@@ -165,7 +161,6 @@ export default function PassportScreen({
   active = true,
   onClose,
   onShowOnMap,
-  onWatch,
   onOpenTrip,
 }: {
   /**
@@ -176,9 +171,7 @@ export default function PassportScreen({
    */
   active?: boolean;
   onClose: () => void;
-  /** Watch the trip back (T-105e). */
-  onWatch: () => void;
-  /** Open one of the listed trips in the trip viewer (T-261). */
+  /** Open a trip in the trip viewer: *Viagem* (T-105e, T-382). */
   onOpenTrip: (tripId: number) => void;
   /**
    * The user asked to see a stamp's place on the map (T-115, D-052 revised).
@@ -202,10 +195,9 @@ export default function PassportScreen({
   /** The one walk the app wants settled (T-149), or null — which is usually. */
   const [confirmation, setConfirmation] = useState<ConfirmationPrompt | null>(null);
   const [confirmationEvidence, setConfirmationEvidence] = useState('');
-  /** T-204: whether a trip is open, which is when "End trip" is offered. */
-  const [tripOpen, setTripOpen] = useState(false);
   /**
-   * T-217: whether there is a film to watch, stamps or not.
+   * The trip *Viagem* opens (`tripToWatch`, T-382), or null for no button.
+   * T-217: offered whenever there is something to watch, stamps or not.
    *
    * ⚠ **Asked of the planner, not of a fix count** (found on the P30,
    * 2026-09-25). The first version offered *Watch* whenever the trip had two
@@ -213,10 +205,9 @@ export default function PassportScreen({
    * trip was mostly at home, and D-040's masking removes where you sleep, so
    * nothing drawable was left. A resident is exactly that case.
    */
-  const [canWatch, setCanWatch] = useState(false);
-  const [trips, setTrips] = useState<PassportTripRow[]>([]);
+  const [watchTripId, setWatchTripId] = useState<number | null>(null);
   /** T-262: absent until the stored roads are read, and while none is lit. */
-  const [stats, setStats] = useState<{ trip: string; total: string | null; distance: string; days: string | null } | undefined>();
+  const [stats, setStats] = useState<{ trip: string; distance: string; days: string | null } | undefined>();
   /** The founder stamp, when this phone's purchase earned one (T-233). */
   const [founder, setFounder] = useState<FounderCard | null>(null);
   /** Free stamps still to come, for the passport card; null once bought (D-105). */
@@ -233,7 +224,7 @@ export default function PassportScreen({
   const [islandSeenTs, setIslandSeenTs] = useState<number | null>(null);
   /** The island whose passport is open over the main one, or null. */
   const [openIsland, setOpenIsland] = useState<string | null>(null);
-  /** Bumped to read everything again, after a trip is ended here. */
+  /** Bumped to read everything again: back in front, or unlocked here. */
   const [reloadKey, setReloadKey] = useState(0);
   /**
    * The unlock sheet's waiting stamps, the one it was opened from first (a
@@ -249,6 +240,9 @@ export default function PassportScreen({
   const [trophy, setTrophy] = useState<TrophyView | null>(null);
   /** The medal whose set is open over the passport (`MedalSetSheet`). */
   const [openMedal, setOpenMedal] = useState<MedalTile | null>(null);
+  /** The founder stamp is open over the passport (`FounderSheet`, T-382). */
+  const [founderOpen, setFounderOpen] = useState(false);
+  const openFounder = useCallback(() => setFounderOpen(true), []);
   /** Open the sheet with every locked stamp, `first` leading the fan. */
   const waiting = useMemo(() => stamps.filter((stamp) => stamp.locked === true), [stamps]);
   const openUnlock = useCallback(
@@ -270,6 +264,7 @@ export default function PassportScreen({
     setCardStamp(null);
     setTrophy(null);
     setOpenMedal(null);
+    setFounderOpen(false);
     setUnlockWaiting(null);
   }, [active]);
 
@@ -293,10 +288,11 @@ export default function PassportScreen({
   useEffect(() => {
     if (!active) return;
     const task = InteractionManager.runAfterInteractions(() => {
-      readTripViewAhead(undefined).catch(() => undefined);
+      readTripViewAhead(watchTripId ?? undefined).catch(() => undefined);
     });
     return () => task.cancel();
-  }, [active]);
+  }, [active, watchTripId]);
+  const watch = useMemo(() => (watchTripId === null ? undefined : () => onOpenTrip(watchTripId)), [watchTripId, onOpenTrip]);
 
   /**
    * Prepared behind the map and not yet opened (`keepsPassportMounted`): the
@@ -316,13 +312,9 @@ export default function PassportScreen({
      */
     const readPage = async (awaiting: AwardPassResult['awaitingConfirmation'] | null) => {
       // T-204: an ended trip stays on show (tripDao.getTripOnShow).
-      const [nextProgress, trip, openTrip] = await Promise.all([
-        getCurrentProgress(),
-        tripDao.getTripOnShow(),
-        tripDao.getActiveTrip(),
-      ]);
+      const [nextProgress, trip] = await Promise.all([getCurrentProgress(), tripDao.getTripOnShow()]);
       // T-314 C: every trip's stamps, each place once; a trip is a chapter
-      // (the trip list below), not a fresh passport.
+      // (the viewer's sheet of trips), not a fresh passport.
       const every = trip === null ? null : await everyTripStamps();
       const nextAwards = every?.awards ?? [];
       const awardedIds = every?.awardedIds ?? new Set<string>();
@@ -379,7 +371,6 @@ export default function PassportScreen({
 
       if (cancelled) return;
       setProgress(unlessSame<TripProgress | null>(nextProgress));
-      setTripOpen(openTrip !== null);
       setAwards(unlessSame(nextAwards));
       setStamps(unlessSame(resolveStamps(awardedIds, locked)));
       if (prompt !== undefined) {
@@ -404,7 +395,7 @@ export default function PassportScreen({
             ? null
             : decodePassportSummary(await appStateDao.get(appStateDao.AppStateKey.PassportSummary), shown.id);
         if (kept !== null && !cancelled) {
-          setCanWatch(kept.canWatch);
+          setWatchTripId(kept.watchTripId);
           setStats(unlessSame(wordStats(kept, language)));
         }
 
@@ -420,7 +411,7 @@ export default function PassportScreen({
         // opening on the P30, and a stamp tapped meanwhile opened 300 ms later.
         // On a return to the front it runs at most once a minute; the stamps
         // above are read every time, and the recorder and the map judge new
-        // positions anyway. Ending the trip or unlocking here still runs it.
+        // positions anyway. Unlocking here still runs it.
         const recent = returning.current && Date.now() - slowHalfAt.current < SLOW_HALF_EVERY_MS;
         returning.current = false;
         if (recent) return;
@@ -435,32 +426,9 @@ export default function PassportScreen({
         // After the page is on screen: this reads and masks the whole trace,
         // and nobody should wait for it to see their stamps.
         const film = await getSouvenirComposition({ quiet: true });
-        if (!cancelled) {
-          setCanWatch(film.renderable);
-        }
-        // T-261: the trips worth listing, worded for the page. The stamps at
-        // once; the days once the stored roads are read, which waits on the
-        // road network if the map has not decoded it yet.
-        const nowMs = Date.now();
+        // Every trip, for the island's roads; the sheet of trips and *Viagem*
+        // count their days from the same read (`tripChoicesData.ts`).
         const summaries = await tripDao.getTripSummaries(getContentPack().places.map((place) => place.id));
-        const listed = listedTrips(summaries);
-        const row = (trip: (typeof listed)[number], days: number | null): PassportTripRow => ({
-          id: trip.id,
-          dates: formatDateRange(trip.started_ts, trip.ended_ts ?? nowMs, language),
-          detail:
-            days === null
-              ? n('passport.trips.stamps', trip.stamp_count)
-              : `${n('passport.trips.days', days)} · ${n('passport.trips.stamps', trip.stamp_count)}`,
-        });
-        if (!cancelled) {
-          // Only the first time: on a reload the list on screen stays until the
-          // one with days replaces it, rather than losing its days for a moment.
-          setTrips((current) => (current.length > 0 ? current : listed.map((trip) => row(trip, null))));
-        }
-        // ⚠ The viewer's days, not the days with any recording (the lead's
-        // choice, 2026-10-07): a trip spent mostly at home said "14 dias" here
-        // and "Dia 2 de 2" when opened.
-        // Every trip, not only the listed ones: the total counts all road lit.
         const roads = await storedRoadsFor(summaries.map((trip) => trip.id));
         // T-325: every trip's lit roads for the island, unmasked: it is the
         // owner's own page, on their phone, like the trip viewer (`timedRunsFor`).
@@ -468,35 +436,25 @@ export default function PassportScreen({
           const lines = [...roads.runs.values()].flat().map((run) => run.points.map((point) => [point.lon, point.lat] as [number, number]));
           setIslandRoadLines((current) => (current.length === lines.length ? current : lines));
         }
-        const known = new Set(getContentPack().places.map((place) => place.id));
-        const daysOf = async (tripId: number) => {
-          const stampTs = (await stampAwardDao.getAwards(tripId))
-            .filter((award) => known.has(award.place_id))
-            .map((award) => award.awarded_ts);
-          return tripDayCount(roads.runs.get(tripId) ?? [], stampTs, localStartOfDay);
-        };
-        const days = new Map<number, number>();
-        for (const trip of listed) {
-          days.set(trip.id, await daysOf(trip.id));
-        }
-        if (!cancelled) {
-          setTrips(unlessSame(withSomethingToShow(listed, days).map((trip) => row(trip, days.get(trip.id) ?? 0))));
-        }
-
-        // T-262, the lead's option A: the trip on show in one line, and all
-        // trips' road under it when that says something the first does not.
-        // Undefined when nothing is lit, which also clears the line after an
-        // erase in Settings while the passport stayed mounted.
+        // ⚠ The viewer's days, not the days with any recording (the lead's
+        // choice, 2026-10-07): a trip spent mostly at home said "14 dias" here
+        // and "Dia 2 de 2" when opened.
+        const choices = await readTripChoices(roads);
         const onShow = await tripDao.getTripOnShow();
+        const watchable = tripToWatch(onShow?.id ?? null, film.renderable, choices);
+        if (!cancelled) setWatchTripId(watchable);
+
+        // T-262: the trip on show in one line. Undefined when nothing is lit,
+        // which also clears the line after an erase in Settings while the
+        // passport stayed mounted.
         const summary: PassportSummary | null =
           onShow === null
             ? null
             : {
                 tripId: onShow.id,
                 tripLitM: roads.litM.get(onShow.id) ?? 0,
-                totalLitM: roads.totalLitM,
-                days: days.get(onShow.id) ?? (await daysOf(onShow.id)),
-                canWatch: film.renderable,
+                days: await viewerDaysOf(onShow.id, roads),
+                watchTripId: watchable,
               };
         if (!cancelled) {
           setStats(unlessSame(summary === null ? undefined : wordStats(summary, language)));
@@ -514,22 +472,6 @@ export default function PassportScreen({
       cancelled = true;
     };
   }, [reloadKey]);
-
-  /** T-204: confirm, then stop recording and close the trip (finishTrip.ts). */
-  const endTrip = useCallback(() => {
-    Alert.alert(t('passport.endTrip.title'), t('passport.endTrip.body'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('passport.endTrip.confirm'),
-        style: 'destructive',
-        onPress: () => {
-          void finishTrip()
-            .catch((error) => recordingEventDao.logError('end trip', error))
-            .finally(() => setReloadKey((key) => key + 1));
-        },
-      },
-    ]);
-  }, []);
 
   /**
    * A stamp was tapped (T-115).
@@ -769,16 +711,14 @@ export default function PassportScreen({
           confirmation={confirmation ?? undefined}
           onConfirm={confirmWalk}
           onDecline={declineWalk}
-          onWatch={canWatch ? onWatch : undefined}
-          onEndTrip={tripOpen ? endTrip : undefined}
-          trips={trips}
+          onWatch={watch}
           stats={stats}
-          onOpenTrip={onOpenTrip}
           waiting={pageWaiting}
           freeLeft={freeLeft ?? undefined}
           // D-097, R1: the reminder, only where something can be bought.
           onUnlock={BETA_BUILD ? undefined : unlockFromPage}
           founder={founder ?? undefined}
+          onOpenFounder={openFounder}
           medals={medals}
           onOpenMedal={setOpenMedal}
           island={islandData}
@@ -866,6 +806,9 @@ export default function PassportScreen({
           onClose={() => setOpenMedal(null)}
         />
       )}
+      {founder === null || !founderOpen ? null : (
+        <FounderSheet founder={founder} onClose={() => setFounderOpen(false)} />
+      )}
       {unlockWaiting === null ? null : (
         <UnlockSheet
           waiting={unlockWaiting}
@@ -914,21 +857,15 @@ export default function PassportScreen({
  * passport is a fixed set of pages to fill (CONTEXT §4.2), and a sticker that
  * moves once you earn it is a page that rearranges itself under you.
  */
-/**
- * T-262, the lead's option A: the trip on show in one line, and all trips' road
- * under it when that says something the first does not. Undefined while
- * nothing is lit.
- */
+/** T-262: the trip on show in one line. Undefined while nothing is lit. */
 function wordStats(
   summary: PassportSummary,
   language: Language
-): { trip: string; total: string | null; distance: string; days: string | null } | undefined {
+): { trip: string; distance: string; days: string | null } | undefined {
   if (summary.tripLitM <= 0) return undefined;
   const tripDistance = formatDistance(summary.tripLitM, language);
-  const totalDistance = formatDistance(summary.totalLitM, language);
   return {
     trip: n('passport.stats.trip', summary.days, { distance: tripDistance }),
-    total: totalDistance === tripDistance ? null : t('passport.stats.total', { distance: totalDistance }),
     // T-325: the same figures, split for the header's second column.
     distance: tripDistance,
     days: summary.days > 0 ? n('passport.trips.days', summary.days) : null,

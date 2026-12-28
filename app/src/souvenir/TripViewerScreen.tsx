@@ -35,6 +35,7 @@ import { GoogleMapsColorScheme, GoogleMapsMapType } from 'expo-maps/build/google
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   InteractionManager,
   PixelRatio,
   Pressable,
@@ -56,6 +57,8 @@ import { formatDistance } from '../places/placeCard';
 import * as appStateDao from '../storage/dao/appStateDao';
 import { AppStateKey } from '../storage/dao/appStateDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
+import * as tripDao from '../storage/dao/tripDao';
+import { finishTrip } from '../recording/finishTrip';
 import { colors, fontSize, mapChrome, MIN_TAP_TARGET, radius, spacing } from '../ui/theme';
 import {
   dayStampsLine,
@@ -70,6 +73,9 @@ import ChevronMark from '../ui/ChevronMark';
 import Svg, { Path } from 'react-native-svg';
 import { loadTripView, rememberedTripView, type TripView } from './tripViewerData';
 import { useBottomClearance } from '../ui/useBottomClearance';
+import { sheetChoices, type TripChoice } from './tripChoices';
+import { readTripChoices, rememberedTripChoices } from './tripChoicesData';
+import TripSheet from './TripSheet';
 
 /**
  * The pills' row, and the card at the foot: the camera frames the day between
@@ -92,13 +98,19 @@ function nextMidnight(startTs: number): number {
   return next.getTime();
 }
 
+/**
+ * How far the top bar's words follow the phone's text size (T-382). Left free, *Uhrzeiten* grew
+ * until *Tag 11 von 11* beside it shrank to unreadable on a 360 dp screen.
+ */
+const BAR_TEXT_GROWTH = 1.1;
+
 export default function TripViewerScreen({
   tripId,
   leftOn,
   onClose,
   onReplay,
 }: {
-  /** The trip to show, from the passport's list (T-261); the trip on show when absent. */
+  /** The trip to open on; the trip on show when absent. The sheet can change it (T-382). */
   tripId?: number;
   /** The day to open on, its `startTs`: the one a film was played from (T-375). The latest when absent. */
   leftOn?: number;
@@ -118,6 +130,16 @@ export default function TripViewerScreen({
   const [choosing, setChoosing] = useState(false);
   /** Every stamp's time on the map, the *Horas* pill. Off, the picture is clean. */
   const [showTimes, setShowTimes] = useState(false);
+  /** The trip asked for: the one given, then whichever the sheet chose (T-382). */
+  const [wanted, setWanted] = useState(tripId);
+  /** Bumped to read the trip again: ending one can still earn it a stamp. */
+  const [reloadKey, setReloadKey] = useState(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [choices, setChoices] = useState<TripChoice[]>(() => rememberedTripChoices() ?? []);
+  /** Whether any trip is open: only then is *Terminar viagem* offered. */
+  const [tripOpen, setTripOpen] = useState(false);
+  /** The day to open on belongs to the trip the viewer was opened with. */
+  const firstDay = useRef(leftOn);
   const { width, height } = useWindowDimensions();
   const foot = useBottomClearance(CARD_BOTTOM);
   const language = deviceLanguage();
@@ -127,36 +149,40 @@ export default function TripViewerScreen({
     let cancelled = false;
     (async () => {
       try {
-        const [remembered, preference] = await Promise.all([rememberedTripView(tripId), appStateDao.get(AppStateKey.MapStyle)]);
+        const [remembered, preference] = await Promise.all([rememberedTripView(wanted), appStateDao.get(AppStateKey.MapStyle)]);
         if (cancelled) return;
         setStyleName(effectiveMapStyle(parseMapStyle(preference)));
         // Made before (the passport reads it ahead) and nothing new since: at once.
         let loaded = remembered?.view ?? null;
-        if (remembered === null) loaded = await loadTripView(tripId, 'stored');
+        if (remembered === null) loaded = await loadTripView(wanted, 'stored');
         if (cancelled) return;
         setView(loaded);
-        setDayIndex(loaded === null ? -1 : openingDay(loaded.days, leftOn));
+        // Read again after its end, the trip stays on the day it was on.
+        const day = firstDay.current;
+        setDayIndex(loaded === null ? -1 : openingDay(loaded.days, day));
+        setSheetOpen(false);
         if (remembered?.upToDate) return;
         // What was recorded since the map last matched, behind the page once it
         // is up; the day shown stays the day shown.
         await new Promise<void>((resolve) => InteractionManager.runAfterInteractions(() => resolve()));
         if (cancelled) return;
-        const matched = await loadTripView(tripId, 'matched');
+        const matched = await loadTripView(wanted, 'matched');
         if (!cancelled && matched !== null && (loaded === null || !sameDays(loaded.days, matched.days))) {
           setView(matched);
-          if (loaded === null) setDayIndex(openingDay(matched.days, leftOn));
+          if (loaded === null) setDayIndex(openingDay(matched.days, day));
         }
       } catch (error) {
         await recordingEventDao.logError('trip viewer', error);
         if (!cancelled) {
           setView(null);
+          setSheetOpen(false);
         }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [tripId]);
+  }, [wanted, reloadKey]);
 
   const viewport: Viewport = useMemo(
     () => ({
@@ -242,6 +268,51 @@ export default function TripViewerScreen({
       width: paint.coreWidth * px,
     }));
   }, [view, day, paint, shown.runs]);
+
+  /**
+   * The sheet opens at once with the trips as last read; whether one is still
+   * open is asked every time, since a trip can end by itself (`tripEnd.ts`).
+   */
+  const openSheet = () => {
+    setChoosing(false);
+    setSheetOpen(true);
+    void (async () => {
+      setTripOpen((await tripDao.getActiveTrip()) !== null);
+      if (rememberedTripChoices() === null) setChoices(await readTripChoices());
+    })().catch((error) => recordingEventDao.logError('trip sheet', error));
+  };
+
+  const chooseTrip = (id: number) => {
+    firstDay.current = undefined;
+    setWanted(id);
+  };
+
+  /**
+   * T-204: confirm, then stop recording and close the trip (`finishTrip.ts`).
+   *
+   * The viewer stays on the trip and the day it was showing: an ended trip is
+   * still a trip to look at, and it may not be the one that ended.
+   */
+  const endTrip = (shownTrip: number, shownDay: number) => {
+    Alert.alert(t('passport.endTrip.title'), t('passport.endTrip.body'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('passport.endTrip.confirm'),
+        style: 'destructive',
+        onPress: () => {
+          setSheetOpen(false);
+          setTripOpen(false);
+          void (async () => {
+            await finishTrip();
+            setChoices(await readTripChoices());
+            firstDay.current = shownDay;
+            setWanted(shownTrip);
+            setReloadKey((key) => key + 1);
+          })().catch((error) => recordingEventDao.logError('end trip', error));
+        },
+      },
+    ]);
+  };
 
   const showDay = (index: number) => setDayIndex(Math.max(0, Math.min(days.length - 1, index)));
 
@@ -352,14 +423,6 @@ export default function TripViewerScreen({
       {tags}
 
       <View style={styles.topRow} pointerEvents="box-none">
-        {/* Centred on the screen, not between its neighbours, as WalkNYC's is. */}
-        <View style={styles.pillCentre} pointerEvents="none">
-          <View style={[styles.pill, { backgroundColor: chrome.surface }]}>
-            <Text style={[styles.pillText, { color: chrome.content }]}>
-              {t('trip.day', { day: dayIndex + 1, days: days.length })}
-            </Text>
-          </View>
-        </View>
         {/* Back and play on the left: on the right, play met the pill at 360 dp. */}
         <View style={styles.buttonGroup}>
           <Pressable
@@ -395,6 +458,21 @@ export default function TripViewerScreen({
             </Svg>
           </Pressable>
         </View>
+        {/* T-382: the trips. Between its neighbours, not centred on the screen as
+            WalkNYC's is: with its arrow it would meet play at 360 dp. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint={t('trip.a11y.trips')}
+          accessibilityState={{ expanded: sheetOpen }}
+          onPress={openSheet}
+          hitSlop={(MIN_TAP_TARGET - PILL) / 2}
+          style={({ pressed }) => [styles.pill, styles.tripPill, { backgroundColor: chrome.surface }, pressed && styles.pressed]}
+        >
+          <Text maxFontSizeMultiplier={BAR_TEXT_GROWTH} style={[styles.pillText, styles.tripPillText, { color: chrome.content }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            {t('trip.day', { day: dayIndex + 1, days: days.length })}
+          </Text>
+          <ChevronMark size={18} color={chrome.link} direction="down" />
+        </Pressable>
         {/* Horas sits where Share was (D-099 amended, 23 Nov 2026). */}
         <Pressable
           accessibilityRole="switch"
@@ -409,7 +487,7 @@ export default function TripViewerScreen({
             pressed && styles.pressed,
           ]}
         >
-          <Text style={[styles.pillText, { color: showTimes ? chrome.surface : chrome.link }]}>
+          <Text maxFontSizeMultiplier={BAR_TEXT_GROWTH} style={[styles.pillText, { color: showTimes ? chrome.surface : chrome.link }]}>
             {t('trip.times')}
           </Text>
         </Pressable>
@@ -442,6 +520,23 @@ export default function TripViewerScreen({
             <Text style={[styles.pillText, { color: chrome.link }]}>{t('trip.replay.trip')}</Text>
           </Pressable>
         </View>
+      )}
+
+      {!sheetOpen ? null : (
+        <TripSheet
+          trips={sheetChoices(choices, {
+            id: view.tripId,
+            startedTs: view.startedTs,
+            endedTs: view.endTs,
+            days: days.length,
+            stamps: view.stampCount,
+          })}
+          shownId={view.tripId}
+          openingId={wanted === undefined || wanted === view.tripId ? null : wanted}
+          onChoose={chooseTrip}
+          onEndTrip={tripOpen ? () => endTrip(view.tripId, day.startTs) : undefined}
+          onClose={() => setSheetOpen(false)}
+        />
       )}
 
       <View style={[styles.card, { bottom: foot }]}>
@@ -591,6 +686,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: spacing.sm,
   },
   round: {
     width: ROUND,
@@ -607,7 +703,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     elevation: mapChrome.light.elevation,
   },
-  pillCentre: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  tripPill: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, gap: spacing.xs, paddingRight: spacing.sm + 2 },
+  tripPillText: { flexShrink: 1 },
   buttonGroup: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   // Drawn, as `BackBar`'s arrow and `ChevronMark` are (review of 19 Oct, N4):
   // the typed "←" and "▶" took their weight and height from the font.

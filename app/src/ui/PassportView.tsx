@@ -21,16 +21,16 @@
  * a place is to ask about the stamp you earned there. There is no *Directions*
  * button and there was one for a day: *we aren't a navigator*.
  *
- * A ROW SWIPES; "SEE ALL" OPENS IT (project lead, 2026-08-14)
+ * A ROW SWIPES; ITS TITLE OPENS IT (project lead, 2026-08-14; the title T-382)
  * ----------------------------------------------------------
  * With 80 curated places the five wrapped grids were one very long page, and
  * the hero — the number you came to see — scrolled away before the second
  * category. Each row is now a **single horizontal strip** you swipe, with the
  * next sticker deliberately half-visible at the edge so it reads as "there are
- * more" rather than as "that is all of them", and a **See all** that unwraps
+ * more" rather than as "that is all of them", and its title unwraps
  * that row into the grid this file drew before.
  *
- * ⚠ The grid did not go away, and that matters: *See all* is the only way to
+ * ⚠ The grid did not go away, and that matters: the title is the only way to
  * survey a category, and D-058's point — the uncollected places are the
  * recommendations — needs a view where you can see them all at once.
  *
@@ -72,19 +72,17 @@ import type { ConfirmationPrompt } from '../progress/stampConfirmation';
 import type { TripProgress } from '../progress/tripProgress';
 import type { StampAward } from '../storage/types';
 import type { FounderWords, SetMedalWords } from '../passport/medalArt';
-import MedalArt from './MedalArt';
+import MedalArt, { type MedalDrawing } from './MedalArt';
 import Padlock from './Padlock';
 import StampArt from './StampArt';
 import { showcase } from '../entitlement/unlockSheet';
 import UnlockNudge from './UnlockNudge';
 import { postmarkFor } from './postmark';
-import { deviceLanguage, n, t } from '../i18n';
-import { DATE_LOCALES } from '../i18n/languages';
+import { n, t } from '../i18n';
 import type { StringKey } from '../i18n/strings';
 import ChevronMark from './ChevronMark';
 import PassportIsland, { IslandMark, type PassportIslandData } from './PassportIsland';
 import { album, colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
-import { growTouch } from './touchArea';
 
 /**
  * The strip a row scrolls in, for `stripStampSize` (T-219): its visible width,
@@ -146,11 +144,11 @@ const categoryLabel = (category: Category): string =>
   })[category];
 
 /**
- * How many stickers a row may hold before *See all* is worth offering.
+ * How many stickers a row must hold before opening it is worth offering.
  *
  * Three fit across a 360 dp phone at the strip's sticker size, so four is the
  * first count that genuinely scrolls. Below that the strip already shows everything and the
- * button would expand a row into the identical row.
+ * title would expand a row into the identical row.
  *
  * ⚠ A constant rather than a measurement. `onLayout` would be exact and would
  * also arrive a frame late, and this project has already paid for one
@@ -160,30 +158,6 @@ const categoryLabel = (category: Category): string =>
  */
 const MIN_STAMPS_FOR_SEE_ALL = 4;
 
-/**
- * What *See all* has to be pressed by, given that it is two small words.
- *
- * ⚠ **It was `spacing.sm` on every side, and that was not enough.** The word
- * renders as a **41 × 19 dp** box, so eight all round made a **57 × 35** target
- * against the 60 dp `MIN_TAP_TARGET` that D-015 chose over the platform's 44 —
- * failing in both directions, on the one control an older user needs in order
- * to see a whole category.
- *
- * ⚠ **No measurement could have caught it, and one was run.** T-113 measured
- * every control in the workbench and found nothing, because `hitSlop` is a
- * prop rather than a style: react-native-web does not render it, so the DOM
- * shows the *word*, not the target. The workbench sees 41 × 19 whatever this
- * value is. It is the same shape as T-145 — the thing under test was not the
- * thing that ships.
- *
- * The numbers are asymmetric because the room is. Measured at both 320 and
- * 390 dp: **32 dp of clear header above, 24 dp to the first sticker below,
- * 21 dp to the screen edge on the right.** These leave ~8 dp of clearance on
- * each side, so a grown target still cannot become a mis-tap for a sticker —
- * which is the failure the two bottom controls are separated to avoid, one
- * screen along.
- */
-const SEE_ALL_HIT_SLOP = { top: 24, bottom: 17, left: 12, right: 12 };
 /** T-325: the island mark is 96 x 54 drawn, the close button 36 round: both grown to 60 (D-015). */
 const ISLAND_MARK_SLOP = { top: 3, bottom: 3, left: 0, right: 0 };
 const ISLAND_CLOSE_SLOP = { top: 12, bottom: 12, left: 12, right: 12 };
@@ -221,15 +195,6 @@ export type PassportStamp = {
   locked?: boolean;
 };
 
-/** One line of the passport's list of trips (T-261). */
-export type PassportTripRow = {
-  id: number;
-  /** "24 de setembro a 7 de outubro de 2026". */
-  dates: string;
-  /** "3 dias de passeio · 3 carimbos". */
-  detail: string;
-};
-
 export type PassportViewProps = {
   progress: TripProgress;
   /**
@@ -259,8 +224,9 @@ export type PassportViewProps = {
   onConfirm?: (placeId: string) => void;
   onDecline?: (placeId: string) => void;
   /**
-   * Watch the trip back (T-105e, OD-12). Absent when the trip has no trace to
-   * play, and in the workbench.
+   * Watch a trip back (T-105e, OD-12): the one on show, or the newest with
+   * something to show (`tripToWatch`, T-382), since this is the only way to the
+   * trips. Absent when no trip has anything.
    *
    * ⚠ **Offered with or without a stamp (T-217).** It used to wait for the
    * first stamp, on the belief that before it there was no film; there was, and
@@ -269,13 +235,10 @@ export type PassportViewProps = {
    */
   onWatch?: () => void;
   /**
-   * The trip in figures, worded by the screen (T-262, the lead's option A):
-   * this trip's road lit and days, and all trips' road when it differs.
-   * Absent until there is road lit, and in the workbench.
+   * The trip on show in figures, worded by the screen (T-262). Absent until there is road lit, and in the workbench.
    */
   stats?: {
     trip: string;
-    total: string | null;
     /** The trip's road lit, "412 km": the header's second column (T-325). */
     distance: string;
     /** "6 dias de passeio", or null before a day is counted. */
@@ -286,18 +249,6 @@ export type PassportViewProps = {
    * the workbench and wherever the content has no outlines.
    */
   island?: PassportIslandData;
-  /**
-   * End the open trip by hand (T-204, D-088). Absent when no trip is open, and
-   * in the workbench. The screen owns the confirmation.
-   */
-  onEndTrip?: () => void;
-  /**
-   * The trips worth listing, newest first (T-261, `tripList.ts`), already
-   * worded by the screen. The section shows only with two or more: with one,
-   * *Ver a tua viagem* above is the whole list.
-   */
-  trips?: PassportTripRow[];
-  onOpenTrip?: (tripId: number) => void;
   /**
    * The locked stamps, for the reminder card under the number (D-097, R1).
    * The card shows when there is at least one, or `freeLeft` is given, and
@@ -311,11 +262,13 @@ export type PassportViewProps = {
   freeLeft?: number;
   onUnlock?: () => void;
   /**
-   * The founder stamp, for a buyer inside the window (T-233), or absent. Its
-   * own Medals section, under the places: it is not a place and is never in
-   * the count or the rank (OQ-2).
+   * The founder stamp, for a buyer inside the window (T-233), or absent. The
+   * first medal of the shelf (T-382), under the places: it is not a place and
+   * is never in the count or the rank (OQ-2).
    */
   founder?: FounderCard;
+  /** The founder stamp was tapped: say when it was bought (`FounderSheet`). */
+  onOpenFounder?: () => void;
   /** The set medals (T-235), in the order to show them; absent or empty shows none. */
   medals?: MedalTile[];
   /** The page's name: the passport's own, or an island's (D-109). */
@@ -343,8 +296,8 @@ export type IslandCard = {
   onOpen: () => void;
 };
 
-/** The founder stamp's card: what its face says, and the purchase day, written out. */
-export type FounderCard = { words: FounderWords; boughtOn: string };
+/** The founder stamp: what its face says, and the purchase day, short for the shelf and written out for its sheet. */
+export type FounderCard = { words: FounderWords; boughtShort: string; boughtOn: string };
 
 /** One set medal on the shelf, with its words already worked out by the screen. */
 export type MedalTile = {
@@ -352,8 +305,10 @@ export type MedalTile = {
   words: SetMedalWords;
   /** The set's name: the municipality, or the category's plural. */
   name: string;
-  /** "6 de 14", or the day it was completed, or that it waits for the unlock. */
+  /** "6 de 14", or the day it was completed, short, or that it waits for the unlock. */
   detail: string;
+  /** What a screen reader says for `detail`, when a bare date would not say what happened then. */
+  spokenDetail?: string;
   /** Complete on a passport not yet unlocked (D-089): frosted, and a tap opens the sheet. */
   locked: boolean;
   /** The set's places, in content order: what a tap on the medal shows. */
@@ -362,23 +317,23 @@ export type MedalTile = {
   total: number;
 };
 
-/** The founder stamp's size in its card, near a passport stamp's. */
-const MEDAL_SIZE = 84;
 /** A medal on the shelf: three to a row on a 360 dp phone. */
 const SHELF_MEDAL_SIZE = 76;
 
 
 /**
- * The Medals section (T-233, T-235): the founder stamp's card, then a shelf of
- * the set medals. Under the places, and outside their count and rank (OQ-2).
+ * The Medals section (T-233, T-235): one shelf, the founder stamp first (T-382),
+ * then the set medals. Under the places, and outside their count and rank (OQ-2).
  */
 function MedalsSection({
   founder,
   medals,
   onOpenMedal,
+  onOpenFounder,
 }: {
   founder: FounderCard | undefined;
   medals: MedalTile[];
+  onOpenFounder: (() => void) | undefined;
   onOpenMedal: ((medal: MedalTile) => void) | undefined;
 }) {
   // One swipeable row, as the stamp strips are (the lead, 2026-10-21: four
@@ -390,10 +345,13 @@ function MedalsSection({
   const tile = stripStampSize(geometry, MEDAL_TILE_SIZES);
   const scrollX = useRef(0);
   const [, setWindowMoved] = useState(0);
-  const drawn = drawnWindow(scrollX.current, tile, geometry, medals.length);
+  const first = founder === undefined ? 0 : 1;
+  const count = medals.length + first;
+  const drawn = drawnWindow(scrollX.current, tile, geometry, count);
+  const draws = (index: number) => drawn !== null && index >= drawn.first && index <= drawn.last;
   const follow = (x: number) => {
     scrollX.current = x;
-    const next = drawnWindow(x, tile, geometry, medals.length);
+    const next = drawnWindow(x, tile, geometry, count);
     if (next?.first !== drawn?.first || next?.last !== drawn?.last) {
       setWindowMoved((count) => count + 1);
     }
@@ -405,106 +363,111 @@ function MedalsSection({
           {t('passport.medals')}
         </Text>
       </View>
-      {founder === undefined ? null : <FounderCardView founder={founder} />}
-      {medals.length === 0 ? null : (
-        <View style={styles.shelf}>
-          <ScrollView
-            horizontal
-            onLayout={(event) => setOwnWidth(event.nativeEvent.layout.width)}
-            onScroll={(event) => follow(event.nativeEvent.contentOffset.x)}
-            scrollEventThrottle={32}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.stripContent}
-          >
-            {medals.map((medal, index) => (
-              <MedalShelfTile
-                key={medal.id}
-                medal={medal}
-                onOpen={onOpenMedal}
-                width={tile}
-                draws={drawn !== null && index >= drawn.first && index <= drawn.last}
-              />
-            ))}
-          </ScrollView>
-        </View>
-      )}
-    </View>
-  );
-}
-
-function FounderCardView({ founder }: { founder: FounderCard }) {
-  const name = t('medal.founder.name');
-  const detail = t('medal.founder.detail', { date: founder.boughtOn });
-  return (
-    <View style={styles.medalCard} accessible accessibilityLabel={`${name}. ${detail}`}>
-      <MedalArt id="founder" drawing={{ kind: 'founder', words: founder.words }} size={MEDAL_SIZE} />
-      <View style={styles.medalWords}>
-        <Text style={styles.medalName}>{name}</Text>
-        <Text style={styles.medalDetail}>{detail}</Text>
+      <View style={styles.shelf}>
+        <ScrollView
+          horizontal
+          onLayout={(event) => setOwnWidth(event.nativeEvent.layout.width)}
+          onScroll={(event) => follow(event.nativeEvent.contentOffset.x)}
+          scrollEventThrottle={32}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.stripContent}
+        >
+          {founder === undefined ? null : (
+            <ShelfTile
+              id="founder"
+              drawing={{ kind: 'founder', words: founder.words }}
+              name={t('medal.founder.title')}
+              detail={founder.boughtShort}
+              label={`${t('medal.founder.name')}. ${t('medal.founder.detail', { date: founder.boughtOn })}`}
+              onPress={onOpenFounder}
+              width={tile}
+              draws={draws(0)}
+            />
+          )}
+          {medals.map((medal, index) => (
+            <ShelfTile
+              key={medal.id}
+              id={medal.id}
+              drawing={{ kind: 'set', words: medal.words }}
+              name={medal.name}
+              detail={medal.detail}
+              label={`${medal.name}. ${medal.spokenDetail ?? medal.detail}`}
+              // The lead, 2026-10-17: any medal, a tap shows its stamps, collected and
+              // missing; a locked one's sheet offers the unlock as well (D-097).
+              hint={t('passport.medal.showStamps')}
+              locked={medal.locked}
+              onPress={onOpenMedal === undefined ? undefined : () => onOpenMedal(medal)}
+              width={tile}
+              draws={draws(index + first)}
+            />
+          ))}
+        </ScrollView>
       </View>
     </View>
   );
 }
 
 /**
- * One set medal: the drawing, its name, and how far it has got. A locked one
- * is frosted under the padlock, as a locked stamp is, and a tap offers the
- * unlock (D-097); every other tile is read, not pressed.
+ * One medal: the drawing, its name, and one line under it. A locked one is
+ * frosted under the padlock, as a locked stamp is.
  */
-function MedalShelfTile({
-  medal,
-  onOpen,
+function ShelfTile({
+  id,
+  drawing,
+  name,
+  detail,
+  label,
+  hint,
+  locked = false,
+  onPress,
   width,
   draws,
 }: {
-  medal: MedalTile;
+  id: string;
+  drawing: MedalDrawing;
+  name: string;
+  detail: string;
+  /** The whole tile, as a screen reader says it. */
+  label: string;
+  hint?: string;
+  locked?: boolean;
+  /** Absent where there is nowhere to go (the workbench). */
+  onPress: (() => void) | undefined;
   /** The tile's width in the row, in dp (`stripStampSize`). */
   width: number;
   /** Off screen, the tile keeps its words and its place but not its drawing. */
   draws: boolean;
-  /** Opens the set's sheet (`MedalSetSheet`); absent where there is nowhere to go. */
-  onOpen: ((medal: MedalTile) => void) | undefined;
 }) {
-  const label = `${medal.name}. ${medal.detail}`;
   const body = (
     <>
       <View style={{ width: SHELF_MEDAL_SIZE, height: SHELF_MEDAL_SIZE }}>
-        {draws ? (
-          <MedalArt
-            id={medal.id}
-            drawing={{ kind: 'set', words: medal.words }}
-            size={SHELF_MEDAL_SIZE}
-            blur={medal.locked ? 3.4 : undefined}
-          />
-        ) : null}
-        {medal.locked && draws ? (
+        {draws ? <MedalArt id={id} drawing={drawing} size={SHELF_MEDAL_SIZE} blur={locked ? LOCKED_BLUR : undefined} /> : null}
+        {locked && draws ? (
           <View style={styles.medalLock}>
             <Padlock size={30} />
           </View>
         ) : null}
       </View>
       <Text style={styles.shelfName} numberOfLines={2}>
-        {medal.name}
+        {name}
       </Text>
-      <Text style={styles.shelfDetail}>{medal.detail}</Text>
+      <Text style={styles.shelfDetail}>{detail}</Text>
     </>
   );
-  if (onOpen === undefined) {
+  if (onPress === undefined) {
     return (
       <View style={[styles.shelfTile, { width }]} accessible accessibilityLabel={label}>
         {body}
       </View>
     );
   }
-  // The lead, 2026-10-17: any medal, a tap shows its stamps, collected and
-  // missing; a locked one's sheet offers the unlock as well (D-097).
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityHint={t('passport.medal.showStamps')}
-      onPress={() => onOpen(medal)}
-      style={({ pressed }) => [styles.shelfTile, { width }, pressed && styles.seeAllPressed]}
+      accessibilityHint={hint}
+      onPress={onPress}
+      style={({ pressed }) => [styles.shelfTile, { width }, pressed && styles.dimmed]}
     >
       {body}
     </Pressable>
@@ -527,7 +490,7 @@ export function CategoryRow({
   initiallyExpanded?: boolean;
   /** The row's heading: a category, or a medal's set. */
   title: string;
-  /** What "See all" says to a screen reader. */
+  /** What the closed row's title says to a screen reader, beside its name. */
   seeAllLabel: string;
   collected: number;
   total: number;
@@ -550,6 +513,9 @@ export function CategoryRow({
   // categories are all on one screen.
   const [expanded, setExpanded] = useState(initiallyExpanded);
   const canExpand = stamps.length >= MIN_STAMPS_FOR_SEE_ALL;
+  // The count is text, not a bar. A progress bar at 3/40 reads as failure;
+  // "3 of 40" reads as a start (CONTEXT §4.1).
+  const count = t('passport.category.count', { collected, total });
 
   // ⚠ In the strip, what you earned comes first. The collapsed row shows about
   // three and a half stickers, and with 18 landmarks in pack order the one you
@@ -645,50 +611,48 @@ export function CategoryRow({
   });
 
   return (
-    // iOS grouped-inset list (D-054): the section's name sits **above** the
-    // card in small uppercase grey, and the card holds only content. It is the
-    // single change that makes five rows read as one system rather than as
-    // five boxes — and an empty category becomes a heading with nothing under
-    // it, instead of a full-height slab saying "0 of 1".
+    // The section's name sits **above** the card and the card holds only content
+    // (D-054): it is what makes five rows read as one system rather than as five
+    // boxes, and an empty category becomes a heading with nothing under it.
     <View style={styles.section}>
-      <View style={styles.rowHeader}>
-        <Text style={styles.rowTitle}>{title}</Text>
-        {/* The count is text, not a bar. A progress bar at 3/40 reads as
-            failure; "3 of 40" reads as a start (CONTEXT §4.1). */}
-        <View style={styles.rowHeaderRight}>
-          <Text style={styles.rowCount}>
-            {total === 0
-              ? '—'
-              : t('passport.category.count', { collected, total })}
+      {canExpand ? (
+        // T-382: the whole line opens the category. *Ver tudo* was two small
+        // words at its end, five times down the page.
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${title}, ${count}`}
+          accessibilityHint={expanded ? t('passport.a11y.collapseRow', { category: title }) : seeAllLabel}
+          accessibilityState={{ expanded }}
+          onPress={() => {
+            // A strip shown again starts at its beginning.
+            scrollX.current = 0;
+            setExpanded((open) => !open);
+          }}
+          style={({ pressed }) => [styles.rowHeader, pressed && styles.dimmed]}
+        >
+          <Text style={styles.rowTitle}>{title}</Text>
+          <View style={styles.rowHeaderRight}>
+            <Text style={styles.rowCount}>{count}</Text>
+            {/* Open, it says how to close in words: the grid is taller than the
+                screen, and an arrow alone did not say what it would do. */}
+            {expanded ? (
+              <View style={styles.showLess}>
+                <Text style={styles.showLessText}>{t('passport.showLess')}</Text>
+                <ChevronMark size={20} color={album.tint} direction="up" />
+              </View>
+            ) : (
+              <ChevronMark size={20} color={album.textMuted} />
+            )}
+          </View>
+        </Pressable>
+      ) : (
+        <View style={styles.rowHeader}>
+          <Text style={styles.rowTitle} accessibilityRole="header">
+            {title}
           </Text>
-          {/* iOS puts this exact control here — a tinted word at the trailing
-              edge of a section header — which is most of why the row reads as
-              a system list rather than as an app-shaped box (D-054). */}
-          {canExpand ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={
-                expanded
-                  ? t('passport.a11y.collapseRow', { category: title })
-                  : seeAllLabel
-              }
-              onPress={() => {
-                // A strip shown again starts at its beginning.
-                scrollX.current = 0;
-                setExpanded((open) => !open);
-              }}
-              // The word is small, so the tap target is grown around it
-              // rather than left at the size of the text (D-015).
-              hitSlop={SEE_ALL_HIT_SLOP}
-              style={({ pressed }) => [styles.seeAllTouch, pressed && styles.seeAllPressed]}
-            >
-              <Text style={styles.seeAll}>
-                {expanded ? t('passport.showLess') : t('passport.seeAll')}
-              </Text>
-            </Pressable>
-          ) : null}
+          <Text style={styles.rowCount}>{count}</Text>
         </View>
-      </View>
+      )}
 
       {/* An empty category is its heading and nothing else — no card, no
           reserved space. Five near-identical "no X yet" lines was measured at
@@ -733,13 +697,11 @@ function PassportView({
   onDecline,
   onWatch,
   stats,
-  onEndTrip,
-  trips,
-  onOpenTrip,
   waiting,
   freeLeft,
   onUnlock,
   onOpenMedal,
+  onOpenFounder,
   founder,
   medals,
   title,
@@ -781,7 +743,7 @@ function PassportView({
             accessibilityLabel={t('passport.islandMap.a11y.close')}
             onPress={() => setIslandOpen(false)}
             hitSlop={ISLAND_CLOSE_SLOP}
-            style={({ pressed }) => [styles.islandClose, pressed && styles.seeAllPressed]}
+            style={({ pressed }) => [styles.islandClose, pressed && styles.dimmed]}
           >
             <Svg width={14} height={9} viewBox="0 0 14 9">
               <Path d="M1 8l6-6 6 6" fill="none" stroke={album.textMuted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
@@ -793,7 +755,7 @@ function PassportView({
             accessibilityLabel={t('passport.islandMap.a11y.open')}
             onPress={() => setIslandOpen(true)}
             hitSlop={ISLAND_MARK_SLOP}
-            style={({ pressed }) => [styles.islandMark, pressed && styles.seeAllPressed]}
+            style={({ pressed }) => [styles.islandMark, pressed && styles.dimmed]}
           >
             <IslandMark data={island} stamps={stamps ?? []} />
             {/* Without the arrow an icon beside a title reads as decoration. */}
@@ -837,7 +799,7 @@ function PassportView({
                 accessibilityRole="button"
                 accessibilityLabel={t('replay.watch')}
                 onPress={onWatch}
-                style={({ pressed }) => [styles.play, stats === undefined && styles.playAlone, pressed && styles.seeAllPressed]}
+                style={({ pressed }) => [styles.play, stats === undefined && styles.playAlone, pressed && styles.dimmed]}
               >
                 <View style={styles.playCircle}>
                   <Svg width={13} height={15} viewBox="0 0 10 12">
@@ -856,27 +818,7 @@ function PassportView({
               width={windowWidth - 2 * spacing.md}
               onSelectStamp={onSelectStamp}
             />
-          ) : (
-            // Five pieces, one per category and sized to it, white for what is
-            // collected: closed, the island's progress in one line.
-            // ⚠ Each piece names its category under it (6 Dec check-up, the
-            // lead's pick): unlabelled, nobody could tell what the five dashes
-            // were. Shrinks to fit, so German's longer words stay on one line.
-            <View style={styles.track} accessible={false} importantForAccessibility="no-hide-descendants">
-              {progress.byCategory
-                .filter((row) => row.total > 0)
-                .map((row) => (
-                  <View key={row.category} style={[styles.trackColumn, { flex: row.total }]}>
-                    <View style={styles.trackPiece}>
-                      <View style={[styles.trackFill, { width: `${(row.collected / row.total) * 100}%` }]} />
-                    </View>
-                    <Text style={styles.trackLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                      {categoryLabel(row.category)}
-                    </Text>
-                  </View>
-                ))}
-            </View>
-          )}
+          ) : null}
         </>
       ) : (
         <Text style={styles.rowEmpty}>{t('passport.nothingCurated')}</Text>
@@ -934,7 +876,7 @@ function PassportView({
       ))}
 
       {founder === undefined && (medals === undefined || medals.length === 0) ? null : (
-        <MedalsSection founder={founder} medals={medals ?? []} onOpenMedal={onOpenMedal} />
+        <MedalsSection founder={founder} medals={medals ?? []} onOpenMedal={onOpenMedal} onOpenFounder={onOpenFounder} />
       )}
 
       {/* D-109, amended 2026-10-27 (the lead): at the foot, under the medals.
@@ -946,7 +888,7 @@ function PassportView({
           accessibilityRole="button"
           accessibilityLabel={`${t('passport.island.a11y.open', { island: island.name })}, ${island.count}`}
           onPress={island.onOpen}
-          style={({ pressed }) => [styles.island, pressed && styles.seeAllPressed]}
+          style={({ pressed }) => [styles.island, pressed && styles.dimmed]}
         >
           <MedalArt id={`island-${island.id}`} drawing={{ kind: 'set', words: island.emblem }} size={ISLAND_EMBLEM} />
           <View style={styles.islandText}>
@@ -957,71 +899,6 @@ function PassportView({
           <ChevronMark size={22} color={album.textMuted} />
         </Pressable>
       ))}
-
-      {trips === undefined || trips.length < 2 || onOpenTrip === undefined ? null : (
-        <View style={styles.section}>
-          <View style={styles.rowHeader}>
-            <Text style={styles.rowTitle} accessibilityRole="header">
-              {t('passport.trips')}
-            </Text>
-            {/* T-325: every trip's road, moved here from under the number. */}
-            {stats?.total == null ? null : <Text style={styles.rowCount}>{stats.total}</Text>}
-          </View>
-          <View style={styles.tripList}>
-            {trips.map((trip, index) => (
-              <Pressable
-                key={trip.id}
-                accessibilityRole="button"
-                // Its own label: read from the children it ended in "›" (review F7).
-                accessibilityLabel={`${trip.dates}, ${trip.detail}`}
-                accessibilityHint={t('passport.trips.a11y.open')}
-                onPress={() => onOpenTrip(trip.id)}
-                style={({ pressed }) => [
-                  styles.tripRow,
-                  index > 0 && styles.tripRowDivided,
-                  pressed && styles.seeAllPressed,
-                ]}
-              >
-                <View style={styles.tripText}>
-                  <Text style={styles.tripDates}>{trip.dates}</Text>
-                  <Text style={styles.tripDetail}>{trip.detail}</Text>
-                </View>
-                <ChevronMark size={22} color={album.textMuted} />
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      )}
-
-      {awards.length > 0 ? (
-        <Text style={styles.footnote}>
-          {/* ⚠ T-202: "Most recent:" was English on every phone, as JSX text
-              beside an expression, which no check read until the gate that
-              found it (i18nCoverage.test.ts). */}
-          {/* 1 Dec: "Mais recente: 22/11/2026" was the app's only numeric date,
-              and did not say most recent what. Now the last stamp, in words. */}
-          {t('passport.lastStamp', {
-            date: new Date(Math.max(...awards.map((award) => award.awarded_ts))).toLocaleDateString(
-              DATE_LOCALES[deviceLanguage()],
-              { day: 'numeric', month: 'long', year: 'numeric' }
-            ),
-          })}
-        </Text>
-      ) : null}
-
-      {/* T-204: last on the page and quiet — tinted text, no fill — because it
-          is the least-used control here and the only one that cannot be
-          undone. The confirmation says what it does. */}
-      {onEndTrip === undefined ? null : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('passport.endTrip')}
-          onPress={onEndTrip}
-          style={({ pressed }) => [styles.endTrip, pressed && styles.seeAllPressed]}
-        >
-          <Text style={styles.endTripText}>{t('passport.endTrip')}</Text>
-        </Pressable>
-      )}
     </ScrollView>
   );
 }
@@ -1033,6 +910,9 @@ function PassportView({
  * before the status bar was measured.
  */
 export const PASSPORT_BAR_TOP = Math.max(spacing.xl, StatusBar.currentHeight ?? 0);
+
+/** The space over and under the stamps in a closed row's card. */
+const STRIP_AIR = spacing.xs;
 
 /** The island card's emblem, in dp. */
 const ISLAND_EMBLEM = 56;
@@ -1056,8 +936,9 @@ const styles = StyleSheet.create({
   islandLineMuted: { color: album.textMuted, fontSize: fontSize.small },
   content: {
     padding: spacing.md,
-    // Room for the navigation bar the screen draws above this (`‹ Map`).
-    paddingTop: PASSPORT_BAR_TOP + MIN_TAP_TARGET + spacing.sm,
+    // Room for the navigation bar the screen draws above this (`‹ Map`). A little
+    // less than its height (T-382): the title row has that much air of its own.
+    paddingTop: PASSPORT_BAR_TOP + MIN_TAP_TARGET - spacing.xs,
     paddingBottom: spacing.xl * 2,
     // md, not lg: with five rows the inter-row gap is the largest single
     // contributor to how far a nearly-empty passport scrolls.
@@ -1100,7 +981,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  statsRow: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.sm + 6 },
+  statsRow: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.xs },
   primary: { paddingRight: spacing.md + 4 },
   heroNumber: {
     color: album.text,
@@ -1134,25 +1015,9 @@ const styles = StyleSheet.create({
     paddingLeft: 3,
   },
   playLabel: { color: album.tint, fontSize: fontSize.small, fontWeight: '600' },
-  track: { flexDirection: 'row', gap: 3, marginTop: spacing.md - 2 },
-  trackColumn: { gap: 4 },
-  trackPiece: { height: 4, backgroundColor: album.surface, borderRadius: 2, overflow: 'hidden' },
-  // 12, one size for all five: at 14 *Monumentos* shrank alone to fit its piece.
-  // Written from the scale so a change to `small` carries it along.
-  trackLabel: { color: album.textMuted, fontSize: fontSize.small - 2, textAlign: 'center' },
-  trackFill: { height: '100%', backgroundColor: album.text, borderRadius: 2 },
-  section: {
-    gap: spacing.sm,
-  },
-  medalCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: album.surface,
-    borderRadius: radius.card,
-    padding: spacing.sm + 4,
-  },
-  medalWords: { flex: 1, gap: 2 },
+  // T-382: the heading's own 60 dp is the space between two cards, so the page's
+  // gap is taken back; a heading is a button and may not be thinner (D-015).
+  section: { marginTop: -spacing.md },
   shelf: {
     backgroundColor: album.surface,
     borderRadius: radius.card,
@@ -1169,48 +1034,42 @@ const styles = StyleSheet.create({
   medalLock: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   shelfName: { color: album.text, fontSize: fontSize.small, fontWeight: '700', textAlign: 'center' },
   shelfDetail: { color: album.textMuted, fontSize: fontSize.small, textAlign: 'center' },
-  medalName: { color: album.text, fontSize: fontSize.body, fontWeight: '700' },
-  medalDetail: { color: album.textMuted, fontSize: fontSize.small },
   rowHeader: {
+    minHeight: MIN_TAP_TARGET,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'baseline',
-    gap: spacing.md,
-    // N16: at large text the count and *See all* wrap under the title
-    // rather than run off the edge ("Alle ansehen" at 130%, German).
+    alignItems: 'center',
+    columnGap: spacing.md,
+    // N16: at large text the count wraps under the title rather than run off the edge.
+    // `alignContent` because a wrapping row ignores `alignItems` for its lines.
     flexWrap: 'wrap',
-    rowGap: spacing.xs,
-    // The heading belongs to the card below it, not to the gap above it.
+    alignContent: 'center',
+    // The heading belongs to the card below it, not to the gap above it: its
+    // words sit low, and its foot reaches over the card's own padding.
+    paddingTop: spacing.sm,
+    marginBottom: -STRIP_AIR,
+    zIndex: 1,
     paddingHorizontal: spacing.xs,
   },
   rowTitle: {
     flexShrink: 1,
-    color: album.textMuted,
-    fontSize: fontSize.small,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    color: album.text,
+    fontSize: fontSize.label,
+    fontWeight: '700',
   },
   rowHeaderRight: {
     marginLeft: 'auto',
     flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: spacing.md,
+    alignItems: 'center',
+    gap: spacing.sm,
   },
   rowCount: {
     color: album.textMuted,
     fontSize: fontSize.small,
-    fontWeight: '600',
   },
-  seeAll: {
-    // Tinted, because it is the only thing in the header you can press.
-    color: album.tint,
-    fontSize: fontSize.small,
-    fontWeight: '600',
-  },
-  seeAllPressed: { opacity: 0.5 },
-  // N27: the views themselves 48 dp for Play's report, nothing moved.
-  seeAllTouch: growTouch(19),
+  showLess: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  showLessText: { color: album.tint, fontSize: fontSize.small, fontWeight: '600' },
+  dimmed: { opacity: 0.5 },
   // A card, like a category row, because it belongs to this screen rather than
   // floating over it — and bordered rather than filled, so it reads as a
   // question rather than as an award already won.
@@ -1286,7 +1145,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     // Vertical only. The horizontal padding belongs to the content, so that a
     // sticker can scroll all the way to the rounded edge and be clipped by it.
-    paddingVertical: spacing.md,
+    // T-382: a stamp's cell has its own air, so the card adds almost none.
+    paddingVertical: STRIP_AIR,
     // ⚠ Without this the row scrolls out over the card's corners. The card is
     // the frame; the strip has to be cut by it.
     overflow: 'hidden',
@@ -1305,36 +1165,6 @@ const styles = StyleSheet.create({
   stampCellPressed: { opacity: 0.6 },
   // A9: the padlock over the middle of a locked stamp, as on the pop-up.
   lockOver: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
-  tripList: {
-    backgroundColor: album.surface,
-    borderRadius: radius.card,
-  },
-  tripRow: {
-    minHeight: MIN_TAP_TARGET,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  tripRowDivided: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: album.hairline },
-  tripText: { flex: 1, gap: 2 },
-  tripDates: { color: album.text, fontSize: fontSize.body, fontWeight: '600' },
-  tripDetail: { color: album.textMuted, fontSize: fontSize.small },
-  footnote: {
-    color: album.textMuted,
-    fontSize: fontSize.small,
-    textAlign: 'center',
-  },
-  endTrip: {
-    minHeight: MIN_TAP_TARGET,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  endTripText: {
-    color: album.tint,
-    fontSize: fontSize.body,
-    fontWeight: '600',
-  },
 });
 
 /**

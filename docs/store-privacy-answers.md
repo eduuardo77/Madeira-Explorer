@@ -33,7 +33,7 @@ so treat it as **overdue post-publication debt** until recorded otherwise. Until
 | Permission | Added by | Why |
 |---|---|---|
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | `app.json` | Recording where the user goes: the core feature |
-| `ACCESS_BACKGROUND_LOCATION` | `app.json` | Recording with the app closed (T-123 review pending) |
+| `ACCESS_BACKGROUND_LOCATION` | `app.json` | Recording with the app closed (T-123, approved with the 23 Nov production release) |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION` | `app.json` | The recorder runs as a location foreground service, with its notification |
 | `ACTIVITY_RECOGNITION`, `com.google.android.gms.permission.ACTIVITY_RECOGNITION` | `app.json`; `modules/activity-transitions` | Walking or driving, to light the right road (D-094); optional |
 | `POST_NOTIFICATIONS` | `app.json` | The recorder's notification, the day-after check, the trip's end, each new stamp (D-096) |
@@ -251,7 +251,7 @@ this document has no evidence; fill in from Play Console, do not guess.
 | Declaration | Status / deadline |
 |---|---|
 | **Trader status** | **Pending. Deadline 2027-02-01.** Bruma charges for an unlock, which points to trader. **Decision needed before declaring:** on a personal account, trader status can mean public exposure of address/phone — decide how to handle that exposure (and whether an organisation account is warranted) before submitting. Do not declare non-trader if the criteria say trader; a false declaration risks removal. TODO: record decision and date declared. |
-| Background location (T-123) | TODO: status, date, outcome |
+| Background location (T-123) | Approved in effect: production went live 2026-11-23 with the permission. TODO: the submission date and answer, from Play Console |
 | Battery exemption (T-266) | TODO: status, date, outcome |
 | Activity recognition | TODO: declaration needed? status |
 | Ads declaration | App has no ads; TODO: confirm declared as such, date |

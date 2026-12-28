@@ -14,8 +14,7 @@ grep -A30 "^### T-063" docs/task-notes.md      # post-mortems
 `docs/task-history.md` under `### T-xxx`, newest first. IDs are stable: never renumber. `⇠ T-xxx`
 is a dependency. A ticked task moves to `docs/tasks-done.md`, its history with it.
 
-Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked · 🏁 looks overtaken by the launch
-(live on Play since 23 Nov 2026): check and close, or say what is still missing.
+Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ---
 
@@ -127,7 +126,6 @@ Definition of done: §1.3 of `docs/archive/monetization-execution-plan.md`.
 
 ### Stage 1: release hygiene
 
-- [ ] **T-188** 🏁 A real launcher icon, adaptive icon, splash and notification icon (D-086) ⇠ T-186, T-187.
 - [~] **T-190** No English leaks in Portuguese or German, and a gate that finds them. Code done; card and
       passport seen. **Left:** refusal alerts, confirmation prompt and reveal seen on a phone. Single
       English words are the gate's blind spot.
@@ -171,8 +169,9 @@ Definition of done: §1.3 of `docs/archive/monetization-execution-plan.md`.
 
 ### Stage 5: store and compliance
 
-- [ ] **T-206** 🏁 Host the privacy policy and set `CONTACT_EMAIL` ⇠ T-187. Domain: `bruma.lol`.
-- [ ] **T-207** 🏁 Internal testing track and pre-launch report ⇠ T-117e, T-206, T-189.
+- [ ] **T-207** Google's pre-launch report. The internal track ran (8 Oct) and the Maps key carries Play's
+      SHA-1. **Left, the lead:** open it in Play Console and read crashes, accessibility and screenshots
+      per language. No record that anyone has.
 
 ### Gates
 
@@ -235,7 +234,6 @@ How to do it: [`docs/field-testing.md`](docs/field-testing.md). Results: `docs/f
 
 ### Permissions and survival
 
-- [ ] **T-045** 🏁 Android foreground service of type `FOREGROUND_SERVICE_LOCATION` ⇠ T-031
 - [ ] **T-047** iOS region monitoring and significant changes, to survive a force quit ⇠ T-039
 - [~] **T-048** Service health monitor and gap annotation ⇠ T-037
 
@@ -366,8 +364,6 @@ are kept, at the lead's instruction, in case offline or privacy ever outranks lo
       user agrees to send (D-116). PCAPdroid on the P30 would do it.
 - [ ] **T-119** iOS purpose strings for While Using and Always ⇠ T-042, T-043
 - [~] **T-122** The first Data safety form. Redone as T-268; close with it.
-- [ ] **T-123** 🏁 Google's background-location review ⇠ T-121, T-122. Pack:
-      `docs/play-background-location.md`. **Left:** record the date and Google's answer.
 - [ ] **T-126** An untrained older tester gets from install to first stamp alone ⇠ T-114, T-113
 - [ ] **T-127** No unexpected requests over a full simulated trip ⇠ T-117
 - [ ] **T-128** Both stores' privacy declarations verified true ⇠ T-120, T-122
@@ -378,7 +374,6 @@ are kept, at the lead's instruction, in case offline or privacy ever outranks lo
 
 ## Phase 7: beta and launch
 
-- [ ] **T-129** 🏁 Closed beta testers ⇠ M6
 - [ ] **T-131** Tune matching thresholds and geofence radii on real trips ⇠ T-130, T-094
 - [ ] **T-132** Collect and act on beta feedback ⇠ T-129
 - [ ] **T-133** The store listing ⇠ M6. Screenshots and texts live 23 Dec. **Left:** is G2 the graphic on
@@ -390,7 +385,6 @@ are kept, at the lead's instruction, in case offline or privacy ever outranks lo
 - [ ] **T-137** Submit to both stores ⇠ T-133, T-134. Play is live; iOS is not started. ⚠ **Check that the
       debug SHA-1 (`5E:8F:16:...:F6:25`) is off the Maps key:** it was to go before the public release, and
       nothing here records it done.
-- [ ] **T-138** 🏁 Launch ⇠ T-137
 
 **Milestone M7**, launched ⇠ T-138
 

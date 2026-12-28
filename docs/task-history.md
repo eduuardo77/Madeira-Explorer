@@ -2328,14 +2328,6 @@ every entry was shortened and its full text moved here, unchanged.
       which caught its own first crash reader blaming this app for another's crash.
       ✅ **Run on the P30 2026-09-25: passes** (see the evidence note above Stage 1).
 
-### T-188
-
-**Entry in `TASKS.md` until 28 Dec 2026:**
-
-- [ ] **T-188** **A real launcher icon, adaptive icon, splash and notification icon** ⇠ T-186, T-187 (trademark search first) — D-086. A pure module plus a second renderer, like the stamps —
-      P0-1. Replaces Expo's template. Verified by eye on the P30's home screen and status bar;
-      one screenshot is justified here.
-
 ### T-190
 
 **Entry in `TASKS.md` until 28 Dec 2026:**
@@ -2472,14 +2464,6 @@ every entry was shortened and its full text moved here, unchanged.
       - the souvenir and the replay (OD-12) seen moving
       - one screenshot of each
       Take T-054 battery readings along the way.
-
-### T-206
-
-**Entry in `TASKS.md` until 28 Dec 2026:**
-
-- [ ] **T-206** **Host the privacy policy and set `CONTACT_EMAIL`** ⇠ T-187. Unblocks T-123 and
-      the Play listing. **The domain exists: `bruma.lol`** (2026-09-25). Still needed: hosting, and an
-      address on it for `CONTACT_EMAIL`; test that mail from it reaches Gmail before relying on it.
 
 ### T-207
 
@@ -2679,13 +2663,6 @@ every entry was shortened and its full text moved here, unchanged.
 **Entry in `TASKS.md` until 28 Dec 2026:**
 
 - [ ] **T-038** Sampling policy tuned against Phase 0 field data ⇠ T-020, T-033, T-034
-
-### T-045
-
-**Entry in `TASKS.md` until 28 Dec 2026:**
-
-- [ ] **T-045** Android foreground service with the `FOREGROUND_SERVICE_LOCATION` type
-      ⇠ T-031
 
 ### T-047
 
@@ -3116,19 +3093,6 @@ every entry was shortened and its full text moved here, unchanged.
         Also one sentence to add to the in-app policy in three languages (D-044). Billing (T-156)
         adds purchase history.
 
-### T-123
-
-**Entry in `TASKS.md` until 28 Dec 2026:**
-
-- [ ] **T-123** Google Play background-location review submission with demonstration video and
-      written justification ⇠ T-121, T-122
-      ✅ **Pack drafted 2026-10-07: `docs/play-background-location.md`.** The description to paste
-      (one feature, why foreground-only cannot do it), each of Google's disclosure requirements
-      mapped to the app's text (all met, and `i18n.test.ts` keeps them), and a three-shot video
-      script of about 30 s. **Left:** the video (shots 1 and 2 on the emulator, which I can film;
-      shot 3 on the P30 after an outing), then the lead submits and records the answer here.
-      ✅ **Shots 1 and 2 filmed 2026-10-07** on the emulator in English; the cut points are in the doc.
-
 ### T-126
 
 **Entry in `TASKS.md` until 28 Dec 2026:**
@@ -3148,22 +3112,6 @@ every entry was shortened and its full text moved here, unchanged.
 **Entry in `TASKS.md` until 28 Dec 2026:**
 
 - [ ] **T-128** Both store privacy declarations verified truthful ⇠ T-120, T-122
-
-### T-129
-
-**Entry in `TASKS.md` until 28 Dec 2026:**
-
-- [ ] **T-129** Recruit closed beta testers taking real Madeira trips ⇠ M6
-      ⚠ **Now a hard gate (Play Console, read 2026-10-09):** production access needs a closed test
-      with **12 or more testers opted in for 14 days or more**, then Google's questions about it.
-      Testers need not be in Madeira to count; Google counts opt-ins. Version 4 is on internal
-      testing (active, not reviewed, since 2026-10-08 15:31); no pre-launch report has run there.
-      **The lead sources the 12 testers themselves** (2026-10-09, outsourced); not ours to recruit.
-      **Builds:** version 7 uploaded 2026-10-12; **version 9** (motion wake, 2026-10-13) is the one
-      to have on the closed track; 5, 6, 7 and 8 must not go to testers (field log, D-106).
-      **2026-10-21: version 11** (`bruma-0.1.0-vc11.aab`, from `09a6591`) replaces 9 and 10 for the
-      closed track. The console steps, and the two declarations that gate review (background
-      location, T-123; foreground service, new), are in `docs/archive/closed-testing.md`.
 
 ### T-131
 
@@ -3201,12 +3149,6 @@ every entry was shortened and its full text moved here, unchanged.
       It is the React Native template key, identical on every machine, so package plus that SHA-1
       lets anyone who lifts the key out of the APK spend its quota. Kept until then because the
       emulator and dev builds use it (`docs/dev-build.md`).
-
-### T-138
-
-**Entry in `TASKS.md` until 28 Dec 2026:**
-
-- [ ] **T-138** Launch ⇠ T-137
 
 ### T-352
 

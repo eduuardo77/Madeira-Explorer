@@ -23,6 +23,9 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 ## Open, and waiting on the project lead
 
 - T-160a: a German speaker should read the German strings before a German listing.
+- **Trader status in Play Console, by 1 February 2027.** Decide first how the address and phone are shown
+  (`docs/store-privacy-answers.md`).
+- In Google Cloud, is the debug SHA-1 off the Maps key (T-137)? In Play Console, the pre-launch report (T-207).
 - Launch price: €2.99 until 28 Feb 2027, then **raise to €5.99 by hand on 1 March** (D-110).
 - R8: close T-333 after a week of clean crash reports.
 

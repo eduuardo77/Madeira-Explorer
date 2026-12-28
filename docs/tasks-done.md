@@ -2311,6 +2311,10 @@ options as language rows; it did not search plural labels). Fixed in the script.
 
 ### Stage 1 — Release hygiene (desk work, small items, done in parallel)
 
+- [x] **T-188** ✅ **Closed 28 Dec 2026:** done as T-257: icon, adaptive and themed layers, splash and notification icon built from the stamp art, the launcher and the notification icon seen on the P30, template icon gone. *The task as it stood:* **A real launcher icon, adaptive icon, splash and notification icon** ⇠ T-186, T-187 (trademark search first) — D-086. A pure module plus a second renderer, like the stamps —
+      P0-1. Replaces Expo's template. Verified by eye on the P30's home screen and status bar;
+      one screenshot is justified here.
+
 - [x] **T-189** ✅ **Seen on the P30 2026-09-23** (field build from `2ea386f`): Settings → *Sobre* shows
       only *Privacidade*. **`__DEV__` only, and the field build loses the screen too.** ⚠ **This reverses the note below, which I wrote the same day.** A
       flag inlined into the JS bundle is not a Gradle or Metro input, so a bundle built under one
@@ -2447,6 +2451,12 @@ options as language rows; it did not search plural labels). Fixed in the script.
         one dark album with hairline panels and a light status bar. Unvisited viewpoints are warm
         browns and levadas teal and olive, still muted, with grey bands.
       **Closed 2026-12-16** (the lead), finished by its own notes.
+
+### Stage 5 — Store and compliance
+
+- [x] **T-206** ✅ **Closed 28 Dec 2026:** `https://bruma.lol/privacy` answers today, shows the app's current version of the policy (22 Dec 2026) and a contact address, and the store page links to it. The contact is a Gmail address, not one on the domain. *The task as it stood:* **Host the privacy policy and set `CONTACT_EMAIL`** ⇠ T-187. Unblocks T-123 and
+      the Play listing. **The domain exists: `bruma.lol`** (2026-09-25). Still needed: hosting, and an
+      address on it for `CONTACT_EMAIL`; test that mail from it reaches Gmail before relying on it.
 
 ### Gates
 
@@ -2665,6 +2675,9 @@ options as language rows; it did not search plural labels). Fixed in the script.
       — Notes: `docs/task-notes.md` (T-041)
 
 ### Permissions and survival
+
+- [x] **T-045** ✅ **Closed 28 Dec 2026:** on the P30 today the recorder's service (`LocationTaskService`) runs in the foreground, and the release manifest gives it `foregroundServiceType="location"` with the permission. *The task as it stood:* Android foreground service with the `FOREGROUND_SERVICE_LOCATION` type
+      ⇠ T-031
 
 - [x] **T-042** Permission flow: While-Using first and **fully functional**, with explicit
       start/end recording mode ⇠ T-031
@@ -3560,6 +3573,15 @@ options as language rows; it did not search plural labels). Fixed in the script.
 
 ### Privacy and compliance
 
+- [x] **T-123** ✅ **Closed 28 Dec 2026:** the video was done by 26 Oct (the lead), and Google approved the production release on 23 Nov with `ACCESS_BACKGROUND_LOCATION` in it. The declaration's own submission date and answer were never written down. *The task as it stood:* Google Play background-location review submission with demonstration video and
+      written justification ⇠ T-121, T-122
+      ✅ **Pack drafted 2026-10-07: `docs/play-background-location.md`.** The description to paste
+      (one feature, why foreground-only cannot do it), each of Google's disclosure requirements
+      mapped to the app's text (all met, and `i18n.test.ts` keeps them), and a three-shot video
+      script of about 30 s. **Left:** the video (shots 1 and 2 on the emulator, which I can film;
+      shot 3 on the P30 after an outing), then the lead submits and records the answer here.
+      ✅ **Shots 1 and 2 filmed 2026-10-07** on the emulator in English; the cut points are in the doc.
+
 - [x] **T-117** **Dependency network audit** — confirm zero SDKs transmit anything. This is
       where these apps actually leak. ⇠ T-029
       — Notes: `docs/task-notes.md` (T-117)
@@ -3711,6 +3733,20 @@ options as language rows; it did not search plural labels). Fixed in the script.
       — Notes: `docs/task-notes.md` (T-141)
 
 ## Phase 7 — Beta and launch
+
+- [x] **T-138** ✅ **Closed 28 Dec 2026:** live on Google Play since 23 Nov 2026, the store page answers today. Android only; an iPhone version stays in T-137. *The task as it stood:* Launch ⇠ T-137
+
+- [x] **T-129** ✅ **Closed 28 Dec 2026:** the lead found the 12 testers and the closed test was on day 3 of 14 on 26 Oct; production access, which needs that test, was granted (live 23 Nov). Not shown: that testers took real Madeira trips; T-132 to T-135 stay open for that. *The task as it stood:* Recruit closed beta testers taking real Madeira trips ⇠ M6
+      ⚠ **Now a hard gate (Play Console, read 2026-10-09):** production access needs a closed test
+      with **12 or more testers opted in for 14 days or more**, then Google's questions about it.
+      Testers need not be in Madeira to count; Google counts opt-ins. Version 4 is on internal
+      testing (active, not reviewed, since 2026-10-08 15:31); no pre-launch report has run there.
+      **The lead sources the 12 testers themselves** (2026-10-09, outsourced); not ours to recruit.
+      **Builds:** version 7 uploaded 2026-10-12; **version 9** (motion wake, 2026-10-13) is the one
+      to have on the closed track; 5, 6, 7 and 8 must not go to testers (field log, D-106).
+      **2026-10-21: version 11** (`bruma-0.1.0-vc11.aab`, from `09a6591`) replaces 9 and 10 for the
+      closed track. The console steps, and the two declarations that gate review (background
+      location, T-123; foreground service, new), are in `docs/archive/closed-testing.md`.
 
 - [x] **T-130** Voluntary trace export mechanism — explicit user action only, never automatic
       upload ⇠ T-125

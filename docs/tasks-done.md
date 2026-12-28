@@ -9,6 +9,13 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-392** **Tests for how the recorder is joined to the phone.** Done 2026-12-28; no app code changed. 15
+      tests on `recorder.ts`: a batch is stored before anything else looks at it, the profile and a still
+      check survive the app being killed, wake looks by alarm or timer, a GPS that never answers, a refused
+      change, D-008. Real tables, sink and settings; the GPS, alarms, provider, places and stamp
+      announcer are stand-ins. 36 breaks in a scratch copy, all caught. No fault found. **It cannot show**
+      that Android runs the alarm or wakes the app: only a phone can.
+
 - [x] **T-391** **Recording starts even when the outing's note cannot be stored.** Done 2026-12-28, on `main`
       only: not on the P30, not in Play. `buildOptions` awaited `setOutingAwakeApplied` before asking Android,
       so a locked database stopped the start and every profile change. Now noted in the diary and passed

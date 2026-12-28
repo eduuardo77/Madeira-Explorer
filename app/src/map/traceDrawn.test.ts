@@ -113,7 +113,7 @@ test('the two functions genuinely differ, so the source check below is not guard
  * This is the only kind of assertion that would have caught T-167. Since
  * D-093 the map draws **the roads travelled**, matched to the shipped network,
  * not the fixes at all, cleaned or raw: the cleaned GPS line is what the
- * project lead kept objecting to (`docs/map-lines-problem.md`).
+ * project lead kept objecting to (`docs/archive/map-lines-problem.md`).
  */
 test('NativeMapScreen draws the matched roads, not the fixes', () => {
   const source = codeOnly(readFileSync(path.join(srcRoot, 'map/NativeMapScreen.tsx'), 'utf8'));

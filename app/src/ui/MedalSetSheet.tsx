@@ -41,13 +41,16 @@ export default function MedalSetSheet({
     return stamp === undefined ? [] : [stamp];
   });
   const awardedAt = new Map(awards.map((award) => [award.place_id, award.awarded_ts]));
-  const stampSize = stripStampSize(stripGeometry(null, useWindowDimensions().width));
+  // The height in points, not '75%': a Modal measures itself without the system
+  // bars at first, so a share of it jumps on the first touch (T-382).
+  const window = useWindowDimensions();
+  const stampSize = stripStampSize(stripGeometry(null, window.width));
 
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <Pressable style={styles.scrim} onPress={onClose} accessible={false} />
-      <View style={[styles.panel, { bottom: foot }]} accessibilityViewIsModal>
-        <ScrollView contentContainerStyle={styles.content}>
+      <View style={[styles.panel, { bottom: foot, maxHeight: window.height * 0.75 }]} accessibilityViewIsModal>
+        <ScrollView style={styles.list} contentContainerStyle={styles.content} bounces={false}>
           <CategoryRow
             fixedOpen
             title={medal.name}
@@ -60,23 +63,24 @@ export default function MedalSetSheet({
             onStripWidth={() => undefined}
             onSelectStamp={onSelectStamp}
           />
-          {medal.locked && onUnlock !== undefined ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={onUnlock}
-              style={({ pressed }) => [styles.unlock, pressed && styles.pressed]}
-            >
-              <Text style={styles.unlockText}>{t('stampNews.unlock')}</Text>
-            </Pressable>
-          ) : null}
+        </ScrollView>
+        {/* Both outside the list: a set of fifteen scrolled them out of sight. */}
+        {medal.locked && onUnlock !== undefined ? (
           <Pressable
             accessibilityRole="button"
-            onPress={onClose}
-            style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+            onPress={onUnlock}
+            style={({ pressed }) => [styles.unlock, pressed && styles.pressed]}
           >
-            <Text style={styles.closeText}>{t('stampNews.close')}</Text>
+            <Text style={styles.unlockText}>{t('stampNews.unlock')}</Text>
           </Pressable>
-        </ScrollView>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          onPress={onClose}
+          style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+        >
+          <Text style={styles.closeText}>{t('stampNews.close')}</Text>
+        </Pressable>
       </View>
     </Modal>
   );
@@ -88,14 +92,15 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    maxHeight: '75%',
     // The paler sheet, which the stamps' borders are checked against (`contrast.test.ts`).
     backgroundColor: album.surface,
     borderRadius: radius.sheet,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: album.hairline,
+    overflow: 'hidden',
   },
-  content: { paddingVertical: spacing.md },
+  list: { flexGrow: 0, flexShrink: 1 },
+  content: { paddingTop: spacing.md },
   unlock: {
     marginHorizontal: spacing.lg,
     marginTop: spacing.md,
@@ -106,7 +111,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   unlockText: { color: album.actionText, fontSize: fontSize.body, fontWeight: '700' },
-  close: { minHeight: MIN_TAP_TARGET, alignItems: 'center', justifyContent: 'center', marginTop: spacing.sm },
+  close: { minHeight: MIN_TAP_TARGET, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
   closeText: { color: album.tint, fontSize: fontSize.body },
   pressed: { opacity: 0.6 },
 });

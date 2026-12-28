@@ -1,6 +1,6 @@
 /**
  * The recorder's profile switching, with its storage, provider and clock
- * passed in (E3, A3 of the 30 Oct fix plan, `docs/fix-plan-2026-10-30.md`).
+ * passed in (E3, A3 of the 30 Oct fix plan, `docs/archive/fix-plan-2026-10-30.md`).
  *
  * WHY THIS EXISTS
  * ---------------

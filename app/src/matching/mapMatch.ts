@@ -6,7 +6,7 @@
  * Until D-093 the map drew the phone's own positions joined by straight
  * lines. The project lead asked, three times, for the map to *"only highlight
  * the real roads which you can see on Google Maps"*, and the measurements
- * behind `docs/map-lines-problem.md` showed why the GPS line could not do it:
+ * behind `docs/archive/map-lines-problem.md` showed why the GPS line could not do it:
  * a phone at rest drifts smoothly along lines nobody walked, a recorder that
  * misses a stretch draws a chord across the mountains, and a line of fixes is
  * at best as close to the street as the GPS was. This module decides which

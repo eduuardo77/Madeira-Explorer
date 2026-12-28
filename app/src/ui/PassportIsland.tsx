@@ -47,6 +47,7 @@ import { placeDesign } from './placeDesign';
 import type { StampAward } from '../storage/types';
 import { deviceLanguage, n, t } from '../i18n';
 import { DATE_LOCALES } from '../i18n/languages';
+import ChevronMark from './ChevronMark';
 import Padlock from './Padlock';
 import StampArt from './StampArt';
 import { album, fontSize, MIN_TAP_TARGET, reward, spacing } from './theme';
@@ -536,7 +537,7 @@ function OnePlace({
         </Text>
       </View>
       <View style={[styles.action, state === 'waiting' ? styles.actionGold : null]}>
-        {state === 'waiting' ? <Padlock size={18} /> : <Text style={styles.chevron}>›</Text>}
+        {state === 'waiting' ? <Padlock size={18} /> : <ChevronMark size={22} color={album.tint} />}
       </View>
     </Pressable>
   );
@@ -595,7 +596,6 @@ const styles = StyleSheet.create({
   lineGold: { color: album.goldInk },
   action: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0A5AAE1F' },
   actionGold: { backgroundColor: reward.goldButton },
-  chevron: { color: album.tint, fontSize: fontSize.title, fontWeight: '600', marginTop: -2 },
   pressed: { opacity: 0.7 },
   lockOver: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   listHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 12, paddingTop: 8, paddingBottom: 4 },

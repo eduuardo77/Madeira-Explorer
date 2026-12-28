@@ -374,7 +374,9 @@ export default function PrimaryOverlay({
               hitSlop={NOTICE_DISMISS_HIT_SLOP}
               style={({ pressed }) => [styles.noticeDismiss, pressed && styles.pressed]}
             >
-              <Text style={[styles.noticeDismissText, { color: warningBanner.ink }]}>×</Text>
+              <Svg width={20} height={20} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <Path d="M6 6 L18 18 M18 6 L6 18" stroke={warningBanner.ink} strokeWidth={2.5} strokeLinecap="round" fill="none" />
+              </Svg>
             </Pressable>
           )}
         </View>
@@ -764,10 +766,6 @@ const styles = StyleSheet.create({
     height: MIN_TAP_TARGET,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  noticeDismissText: {
-    fontSize: fontSize.title,
-    lineHeight: fontSize.title + 2,
   },
   bottom: {
     position: 'absolute',

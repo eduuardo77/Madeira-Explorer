@@ -19,6 +19,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { APP_NAME } from '../brand';
 import { deviceLanguage, t } from '../i18n';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
@@ -133,7 +134,9 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
     return (
       <View style={[styles.root, styles.centre]}>
         <View style={styles.check}>
-          <Text style={styles.checkMark}>{'✓'}</Text>
+          <Svg width={44} height={44} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Path d="M5 12.5 L10 17.5 L19.5 7" stroke={ON_VIDEO} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </Svg>
         </View>
         <Text style={styles.heading}>{t(result.saved ? 'video.saved.title' : 'video.notSaved.title')}</Text>
         <Text style={styles.sub}>{result.saved ? t('video.saved.where', { app: APP_NAME }) : t('video.notSaved.hint')}</Text>
@@ -255,7 +258,7 @@ function TextButton({ label, onPress }: { label: string; onPress: () => void }) 
 
 /** The preview's share of the screen's width. */
 const PREVIEW_WIDTH = 0.72;
-/** Words over the video's own dark sea, which is what shows before it plays. */
+/** Words over the video's own dark sea, which is what shows before it plays, and the tick on its green disc. */
 const ON_VIDEO = '#FFFFFF';
 
 const styles = StyleSheet.create({
@@ -279,13 +282,12 @@ const styles = StyleSheet.create({
   secondary: { minHeight: MIN_TAP_TARGET, borderRadius: radius.card, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { color: colors.text, fontSize: fontSize.body, fontWeight: '600' },
   textButton: { minHeight: MIN_TAP_TARGET, justifyContent: 'center', paddingHorizontal: spacing.md },
-  link: { color: colors.tint, fontSize: fontSize.body, fontWeight: '600' },
+  link: { color: colors.tint, fontSize: fontSize.body, fontWeight: '600', textAlign: 'center' },
   pressed: { opacity: 0.6 },
   message: { color: colors.textMuted, fontSize: fontSize.body, textAlign: 'center', marginBottom: spacing.md },
   heading: { color: colors.text, fontSize: fontSize.title, fontWeight: '700', marginTop: spacing.md },
   sub: { color: colors.textMuted, fontSize: fontSize.small, textAlign: 'center', marginTop: spacing.xs },
   note: { color: colors.textMuted, fontSize: fontSize.small, textAlign: 'center', marginTop: spacing.sm, paddingHorizontal: spacing.lg },
   check: { width: 84, height: 84, borderRadius: 42, backgroundColor: colors.good, alignItems: 'center', justifyContent: 'center' },
-  checkMark: { color: '#FFFFFF', fontSize: fontSize.largeTitle, fontWeight: '700' },
   stack: { alignSelf: 'stretch', marginTop: spacing.xl, gap: spacing.sm, paddingHorizontal: spacing.md },
 });

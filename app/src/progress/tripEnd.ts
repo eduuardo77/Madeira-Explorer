@@ -76,7 +76,7 @@ export const MIN_DEPARTURE_DWELL_SECONDS = 45 * 60;
  * showed one day. The lead, who lives on the island, read it as all their data
  * lost. A resident has three quiet days all the time. A trip now ends only at
  * the airport, on leaving the archipelago or by *Terminar viagem*; whether
- * trips should end at all is open (`docs/trip-ending-question.md`, T-314).
+ * trips should end at all is open (`docs/archive/trip-ending-question.md`, T-314).
  *
  * What three days was for, kept because the number may come back:
  * ⚠ **D-012 says "24h+"; this was deliberately three days.** Silence is

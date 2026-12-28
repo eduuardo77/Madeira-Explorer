@@ -71,7 +71,13 @@ async function buildOptions(
   const outing = await readOutingClock(Date.now());
   const walking = outing.inProgress;
   const sampled = effectiveProfile(profile, outing);
-  await setOutingAwakeApplied(sampled !== profile);
+  try {
+    await setOutingAwakeApplied(sampled !== profile);
+  } catch (error) {
+    // T-391: a note for the gate, and never worth the recording itself. Lost,
+    // the worst is an outing that samples as walking for longer than it need.
+    await recordingEventDao.logError('outing note', error);
+  }
   // On Android the moving profiles need the GPS and the stationary one no
   // hold; and no GPS at home when the motion wake can serve this phone
   // (`forPlatform`, D-106).

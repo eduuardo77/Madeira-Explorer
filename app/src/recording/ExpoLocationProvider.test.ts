@@ -203,10 +203,20 @@ test('T-173: a start Android refuses reaches the caller, and the diary does not 
   assert.deepEqual(diary(), []);
 });
 
-test('recording starts even when the outing\'s note cannot be stored', { todo: 'fails: buildOptions writes setOutingAwakeApplied unguarded, before asking the OS' }, async () => {
+test('T-391: recording starts, and changes, even when the outing\'s note cannot be stored', async () => {
   await fresh();
   world.failSql = (sql) => (/INSERT INTO app_state/.test(sql) ? new Error('database is locked') : null);
   await provider.startRecording('walking');
+  assert.equal(await provider.isRecording(), true);
+  await provider.setSamplingProfile('driving');
+  assert.equal(asked()[5], 'automotive');
+  assert.deepEqual(diary(), ['error: outing note: database is locked', 'start: profile=walking', 'error: outing note: database is locked']);
+});
+
+test('T-391: with no write possible at all, Android is still asked to record', async () => {
+  await fresh();
+  world.failSql = (sql) => (/^\s*INSERT/.test(sql) ? new Error('disk full') : null);
+  await provider.startRecording('walking').catch(() => {}); // the diary's own line still throws
   assert.equal(await provider.isRecording(), true);
 });
 

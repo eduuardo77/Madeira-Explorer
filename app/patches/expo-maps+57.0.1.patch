@@ -33,7 +33,7 @@ index e7b12c8..cc2dd1a 100644
          view.selectMarker(id, options)
        }
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
-index 82450b6..63b871b 100644
+index 82450b6..42c0d0e 100644
 --- a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 +++ b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 @@ -3,6 +3,9 @@ package expo.modules.maps
@@ -216,16 +216,92 @@ index 82450b6..63b871b 100644
        }
  
        MapPolygons(
-@@ -194,7 +278,7 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -192,35 +276,60 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+         }
+       )
  
-       for ((marker, state) in markerState.value) {
-         key(marker.id) {
+-      for ((marker, state) in markerState.value) {
+-        key(marker.id) {
 -          val icon = remember(marker.icon) { getIconDescriptor(marker) }
-+          val icon = remember(marker.icon, marker.iconPng) { getIconDescriptor(marker) }
++      MapMarkers(markerState.value)
++    }
++  }
++
++  // Bruma (T-384): the first few markers at once and the rest a few a frame.
++  // Every place's pin arrives together as a zoom reaches a town, and adding 92
++  // in one frame held the main thread for some 160 ms on the P30. In a
++  // composable of its own, so a frame of these recomposes nothing else.
++  @Composable
++  @GoogleMapComposable
++  private fun MapMarkers(markers: List<Pair<MarkerRecord, MarkerState>>) {
++    val total = markers.size
++    val added = remember { mutableStateOf(0) }
++    LaunchedEffect(total) {
++      if (added.value > total) added.value = total
++      while (added.value < total) {
++        withFrameNanos { }
++        added.value = minOf(total, added.value + MARKERS_PER_FRAME)
++      }
++    }
++    for ((marker, state) in markers.take(maxOf(added.value, MARKERS_PER_FRAME))) {
++      key(marker.id) {
++        OneMarker(marker, state)
++      }
++    }
++  }
  
-           Marker(
-             state = state,
-@@ -234,7 +318,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+-          Marker(
+-            state = state,
++  @Composable
++  @GoogleMapComposable
++  private fun OneMarker(marker: MarkerRecord, state: MarkerState) {
++    val icon = remember(marker.icon, marker.iconPng) { getIconDescriptor(marker) }
++
++    Marker(
++      state = state,
++      title = marker.title,
++      snippet = marker.snippet,
++      draggable = marker.draggable,
++      anchor = marker.anchor.toOffset(),
++      zIndex = marker.zIndex,
++      icon = icon,
++      onClick = {
++        onMarkerClick(
++          // We can't send icon to js, because it's not serializable
++          // So we need to remove it from the marker record
++          MarkerRecord(
++            id = marker.id,
+             title = marker.title,
+             snippet = marker.snippet,
+-            draggable = marker.draggable,
+-            anchor = marker.anchor.toOffset(),
+-            zIndex = marker.zIndex,
+-            icon = icon,
+-            onClick = {
+-              onMarkerClick(
+-                // We can't send icon to js, because it's not serializable
+-                // So we need to remove it from the marker record
+-                MarkerRecord(
+-                  id = marker.id,
+-                  title = marker.title,
+-                  snippet = marker.snippet,
+-                  coordinates = marker.coordinates
+-                )
+-              )
+-              !marker.showCallout
+-            }
++            coordinates = marker.coordinates
+           )
+-        }
++        )
++        !marker.showCallout
+       }
+-    }
++    )
+   }
+ 
+   @Composable
+@@ -234,7 +343,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
          )
        )
      }
@@ -244,7 +320,7 @@ index 82450b6..63b871b 100644
      LaunchedEffect(cameraState.cameraMoveStartedReason) {
        // We should stop following the user's location when camera is moved manually.
        if (cameraState.cameraMoveStartedReason == CameraMoveStartedReason.GESTURE || cameraState.cameraMoveStartedReason == CameraMoveStartedReason.API_ANIMATION) {
-@@ -266,7 +361,6 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -266,7 +386,6 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
          )
        )
      }
@@ -252,7 +328,7 @@ index 82450b6..63b871b 100644
    }
  
    @Composable
-@@ -319,11 +413,96 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -319,11 +438,96 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
      remember {
        derivedStateOf {
          props.polylines.value.map { polyline ->
@@ -350,7 +426,7 @@ index 82450b6..63b871b 100644
    @Composable
    private fun polygonStateFromProps() =
      remember {
-@@ -361,6 +540,89 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -361,6 +565,89 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
      }
    }
  
@@ -440,7 +516,7 @@ index 82450b6..63b871b 100644
    suspend fun setCameraPosition(config: SetCameraPositionConfig?) {
      // Stop updating the camera position based on user location.
      manualCameraControl = true
-@@ -414,7 +676,24 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -414,7 +701,24 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
      }
    }
  
@@ -465,7 +541,7 @@ index 82450b6..63b871b 100644
      return marker.icon?.let { icon ->
        val bitmap = if (icon.`is`(toKClass<SharedRef<Drawable>>())) {
          icon.get(toKClass<SharedRef<Drawable>>()).ref.toBitmap()
-@@ -457,3 +736,174 @@ private fun MapCircles(
+@@ -457,3 +761,190 @@ private fun MapCircles(
      )
    }
  }
@@ -479,6 +555,9 @@ index 82450b6..63b871b 100644
 +// tunnels and the edge. Below it, thinner and plain (T-355).
 +private const val STREET_FROM_ZOOM = 13
 +private const val LOW_ZOOM_WIDTH = 0.75f
++
++// Bruma (T-384): see `MapMarkers`.
++private const val MARKERS_PER_FRAME = 4
 +
 +private class LitTiles(layers: List<Layer>, density: Float) : TileProvider {
 +  class Layer(val runs: List<List<LatLng>>, val record: PolylineRecord)
@@ -599,26 +678,39 @@ index 82450b6..63b871b 100644
 +  private fun fastPng(bitmap: Bitmap): ByteArray {
 +    val w = bitmap.width
 +    val h = bitmap.height
-+    val argb = IntArray(w * h)
-+    bitmap.getPixels(argb, 0, w, 0, 0, w, h) // unpremultiplied, as PNG wants
-+    val raw = ByteArray(h * (1 + w * 4))
-+    var o = 0
-+    var i = 0
-+    for (row in 0 until h) {
-+      raw[o++] = 0 // filter: none
-+      for (col in 0 until w) {
-+        val c = argb[i++]
-+        raw[o++] = (c shr 16).toByte()
-+        raw[o++] = (c shr 8).toByte()
-+        raw[o++] = c.toByte()
-+        raw[o++] = (c ushr 24).toByte()
-+      }
-+    }
++    // Bruma (T-384): a strip at a time, and only the pixels that hold something.
++    // Nearly all of a tile is empty, and turning every one of its 590,000
++    // pixels into bytes one by one was most of its cost; the picture is the same.
++    val stripRows = 32
++    val argb = IntArray(w * stripRows)
++    val rowBytes = 1 + w * 4 // the row's filter, none, then its pixels
++    val raw = ByteArray(stripRows * rowBytes)
 +    val deflater = java.util.zip.Deflater(java.util.zip.Deflater.BEST_SPEED)
-+    deflater.setInput(raw)
-+    deflater.finish()
 +    val zipped = java.io.ByteArrayOutputStream(64 * 1024)
 +    val buffer = ByteArray(64 * 1024)
++    var y = 0
++    while (y < h) {
++      val rows = minOf(stripRows, h - y)
++      bitmap.getPixels(argb, 0, w, 0, y, w, rows) // unpremultiplied, as PNG wants
++      raw.fill(0)
++      for (row in 0 until rows) {
++        var o = row * rowBytes + 1
++        for (i in row * w until (row + 1) * w) {
++          val c = argb[i]
++          if (c != 0) {
++            raw[o] = (c shr 16).toByte()
++            raw[o + 1] = (c shr 8).toByte()
++            raw[o + 2] = c.toByte()
++            raw[o + 3] = (c ushr 24).toByte()
++          }
++          o += 4
++        }
++      }
++      deflater.setInput(raw, 0, rows * rowBytes)
++      y += rows
++      if (y >= h) deflater.finish()
++      while (!deflater.needsInput() && !deflater.finished()) zipped.write(buffer, 0, deflater.deflate(buffer))
++    }
 +    while (!deflater.finished()) zipped.write(buffer, 0, deflater.deflate(buffer))
 +    deflater.end()
 +    val out = java.io.ByteArrayOutputStream(zipped.size() + 64)

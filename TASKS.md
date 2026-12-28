@@ -20,6 +20,9 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ## In progress and recent
 
+- [ ] **T-389** A fix that arrives while recording is being stopped starts the places again. Found by T-388's
+      tests, never seen on a phone. `noteRecordedPosition` decides before `stopGeofences` is done and rebuilds
+      after it. **Left:** ask again inside the queue, then drop `todo` from its test in `geofenceManager.test.ts`.
 - [~] **T-384** Faster opening. Steps 1 to 5 on `main` and the P30 (28 Dec): roads current 2.4 s after
       launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom drops fewer
       frames on the first pass over a town.

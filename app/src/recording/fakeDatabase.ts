@@ -13,6 +13,7 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import type { ActivityEvent } from './activityTimeline.ts';
 import { installFakes } from './fakeModules.ts';
+import type { CoarsePosition, GeofenceRegion, LocationProvider, PermissionLevel } from './LocationProvider.ts';
 import * as admission from './recordingAdmission.ts';
 
 const sqlite = new DatabaseSync(':memory:');
@@ -28,6 +29,13 @@ function freshWorld() {
     /** Silence that ends a trip, ms. Null as shipped (D-088 amended). */
     silenceEndsAfterMs: null as number | null,
     tripEndChecks: [] as unknown[],
+    /** What the OS watches for us; empty is nothing. */
+    regions: [] as GeofenceRegion[],
+    permission: 'always' as PermissionLevel,
+    /** The OS's cached position, whatever its age; an Error is thrown. */
+    systemFix: null as CoarsePosition | Error | null,
+    /** Runs before the OS changes what it watches; may wait, may throw. */
+    beforeRegions: async (_next: readonly GeofenceRegion[]): Promise<void> => {},
     /** Throw this instead of running a statement. Asked for every one. */
     failSql: (_sql: string): Error | null => null,
   };
@@ -91,6 +99,26 @@ const connection = {
 
 installFakes({
   'expo-sqlite': { openDatabaseAsync: async () => connection },
+  ExpoLocationProvider: {
+    locationProvider: {
+      maxSimultaneousRegions: 20,
+      getPermissionLevel: async () => world.permission,
+      getLastKnownPosition: async (maxAgeMs) => {
+        await turn();
+        if (world.systemFix instanceof Error) throw world.systemFix;
+        return world.systemFix !== null && Date.now() - world.systemFix.ts <= maxAgeMs ? world.systemFix : null;
+      },
+      startGeofencing: async (regions) => {
+        await world.beforeRegions(regions);
+        world.regions = regions;
+      },
+      stopGeofencing: async () => {
+        await world.beforeRegions([]);
+        world.regions = [];
+      },
+      isGeofencing: async () => world.regions.length > 0,
+    } satisfies Partial<LocationProvider>,
+  },
   // The real rules, with the silence that ends a trip open to a test.
   recordingAdmission: {
     ...admission,

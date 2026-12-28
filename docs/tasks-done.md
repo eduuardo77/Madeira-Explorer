@@ -9,6 +9,13 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
+- [x] **T-388** **Tests for which places are watched.** Done 2026-12-28; no app code changed. 21 tests on
+      `geofenceManager`, on `fakeDatabase.ts` with the OS's region list added; a relaunch is a fresh copy
+      of the module on the same database. Held: a failure never empties what is watched, stopped stays
+      stopped across launches, a missed anchor exit is repaired, the later of two rebuilds wins. 26 breaks
+      in a scratch copy: 25 caught, one changes nothing (`shouldRebuild` repeats the null anchor check).
+      **Found, not fixed: T-389**, kept as a failing *todo* test so it cannot be forgotten.
+
 - [x] **T-387** **The diary counts a retried batch once.** Done 2026-12-28, on `main` only: not on the P30,
       not in Play. After a released handle `insertFixes` runs its transaction again, and the count kept
       the undone try (*4 fixes* for 3). Reset inside the transaction; the T-142 test failed first. Stored

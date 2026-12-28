@@ -41,6 +41,39 @@ stamp pass, in a `finally` so that a road failure cannot cost a stamp.
 was not what held the roads up. The order is kept, it costs nothing seen, but the gain is in step 2.
 A launch now looks for newly earned stamps after the roads, so a few seconds later than before.
 
+**Steps 2 to 5 (28 Dec 2026, the lead: "make the steps 2 to 5... test if everything was well executed").**
+Same phone, same trip, field build `9ada811`.
+
+| | Before | After |
+|---|---|---|
+| 2. Launch to current roads | 5.0 to 7.6 s, median 5.3 s (15 launches) | 2.2 to 2.4 s (8 launches) |
+| 2. of it, the road network | 2.4 to 3.6 s | 54 to 85 ms |
+| 2. First launch after an install or update | as above | 5.7 to 6.1 s (3 launches), no gain: it decodes once |
+| 3. Passport's first opening, longest frame | 450 to 568 ms | 300 ms bucket, 6 of 6 |
+| 4. Stamp measuring, 3 new fixes, **on the PC** | 12.0 ms | 1.9 ms; not measured on the P30 |
+| 5. Worst gap in a zoom run, median | ~190 ms (5 runs, 116 to 232) | 99 ms (8 runs, 83 to 215) |
+| 5. Zoom, fps in motion | 49.9 to 53.3 | 47.3 to 55.5: about the same |
+| Pan (not touched) | 59.1 fps, 0 stalls | 58.1 fps, 0 stalls |
+
+- **2.** `unpackedRoads` (pure) and `unpackedRoadsFile`: the decoded graph is written to the cache, 15 MB,
+  8 s after the first launch, and read back after that. **Not** made at build time as first planned:
+  shipping the arrays would add about 7 MB to every download. The JSON stays the source. The file is
+  named by `content/roads.version.json` (written by `build-roads.mjs`) and `UNPACKED_FORMAT`: **raise
+  the format if `decodeRoadGraph` changes**; a golden digest in the test fails to say so. Cut short on
+  purpose, and deleted, on the P30: decoded, rewritten, fast again on the next launch.
+- **3.** `react-native-svg` patch: each text asked Android for its own varied copy of the font. What is left
+  has no single cause; about a third is interpreted code, which a debuggable build has more of.
+- **4.** `traceEvidence`: a place is measured again only when a new fix falls near it. It keeps
+  measurements, never verdicts. On trip 31, 61 passes gave the same readings as the whole trip each time.
+- **5.** `expo-maps` patch: one shared pin picture (no gain seen alone), pins added four a frame, and a lit
+  tile's empty pixels skipped. ⚠ `ByteArray.fill` is a slow loop on Android 10: it cost 240 ms of a zoom
+  until replaced by `System.arraycopy`. **Partly fixed:** the first zoom into town level still pauses,
+  because every tile there is painted for the first time on all of Google's threads. Fewer threads would
+  ease it but bring back the lines vanishing at a zoom (T-355), so not done. One run of the 8 had
+  two 215 ms stalls in motion; not seen again, cause not found.
+- Checked after: 389,207 m lit in 1,094 lines, as before; 33 stamps and every fix kept against the backup;
+  no error in the diary; recorder in the foreground; pins, passport and a pin's card seen.
+
 ### T-367
 
 - [ ] **T-367** **The trip video: a map with life in it, and motion that eases (15 Dec, the lead: "the map looks

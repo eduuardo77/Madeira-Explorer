@@ -20,9 +20,9 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ## In progress and recent
 
-- [~] **T-384** Faster opening. Step 1 done, on `main` and the P30 (28 Dec): roads rebuilt only when one
-      changed. Launch **not** faster. **Left:** (2) the road network prepared at build time, ~2.6 s of
-      every launch; (3) the passport's first opening, frozen ~0.5 s; the next store version.
+- [~] **T-384** Faster opening. Steps 1 to 5 on `main` and the P30 (28 Dec): roads current 2.4 s after
+      launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom's pause about halved, not gone.
+      **Left:** the next store version.
 - [~] **T-383** Overall polish: video, timelapse and medal screens. On `main` and the P30 (28 Dec).
       Not seen: a locked medal's sheet, a phone that cannot save, English, German. **Left:** the
       lead's eye, the next store version.

@@ -376,6 +376,9 @@ function forEachCandidate(
   }
 }
 
+/** The widest a corridor can be, in degrees either way, with room to spare. */
+export const CORRIDOR_PAD_DEG = (CORRIDOR_M + MAX_ACCURACY_SLACK_M) / 110_540 + 0.0005;
+
 /** The bounding box of the trace, widened by the widest corridor allowed. */
 function boundsOf(fixes: readonly TraceFix[]): {
   north: number;
@@ -396,8 +399,7 @@ function boundsOf(fixes: readonly TraceFix[]): {
     east = Math.max(east, fix.lon);
     west = Math.min(west, fix.lon);
   }
-  // The widest a corridor can be, in degrees, with room to spare.
-  const pad = (CORRIDOR_M + MAX_ACCURACY_SLACK_M) / 110_540 + 0.0005;
+  const pad = CORRIDOR_PAD_DEG;
   return { north: north + pad, south: south - pad, east: east + pad, west: west - pad };
 }
 

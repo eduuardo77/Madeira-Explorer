@@ -68,6 +68,12 @@ export function mergeAppended(existing: readonly TraceRow[], added: readonly Tra
 }
 
 let cached: CachedTrace | null = null;
+let generation = 0;
+
+/** Changes when rows are erased or replaced: anything worked out from them is void (T-384). */
+export function traceGeneration(): number {
+  return generation;
+}
 
 export function cachedTrace(): CachedTrace | null {
   return cached;
@@ -80,4 +86,5 @@ export function keepTrace(trace: CachedTrace): void {
 /** Erase-all and a restore: the rows the cache holds may no longer exist. */
 export function forgetTraceRows(): void {
   cached = null;
+  generation += 1;
 }

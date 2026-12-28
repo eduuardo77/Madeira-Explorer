@@ -18,6 +18,10 @@
  * life of the process once decoded. Matching runs the same way, and the map's
  * chains are kept in `matched_chain` so a cold start only matches what the
  * recorder added since (`chainStore.ts`).
+ *
+ * T-384: decoded once per install or update, then read back ready-made on
+ * every later launch (`unpackedRoads.ts`). The JSON stays the source and the
+ * way back: with no usable copy, it is decoded as above.
  */
 
 import { carRoadShare, type Box as CarShareBox } from './carRoadShare';
@@ -34,6 +38,7 @@ import type { MatchedChain, MatchFix, MatchStats } from './mapMatch';
 import { markFixes, mergeExport, resumeExport } from './exportStore';
 import { decodeRoadGraphInSteps } from './roadGraph';
 import type { DecodePhase, RoadFile, RoadGraph } from './roadGraph';
+import { keepUnpacked, readUnpacked } from './unpackedRoadsFile';
 import {
   chainTimedRuns,
   clipOutsideCircles,
@@ -50,6 +55,8 @@ import { simplifyLine } from '../map/simplifyLine';
 const SLICE_MS = 12;
 
 export type NetworkTimings = {
+  /** Whether the ready-made copy was used (T-384); then only `wallMs` is not zero. */
+  unpacked: boolean;
   /** Evaluating the bundled JSON on first use. */
   requireMs: number;
   /** Time spent in each decode phase, summed over slices. */
@@ -69,7 +76,7 @@ export function loadRoadGraph(): Promise<RoadGraph> {
     return Promise.resolve(graph);
   }
   if (loading === null) {
-    loading = decodeInSlices().catch((error: unknown) => {
+    loading = readOrDecode().catch((error: unknown) => {
       loading = null; // a later caller may try again
       throw error;
     });
@@ -80,6 +87,25 @@ export function loadRoadGraph(): Promise<RoadGraph> {
 /** How loading the network went, once it has; null before. */
 export function networkTimings(): NetworkTimings | null {
   return timings;
+}
+
+async function readOrDecode(): Promise<RoadGraph> {
+  const started = Date.now();
+  const ready = await readUnpacked();
+  if (ready === null) {
+    const decoded = await decodeInSlices();
+    keepUnpacked(decoded);
+    return decoded;
+  }
+  graph = ready;
+  timings = {
+    unpacked: true,
+    requireMs: 0,
+    phaseMs: { geometry: 0, lengths: 0, junctions: 0, grid: 0 },
+    wallMs: Date.now() - started,
+    slices: 0,
+  };
+  return graph;
 }
 
 async function decodeInSlices(): Promise<RoadGraph> {
@@ -101,7 +127,7 @@ async function decodeInSlices(): Promise<RoadGraph> {
   // (T-254, memory). Only after a successful decode, so a retry still has them.
   file.edgeGeometry = [];
   file.edgeNodes = [];
-  timings = { requireMs, phaseMs, wallMs: Date.now() - started, slices: run.slices };
+  timings = { unpacked: false, requireMs, phaseMs, wallMs: Date.now() - started, slices: run.slices };
   return graph;
 }
 

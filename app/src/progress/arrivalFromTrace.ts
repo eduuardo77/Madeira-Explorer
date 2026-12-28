@@ -117,6 +117,15 @@ export function indexArrivals(fixes: readonly TraceFix[]): ArrivalIndex {
   return { fixes, grid };
 }
 
+/** How far from the centre, in degrees, a fix may lie and still count: a little beyond the circle. */
+export function arrivalReach(geofence: PlaceGeofence): { latReach: number; lonReach: number } {
+  const reachM = (geofence.radiusM + MAX_ACCURACY_SLACK_M) * 1.1;
+  return {
+    latReach: reachM / 110_000,
+    lonReach: reachM / (110_000 * Math.cos((geofence.lat * Math.PI) / 180)),
+  };
+}
+
 /** The fixes in the cells under a box, in the trace's own order. */
 function fixesInBox(
   { fixes, grid }: ArrivalIndex,
@@ -157,9 +166,7 @@ export function findArrivals(
   // worked out (T-254: the pass runs once a minute while recording, and this
   // scan was 1.3 s of it on a 2,600-fix trip on the P30). A position that is
   // not a number fails the comparison, as it failed the old finite check.
-  const reachM = (geofence.radiusM + MAX_ACCURACY_SLACK_M) * 1.1;
-  const latReach = reachM / 110_000;
-  const lonReach = reachM / (110_000 * Math.cos((geofence.lat * Math.PI) / 180));
+  const { latReach, lonReach } = arrivalReach(geofence);
   const candidates =
     'grid' in trace ? fixesInBox(trace, geofence.lat, geofence.lon, latReach, lonReach) : trace;
   const inside = candidates

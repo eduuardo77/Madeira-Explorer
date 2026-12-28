@@ -377,6 +377,9 @@ function main() {
   };
   const text = JSON.stringify(file);
   writeFileSync(args.out, text);
+  // T-384: the version on its own, so the app can tell whether its unpacked
+  // copy is current without reading this whole file.
+  writeFileSync(args.out.replace(/\.json$/, '.version.json'), `${JSON.stringify({ version })}\n`);
 
   const km = (m) => (m / 1000).toFixed(0);
   console.log(

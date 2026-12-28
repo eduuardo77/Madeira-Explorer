@@ -28,11 +28,12 @@ import * as rawFixDao from '../storage/dao/rawFixDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import * as tripDao from '../storage/dao/tripDao';
-import { findArrivals, indexArrivals, judgeArrivals } from './arrivalFromTrace';
-import type { TraceFix } from './levadaCoverage';
-import { computeCoverage, indexTrace, judgeCoverage } from './levadaCoverage';
+import { traceGeneration } from '../storage/traceCache';
+import { judgeArrivals } from './arrivalFromTrace';
+import { judgeCoverage } from './levadaCoverage';
 import type { GeofenceCrossing } from './stampRules';
 import { judgePlace } from './stampRules';
+import { gatherEvidence, type TraceEvidence } from './traceEvidence';
 import { speedLookup } from '../recording/staleSpeed';
 
 export type AwardPassResult = {
@@ -58,6 +59,9 @@ export type AwardPassResult = {
    */
   awaitingConfirmation: { placeId: string; evidence: string; walked: WalkedEvidence | null }[];
 };
+
+/** What the last pass measured, so this one measures only places with a new fix near them (T-384). */
+let evidenceKept: TraceEvidence | null = null;
 
 const EMPTY: AwardPassResult = {
   considered: 0,
@@ -116,8 +120,14 @@ export async function runAwardPass(
     // trace-based detectors below read them too. ⚠ It used to ask the database
     // twice per visit: about four seconds at each launch on the P30 and a
     // burst of memory on every location batch (T-254, 2026-10-07).
+    const generation = traceGeneration();
     const fixes = await rawFixDao.getTraceFixes(trip.id);
-    const speedBetween = speedLookup(fixes);
+    // Prepared on the first question: most passes ask none (T-384).
+    let lookup: ReturnType<typeof speedLookup> | null = null;
+    const speedBetween: ReturnType<typeof speedLookup> = (fromTs, toTs) => {
+      lookup ??= speedLookup(fixes);
+      return lookup(fromTs, toTs);
+    };
 
     const alreadyAwarded = await stampAwardDao.getAwardedPlaceIds(trip.id);
     const result: AwardPassResult = {
@@ -135,6 +145,11 @@ export async function runAwardPass(
         continue;
       }
       result.considered += 1;
+      // Already on the page: judging it again could change nothing (T-384).
+      if (alreadyAwarded.has(place.id)) {
+        result.qualified += 1;
+        continue;
+      }
 
       const decision = judgePlace(place, crossings, speedBetween, asOfTs);
 
@@ -142,9 +157,6 @@ export async function runAwardPass(
         continue;
       }
       result.qualified += 1;
-      if (alreadyAwarded.has(place.id)) {
-        continue;
-      }
 
       const written = await stampAwardDao.award({
         trip_id: trip.id,
@@ -170,8 +182,15 @@ export async function runAwardPass(
     );
     if (traceCandidates.length > 0) {
       if (fixes.length > 0) {
-        await creditLevadasByCoverage(traceCandidates, fixes, trip.id, result, asOfTs);
-        await creditArrivalsFromTrace(traceCandidates, fixes, trip.id, result);
+        const evidence = gatherEvidence(
+          evidenceKept,
+          { tripId: trip.id, generation },
+          fixes,
+          (placeId) => getLevadaCourse(placeId)?.features[0].geometry.coordinates ?? null
+        );
+        await creditLevadasByCoverage(traceCandidates, evidence, trip.id, result, asOfTs);
+        await creditArrivalsFromTrace(traceCandidates, evidence, trip.id, result);
+        evidenceKept = evidence.kept;
       }
     }
 
@@ -190,6 +209,8 @@ export async function runAwardPass(
     return EMPTY;
   }
 }
+
+type Evidence = ReturnType<typeof gatherEvidence>;
 
 /** Places stamped on any trip but this one (T-314 C). */
 async function earlierTripsPlaceIds(tripId: number): Promise<Set<string>> {
@@ -215,23 +236,19 @@ async function earlierTripsPlaceIds(tripId: number): Promise<Set<string>> {
  */
 async function creditLevadasByCoverage(
   candidates: readonly Place[],
-  fixes: readonly TraceFix[],
+  evidence: Evidence,
   tripId: number,
   result: AwardPassResult,
   asOfTs: number
 ): Promise<void> {
-  // Prepared once for every levada: preparing the trip again for each was most
-  // of this detector's cost on a long trip (T-254).
-  const trace = indexTrace(fixes);
   for (const place of candidates.filter((place) => place.category === 'levada')) {
-    const course = getLevadaCourse(place.id);
-    if (course === null) {
+    const coverage = evidence.coverageOf(place);
+    if (coverage === null) {
       // No drawn course, so there is nothing to be beside. Normal for a levada
       // whose name did not match OSM — `validate-content.mjs` warns about it.
       continue;
     }
 
-    const coverage = computeCoverage(course.features[0].geometry.coordinates, trace);
     if (coverage.fixesOnCourse === 0) {
       continue;
     }
@@ -298,18 +315,16 @@ async function creditLevadasByCoverage(
  */
 async function creditArrivalsFromTrace(
   candidates: readonly Place[],
-  fixes: readonly TraceFix[],
+  evidence: Evidence,
   tripId: number,
   result: AwardPassResult
 ): Promise<void> {
-  // Prepared once for every geofence (T-254), as the levadas' trace is.
-  const trace = indexArrivals(fixes);
   for (const place of candidates) {
     if (place.category === 'levada' || result.newlyAwarded.includes(place.id)) {
       continue;
     }
 
-    const arrivals = place.geofences.flatMap((geofence) => findArrivals(geofence, trace));
+    const arrivals = evidence.arrivalsOf(place);
     if (arrivals.length === 0) {
       continue;
     }

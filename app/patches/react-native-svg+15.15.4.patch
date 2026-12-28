@@ -1,0 +1,58 @@
+diff --git a/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/TSpanView.java b/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/TSpanView.java
+index b6e0a38..fc40f69 100644
+--- a/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/TSpanView.java
++++ b/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/TSpanView.java
+@@ -290,6 +290,31 @@ class TSpanView extends TextView {
+   static final String additionalLigatures = "'hlig', 'cala', ";
+   static final String fontWeightTag = "'wght' ";
+ 
++  // Bruma (T-384): the fonts already varied, by the font they came from and the
++  // settings. Every text of every drawing asked Android for its own varied copy
++  // of the phone's font, which reads the font file again and starts with an
++  // empty layout cache: a quarter of the passport's first frame on a P30.
++  private static final android.util.LruCache<android.util.Pair<Typeface, String>, Typeface>
++      variedTypefaces = new android.util.LruCache<>(32);
++
++  @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
++  private static void applyVariation(Paint paint, String settings) {
++    Typeface base = paint.getTypeface();
++    if (base == null) {
++      paint.setFontVariationSettings(settings);
++      return;
++    }
++    android.util.Pair<Typeface, String> key = new android.util.Pair<>(base, settings);
++    Typeface varied = variedTypefaces.get(key);
++    if (varied == null) {
++      paint.setFontVariationSettings(settings);
++      varied = paint.getTypeface();
++      variedTypefaces.put(key, varied == null ? base : varied);
++    } else {
++      paint.setTypeface(varied);
++    }
++  }
++
+   private void applySpacingAndFeatures(Paint paint, FontData font) {
+     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+       double letterSpacing = font.letterSpacing;
+@@ -307,8 +332,8 @@ class TSpanView extends TextView {
+       }
+ 
+       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-        paint.setFontVariationSettings(
+-            fontWeightTag + font.absoluteFontWeight + font.fontVariationSettings);
++        applyVariation(
++            paint, fontWeightTag + font.absoluteFontWeight + font.fontVariationSettings);
+       }
+     }
+   }
+@@ -487,8 +512,8 @@ class TSpanView extends TextView {
+       }
+ 
+       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-        paint.setFontVariationSettings(
+-            fontWeightTag + font.absoluteFontWeight + font.fontVariationSettings);
++        applyVariation(
++            paint, fontWeightTag + font.absoluteFontWeight + font.fontVariationSettings);
+       }
+     }
+     // OpenType.js font data

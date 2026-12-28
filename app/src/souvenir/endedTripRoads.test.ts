@@ -37,6 +37,7 @@ Object.assign(globalThis, { phone });
 
 const STUBS: Record<string, string> = {
   'expo-constants': `export default { expoConfig: { version: '0.0.0' } };`,
+  unpackedRoadsFile: `export const readUnpacked = async () => null; export const keepUnpacked = () => {};`,
   poiCatalogue: `export const getContentPack = () => ({ places: [] });`,
   activityEventDao: `export const getEventsFor = async () => [];`,
   exportMatchDao: `export const getKept = async () => null; export const keep = async () => {};`,

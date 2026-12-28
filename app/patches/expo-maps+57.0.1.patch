@@ -33,7 +33,7 @@ index e7b12c8..cc2dd1a 100644
          view.selectMarker(id, options)
        }
 diff --git a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
-index 82450b6..a8b5a1f 100644
+index 82450b6..63b871b 100644
 --- a/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 +++ b/node_modules/expo-maps/android/src/main/java/expo/modules/maps/GoogleMapsView.kt
 @@ -3,6 +3,9 @@ package expo.modules.maps
@@ -440,12 +440,18 @@ index 82450b6..a8b5a1f 100644
    suspend fun setCameraPosition(config: SetCameraPositionConfig?) {
      // Stop updating the camera position based on user location.
      manualCameraControl = true
-@@ -415,6 +677,18 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+@@ -414,7 +676,24 @@ class GoogleMapsView(context: Context, appContext: AppContext) :
+     }
    }
  
++  private val iconPngDescriptors = mutableMapOf<String, BitmapDescriptor>()
++
    private fun getIconDescriptor(marker: MarkerRecord): BitmapDescriptor? {
 +    // Bruma (N12): a base64 PNG at 480 dpi, scaled to this screen's density.
 +    marker.iconPng?.let { encoded ->
++      // Bruma (T-384): one picture for every pin that shares it. Each of the
++      // map's place pins decoded its own copy, all at once, mid-zoom.
++      iconPngDescriptors[encoded]?.let { return it }
 +      val bytes = Base64.decode(encoded, Base64.DEFAULT)
 +      val options = BitmapFactory.Options().apply {
 +        inDensity = DisplayMetrics.DENSITY_XXHIGH
@@ -453,13 +459,13 @@ index 82450b6..a8b5a1f 100644
 +        inScaled = true
 +      }
 +      BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)?.let {
-+        return BitmapDescriptorFactory.fromBitmap(it)
++        return BitmapDescriptorFactory.fromBitmap(it).also { made -> iconPngDescriptors[encoded] = made }
 +      }
 +    }
      return marker.icon?.let { icon ->
        val bitmap = if (icon.`is`(toKClass<SharedRef<Drawable>>())) {
          icon.get(toKClass<SharedRef<Drawable>>()).ref.toBitmap()
-@@ -457,3 +731,174 @@ private fun MapCircles(
+@@ -457,3 +736,174 @@ private fun MapCircles(
      )
    }
  }

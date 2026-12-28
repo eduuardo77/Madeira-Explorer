@@ -10,7 +10,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
 ## ⚠⚠ CURRENT PRIORITY: the execution plan to exceed WalkNYC (2026-10-06)
 
 - [x] **T-395** **A motion permission given after the wake was armed is used at once.** Done 2026-12-28, on
-      `main` only: not on the P30, not in Play. A first install arms the wake on the way back from the
+      `main` and the P30, not in Play. A first install arms the wake on the way back from the
       *always* screen and asks for motion next; the consumer asked Google for labels only in `didRegister`,
       and Expo calls `setOptions` for a task already there. So no *still* label came, and a stop on driving
       could not sleep, until the process restarted. Now `ensureMotionWake` arms again once the permission is
@@ -18,10 +18,15 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       asks Google. Both halves are needed. **Seen on the emulator** (Android 14), a first install each time,
       in `dumpsys activity intents`: before, no `madeira-motion-wake` request after the yes, and one after a
       restart; fixed, it is there at once in the same process, and a *still* label began a still check 1 s
-      later. Four tests. **Not measured:** the battery it cost, or any real phone.
+      later. Four tests. **On the P30, 17:38 the same day**
+      (field build of `a51b58f`, database backed up first, nothing lost): permission taken away, app opened,
+      permission given back, app reopened in the same process, and the diary has *motion wake armed* a second
+      time, 12 s after the first. ⚠ The pending-request list proves nothing there: Play services kept the
+      request from before. The smoke test opened every screen. **Not measured:** the battery it cost, or a
+      first install on a real phone.
 
 - [x] **T-394** **A diary that cannot be written no longer costs the motion permission's answer.** Done
-      2026-12-28, on `main` only. `ensureActivityUpdates` and `ensureMotionWake` wrote their line unguarded;
+      2026-12-28, on `main` and the P30, not in Play. `ensureActivityUpdates` and `ensureMotionWake` wrote their line unguarded;
       a locked database read a yes as a refusal and could end *Começar passeio* in an error. Test turned on.
       With T-395: 41 breaks in a scratch copy, all caught.
 
@@ -40,7 +45,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       that Android runs the alarm or wakes the app: only a phone can.
 
 - [x] **T-391** **Recording starts even when the outing's note cannot be stored.** Done 2026-12-28, on `main`
-      only: not on the P30, not in Play. `buildOptions` awaited `setOutingAwakeApplied` before asking Android,
+      and the P30, not in Play. `buildOptions` awaited `setOutingAwakeApplied` before asking Android,
       so a locked database stopped the start and every profile change. Now noted in the diary and passed
       over. Guarded there and not in `trackingSettings`, so the failure is still written down. Lost, the note
       can leave an outing sampling as walking for longer. Two tests, seen failing first. **Left as it is:**
@@ -53,7 +58,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       30 breaks in a scratch copy, all caught (one after adding a case). **Found: T-391**, fixed the
       same day. **It cannot show** what a phone does with the options: only a phone can.
 
-- [x] **T-389** **A stop that a late fix could undo.** Done 2026-12-28, on `main` only: not on the P30, not
+- [x] **T-389** **A stop that a late fix could undo.** Done 2026-12-28, on `main` and the P30, not
       in Play. `noteRecordedPosition` still asks outside the queue, so a batch never waits for nothing, and
       asks again inside it before rebuilding (`backstopReason`). Moving the whole question inside was
       rejected: every batch would wait for any rebuild under way. Three tests, seen failing first. Two
@@ -73,7 +78,7 @@ Sections whose every task was done also carry their intro text here. Post-mortem
       in a scratch copy: 25 caught, one changes nothing (`shouldRebuild` repeats the null anchor check).
       **Found: T-389**, fixed the same day.
 
-- [x] **T-387** **The diary counts a retried batch once.** Done 2026-12-28, on `main` only: not on the P30,
+- [x] **T-387** **The diary counts a retried batch once.** Done 2026-12-28, on `main` and the P30,
       not in Play. After a released handle `insertFixes` runs its transaction again, and the count kept
       the undone try (*4 fixes* for 3). Reset inside the transaction; the T-142 test failed first. Stored
       fixes were always right. `insertSamples` has the same shape, left alone: nothing calls it in v1

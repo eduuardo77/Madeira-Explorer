@@ -10,11 +10,12 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   change is a store update now.
 - **Version 22 has had no real trip yet.** Its history is in `docs/tasks-done.md` (T-373 to T-380).
   Never upload version 20: it has the stuck video (T-370).
-- **On `main` and the P30, not in Play** (the P30 runs `bruma-field-9ada811-t384.apk` since 28 Dec; it
+- **On `main` and the P30, not in Play** (the P30 runs `tools/out/bruma-field-a51b58f-t395.apk` since 28 Dec 17:38; it
   still says 1.0.5): **T-381**, an ended trip's missing roads; **T-382** (D-120), the calmer passport page,
   with the trips and *Terminar viagem* behind *Dia X de Y* in the trip viewer; **T-384**, roads
   ready 2.4 s after launch, not 5.3; **T-383**, the polish of the
-  timelapse, video and medal screens. Smoke passed on the P30 that day.
+  timelapse, video and medal screens; and five recorder fixes, **T-387, T-389, T-391, T-394, T-395**. Smoke passed on the
+  P30 on that build.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).

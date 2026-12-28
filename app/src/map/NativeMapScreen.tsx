@@ -296,6 +296,8 @@ export default function NativeMapScreen({
   const [ready, setReady] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [traceLines, setTraceLines] = useState<VisitedLine[]>([]);
+  /** The roads on the map now, and whose snapshot is stored: the same again changes nothing (T-384). */
+  const shownRoads = useRef<{ tripId: number; lines: VisitedLine[] } | null>(null);
   const [coursePolylines, setCoursePolylines] = useState<Polyline[]>([]);
   const [marker, setMarker] = useState<
     { coordinates: { latitude: number; longitude: number }; title: string; iconPng?: string }[]
@@ -574,18 +576,19 @@ export default function NativeMapScreen({
         await readStamps();
         if (trip === null && !cancelled) {
           setTraceLines([]);
+          shownRoads.current = null;
         }
 
         // T-272: the roads and camera the map last showed, at once on a cold
-        // start; the stamp pass and the roads below run behind them and
+        // start; the roads and the stamp pass below run behind them and
         // replace them only with what they find. Not on a return to the
         // front: the map is already showing what the user left it on.
+        let shownSnapshot: string | null = null;
         if (resumeCount === 0 && trip !== null) {
-          const snapshot = decodeMapSnapshot(
-            await appStateDao.get(appStateDao.AppStateKey.MapSnapshot),
-            trip.id
-          );
+          const stored = await appStateDao.get(appStateDao.AppStateKey.MapSnapshot);
+          const snapshot = decodeMapSnapshot(stored, trip.id);
           if (snapshot !== null && !cancelled) {
+            shownSnapshot = stored;
             setTraceLines(snapshot.lines);
             setCamera(snapshot.camera);
             noteCameraCentre(snapshot.camera.coordinates);
@@ -593,100 +596,124 @@ export default function NativeMapScreen({
           }
         }
 
-        const pass = await runAwardPass();
-        const popups = await pendingStampPopups();
-        if (!cancelled) {
-          setStampNews(popups);
-        }
-        if (pass.newlyAwarded.length > 0) {
-          await readStamps();
-        }
-
-        if (trip !== null) {
-          const fixes = await rawFixDao.getTraceFixes(trip.id);
+        const checkStamps = async () => {
+          const pass = await runAwardPass();
+          const popups = await pendingStampPopups();
           if (!cancelled) {
-            // ⚠ **The roads travelled, not the GPS positions (D-093).** The
-            // phone's fixes are matched to the shipped network and what is
-            // drawn is the road's own shape, so the line sits on the street
-            // Google draws, and nothing is drawn where the phone lay still or
-            // no road matched. `traceDrawn.test.ts` fails the build if this
-            // screen goes back to drawing fixes.
-            //
-            // ⚠ T-167's lesson still applies: this is the call that decides
-            // what the user sees, and a preview tool drawing something else
-            // proves nothing about it.
-            // T-314 C: every trip's roads, the trip on show matched as before
-            // and the others as stored; a trip ending empties nothing.
-            const others = (await tripDao.getTripIds()).filter((id) => id !== trip.id);
-            const roads = await roadLinesFor(trip.id, fixes, others);
-            if (roads.fresh) {
-              // The on-device record of what matching costs: the network's
-              // decode the first time, then what each visit matched (D-093).
-              const network = networkTimings();
-              await recordingEventDao.log(
-                'map',
-                `roads: kept ${roads.keptChains} chains, matched ${roads.newChains} ` +
-                  `(${JSON.stringify(roads.stats)}) in ${roads.elapsedMs} ms, ` + // i18n-exempt: diary line, continued
-                  `${Math.round(roads.lengthM)} m lit, ${roads.lines.length} lines; ` + // i18n-exempt: diary line, continued
-                  `network ${JSON.stringify(network)}` // i18n-exempt: diary line, continued
-              );
-            }
-            setTravelledToday(
-              roads.todayM >= 100 ? formatDistance(roads.todayM, deviceLanguage()) : null
-            );
-            setTraceLines(roads.lines);
+            setStampNews(popups);
+          }
+          if (pass.newlyAwarded.length > 0) {
+            await readStamps();
+          }
+        };
 
-            // The roads lit since the user last looked, with where they are
-            // now (`returnFraming.ts`, the project lead's pick, 2026-10-04).
-            // ⚠ At mount a passport focus may be on its way and wins; on a
-            // return to the app nothing is pending, so the latch is not asked.
-            const seenRaw = await appStateDao.get(appStateDao.AppStateKey.MapSeenUntilTs);
-            const seenTs = seenRaw === null || !Number.isFinite(Number(seenRaw)) ? null : Number(seenRaw);
-            const fix = await locationProvider.getLastKnownPosition(RECENTRE_MAX_AGE_MS);
-            const user =
-              fix !== null &&
-              recentreTarget({ latitude: fix.lat, longitude: fix.lon }, ARCHIPELAGO_BOUNDS) === 'user'
-                ? ([fix.lon, fix.lat] as [number, number])
-                : null;
-            const points = returnFraming({
-              seenTs,
-              latestTs: roads.latestTs,
-              newRoute: seenTs === null ? [] : await routeSince(seenTs),
-              user,
-            });
-            const latched = resumeCount === 0 && cameraHeldByFocus.current;
-            if (!cancelled && points !== null && !latched && !reloadInsideApp.current) {
-              const fit = frame(traceBoundsOf(points), 'bottom');
-              if (fit !== null) {
-                setCamera(fit);
-                noteCameraCentre(fit.coordinates);
+        const showRoads = async () => {
+          if (trip !== null) {
+            const fixes = await rawFixDao.getTraceFixes(trip.id);
+            if (!cancelled) {
+              // ⚠ **The roads travelled, not the GPS positions (D-093).** The
+              // phone's fixes are matched to the shipped network and what is
+              // drawn is the road's own shape, so the line sits on the street
+              // Google draws, and nothing is drawn where the phone lay still or
+              // no road matched. `traceDrawn.test.ts` fails the build if this
+              // screen goes back to drawing fixes.
+              //
+              // ⚠ T-167's lesson still applies: this is the call that decides
+              // what the user sees, and a preview tool drawing something else
+              // proves nothing about it.
+              // T-314 C: every trip's roads, the trip on show matched as before
+              // and the others as stored; a trip ending empties nothing.
+              const others = (await tripDao.getTripIds()).filter((id) => id !== trip.id);
+              const roads = await roadLinesFor(trip.id, fixes, others);
+              if (roads.fresh) {
+                // The on-device record of what matching costs: the network's
+                // decode the first time, then what each visit matched (D-093).
+                const network = networkTimings();
+                await recordingEventDao.log(
+                  'map',
+                  `roads: kept ${roads.keptChains} chains, matched ${roads.newChains} ` +
+                    `(${JSON.stringify(roads.stats)}) in ${roads.elapsedMs} ms, ` + // i18n-exempt: diary line, continued
+                    `${Math.round(roads.lengthM)} m lit, ${roads.lines.length} lines ` + // i18n-exempt: diary line, continued
+                    `${roads.drawMs === null ? 'kept' : `built in ${roads.drawMs} ms`}; ` + // i18n-exempt: diary line, continued
+                    `network ${JSON.stringify(network)}` // i18n-exempt: diary line, continued
+                );
+              }
+              setTravelledToday(
+                roads.todayM >= 100 ? formatDistance(roads.todayM, deviceLanguage()) : null
+              );
+              // T-384: only roads the map is not already showing are sent to it
+              // and stored; on a cold start the snapshot is what it shows.
+              let nextSnapshot: string | null = null;
+              const shown = shownRoads.current;
+              if (shown === null || shown.lines !== roads.lines || shown.tripId !== trip.id) {
+                // T-272: what the next cold start shows at once. The island and
+                // the whole trip, centred above the controls (A11), as the map
+                // opens with nothing new; anything new since is framed below, on
+                // that showing too.
+                const whole = frame(
+                  openingBounds(
+                    traceBoundsOf(
+                      roads.lines.flatMap((line) =>
+                        line.points.map(([lat, lon]) => [lon, lat] as [number, number])
+                      )
+                    ),
+                    HOME_BOUNDS
+                  )
+                );
+                if (whole !== null && roads.lines.length > 0) {
+                  nextSnapshot = encodeMapSnapshot({ tripId: trip.id, camera: whole, lines: roads.lines });
+                }
+                if (nextSnapshot !== null && nextSnapshot === shownSnapshot) {
+                  nextSnapshot = null;
+                } else {
+                  setTraceLines(roads.lines);
+                }
+                shownRoads.current = { tripId: trip.id, lines: roads.lines };
+              }
+
+              // The roads lit since the user last looked, with where they are
+              // now (`returnFraming.ts`, the project lead's pick, 2026-10-04).
+              // ⚠ At mount a passport focus may be on its way and wins; on a
+              // return to the app nothing is pending, so the latch is not asked.
+              const seenRaw = await appStateDao.get(appStateDao.AppStateKey.MapSeenUntilTs);
+              const seenTs = seenRaw === null || !Number.isFinite(Number(seenRaw)) ? null : Number(seenRaw);
+              const fix = await locationProvider.getLastKnownPosition(RECENTRE_MAX_AGE_MS);
+              const user =
+                fix !== null &&
+                recentreTarget({ latitude: fix.lat, longitude: fix.lon }, ARCHIPELAGO_BOUNDS) === 'user'
+                  ? ([fix.lon, fix.lat] as [number, number])
+                  : null;
+              const points = returnFraming({
+                seenTs,
+                latestTs: roads.latestTs,
+                newRoute: seenTs === null ? [] : await routeSince(seenTs),
+                user,
+              });
+              const latched = resumeCount === 0 && cameraHeldByFocus.current;
+              if (!cancelled && points !== null && !latched && !reloadInsideApp.current) {
+                const fit = frame(traceBoundsOf(points), 'bottom');
+                if (fit !== null) {
+                  setCamera(fit);
+                  noteCameraCentre(fit.coordinates);
+                }
+              }
+              if (nextSnapshot !== null) {
+                await appStateDao.set(appStateDao.AppStateKey.MapSnapshot, nextSnapshot);
+              }
+              const nextSeen = nextSeenTs(seenTs, roads.latestTs);
+              if (nextSeen !== null && nextSeen !== seenTs) {
+                await appStateDao.set(appStateDao.AppStateKey.MapSeenUntilTs, String(nextSeen));
               }
             }
-            // T-272: what the next cold start shows at once. The island and
-            // the whole trip, centred above the controls (A11), as the map
-            // opens with nothing new; anything new since is framed above, on
-            // that showing too.
-            const whole = frame(
-              openingBounds(
-                traceBoundsOf(
-                  roads.lines.flatMap((line) =>
-                    line.points.map(([lat, lon]) => [lon, lat] as [number, number])
-                  )
-                ),
-                HOME_BOUNDS
-              )
-            );
-            if (roads.fresh && whole !== null && roads.lines.length > 0) {
-              await appStateDao.set(
-                appStateDao.AppStateKey.MapSnapshot,
-                encodeMapSnapshot({ tripId: trip.id, camera: whole, lines: roads.lines })
-              );
-            }
-            const nextSeen = nextSeenTs(seenTs, roads.latestTs);
-            if (nextSeen !== null && nextSeen !== seenTs) {
-              await appStateDao.set(appStateDao.AppStateKey.MapSeenUntilTs, String(nextSeen));
-            }
           }
+        };
+
+        // T-384: the roads first, they are what the map is opened for. ⚠ The
+        // stamp pass runs even when the roads fail: a stamp is never lost to a map.
+        try {
+          await showRoads();
+        } finally {
+          await checkStamps();
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);

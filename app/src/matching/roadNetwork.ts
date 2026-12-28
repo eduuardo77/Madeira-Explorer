@@ -28,7 +28,7 @@ import * as matchedChainDao from '../storage/dao/matchedChainDao';
 import * as rawFixDao from '../storage/dao/rawFixDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import { activitiesAt } from '../recording/activityTimeline';
-import { chainVersion, finishedPoint, fromStored, isFinished, keptBefore, resumeFrom, toStored } from './chainStore';
+import { chainVersion, finishedPoint, fromStored, isFinished, keptBefore, resumeFrom, sameRoads, toStored } from './chainStore';
 import { matchTraceInSteps, MOTION_CONTEXT_MS } from './mapMatch';
 import type { MatchedChain, MatchFix, MatchStats } from './mapMatch';
 import { markFixes, mergeExport, resumeExport } from './exportStore';
@@ -153,6 +153,8 @@ export type RoadLines = {
   newChains: number;
   /** Time spent matching this time, summed over slices, for the diary. */
   elapsedMs: number;
+  /** Time spent building `lines`, for the diary; null when the last ones stood (T-384). */
+  drawMs: number | null;
   /** False when this is the in-memory answer and nothing was done now. */
   fresh: boolean;
 };
@@ -163,6 +165,31 @@ export type RoadLines = {
  * the simple and safe choice while a trip is thousands of fixes, not millions.
  */
 let cached: { key: string; value: RoadLines; chains: MatchedChain[]; day: number } | null = null;
+
+/**
+ * The lines last built, with the chains they were built from (T-384). While
+ * recording, nearly every return to the map brings one more fix and no new
+ * road; the same array back is what tells the map there is nothing to redraw.
+ */
+let drawn: { version: string; lit: readonly MatchedChain[]; lines: VisitedLine[]; lengthM: number } | null = null;
+
+function linesFor(network: RoadGraph, lit: readonly MatchedChain[]): { lines: VisitedLine[]; lengthM: number; drawMs: number | null } {
+  if (drawn !== null && drawn.version === network.version && sameRoads(drawn.lit, lit)) {
+    return { lines: drawn.lines, lengthM: drawn.lengthM, drawMs: null };
+  }
+  const started = Date.now();
+  const visited = visitedEdges(network, lit);
+  // Drawn only: fewer points for the map; the lengths are untouched.
+  // T-356: with the matcher's hops drawn as short links, so a walk across a
+  // square OpenStreetMap leaves unjoined does not light a piece touching nothing.
+  const lines = [...visitedLines(network, visited), ...hopLines(network, lit)].map((line) => ({
+    ...line,
+    points: simplifyLine(line.points),
+  }));
+  const lengthM = visitedLengthM(visited);
+  drawn = { version: network.version, lit, lines, lengthM };
+  return { lines, lengthM, drawMs: Date.now() - started };
+}
 
 function keyOf(network: RoadGraph, fixes: readonly MatchFix[]): string {
   const first = fixes[0]?.ts ?? 0;
@@ -221,16 +248,8 @@ export async function roadLinesFor(
   // T-314 C: a road driven on two trips is one road, so the trips are merged
   // edge by edge before anything is drawn; lines never stack.
   const lit = earlier.length === 0 ? chains : [...earlier, ...chains];
-  const visited = visitedEdges(network, lit);
   const value: RoadLines = {
-    // Drawn only: fewer points for the map; the lengths above are untouched.
-    // T-356: with the matcher's hops drawn as short links, so a walk across a
-    // square OpenStreetMap leaves unjoined does not light a piece touching nothing.
-    lines: [...visitedLines(network, visited), ...hopLines(network, lit)].map((line) => ({
-      ...line,
-      points: simplifyLine(line.points),
-    })),
-    lengthM: visitedLengthM(visited),
+    ...linesFor(network, lit),
     todayM: litSinceM(network, chains, startOfToday()),
     latestTs: latestMatchedTs(chains),
     stats: run.value.stats,

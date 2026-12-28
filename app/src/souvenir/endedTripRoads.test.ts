@@ -166,3 +166,25 @@ test('an ended trip is finished once, not at every launch', async () => {
 
   assert.deepEqual(phone.traceReads, []);
 });
+
+test('a fix that lights nothing new hands back the very lines on show; a new road, new ones (T-384)', async () => {
+  phone.fixes.set(7, dayOne);
+  const first = await roadLinesFor(7, dayOne);
+  const last = dayOne[dayOne.length - 1];
+  const still = [...dayOne, { ...last, ts: last.ts + 10_000, speed_mps: 0.05 }];
+
+  const second = await roadLinesFor(7, still);
+  assert.equal(second.fresh, true, 'the new fix was matched');
+  assert.equal(second.lines, first.lines, 'the same array, so the map has nothing to redraw');
+  assert.equal(second.lengthM, first.lengthM);
+
+  const third = await roadLinesFor(7, wholeTrip);
+  assert.notEqual(third.lines, first.lines);
+  assert.ok(Math.abs(third.lengthM - wholeM) < 1, `${third.lengthM} m lit, ${wholeM} m travelled`);
+
+  // Another trip's roads joining these are roads too.
+  phone.fixes.set(8, dayOne);
+  await roadLinesFor(8, dayOne);
+  const joined = await roadLinesFor(8, dayOne, [7]);
+  assert.ok(joined.lengthM > first.lengthM + 1000);
+});

@@ -131,6 +131,16 @@ test('NativeMapScreen draws the matched roads, not the fixes', () => {
 });
 
 /**
+ * T-384: the roads go first, and a road failure must not cost a stamp, which
+ * the old order gave for free. A `finally` is what keeps that.
+ */
+test('NativeMapScreen loads the roads before the stamp pass, which runs even if they fail', () => {
+  const source = codeOnly(readFileSync(path.join(srcRoot, 'map/NativeMapScreen.tsx'), 'utf8'));
+
+  assert.match(source, /try \{\s*await showRoads\(\);\s*\} finally \{\s*await checkStamps\(\);\s*\}/);
+});
+
+/**
  * The film leaves the phone. It must use the export path
  * (masked fixes, then cut at the mask circle: `matching/roadTrace.ts` says why
  * masking fixes is no longer enough), never the map's private lines.

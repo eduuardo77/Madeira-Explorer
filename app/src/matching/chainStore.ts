@@ -103,6 +103,35 @@ export function isFinished(progress: MatchProgress | null, version: string, last
   return resumeFrom(progress, version) > lastFixTs;
 }
 
+/** A stored offset is rounded to the centimetre, so the same place can read this far apart. */
+const SAME_OFFSET_M = 0.011;
+
+/**
+ * Whether two readings travelled exactly the same roads, so what was drawn for
+ * one stands for the other (T-384). Only the stretches count: the times and
+ * the confidence draw nothing. Order counts, because the lines follow it.
+ */
+export function sameRoads(a: readonly MatchedChain[], b: readonly MatchedChain[]): boolean {
+  return (
+    a.length === b.length &&
+    a.every((chain, i) => {
+      const other = b[i];
+      return (
+        chain === other ||
+        (chain.pieces.length === other.pieces.length &&
+          chain.pieces.every((piece, j) => {
+            const twin = other.pieces[j];
+            return (
+              piece.edge === twin.edge &&
+              Math.abs(piece.from - twin.from) < SAME_OFFSET_M &&
+              Math.abs(piece.to - twin.to) < SAME_OFFSET_M
+            );
+          }))
+      );
+    })
+  );
+}
+
 /** The kept chains that stand: those that began before the resume point. */
 export function keptBefore(stored: readonly StoredChain[], fromTs: number): StoredChain[] {
   return stored.filter((chain) => chain.firstTs < fromTs);

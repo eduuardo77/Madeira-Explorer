@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { finishedPoint, fromStored, isFinished, keptBefore, resumeFrom, toStored, type StoredChain } from './chainStore.ts';
+import { finishedPoint, fromStored, isFinished, keptBefore, resumeFrom, sameRoads, toStored, type StoredChain } from './chainStore.ts';
 import { matchTrace, MOTION_CONTEXT_MS, type MatchedChain, type MatchFix } from './mapMatch.ts';
 import { decodeRoadGraph, pointAt, type RoadFile } from './roadGraph.ts';
 import { visitedEdges } from './visitedRoads.ts';
@@ -52,6 +52,22 @@ test('a trip is finished only once matching passed its last fix, under this vers
   assert.equal(isFinished({ version: 'v2', resumeTs: 5000 }, 'v2', 5000), false);
   assert.equal(isFinished({ version: 'v2', resumeTs: finishedPoint(5000) }, 'v2', 5000), true);
   assert.equal(isFinished({ version: 'v1', resumeTs: finishedPoint(5000) }, 'v2', 5000), false, 'a new matcher starts again');
+});
+
+test('the same roads: every stretch as before, whatever the times and confidence (T-384)', () => {
+  const chain = (to: number, edge = 7): MatchedChain => ({
+    pieces: [{ edge, from: 12.3456, to }],
+    anchors: [{ ts: 1000, atM: 0 }, { ts: 11000, atM: 60 }],
+    confidence: 0.9,
+  });
+  const before = [chain(80), chain(40, 9)];
+  assert.equal(sameRoads(before, [chain(80), { ...chain(40, 9), confidence: 0.5, anchors: [{ ts: 1, atM: 0 }] }]), true);
+  assert.equal(sameRoads(before, before.map((each) => fromStored(toStored(each)))), true, 'written down to the centimetre');
+  assert.equal(sameRoads(before, [chain(80), chain(40.5, 9)]), false, 'half a metre further along the road');
+  assert.equal(sameRoads(before, [chain(80), chain(40, 8)]), false, 'another road');
+  assert.equal(sameRoads(before, [chain(80)]), false, 'a chain fewer');
+  assert.equal(sameRoads(before, [chain(40, 9), chain(80)]), false, 'another order draws in another order');
+  assert.equal(sameRoads([], []), true);
 });
 
 /** The shipped network, for a realistic trip. */

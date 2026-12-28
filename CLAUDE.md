@@ -18,13 +18,14 @@ them whole is the main reason a session gets expensive.
 ```bash
 grep -A40 "^## D-032" docs/decisions-full.md   # a decision in full
 grep -A30 "^### T-052a" docs/task-notes.md     # why a finished task went the way it did
+sed -n '/^### T-158$/,/^### /p' docs/task-history.md   # an open task's full notes
 ```
 
 - `DECISIONS.md` — a one-line index of the decisions; full text in `docs/decisions-full.md`.
   **Read D-032 before starting anything large**: it defines v1 scope and deletes work you might
   otherwise begin.
-- `TASKS.md` — the open tasks, each with its current state in a few lines. A long task's full
-  working notes are in `docs/task-history.md`; finished tasks in `docs/tasks-done.md`;
+- `TASKS.md` — the open tasks, each in about three lines. **Read a task's
+  full notes before working on it**: they are in `docs/task-history.md`; finished tasks in `docs/tasks-done.md`;
   post-mortems in `docs/task-notes.md`. All three: grep only.
 - `docs/README.md` — the map of `docs/`. `docs/archive/` is finished work: history, not instructions.
 - `CONTEXT.md` — the *why*. **§6 conventions** and **§9 the doc protocol** before writing code;

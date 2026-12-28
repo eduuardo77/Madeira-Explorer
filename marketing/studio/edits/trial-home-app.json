@@ -1,0 +1,80 @@
+{
+  "slug": "trial-home-app",
+  "template": "Phone",
+  "language": "en",
+  "brief": "../briefs/trial-still-not-home.md",
+  "phone": {
+    "field": "green",
+    "enter": 0,
+    "open": 4.4,
+    "close": 8.1,
+    "demoNote": "Demo trip."
+  },
+  "shots": [
+    {
+      "clip": "trip:app-home",
+      "in": 2.1,
+      "out": 5.2,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-home",
+      "in": 5.2,
+      "out": 8.4,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-home",
+      "in": 8.4,
+      "out": 10.6,
+      "gainDb": -60
+    },
+    {
+      "clip": "trip:app-home",
+      "in": 12.7,
+      "out": 14.9,
+      "gainDb": -60
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "dur": 2.2,
+      "text": "I landed\nan hour ago.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "none"
+    },
+    {
+      "at": 2.3,
+      "dur": 2.2,
+      "text": "I’m still\nnot home.",
+      "slot": "hook",
+      "style": "hook",
+      "shade": "none"
+    },
+    {
+      "at": 8.5,
+      "dur": 2.15,
+      "text": "Every road you drive,\ndrawn for you.",
+      "slot": "field",
+      "style": "hook"
+    },
+    {
+      "at": 8.5,
+      "dur": 2.15,
+      "text": "Demo trip.",
+      "slot": "demo",
+      "style": "note"
+    }
+  ],
+  "beds": [
+    {
+      "src": "audio/mar-reis-magos.wav",
+      "gainDb": 0
+    }
+  ],
+  "endCard": {
+    "cta": "Free map on Google Play, for Android. Link in bio."
+  }
+}

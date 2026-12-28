@@ -1,5 +1,8 @@
 # Brief: trial-still-not-home (weekly review of 27 Dec, decision 2, test T-2026-12-28)
 
+> **Made, 28 Dec 2026:** `reels/trial-2026-12-28/`. In both cuts the hook is centred and the last screen is the trip's last card
+> (`trip:app-home`), not `trip:app-map`, which showed a "43" badge. Waiting for gate 3.
+
 - **Why:** L15. From 14 to 25 Dec, 7 Instagram posts whose first picture is a real place reached a
   median 99 accounts, and 8 that open on a drawn one reached 50. Most of the drawn ones are also
   about the app, so the picture and the subject cannot be separated. This pair separates them. The

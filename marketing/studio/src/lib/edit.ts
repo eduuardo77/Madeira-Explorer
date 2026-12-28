@@ -29,7 +29,7 @@ export const TextBeat = z.object({
   slot: z.enum(['hook', 'center', 'caption', 'note', 'sea', 'credit', 'field', 'demo']),
   style: z.enum(['hook', 'caption', 'note', 'credit']),
   colour: z.enum(['white', 'ink']).default('white').describe('ink over light screens such as the app map'),
-  shade: z.enum(['soft', 'strong']).default('soft').describe('strong behind white text over white mist'),
+  shade: z.enum(['none', 'soft', 'strong']).default('soft').describe('strong behind white text over white mist'),
 });
 
 export const Bed = z.object({

@@ -12,7 +12,7 @@ type Props = {
   durationInFrames: number;
   // The video's first frame: the words are already there, so it never opens on an empty shade.
   opening?: boolean;
-  shade?: 'soft' | 'strong';
+  shade?: 'none' | 'soft' | 'strong';
 };
 
 const STAGGER = 3;
@@ -70,7 +70,7 @@ export const KineticText: React.FC<Props> = ({text, slot, style, colour = 'white
     }}>
       <div style={{position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center',
         width: '100%'}}>
-      {colour === 'white' && slot !== 'sea' && slot !== 'credit' && !onField && (
+      {shade !== 'none' && colour === 'white' && slot !== 'sea' && slot !== 'credit' && !onField && (
         // A soft shade behind white text, so it reads over cloud and sea without a visible box.
         <div style={{position: 'absolute', inset: '-60px -40px', opacity: shadeIn,
           background: `radial-gradient(ellipse closest-side, rgba(0,0,0,${0.34 * k}), rgba(0,0,0,${0.18 * k}) 55%, rgba(0,0,0,0) 100%)`}} />

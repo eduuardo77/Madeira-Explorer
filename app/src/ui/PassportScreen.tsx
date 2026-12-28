@@ -35,7 +35,6 @@ import {
 } from '../progress/stampConfirmation';
 import type { TripProgress } from '../progress/tripProgress';
 import * as appStateDao from '../storage/dao/appStateDao';
-import * as rawFixDao from '../storage/dao/rawFixDao';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
 import { everyTripStamps } from '../progress/everyTrip';
@@ -513,7 +512,7 @@ export default function PassportScreen({
       if (stamp.collected && stamp.locked !== true) {
         // A locked stamp in its medal row is frosted, as in the passport.
         const locked = new Set(stamps.filter((each) => each.locked === true).map((each) => each.placeId));
-        setTrophy(trophyView(stamp, place, awards, locked, language));
+        setTrophy(trophyView(place, awards, locked, language));
         return;
       }
 
@@ -959,7 +958,6 @@ type TrophyView = {
 };
 
 function trophyView(
-  stamp: PassportStamp,
   place: Place,
   awards: StampAward[],
   locked: ReadonlySet<string>,

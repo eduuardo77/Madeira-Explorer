@@ -50,7 +50,7 @@ import {
   shouldRefreshGeofences,
   type Visibility,
 } from './recordingAdmission';
-import { getCurrentSamplingProfile, settleLaunchProfile } from './samplingGate';
+import { settleLaunchProfile } from './samplingGate';
 import { ensureMotionWake, stopMotionWake } from './activityRecognition';
 import { MOTION_TASK_NAME } from './taskNames';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';

@@ -11,7 +11,8 @@
  *      words are fixed per scene and the camera is the orbit.
  *   2. *Guardar na Galeria*: the same view makes the MP4, frame by frame,
  *      with a true percentage (frames done). No time is promised: it has been
- *      measured on one phone only.
+ *      measured on one phone only. *Cancelar* takes the button's place, so
+ *      nothing on the page moves, and Back cancels the save before it leaves.
  *   3. Done: in the gallery before any share sheet opens (Huawei's cannot
  *      save, the reason the old share was removed). *Partilhar*, *Ver na Galeria*.
  */
@@ -21,7 +22,10 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View, useWindowDimensio
 import { APP_NAME } from '../brand';
 import { deviceLanguage, t } from '../i18n';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
+import { TRIP_COLOURS } from '../map/videoPalette';
+import BackBar from '../ui/BackBar';
 import { colors, fontSize, MIN_TAP_TARGET, radius, spacing } from '../ui/theme';
+import { useBackHandler } from '../ui/useBackHandler';
 import { shareMessage } from './shareLink';
 import { refusalKey } from './refusalText';
 import { BrumaVideoView, openVideo, shareVideo, type BrumaVideoHandle, type ExportResult } from './videoExport';
@@ -52,10 +56,10 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
   const [ready, setReady] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: 'edit' });
   const view = useRef<BrumaVideoHandle>(null);
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const foot = useBottomClearance(spacing.lg);
-  // The height left for the preview once the header, choices and foot are laid
-  // out. Half the window was too much on the P30: the column ran 45 dp past the
+  // The height left for the preview once the header and foot are laid out. A
+  // share of the window was too much on the P30: the column ran 45 dp past the
   // screen and cut *Guardar na Galeria* at its foot (T-338).
   const [room, setRoom] = useState<number | null>(null);
 
@@ -107,6 +111,11 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
     }
   }, [source, range]);
 
+  // Back while saving stops the save, as *Cancelar* does, rather than leaving
+  // the screen and losing it unsaid.
+  const cancelSave = () => void view.current?.cancelExport();
+  useBackHandler(phase.kind === 'saving', cancelSave);
+
   // --- not available ---
   if (BrumaVideoView === null || (source !== null && !source.ok)) {
     const refusal = source !== null && !source.ok ? source.refusal : 'unavailable';
@@ -128,7 +137,7 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
         </View>
         <Text style={styles.heading}>{t(result.saved ? 'video.saved.title' : 'video.notSaved.title')}</Text>
         <Text style={styles.sub}>{result.saved ? t('video.saved.where', { app: APP_NAME }) : t('video.notSaved.hint')}</Text>
-        {result.replaced ? <Text style={styles.note}>{t('video.saved.replaced')}</Text> : null}
+        {result.replaced ? <Text style={styles.note}>{t(range === undefined ? 'video.saved.replaced' : 'video.saved.replaced.day')}</Text> : null}
         <View style={styles.stack}>
           <PrimaryButton label={t('video.share')} onPress={() => void shareVideo(result.uri, t('video.share'), shareMessage(deviceLanguage()))} />
           {result.saved ? <SecondaryButton label={t('video.open')} onPress={() => void openVideo(result.uri)} /> : null}
@@ -139,18 +148,14 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
   }
 
   // --- the preview and saving ---
-  const previewHeight = Math.max(0, Math.min(height * 0.5, ((width * 0.72) * 16) / 9, (room ?? 0) - spacing.sm));
+  const previewHeight = Math.max(0, Math.min((width * PREVIEW_WIDTH * 16) / 9, (room ?? 0) - spacing.sm));
   const previewWidth = (previewHeight * 9) / 16;
   const saving = phase.kind === 'saving';
   const percent = saving ? Math.round((100 * phase.done) / Math.max(1, phase.total)) : 0;
 
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <TextButton label={t('video.cancel')} onPress={saving ? () => void view.current?.cancelExport() : onClose} />
-        <Text style={styles.title}>{t('video.screen.title')}</Text>
-        <View style={styles.headerSpacer} />
-      </View>
+      <BackBar title={t('video.screen.title')} accessibilityLabel={t('video.a11y.back')} onPress={saving ? cancelSave : onClose} />
 
       {/* The preview loops on its own; it is not a control. It takes the room
           the rest leaves, and waits for that to be measured (T-338). */}
@@ -176,36 +181,45 @@ export default function VideoScreen({ tripId, range, onClose }: { tripId?: numbe
             />
             {!ready || job === null ? (
               <View style={[StyleSheet.absoluteFill, styles.centre, styles.previewLoading]}>
-                <ActivityIndicator color={colors.tint} />
-                <Text style={styles.sub}>{t('video.loading')}</Text>
+                <ActivityIndicator size="large" color={ON_VIDEO} />
+                <Text style={styles.onVideo}>{t('video.loading')}</Text>
               </View>
             ) : null}
             {saving ? (
-              <View style={[StyleSheet.absoluteFill, styles.centre, styles.savingVeil]}>
+              <View
+                accessible
+                accessibilityRole="progressbar"
+                accessibilityLabel={t('video.saving.title')}
+                accessibilityValue={{ min: 0, max: 100, now: percent }}
+                style={[StyleSheet.absoluteFill, styles.centre, styles.savingVeil]}
+              >
                 <Text style={styles.percent}>{`${percent}%`}</Text>
+                <View style={styles.track}>
+                  <View style={[styles.trackDone, { width: `${percent}%` }]} />
+                </View>
                 <Text style={styles.savingTitle}>{t('video.saving.title')}</Text>
+                <Text style={styles.onVideo}>{t('video.saving.hint', { app: APP_NAME })}</Text>
               </View>
             ) : null}
           </View>
         )}
       </View>
 
-      {saving ? (
-        <View style={styles.choices}>
-          <Text style={styles.sub}>{t('video.saving.hint', { app: APP_NAME })}</Text>
-        </View>
-      ) : phase.kind === 'failed' ? (
-        <View style={styles.choices}>
-          <Text style={styles.failed}>{t(phase.unsupported ? 'video.unsupported' : 'video.failed')}</Text>
+      {phase.kind === 'failed' ? (
+        <View style={styles.notice}>
+          <Text accessibilityLiveRegion="polite" style={styles.failed}>{t(phase.unsupported ? 'video.unsupported' : 'video.failed')}</Text>
         </View>
       ) : null}
 
-      {saving || (phase.kind === 'failed' && phase.unsupported) ? null : (
-        <View style={[styles.foot, { paddingBottom: foot }]}>
+      <View style={[styles.foot, { paddingBottom: foot }]}>
+        {saving ? (
+          <SecondaryButton label={t('video.cancel')} onPress={cancelSave} />
+        ) : phase.kind === 'failed' && phase.unsupported ? (
+          <SecondaryButton label={t('video.done')} onPress={onClose} />
+        ) : (
           <PrimaryButton label={t('video.save')} disabled={!ready || job === null} onPress={() => void save()} />
-        </View>
-      )}
-
+        )}
+      </View>
     </View>
   );
 }
@@ -239,21 +253,26 @@ function TextButton({ label, onPress }: { label: string; onPress: () => void }) 
   );
 }
 
+/** The preview's share of the screen's width. */
+const PREVIEW_WIDTH = 0.72;
+/** Words over the video's own dark sea, which is what shows before it plays. */
+const ON_VIDEO = '#FFFFFF';
+
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   centre: { alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: spacing.xl, paddingHorizontal: spacing.sm },
-  headerSpacer: { width: 72 },
-  title: { color: colors.text, fontSize: fontSize.body, fontWeight: '700' },
-  preview: { alignSelf: 'center', marginTop: spacing.sm, borderRadius: radius.card, overflow: 'hidden', backgroundColor: '#91D8EE' },
-  previewLoading: { backgroundColor: colors.background, gap: spacing.sm },
-  savingVeil: { backgroundColor: 'rgba(242, 242, 247, 0.72)', gap: spacing.xs },
-  percent: { color: colors.text, fontSize: fontSize.hero, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  savingTitle: { color: colors.text, fontSize: fontSize.body, fontWeight: '600' },
-  // The foot under it goes while saving and on a phone that cannot make one: its own room below.
-  choices: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xl, gap: spacing.sm },
+  preview: { alignSelf: 'center', borderRadius: radius.card, overflow: 'hidden', backgroundColor: TRIP_COLOURS.sea },
+  previewLoading: { backgroundColor: TRIP_COLOURS.sea, gap: spacing.md, padding: spacing.md },
+  // Dark enough for white words over the mist, which is nearly white itself.
+  savingVeil: { backgroundColor: 'rgba(6, 28, 48, 0.78)', gap: spacing.sm, padding: spacing.md },
+  percent: { color: ON_VIDEO, fontSize: fontSize.hero, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  track: { alignSelf: 'stretch', height: 6, borderRadius: 3, marginHorizontal: spacing.md, marginBottom: spacing.sm, backgroundColor: 'rgba(255, 255, 255, 0.28)', overflow: 'hidden' },
+  trackDone: { height: 6, borderRadius: 3, backgroundColor: ON_VIDEO },
+  savingTitle: { color: ON_VIDEO, fontSize: fontSize.body, fontWeight: '700', textAlign: 'center' },
+  onVideo: { color: ON_VIDEO, fontSize: fontSize.small, textAlign: 'center' },
+  notice: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   failed: { color: colors.text, fontSize: fontSize.small, textAlign: 'center' },
-  room: { flex: 1, minHeight: 0 },
+  room: { flex: 1, minHeight: 0, justifyContent: 'center' },
   foot: { padding: spacing.lg, gap: spacing.sm },
   primary: { minHeight: MIN_TAP_TARGET, borderRadius: radius.card, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
   primaryText: { color: '#FFFFFF', fontSize: fontSize.body, fontWeight: '700' },

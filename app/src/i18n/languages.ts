@@ -5,7 +5,7 @@
  * -------------------------------------------------------------------
  * Madeira's visitors are **Portuguese 20.3%, British 14.9%, German 14.8%** of
  * overnight stays. Google Play localises a store listing per language for
- * nothing and runs five localised experiments at once — but `docs/marketing-plan.md`
+ * nothing and runs five localised experiments at once — but `marketing/archive/marketing-plan.md`
  * §6 found the lever blocked: **a German listing pointing at an English-only app
  * is the mismatch that causes an uninstall**, which is Play's most heavily
  * weighted negative ranking signal. So the app comes first, the listing second.

@@ -174,7 +174,7 @@ test('stamps sharing a timestamp order deterministically across the boundary', (
 
 test('the guaranteed category is the levada, and the allowance is five', () => {
   // Both are D-089's words (rules 2 and 3). If either changes, the store
-  // listing, the unlock sheet and `docs/marketing-plan.md` say something
+  // listing, the unlock sheet and `marketing/archive/marketing-plan.md` say something
   // untrue, and after the public release the allowance may only go up (rule 9).
   assert.equal(FREE_STAMP_ALLOWANCE, 5);
   assert.equal(GUARANTEED_CATEGORY, 'levada');

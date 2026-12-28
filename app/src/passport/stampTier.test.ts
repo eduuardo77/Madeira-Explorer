@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 
 import { FREE_STAMP_ALLOWANCE } from '../entitlement/freeTier.ts';
 import { contrastRatio } from '../ui/contrast.ts';
-import { colors, mapButton } from '../ui/theme.ts';
+import { mapButton } from '../ui/theme.ts';
 import {
   TIERS,
   TIER_METAL,

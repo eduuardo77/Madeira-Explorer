@@ -229,7 +229,7 @@ const STEPS = [
       if (Date.now() > until) throw new Error('the video never got ready');
       await pause(500);
     }
-    await tap(label('video.cancel'));
+    await tap(label('video.a11y.back'));
     await reach(label('replay.close'), { timeoutMs: 25_000 });
     await tap(label('replay.close'));
     await tap(label('trip.a11y.back'), { timeoutMs: 20_000 });

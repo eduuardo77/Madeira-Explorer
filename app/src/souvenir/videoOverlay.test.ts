@@ -49,11 +49,15 @@ test('while drawing: the stamps so far over the km drawn, one number on screen',
   const fs = frames().filter((f) => f.scene !== 'opening' && f.scene !== 'keepsake' && f.scene !== 'percentage');
   assert.ok(fs.length > 0);
   for (const f of fs) {
-    assert.match(f.line ?? '', /^\d+ carimbos?$/);
+    if (f.line !== null) assert.match(f.line, /^[1-9]\d* carimbos?$/);
     assert.equal(f.number?.unit, 'km');
     assert.equal(f.sub, null);
   }
-  assert.equal(fs[0].line, '0 carimbos');
+  // No "0 carimbos" while none is earned; once there, the line stays and only grows.
+  assert.equal(fs[0].line, null);
+  assert.equal(fs[fs.length - 1].line, '4 carimbos');
+  const counts = fs.map((f) => parseInt(f.line ?? '0', 10));
+  for (let i = 1; i < counts.length; i += 1) assert.ok(counts[i] >= counts[i - 1], 'never goes back');
   const kms = fs.map((f) => Number(f.number!.value));
   for (let i = 1; i < kms.length; i += 1) assert.ok(kms[i] >= kms[i - 1], 'never goes back');
 });

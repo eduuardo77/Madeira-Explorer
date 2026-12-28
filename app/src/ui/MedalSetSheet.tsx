@@ -49,7 +49,7 @@ export default function MedalSetSheet({
       <View style={[styles.panel, { bottom: foot }]} accessibilityViewIsModal>
         <ScrollView contentContainerStyle={styles.content}>
           <CategoryRow
-            initiallyExpanded
+            fixedOpen
             title={medal.name}
             seeAllLabel={t('passport.a11y.seeAll.set', { total: medal.total, name: medal.name })}
             collected={medal.collected}
@@ -89,7 +89,8 @@ const styles = StyleSheet.create({
     left: spacing.md,
     right: spacing.md,
     maxHeight: '75%',
-    backgroundColor: album.background,
+    // The paler sheet, which the stamps' borders are checked against (`contrast.test.ts`).
+    backgroundColor: album.surface,
     borderRadius: radius.sheet,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: album.hairline,

@@ -59,7 +59,6 @@ import { deviceHasLaunchManager } from '../recording/deviceLaunchManager';
 import { t } from '../i18n';
 import { systemLanguage } from '../i18n/deviceLocale';
 import { LANGUAGE_NAMES, LANGUAGES, type Language } from '../i18n/languages';
-import type { StringKey } from '../i18n/strings';
 import { MAP_STYLE_CHOICE_ENABLED } from '../map/mapStylePreference';
 import type { PermissionLevel } from '../recording/LocationProvider';
 import type { PassportSettings } from '../entitlement/settingsPassport';

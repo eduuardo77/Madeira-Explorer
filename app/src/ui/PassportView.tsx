@@ -58,7 +58,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import type { Category } from '../content/contentPack';
 import { TILT_FIT } from '../passport/stampArt';
 import { placeDesign } from './placeDesign';
@@ -82,7 +82,7 @@ import { n, t } from '../i18n';
 import type { StringKey } from '../i18n/strings';
 import ChevronMark from './ChevronMark';
 import PassportIsland, { IslandMark, type PassportIslandData } from './PassportIsland';
-import { album, colors, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
+import { album, fontSize, MIN_TAP_TARGET, radius, spacing } from './theme';
 
 /**
  * The strip a row scrolls in, for `stripStampSize` (T-219): its visible width,
@@ -475,7 +475,7 @@ function ShelfTile({
 }
 
 export function CategoryRow({
-  initiallyExpanded = false,
+  fixedOpen = false,
   title,
   seeAllLabel,
   collected,
@@ -486,8 +486,11 @@ export function CategoryRow({
   onStripWidth,
   onSelectStamp,
 }: {
-  /** Open as the full grid, as in a medal's sheet. */
-  initiallyExpanded?: boolean;
+  /**
+   * The full grid, always: a medal's sheet, which has nothing to go back to
+   * (its own *Fechar* closes it) and is already the card.
+   */
+  fixedOpen?: boolean;
   /** The row's heading: a category, or a medal's set. */
   title: string;
   /** What the closed row's title says to a screen reader, beside its name. */
@@ -511,8 +514,8 @@ export function CategoryRow({
   // Collapsed by default, per row, and not remembered. A passport you reopen
   // looks the way it looked the first time; the hero is at the top and the five
   // categories are all on one screen.
-  const [expanded, setExpanded] = useState(initiallyExpanded);
-  const canExpand = stamps.length >= MIN_STAMPS_FOR_SEE_ALL;
+  const [expanded, setExpanded] = useState(fixedOpen);
+  const canExpand = !fixedOpen && stamps.length >= MIN_STAMPS_FOR_SEE_ALL;
   // The count is text, not a bar. A progress bar at 3/40 reads as failure;
   // "3 of 40" reads as a start (CONTEXT §4.1).
   const count = t('passport.category.count', { collected, total });
@@ -646,7 +649,7 @@ export function CategoryRow({
           </View>
         </Pressable>
       ) : (
-        <View style={styles.rowHeader}>
+        <View style={[styles.rowHeader, fixedOpen && styles.rowHeaderInset]}>
           <Text style={styles.rowTitle} accessibilityRole="header">
             {title}
           </Text>
@@ -658,7 +661,7 @@ export function CategoryRow({
           reserved space. Five near-identical "no X yet" lines was measured at
           1.1 screens on day one, and read as five small failures. */}
       {isEmpty ? null : expanded ? (
-        <View style={styles.stampsGrid}>{cells}</View>
+        <View style={[styles.stampsGrid, fixedOpen && styles.stampsGridBare]}>{cells}</View>
       ) : (
         <View style={styles.stampsStrip}>
           <ScrollView
@@ -1151,6 +1154,9 @@ const styles = StyleSheet.create({
     // the frame; the strip has to be cut by it.
     overflow: 'hidden',
   },
+  /** In a sheet: in from its edge, and no card inside the card. */
+  rowHeaderInset: { paddingHorizontal: spacing.lg },
+  stampsGridBare: { backgroundColor: 'transparent', borderWidth: 0 },
   stripContent: {
     flexDirection: 'row',
     gap: spacing.sm,

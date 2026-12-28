@@ -18,7 +18,6 @@ import { getContentPack } from '../content/poiCatalogue';
 import { getCurrentProgress } from '../progress/currentProgress';
 import * as recordingEventDao from '../storage/dao/recordingEventDao';
 import * as stampAwardDao from '../storage/dao/stampAwardDao';
-import * as tripDao from '../storage/dao/tripDao';
 import { GAP_THRESHOLD_MS } from '../recording/recorderHealth';
 import type { Composition, SouvenirStamp } from './composition';
 import { composeSouvenir } from './composition';

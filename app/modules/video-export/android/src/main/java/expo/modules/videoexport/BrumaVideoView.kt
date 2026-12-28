@@ -67,7 +67,8 @@ class BrumaVideoView(context: Context, appContext: AppContext) : ExpoView(contex
     }
 
   init {
-    web.setBackgroundColor(Color.rgb(0x91, 0xD8, 0xEE))
+    // The page's own ground (`index.html`), so nothing pale flashes before it draws.
+    web.setBackgroundColor(Color.rgb(0x0A, 0x37, 0x5C))
     web.settings.apply {
       javaScriptEnabled = true
       allowFileAccess = false

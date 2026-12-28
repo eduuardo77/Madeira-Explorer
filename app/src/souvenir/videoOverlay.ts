@@ -237,7 +237,10 @@ export function overlayAt(plan: OverlayPlan, atMs: number): OverlayFrame {
     const finalKm = plan.paced.drawnKm.length > 0 ? plan.paced.drawnKm[plan.paced.drawnKm.length - 1][1] : 0;
     const shownKm = t >= DRAW_TO_MS ? finalKm : smoothKmAt(plan.paced, drawTo);
     frame.number = { value: String(Math.round(shownKm)), unit: translate(STRINGS['video.unit.km'], language) };
-    if (plan.stampCount > 0) frame.line = stampsWord(plan.paced.awards.filter((a) => a.atMs <= drawTo).length);
+    // From the first stamp on: "0 carimbos" over most of a day that earns one late
+    // reads as a verdict on it (the film's last card says no zero either, T-217).
+    const sofar = plan.paced.awards.filter((a) => a.atMs <= drawTo).length;
+    if (sofar > 0) frame.line = stampsWord(sofar);
   }
 
   const landing = plan.stamps.find((s) => t >= s.startMs && t < s.startMs + STAMP_MS);

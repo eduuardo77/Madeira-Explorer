@@ -8,7 +8,7 @@
  * `pt` column; **nobody on this project speaks German**, so `de` is the one to
  * distrust.
  *
- * That matters more than usual here. `docs/marketing-plan.md` §2 explains that a
+ * That matters more than usual here. `marketing/archive/marketing-plan.md` §2 explains that a
  * mismatch between what the store promises and what the user finds produces an
  * **uninstall**, which is Play's most heavily weighted negative ranking signal.
  * **Clumsy German is worse than English**: an English app read by a German
@@ -350,7 +350,7 @@ export const STRINGS = {
   ),
   'onboarding.background.body1': s(
     'To fill in your map without you having to remember anything, {app} collects location data even when it is closed or not in use.',
-    'Para preencher o teu mapa sem teres de te lembrar de nada, o {app} recolhe dados de localização mesmo quando está fechada ou não está a ser usada.',
+    'Para preencher o teu mapa sem teres de te lembrar de nada, o {app} recolhe dados de localização mesmo quando está fechado ou não está a ser usado.',
     'Damit sich Ihre Karte füllt, ohne dass Sie an etwas denken müssen, erfasst {app} Standortdaten auch dann, wenn sie geschlossen ist oder nicht verwendet wird.'
   ),
   // ⚠ T-193: Play's prominent disclosure. It said "never uploaded, never
@@ -756,15 +756,13 @@ export const STRINGS = {
     '{name}: já lá estiveste. Desbloqueia o teu passaporte para veres este carimbo.',
     '{name}, gesammelt. Schalten Sie Ihren Reisepass frei, um diesen Stempel zu sehen.'
   ),
-  'passport.locked.badge.a11y': s('Locked', 'Bloqueado', 'Gesperrt'),
 
   // Watching the trip back (T-105e, OD-12). ⚠ Never the word "video": this is
   // the replay, and the video (T-105b) is a separate thing that does not exist
   // yet. Promising one in a button and delivering the other is the store-copy
-  // mismatch `docs/marketing-plan.md` §2 says produces an uninstall.
+  // mismatch `marketing/archive/marketing-plan.md` §2 says produces an uninstall.
   // ── The trip viewer (T-253, D-099): WalkNYC's walk viewer, a page per day ──
   'trip.day': s('Day {day} of {days}', 'Dia {day} de {days}', 'Tag {day} von {days}'),
-  'trip.ofTrip': s('Trip of {range}', 'Viagem de {range}', 'Reise: {range}'),
   // L6: the one distance the app shows, each road once (the passport's measure).
   'trip.stat.lit': s('Road lit', 'Estradas acesas', 'Straße beleuchtet'),
   'trip.stat.trip': s('This trip', 'Na viagem', 'Diese Reise'),
@@ -826,10 +824,11 @@ export const STRINGS = {
   'video.cancel': s('Cancel', 'Cancelar', 'Abbrechen'),
   'video.save': s('Save to Gallery', 'Guardar na Galeria', 'In der Galerie speichern'),
   'video.saving.title': s('Making your video', 'A criar o teu vídeo', 'Ihr Video wird erstellt'),
-  'video.saving.hint': s('Keep {app} open until it is done.', 'Mantém a {app} aberta até acabar.', 'Lassen Sie {app} geöffnet, bis es fertig ist.'),
+  'video.saving.hint': s('Keep {app} open until it is done.', 'Mantém o {app} aberto até acabar.', 'Lassen Sie {app} geöffnet, bis es fertig ist.'),
   'video.saved.title': s('Saved to Gallery', 'Guardado na Galeria', 'In der Galerie gespeichert'),
   'video.saved.where': s('Movies, {app} folder', 'Filmes, pasta {app}', 'Filme, Ordner {app}'),
   'video.saved.replaced': s('It replaced the video of this trip you saved before.', 'Substituiu o vídeo desta viagem que tinhas guardado antes.', 'Es ersetzt das Video dieser Reise, das Sie vorher gespeichert haben.'),
+  'video.saved.replaced.day': s('It replaced the video of this day you saved before.', 'Substituiu o vídeo deste dia que tinhas guardado antes.', 'Es ersetzt das Video dieses Tages, das Sie vorher gespeichert haben.'),
   'video.notSaved.title': s('Your video is ready', 'O teu vídeo está pronto', 'Ihr Video ist fertig'),
   'video.notSaved.hint': s('This phone cannot save it to the Gallery. Share it to keep it.', 'Este telemóvel não o deixa guardar na Galeria. Partilha-o para o guardar.', 'Dieses Telefon kann es nicht in der Galerie speichern. Teilen Sie es, um es zu behalten.'),
   'video.share': s('Share', 'Partilhar', 'Teilen'),
@@ -843,6 +842,7 @@ export const STRINGS = {
     'Dieses Telefon kann das Video nicht erstellen. Ein Update von Android System WebView im Play Store kann helfen.'
   ),
   'video.loading': s('Preparing your video', 'A preparar o teu vídeo', 'Ihr Video wird vorbereitet'),
+  'video.a11y.back': s('Back to the timelapse', 'Voltar ao timelapse', 'Zurück zum Zeitraffer'),
   'video.a11y.preview': s('Preview of your video', 'Pré-visualização do teu vídeo', 'Vorschau Ihres Videos'),
 
   // ⚠ Added 2026-08-18, and they should have been here since T-160. The screens
@@ -850,7 +850,6 @@ export const STRINGS = {
   // headings were never switched over even though their keys already existed.
   // `i18nCoverage.test.ts` now fails the build rather than trusting anybody to
   // remember — the same rule `brand.test.ts` enforces for the app's name.
-  'common.done': s('Done', 'Concluído', 'Fertig'),
   'common.close': s('Close', 'Fechar', 'Schließen'),
   'common.cancel': s('Cancel', 'Cancelar', 'Abbrechen'),
   // T-204, D-088: closing the trip by hand. The body says the one consequence
@@ -913,11 +912,6 @@ export const STRINGS = {
     'Collapse {category} back to one row',
     'Recolher {category} para uma linha',
     '{category} wieder auf eine Zeile reduzieren'
-  ),
-  'stamp.a11y.notCollected': s(
-    '{name}, not collected yet',
-    '{name}: ainda por visitar',
-    '{name}, noch nicht gesammelt'
   ),
 
   // T-190: the card's own words. Singular, because the card is about one place;
@@ -987,13 +981,6 @@ export const STRINGS = {
     'Todos os carimbos, nesta e nas próximas visitas',
     'Alle Stempel, jetzt und bei jedem Besuch, für immer'
   ),
-  // D-107 point 4: only once the user has been to a hidden island, named from
-  // content (D-017). Never shown before, so the island stays a surprise.
-  'unlock.adds.island': s(
-    'Every stamp on {island}',
-    'Todos os carimbos de {island}',
-    'Alle Stempel auf {island}'
-  ),
   // T-319 (23 Nov): the swiped sheet's pages, one line each. Page 1 opened
   // from a tapped stamp names it; the island page counts the user's places;
   // the founder page dates its last day.
@@ -1051,11 +1038,6 @@ export const STRINGS = {
     'Bought on {date}, while {app} was new',
     'Comprado a {date}, quando o {app} era novo',
     'Gekauft am {date}, als {app} neu war'
-  ),
-  'unlock.adds.founder': s(
-    'A founder stamp, for buying in the first three months',
-    'Um carimbo de fundador, por comprares nos primeiros três meses',
-    'Einen Gründerstempel für den Kauf in den ersten drei Monaten'
   ),
   'unlock.adds.once': s(
     'One payment. No subscription.',
@@ -1508,12 +1490,6 @@ export const STRINGS = {
   'trophy.next.label': s('NEXT STAMP', 'PRÓXIMO CARIMBO', 'NÄCHSTER STEMPEL'),
   // Measured from the stamp's own place, not from the phone (places/trophy.ts),
   // so never "from here": the card is often opened at home, days later.
-  'trophy.next.distance': s(
-    '{distance} from this place, in a straight line',
-    'a {distance} deste lugar, em linha reta',
-    '{distance} von diesem Ort, Luftlinie'
-  ),
-  'trophy.next.medal': s('counts for the medal', 'conta para a medalha', 'zählt für die Medaille'),
   'trophy.a11y.next': s(
     'Next stamp: {name}, {distance} from this place. Show it on the map',
     'Próximo carimbo: {name}, a {distance} deste lugar. Ver no mapa',
@@ -1774,10 +1750,6 @@ export const PLURALS = {
   'trip.stat.stamps': {
     one: s('Stamp', 'Carimbo', 'Stempel'),
     other: s('Stamps', 'Carimbos', 'Stempel'),
-  },
-  'trip.stat.days': {
-    one: s('Day', 'Dia', 'Tag'),
-    other: s('Days', 'Dias', 'Tage'),
   },
   // T-262, the lead's option A. {distance} is formatDistance's, e.g. "47 km";
   // the road counted once however often it was travelled.

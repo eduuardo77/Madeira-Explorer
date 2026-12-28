@@ -14,7 +14,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { contrastRatio } from '../ui/contrast.ts';
-import { colors, mapButton, mapChrome } from '../ui/theme.ts';
+import { mapButton, mapChrome } from '../ui/theme.ts';
 import {
   GOOGLE_NIGHT_STYLE_JSON,
   NIGHT_LAND,

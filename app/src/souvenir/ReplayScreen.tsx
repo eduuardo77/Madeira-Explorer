@@ -28,12 +28,16 @@
  * sent to the map.
  *
  * ⚠ **The whole screen is one tap.** Tapping plays or pauses. There is no
- * scrubber and no chrome over the picture — and the map's own gestures are off,
- * because for these ten seconds the film owns the camera.
+ * scrubber, only the way back and *Fazer o vídeo*, in the trip viewer's own
+ * round button and pill: they were bare words, which the map's roads and names
+ * ran through (28 Dec 2026). The pill fills once the film has stopped, when it
+ * is the next thing to do. The map's own gestures are off, because for these
+ * ten seconds the film owns the camera.
  */
 
 import { GoogleMaps } from 'expo-maps';
 import { GoogleMapsColorScheme, GoogleMapsMapType } from 'expo-maps/build/google/GoogleMaps.types';
+import Svg, { Path } from 'react-native-svg';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -66,7 +70,7 @@ import { cameraPath, replayMapFrame } from './replayMap';
 import { formatDateRange } from './shareCard';
 import { getSouvenirComposition } from './souvenirPlan';
 import { refusalKey } from './refusalText';
-import { colors, fontSize, MIN_TAP_TARGET, spacing } from '../ui/theme';
+import { colors, fontSize, mapChrome, MIN_TAP_TARGET, spacing } from '../ui/theme';
 
 /**
  * Where the closing card sits, and how much of the map it covers.
@@ -369,6 +373,9 @@ export default function ReplayScreen({
     }
   }, [clock, nativePath, durationMs]);
 
+  /** The film ran to its end: the video is the next thing to do. */
+  const stopped = durationMs > 0 && isFinished(clock, now, durationMs);
+
   const toggle = () => {
     const at = Date.now();
     setNow(at);
@@ -466,7 +473,7 @@ export default function ReplayScreen({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
-          isFinished(clock, now, durationMs)
+          stopped
             ? t('replay.a11y.watchAgain')
             : playing
               ? t('replay.a11y.pause')
@@ -481,9 +488,12 @@ export default function ReplayScreen({
         accessibilityLabel={t('replay.close')}
         accessibilityHint={t('replay.a11y.close')}
         onPress={onClose}
-        style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+        hitSlop={(MIN_TAP_TARGET - ROUND) / 2}
+        style={({ pressed }) => [styles.round, pressed && styles.pressed]}
       >
-        <Text style={styles.closeText}>{t('replay.close')}</Text>
+        <Svg width={22} height={22} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Path d="M20 12H5M11 5l-7 7 7 7" stroke={mapChrome.light.content} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </Svg>
       </Pressable>
 
       {/* T-329: the video you keep is made from here, seen before it is saved. */}
@@ -491,14 +501,18 @@ export default function ReplayScreen({
         <Pressable
           accessibilityRole="button"
           onPress={onMakeVideo}
-          style={({ pressed }) => [styles.makeVideo, pressed && styles.pressed]}
+          hitSlop={(MIN_TAP_TARGET - ROUND) / 2}
+          style={({ pressed }) => [styles.makeVideo, stopped && styles.makeVideoNext, pressed && styles.pressed]}
         >
-          <Text style={styles.makeVideoText}>{t('video.make')}</Text>
+          <Text style={[styles.makeVideoText, stopped && styles.makeVideoNextText]}>{t('video.make')}</Text>
         </Pressable>
       )}
     </View>
   );
 }
+
+/** The trip viewer's round button; the target is grown to 60 dp with `hitSlop` (D-015). */
+const ROUND = 40;
 
 const styles = StyleSheet.create({
   // The light map's ground, so nothing dark flashes before it draws.
@@ -542,22 +556,33 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
   },
+  // Where the trip viewer has its own, so nothing moves as the film opens.
+  round: {
+    position: 'absolute',
+    top: spacing.xl + spacing.sm,
+    left: spacing.md,
+    width: ROUND,
+    height: ROUND,
+    borderRadius: ROUND / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: mapChrome.light.surface,
+    elevation: mapChrome.light.elevation,
+  },
   makeVideo: {
     position: 'absolute',
-    top: spacing.xl,
-    right: spacing.sm,
-    minHeight: MIN_TAP_TARGET,
+    top: spacing.xl + spacing.sm,
+    right: spacing.md,
+    minHeight: ROUND,
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
+    borderRadius: ROUND / 2,
+    backgroundColor: mapChrome.light.surface,
+    elevation: mapChrome.light.elevation,
   },
-  makeVideoText: {
-    color: colors.tint,
-    fontSize: fontSize.body,
-    fontWeight: '700',
-    textShadowColor: 'rgba(255, 255, 255, 0.85)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 8,
-  },
+  makeVideoNext: { backgroundColor: colors.action },
+  makeVideoText: { color: mapChrome.light.link, fontSize: fontSize.small, fontWeight: '700' },
+  makeVideoNextText: { color: colors.actionText },
   closeText: {
     color: colors.tint,
     fontSize: fontSize.body,

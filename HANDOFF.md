@@ -11,17 +11,17 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **First real trip of version 22's code, with the fixes below but T-396 on top: 28 Dec, 94.3% within 10 m**, by car
   96.6%, no crash (`docs/field-test-log.md`). Version 22's history is in `docs/tasks-done.md` (T-373 to T-380).
   Never upload version 20: it has the stuck video (T-370).
-- **On `main` and the P30, not in Play** (the P30 runs `tools/out/bruma-field-0e5f4ee-t396.apk` since 30 Dec 11:12; it
+- **On `main` and the P30, not in Play** (the P30 runs `tools/out/bruma-field-1016d13-t397.apk` since 30 Dec 14:00; it
   still says 1.0.5): **T-381**, an ended trip's missing roads; **T-382** (D-120), the calmer passport page,
   with the trips and *Terminar viagem* behind *Dia X de Y* in the trip viewer; **T-384**, roads
   ready 2.4 s after launch, not 5.3; **T-383**, the polish of the
-  timelapse, video and medal screens; and six recorder fixes, **T-387, T-389, T-391, T-394, T-395** and
+  timelapse, video and medal screens; **T-397** (D-121), the stamp page on cream paper; and six recorder fixes, **T-387, T-389, T-391, T-394, T-395** and
   **T-396** (a stay looks again every five minutes; no real trip yet). Smoke passed on the
   P30 on that build.
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,694 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,695 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead

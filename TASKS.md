@@ -20,7 +20,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ## In progress and recent
 
-- [~] **T-397** The stamp page on the passport's cream paper (D-121). Built, seen on the emulator (30 Dec).
+- [~] **T-397** The stamp page on the passport's cream paper (D-121). On `main` and the P30 (30 Dec).
       **Left:** the lead's eye on the P30, and the next store version.
 - [~] **T-396** A still check that stays asks again by itself, every five minutes. On `main` and the P30
       (30 Dec). **Left:** a real stop on a trip (diary: *quiet once without a still*, then *quiet at 2 looks

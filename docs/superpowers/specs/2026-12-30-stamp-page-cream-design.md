@@ -1,7 +1,7 @@
 # The stamp page on the passport's paper
 
-**Status: waiting for the project lead's approval of this document.** Direction chosen 30 Dec 2026:
-option A, *Passport paper*. No code written yet.
+**Status: approved and built 30 Dec 2026** (T-397, D-121). Direction chosen the same day:
+option A, *Passport paper*.
 
 ## Why
 

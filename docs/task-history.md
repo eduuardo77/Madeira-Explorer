@@ -24,6 +24,8 @@ palette, a golden glow for the light beam, a shadow for the lit pedestal. Layout
 - Seen there (Android 14): the palest border (Praia da Alagoa), green, purple and orange stamps, a place with
   no medal (Ponta do Sol), locked stamps in a set of 15, everything collected, a short screen (1080 x 1750)
   and the shared picture, opaque to its corners.
+- On the P30 since 14:00 (`bruma-field-1016d13-t397.apk`, backup `p30-2026-12-30-before-t397`), smoke passed. The
+  black band behind its clock is on the passport page too: the phone's, not this page's.
 - An arm64 APK does not start on the emulator (`libreactnative.so` not found), though it lists arm64 as
   supported: build with `-PreactNativeArchitectures=x86_64` for it.
 

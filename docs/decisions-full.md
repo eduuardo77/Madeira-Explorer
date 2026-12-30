@@ -6453,3 +6453,24 @@ nothing to play, the newest one that has; and the sheet always lists the trip on
 section, are shown nowhere now. With an open trip that has nothing to show and no older trip, there is no
 *Viagem* button, so no *Terminar viagem* either; there is nothing to end yet, and automatic recording can
 still be turned off in Settings.
+
+## D-121 — The stamp page is the passport's paper, not a black stage
+
+**Status: Accepted 2026-12-30** by the project lead, on a mockup with the real stamps ("Passport paper").
+T-397. Amends D-115, which kept every full-screen reward moment dark. Design:
+`docs/superpowers/specs/2026-12-30-stamp-page-cream-design.md`.
+
+**The decision.** The page a collected stamp opens is cream from edge to edge, in the passport's inks and
+cards, with a golden glow behind the stamp and a soft shadow under it. *Ver no mapa* stays gold (D-103).
+*Partilhar* photographs the page, so its picture is cream too. The new-stamp pop-up and the unlock sheet
+stay dark: the pop-up happens once, over the map, and its rays and confetti need the dark.
+
+**Why.** It was the last dark page opened from the passport, and it is one people go back to, not a
+celebration that happens once.
+
+**Rejected.** *The stamp's own colour as the glow:* muddy behind green and purple stamps. *The unlock
+sheet's violet:* still clashes with the passport, and looks like the paywall. *Keeping the light beam:* pale
+light cannot be seen on cream. *The place's one-line fact under the date:* the lead left it out.
+
+**What it pins.** The glow (`album.glow`) is as deep as the date line can stand at 5:1; `contrast.test.ts`
+holds it.

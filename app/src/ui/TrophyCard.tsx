@@ -17,6 +17,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Animated, Easing, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { setStatusBarStyle } from 'expo-status-bar';
 import Svg, { Defs, Ellipse, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { APP_NAME } from '../brand';
 import { t } from '../i18n';
@@ -120,7 +121,17 @@ export default function TrophyCard({
   };
 
   return (
-    <Modal transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
+    <Modal
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+      statusBarTranslucent
+      // ⚠ A Modal is an Android window of its own, and it opens with white
+      // status bar icons whatever the page behind says: nothing to see on the
+      // black page, invisible on cream (emulator, Android 14, 30 Dec 2026).
+      // Said again once the window is up, it reaches that window too.
+      onShow={() => setStatusBarStyle('dark')}
+    >
       <View style={styles.screen} accessibilityViewIsModal>
         {/* N11: never under the buttons on a short screen. It scrolled until
             T-364; now it shrinks to fit, so the page stays still. */}

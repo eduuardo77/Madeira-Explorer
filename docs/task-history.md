@@ -14,6 +14,19 @@ every entry was shortened and its full text moved here, unchanged.
 
 ---
 
+### T-397
+
+**Built 30 Dec 2026** (the lead: *Passport paper*, then *Approve and build*). `TrophyCard.tsx` on the album's
+palette, a golden glow for the light beam, a shadow for the lit pedestal. Layout, sizes and timing unchanged.
+- **Found on the emulator: the clock and battery icons were white on cream.** A `Modal` is an Android window
+  of its own and opens with white icons although the page behind asks for dark ones (seen in `dumpsys window`:
+  the dialog lacks `LIGHT_STATUS_BARS`). It could not show on black. `onShow` now says it again.
+- Seen there (Android 14): the palest border (Praia da Alagoa), green, purple and orange stamps, a place with
+  no medal (Ponta do Sol), locked stamps in a set of 15, everything collected, a short screen (1080 x 1750)
+  and the shared picture, opaque to its corners.
+- An arm64 APK does not start on the emulator (`libreactnative.so` not found), though it lists arm64 as
+  supported: build with `-PreactNativeArchitectures=x86_64` for it.
+
 ### T-396
 
 **Built 30 Dec 2026** (the lead: *build and install*), commit `0e5f4ee`. A still check, or a vehicle

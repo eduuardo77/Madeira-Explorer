@@ -271,14 +271,34 @@ export function parseFollowUp(step: unknown): FollowUp | null {
  * `vehicle`: not the sensors' still but a raise on one *in a vehicle* label,
  * rechecked by `decideVehicleRecheck` (T-312).
  */
-export type PendingStillCheck = { wakeMs: number; first: MovementSample | null; vehicle?: true };
+export type PendingStillCheck = {
+  wakeMs: number;
+  first: MovementSample | null;
+  vehicle?: true;
+  /**
+   * A check asked again after a *stay*, with no still from the sensors behind
+   * it (T-396), and how many quiet looks in a row it follows.
+   */
+  quietLooks?: number;
+};
+
+/**
+ * Quiet looks in a row before a check asked again may sleep the phone (T-396).
+ * One is not enough: replayed on the P30's days of 21 and 22 Nov 2026, a single
+ * quiet five minutes slept it at 11:36 and 14:44 as the car left, the drive's
+ * first fixes not yet handed over. A sensors' still needs only its own check.
+ */
+export const QUIET_LOOKS_TO_SLEEP = 2;
 
 /** The stored check, or null when there is none or the row cannot be read. */
 export function parsePendingStillCheck(raw: unknown): PendingStillCheck | null {
   if (raw === null || typeof raw !== 'object') return null;
-  const { wakeMs, first, vehicle } = raw as { wakeMs?: unknown; first?: unknown; vehicle?: unknown };
+  const { wakeMs, first, vehicle, quietLooks } = raw as Record<string, unknown>;
   if (typeof wakeMs !== 'number' || !Number.isFinite(wakeMs)) return null;
-  const kind = vehicle === true ? { vehicle: true as const } : {};
+  const kind = {
+    ...(vehicle === true ? { vehicle: true as const } : {}),
+    ...(typeof quietLooks === 'number' && Number.isFinite(quietLooks) ? { quietLooks } : {}),
+  };
   if (first === null || first === undefined) return { wakeMs, first: null, ...kind };
   const f = first as Record<string, unknown>;
   const finite = (value: unknown) => typeof value === 'number' && Number.isFinite(value);
@@ -302,7 +322,18 @@ export function parsePendingStillCheck(raw: unknown): PendingStillCheck | null {
  * which is what the in-memory flag did on 31 Oct.
  */
 export function canStartStillCheck(pending: PendingStillCheck | null, nowMs: number): boolean {
-  return pending === null || nowMs - pending.wakeMs > STILL_CHECK_LATE_MS;
+  // T-396: the sensors' still is better evidence than a check asked again without one.
+  return pending === null || pending.quietLooks !== undefined || nowMs - pending.wakeMs > STILL_CHECK_LATE_MS;
+}
+
+
+/**
+ * Whether a check's step came for an earlier check that a newer one replaced.
+ * An alarm is replaced with its check; a JavaScript timer is not. Half a minute
+ * of slack, since the alarm runs on another clock than `nowMs`.
+ */
+export function isStaleStillStep(pending: PendingStillCheck, nowMs: number): boolean {
+  return nowMs - pending.wakeMs < STILL_CHECK_WAIT_MS - 30_000;
 }
 
 // ---------------------------------------------------------------------------

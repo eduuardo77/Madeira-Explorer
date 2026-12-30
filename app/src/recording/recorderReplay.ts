@@ -109,7 +109,7 @@ export function createReplay(options: ReplayOptions = {}): Replay {
   const changes: ProfileChange[] = [];
   const diary: string[] = [];
   let providerProfile: SamplingProfile | null = options.storedProfile ?? null;
-  type Pending = { due: number; run: () => Promise<void>; timer: boolean };
+  type Pending = { due: number; run: () => Promise<void>; timer: boolean; alarmOf?: FollowUp['kind'] };
   const pending: Pending[] = [];
   const alarms = options.alarms ?? true;
   const timersRun = options.timersRunInBackground ?? false;
@@ -188,10 +188,14 @@ export function createReplay(options: ReplayOptions = {}): Replay {
       if (!alarms) return false;
       // The alarm runs the motion task again, as the native side does.
       const step = followUpStep(followUp);
+      // One alarm per kind, a later one replacing it (FollowUpAlarm.kt's request codes).
+      const same = pending.findIndex((item) => item.alarmOf === followUp.kind);
+      if (same !== -1) pending.splice(same, 1);
       pending.push({
         due: now + delayMs,
         run: () => current.onMotionWake({ source: 'follow_up', step }),
         timer: false,
+        alarmOf: followUp.kind,
       });
       return true;
     },
@@ -228,6 +232,8 @@ export function createReplay(options: ReplayOptions = {}): Replay {
       pending.splice(pending.indexOf(next), 1);
       now = next.due;
       await next.run();
+      // A timer's work is not awaited by its caller; let it finish before the clock moves.
+      if (next.timer) await new Promise((resolve) => setImmediate(resolve));
     }
   }
 

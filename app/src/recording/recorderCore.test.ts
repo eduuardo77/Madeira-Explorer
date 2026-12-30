@@ -407,27 +407,44 @@ test('⚠ 21 Nov, the shopping centre: the same, 20 min of driving down to 10 (T
 // drive home, and the gate read 325 m at walking pace and no driving label as
 // walking: fixes 54 s apart, the chain dropped, about 3 km dark until 16:28.
 
-test('⚠ 23 Nov: a slow departure carrying the stop\'s still label stays on driving (T-321)', async () => {
+/** From `fromIso` on, everything earlier being history; the profile was driving throughout. */
+async function replayNov23(fromIso: string, endIso: string, extra: ReplayEvent[] = []) {
   const f = fixture('departure-stale-still-2026-11-23');
+  const from = utc(fromIso);
   const all = [...f.history, ...f.batches.flatMap((batch) => batch.fixes)].sort((a, b) => a.ts - b.ts);
+  const earlier = f.batches.filter((batch) => batch.at < from).flatMap((batch) => batch.fixes);
   const replay = createReplay({
     storedProfile: f.profileBefore?.profile,
     storedProfileTs: f.profileBefore?.ts,
-    history: f.history,
+    history: [...f.history, ...earlier],
     // The check's look at 15:41:46 had the fix of 15:41:45 ("only 5 min apart").
     positionAt: (t) => all.find((fix) => fix.ts >= t - 2_000 && fix.ts <= t + WAKE_FIX_TIMEOUT_MS) ?? null,
   });
-  await replay.run(
-    [
-      ...deliveredEvents(f),
-      // "still check: started on driving" at 15:36:46 is the motion wake's still.
-      { kind: 'label', at: utc('2026-11-23T15:36:46'), activity: 'still' },
-    ],
-    utc('2026-11-23T16:30:30')
-  );
+  const kept = deliveredEvents(f).filter((event) => event.at >= from && event.at <= utc(endIso));
+  await replay.run([...kept, ...extra], utc(endIso));
+  return replay;
+}
+
+test('⚠ 23 Nov: a slow departure carrying the stop\'s still label stays on driving (T-321)', async () => {
+  // From the departure only: since T-396 the stop before it sleeps (next test),
+  // and a phone still on driving when a stop ends must keep this rule.
+  const replay = await replayNov23('2026-11-23T16:15:00', '2026-11-23T16:30:30');
   const diary = replay.diary.join('\n');
   const dropped = replay.changes.find((change) => change.profile !== 'driving');
   assert.equal(dropped, undefined, `left driving at ${dropped && at(dropped.at)}:\n${diary}`);
+});
+
+test('⚠ 23 Nov: the 36 min stop before it sleeps after two quiet looks (T-396)', async () => {
+  // On the day the check stayed at 15:41 ("only 5 min apart") and the GPS ran until 16:19.
+  const replay = await replayNov23('2026-11-23T15:34:00', '2026-11-23T16:15:00', [
+    // "still check: started on driving" at 15:36:46 is the motion wake's still.
+    { kind: 'label', at: utc('2026-11-23T15:36:46'), activity: 'still' },
+  ]);
+  assert.deepEqual(
+    replay.changes.map((change) => [at(change.at), change.profile]),
+    [['15:51:46', 'stationary']],
+    replay.diary.join('\n')
+  );
 });
 
 // ---------------------------------------------------------------------------
@@ -631,5 +648,116 @@ test('a flicker to walking and back to still while it waits does not keep a stop
     ],
     t0 + 7 * MIN
   );
+  assert.equal(replay.providerProfile(), 'stationary', replay.diary.join('\n'));
+});
+
+// ---------------------------------------------------------------------------
+// 28 Dec, 20:08 to 21:18: an hour seated with the GPS on (T-396)
+// ---------------------------------------------------------------------------
+//
+// The still check began at 20:08:29 on walking. One false in-vehicle label came
+// 17 s later, so at 20:14:00 it stayed, and no still label came again until
+// 21:18:43. The GPS was on throughout and no fix was stored from 20:10 to 21:15.
+
+test('⚠ 28 Dec: a seated hour sleeps at the second quiet look, not an hour later (T-396)', async () => {
+  const f = fixture('seated-hour-2026-12-28');
+  const replay = createReplay({
+    storedProfile: f.profileBefore?.profile,
+    storedProfileTs: f.profileBefore?.ts,
+    history: f.history,
+    positionAt: positionsFrom(f),
+  });
+  await replay.run(
+    [
+      ...f.batches.map((batch): ReplayEvent => ({ kind: 'batch', at: batch.at, fixes: batch.fixes })),
+      { kind: 'label', at: utc('2026-12-28T20:08:29'), activity: 'still' },
+      { kind: 'label', at: utc('2026-12-28T20:08:46'), activity: 'driving' },
+    ].filter((event) => event.at < utc('2026-12-28T21:00:00')) as ReplayEvent[],
+    utc('2026-12-28T20:30:00')
+  );
+  assert.ok(
+    replay.diary.some((line) => line.includes('still check: stay after 5 min, the motion sensors said moving since')),
+    replay.diary.join('\n')
+  );
+  const slept = replay.changes.find((change) => change.profile === 'stationary');
+  assert.ok(slept !== undefined && slept.at <= utc('2026-12-28T20:24:00'), replay.diary.join('\n'));
+});
+
+/** On walking, still at minute 1, then `labels` (minute, activity). */
+async function afterStill(
+  labels: [number, string][],
+  untilMin: number,
+  options: Parameters<typeof createReplay>[0] = {},
+  batches: ReplayEvent[] = []
+) {
+  const replay = createReplay({ storedProfile: 'walking', storedProfileTs: T0, history: [fixAt(0, 0)], ...options });
+  const all: [number, string][] = [[1, 'still'], ...labels];
+  await replay.run(
+    [...all.map(([m, activity]): ReplayEvent => ({ kind: 'label', at: T0 + m * MIN, activity })), ...batches],
+    T0 + untilMin * MIN
+  );
+  return replay;
+}
+
+const minuteOf = (change: { at: number } | undefined) => (change === undefined ? null : (change.at - T0) / MIN);
+
+test('a phone that keeps moving is looked at every five minutes and never put to sleep (T-396)', async () => {
+  const batches = Array.from({ length: 30 }, (_, i): ReplayEvent => {
+    const m = i + 1;
+    return { kind: 'batch', at: T0 + m * MIN, fixes: [fixAt(m, m * 70)] };
+  });
+  const replay = await afterStill([[2, 'walking']], 30, { positionAt: (t) => fixAt((t - T0) / MIN, ((t - T0) / MIN) * 70) }, batches);
+  assert.ok(!replay.changes.some((change) => change.profile === 'stationary'), replay.diary.join('\n'));
+  const stays = replay.diary.filter((line) => line.includes('still check: stay'));
+  assert.equal(stays.length, 5, replay.diary.join('\n'));
+});
+
+test('a new still takes the place of a recheck, which would sleep later (T-396)', async () => {
+  // Checks at 1 to 6 and 6 to 11; a third begins at 11, walking at 11.5 loses it, still at 12.
+  const replay = await afterStill([[2, 'walking'], [7, 'walking'], [11.5, 'walking'], [12, 'still']], 25);
+  assert.equal(minuteOf(replay.changes[0]), 17, replay.diary.join('\n'));
+});
+
+test('a recheck sleeps only at its second quiet look (T-396)', async () => {
+  // Stays at 6 on the walking of 2; quiet at 11 and at 16.
+  const replay = await afterStill([[2, 'walking']], 25);
+  assert.equal(minuteOf(replay.changes[0]), 16, replay.diary.join('\n'));
+});
+
+test('⚠ one quiet look and then a move keeps the phone awake, as on 21 and 22 Nov (T-396)', async () => {
+  // Quiet at 11 only because the fixes of a departure had not been handed over yet.
+  const replay = await afterStill([[2, 'walking']], 17, {}, [
+    { kind: 'batch', at: T0 + 13 * MIN, fixes: [fixAt(10, 100), fixAt(11.5, 300), fixAt(13, 500)] },
+  ]);
+  assert.ok(!replay.changes.some((change) => change.profile === 'stationary'), replay.diary.join('\n'));
+});
+
+test('on timers instead of alarms, a replaced check\'s old timer does not end the new one (T-396)', async () => {
+  const replay = await afterStill([[2, 'walking'], [7, 'walking'], [11.5, 'walking'], [12, 'still']], 25, {
+    alarms: false,
+    timersRunInBackground: true,
+  });
+  assert.equal(minuteOf(replay.changes[0]), 17, replay.diary.join('\n'));
+});
+
+test('a phone asleep is not looked at again (T-396)', async () => {
+  const replay = await afterStill([], 60);
+  assert.deepEqual(replay.changes.map((change) => [minuteOf(change), change.profile]), [[6, 'stationary']]);
+  assert.ok(!replay.diary.some((line) => line.includes('stay')), replay.diary.join('\n'));
+});
+
+test('a vehicle recheck that finds no position is followed by a still check (T-396)', async () => {
+  let indoors = false;
+  const replay = createReplay({
+    storedProfile: 'stationary',
+    storedProfileTs: T0,
+    history: [fixAt(0, 0)],
+    positionAt: (t) => (indoors ? null : { ...fixAt((t - T0) / MIN, 0), activityType: 'driving' }),
+  });
+  await replay.run([{ kind: 'label', at: T0 + 10 * MIN, activity: 'driving' }], T0 + 11 * MIN);
+  assert.equal(replay.providerProfile(), 'driving', replay.diary.join('\n'));
+  indoors = true;
+  await replay.run([], T0 + 30 * MIN);
+  assert.ok(replay.diary.some((line) => line.includes('vehicle recheck: stay, no position')), replay.diary.join('\n'));
   assert.equal(replay.providerProfile(), 'stationary', replay.diary.join('\n'));
 });

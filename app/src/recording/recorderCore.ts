@@ -35,6 +35,8 @@ import {
   canStartStillCheck,
   confirmsDriving,
   decideStillCheck,
+  isStaleStillStep,
+  QUIET_LOOKS_TO_SLEEP,
   decideVehicleRecheck,
   latestOf,
   movedWhileWaiting,
@@ -515,7 +517,31 @@ export function createRecorder(deps: RecorderDeps) {
       await lowerProfile(check.reason);
     } else {
       await deps.diary.log('activity', `vehicle recheck: stay, ${check.reason}`); // i18n-exempt: diary line, T-312
+      await lookAgain(second, 0);
     }
+  }
+
+  /**
+   * T-396: a check that ended in *stay* looks again five minutes on, for as
+   * long as the profile is a moving one, starting from the position just taken.
+   *
+   * ⚠ 28 Dec 2026, the P30: one false *in vehicle* label 17 s into a check made
+   * it stay, no still label came for the next hour, and the GPS ran throughout
+   * with the lead seated and not one fix stored. Asking again must not depend
+   * on Google saying still again: it may already have, inside the native side's
+   * ten-minute gap (`STILL_GAP_MS`), and it says little once the phone rests.
+   * With no still behind it, it takes `QUIET_LOOKS_TO_SLEEP` quiet looks running.
+   */
+  async function lookAgain(from: LocationSample | null, quietLooks: number): Promise<void> {
+    if ((await getCurrentSamplingProfile()) === 'stationary') return;
+    // A position just recorded may have raised the profile and booked its own recheck (T-312).
+    if ((await readStillCheck()) !== null) return;
+    await deps.state.setStillCheck({
+      wakeMs: deps.now(),
+      first: from === null ? null : { ts: from.ts, lat: from.lat, lon: from.lon, accuracyM: from.accuracyM },
+      quietLooks,
+    });
+    scheduleFollowUp(STILL_CHECK_WAIT_MS, { kind: 'still' });
   }
 
   /** The still check's second half, five minutes on, from the alarm (T-295). */
@@ -524,6 +550,7 @@ export function createRecorder(deps: RecorderDeps) {
     if (pending === null) return;
     // The alarm of a still check the recheck replaced: the recheck's own comes later.
     if (pending.vehicle === true && deps.now() - pending.wakeMs < STILL_CHECK_WAIT_MS) return;
+    if (isStaleStillStep(pending, deps.now())) return;
     await deps.state.clearStillCheck();
     if (pending.vehicle === true) {
       await finishVehicleRecheck(pending);
@@ -550,11 +577,20 @@ export function createRecorder(deps: RecorderDeps) {
       nowMs,
       movedWhileWaiting(pending.first, stored)
     );
-    if (check.sleep) {
-      await lowerProfile(check.reason);
+    const quietLooks = pending.quietLooks === undefined ? null : pending.quietLooks + 1;
+    if (check.sleep && quietLooks !== null && quietLooks < QUIET_LOOKS_TO_SLEEP) {
+      await deps.diary.log('activity', 'still check: quiet once without a still, looking again in 5 min'); // i18n-exempt: diary line, T-396
+      await lookAgain(second, quietLooks);
+    } else if (check.sleep) {
+      await lowerProfile(
+        quietLooks === null
+          ? check.reason
+          : `quiet at ${quietLooks} looks running, ${second === null ? 'no position (indoors)' : 'at one place'}` // i18n-exempt: diary reason, T-396
+      );
     } else {
       const waitedMin = Math.round((nowMs - pending.wakeMs) / 60000);
       await deps.diary.log('activity', `still check: stay after ${waitedMin} min, ${check.reason}`); // i18n-exempt: diary line, T-286
+      await lookAgain(second, 0);
     }
   }
 

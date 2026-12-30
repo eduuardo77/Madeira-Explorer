@@ -1,0 +1,342 @@
+{
+ "name": "seated-hour-2026-12-28",
+ "source": "work",
+ "window": {
+  "from": "2026-12-28T20:05:00",
+  "to": "2026-12-28T21:20:00",
+  "historyMin": 8
+ },
+ "offsetLonDeg": -2,
+ "profileBefore": {
+  "profile": "walking",
+  "ts": 1798487863653
+ },
+ "history": [
+  {
+   "ts": 1798487863259,
+   "lat": 32.635697,
+   "lon": -18.9430384,
+   "accuracyM": 26.482999801635742,
+   "speedMps": 1.5587542057037354,
+   "bearingDeg": 28,
+   "altitudeM": 241.90000915527344,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798487928206,
+   "lat": 32.6358321,
+   "lon": -18.9425936,
+   "accuracyM": 29.30900001525879,
+   "speedMps": 0.3750133812427521,
+   "bearingDeg": 117,
+   "altitudeM": 106.5453329095617,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798487959781,
+   "lat": 32.6358348,
+   "lon": -18.9421748,
+   "accuracyM": 12.894000053405762,
+   "speedMps": 1.7035455703735352,
+   "bearingDeg": 112,
+   "altitudeM": 112.63570003025234,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488013197,
+   "lat": 32.6357869,
+   "lon": -18.9416225,
+   "accuracyM": 15.901000022888184,
+   "speedMps": 0.3834817707538605,
+   "bearingDeg": 233,
+   "altitudeM": 114.02105005923659,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488061909,
+   "lat": 32.635785,
+   "lon": -18.9408252,
+   "accuracyM": 5.830999851226807,
+   "speedMps": 11.416356086730957,
+   "bearingDeg": 58,
+   "altitudeM": 111.8619134882465,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488094005,
+   "lat": 32.6363955,
+   "lon": -18.9413531,
+   "accuracyM": 24.285999298095703,
+   "speedMps": 1.3574172258377075,
+   "bearingDeg": 212,
+   "altitudeM": 110.8585609588772,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488131421,
+   "lat": 32.6365677,
+   "lon": -18.9405804,
+   "accuracyM": 16.89699935913086,
+   "speedMps": 1.10343599319458,
+   "bearingDeg": 35,
+   "altitudeM": 93.735765600577,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488164519,
+   "lat": 32.6367455,
+   "lon": -18.9400805,
+   "accuracyM": 21.459999084472656,
+   "speedMps": 3.351717710494995,
+   "bearingDeg": 212,
+   "altitudeM": 91.79226689971983,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488227045,
+   "lat": 32.6369317,
+   "lon": -18.9397648,
+   "accuracyM": 27.006999969482422,
+   "speedMps": 0.503072202205658,
+   "bearingDeg": 49,
+   "altitudeM": 89.78834178764373,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488258204,
+   "lat": 32.6371069,
+   "lon": -18.9393746,
+   "accuracyM": 20.035999298095703,
+   "speedMps": 1.8359260559082031,
+   "bearingDeg": 95,
+   "altitudeM": 81.22116862609982,
+   "activityType": "walking",
+   "source": "fused"
+  },
+  {
+   "ts": 1798488294015,
+   "lat": 32.6372055,
+   "lon": -18.939058,
+   "accuracyM": 27.677000045776367,
+   "speedMps": 0.7041221261024475,
+   "bearingDeg": 112,
+   "altitudeM": 106.15871073305607,
+   "activityType": "walking",
+   "source": "fused"
+  }
+ ],
+ "batches": [
+  {
+   "at": 1798492723717,
+   "fixes": [
+    {
+     "ts": 1798488343804,
+     "lat": 32.637048,
+     "lon": -18.9386247,
+     "accuracyM": 14.593000411987305,
+     "speedMps": 1.3412108421325684,
+     "bearingDeg": 122,
+     "altitudeM": 107.11620180867612,
+     "activityType": "walking",
+     "source": "fused"
+    },
+    {
+     "ts": 1798488380206,
+     "lat": 32.6373263,
+     "lon": -18.9384503,
+     "accuracyM": 11.819000244140625,
+     "speedMps": 1.6572920083999634,
+     "bearingDeg": 62,
+     "altitudeM": 106.76949834357947,
+     "activityType": "walking",
+     "source": "fused"
+    },
+    {
+     "ts": 1798488412178,
+     "lat": 32.6375128,
+     "lon": -18.9380255,
+     "accuracyM": 19.062000274658203,
+     "speedMps": 1.6411398649215698,
+     "bearingDeg": 107,
+     "altitudeM": 110.90171598270535,
+     "activityType": "walking",
+     "source": "fused"
+    },
+    {
+     "ts": 1798488448318,
+     "lat": 32.6371069,
+     "lon": -18.9379007,
+     "accuracyM": 17.895999908447266,
+     "speedMps": 0.9278563857078552,
+     "bearingDeg": 160,
+     "altitudeM": 106.22060309629887,
+     "activityType": "walking",
+     "source": "fused"
+    },
+    {
+     "ts": 1798492723444,
+     "lat": 32.6372991,
+     "lon": -18.9383941,
+     "accuracyM": 22.525999069213867,
+     "speedMps": 0.5510381460189819,
+     "bearingDeg": 309,
+     "altitudeM": 106.22060309629887,
+     "activityType": "walking",
+     "source": "fused"
+    }
+   ]
+  },
+  {
+   "at": 1798492755926,
+   "fixes": [
+    {
+     "ts": 1798492755926,
+     "lat": 32.6373068,
+     "lon": -18.9387641,
+     "accuracyM": 22.19300079345703,
+     "speedMps": 0.555260181427002,
+     "bearingDeg": 259,
+     "altitudeM": 121.71125679370016,
+     "activityType": "walking",
+     "source": "fused"
+    }
+   ],
+   "single": true
+  },
+  {
+   "at": 1798492793902,
+   "fixes": [
+    {
+     "ts": 1798492793902,
+     "lat": 32.6371221,
+     "lon": -18.9390605,
+     "accuracyM": 12.88599967956543,
+     "speedMps": 0.9241800904273987,
+     "bearingDeg": 186,
+     "altitudeM": 111.73896877281368,
+     "activityType": "walking",
+     "source": "fused"
+    }
+   ],
+   "single": true
+  }
+ ],
+ "labels": [
+  {
+   "ts": 1798488475628,
+   "activity": "walking",
+   "transition": "exit"
+  },
+  {
+   "ts": 1798488475628,
+   "activity": "still",
+   "transition": "enter"
+  },
+  {
+   "ts": 1798488520047,
+   "activity": "still",
+   "transition": "exit"
+  },
+  {
+   "ts": 1798488520047,
+   "activity": "driving",
+   "transition": "enter"
+  },
+  {
+   "ts": 1798489015738,
+   "activity": "driving",
+   "transition": "exit"
+  },
+  {
+   "ts": 1798489015738,
+   "activity": "still",
+   "transition": "enter"
+  },
+  {
+   "ts": 1798492685789,
+   "activity": "still",
+   "transition": "exit"
+  },
+  {
+   "ts": 1798492685789,
+   "activity": "walking",
+   "transition": "enter"
+  }
+ ],
+ "diary": [
+  {
+   "ts": 1798487856088,
+   "kind": "activity",
+   "detail": "motion wake: significant_motion"
+  },
+  {
+   "ts": 1798487856113,
+   "kind": "activity",
+   "detail": "motion wake: look 3"
+  },
+  {
+   "ts": 1798487863590,
+   "kind": "activity",
+   "detail": "driving exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter, walking exit, still enter, still exit, walking enter"
+  },
+  {
+   "ts": 1798487863602,
+   "kind": "batch",
+   "detail": "1 fixes"
+  },
+  {
+   "ts": 1798487863621,
+   "kind": "batch",
+   "detail": "0 fixes (1 already stored)"
+  },
+  {
+   "ts": 1798487863653,
+   "kind": "start",
+   "detail": "profile stationary -> walking: the motion sensors say walking"
+  },
+  {
+   "ts": 1798487863676,
+   "kind": "batch",
+   "detail": "5 fixes"
+  },
+  {
+   "ts": 1798488164749,
+   "kind": "batch",
+   "detail": "7 fixes"
+  },
+  {
+   "ts": 1798488509858,
+   "kind": "activity",
+   "detail": "still check: started on walking"
+  },
+  {
+   "ts": 1798488526865,
+   "kind": "activity",
+   "detail": "motion sensors say driving once, waiting for a second"
+  },
+  {
+   "ts": 1798488840019,
+   "kind": "activity",
+   "detail": "still check: stay after 6 min, the motion sensors said moving since"
+  },
+  {
+   "ts": 1798492723686,
+   "kind": "activity",
+   "detail": "walking exit, still enter, still exit, driving enter, driving exit, still enter, still exit, walking enter"
+  },
+  {
+   "ts": 1798492723717,
+   "kind": "batch",
+   "detail": "8 fixes"
+  }
+ ]
+}

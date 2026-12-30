@@ -62,7 +62,7 @@ Scheduled in Meta Business Suite at 19:00, captions as in `feed-captions-2026-12
   6 Jan, Nove quilómetros 7 Jan, Porto da Cruz 8 Jan, Cabo Girão 9 Jan; the beaches photo to
   4 Jan 19:00. The posts already on 28 Dec and after stay where they were.
 
-## Next: 28 Dec to 28 Jan, in English (10 of 13 booked on 24 Dec)
+## Next: 28 Dec to 28 Jan, in English (all 13 booked, the last three on 30 Dec)
 
 The same rule: after the sand square of 27 Dec comes a photo, then a colour. Every colour square has its own colour until all
 the fields are used. A square is **all colour or all photo**: the half colour, half photo card (`../BRAND.md` §7) reads as neither at
@@ -81,17 +81,16 @@ grid size, so here it stays inside carousels and on TikTok. Preview: `january-20
 | 8 | Sat 16 Jan | Reel `one-beach`, "The plan: one beach. The day: half the island." | teal | booked 24 Dec |
 | 9 | Tue 19 Jan | `january-2027/camara-de-lobos.jpg` | photo | booked 24 Dec |
 | 10 | Thu 21 Jan | `january-2027/open-the-day.jpg`, "What did we do on Monday? Open the day and see." | purple | booked 24 Dec |
-| 11 | Sat 23 Jan | `january-2027/stamp-monte-palace.jpg`, stamp of the week | photo | **not booked**, too far ahead |
-| 12 | Tue 26 Jan | Reel `north-in-cloud`, "The north is in cloud. Drive anyway." | blue | **not booked**, too far ahead |
-| 13 | Thu 28 Jan | `january-2027/drive-to-1818.jpg`, Pico do Areeiro | photo | **not booked**, too far ahead |
+| 11 | Sat 23 Jan | `january-2027/stamp-monte-palace.jpg`, stamp of the week | photo | booked 30 Dec |
+| 12 | Tue 26 Jan | Reel `north-in-cloud`, "The north is in cloud. Drive anyway." | blue | booked 30 Dec |
+| 13 | Thu 28 Jan | `january-2027/drive-to-1818.jpg`, Pico do Areeiro | photo | booked 30 Dec |
 
 Captions: `../reels/january-2027/README.md`; the four booked carousels keep theirs. Seen in the planner on 24 Dec:
 
-- **Three are left:** Business Suite takes 29 days at most, so Monte Palace can go in from 25 Dec, the Reel `north-in-cloud`
-  from 28 Dec and Areeiro from 30 Dec. The one-time task `bruma-schedule-grid-23-to-28-jan`
-  books all three on Wed 30 Dec at 19:30 (the lead's yes, 24 Dec). If the order changes before then, change the task too.
-- **TikTok, same dates and time** (the lead, 24 Dec): the six new pieces to 21 Jan are booked in TikTok Studio with no added sound;
-  the same task books the other three there on 30 Dec.
+- **None are left:** Monte Palace, the Reel `north-in-cloud` and Areeiro went in on 30 Dec and were seen in the planner at
+  19:00 (Business Suite takes 29 days at most, so they could not go in on 24 Dec).
+- **TikTok, same dates and time** (the lead, 24 Dec): the six new pieces to 21 Jan were booked in TikTok Studio on 24 Dec and the
+  other three on 30 Dec, all with no added sound.
 - The Reels were booked with their own cover and no music (Business Suite only offers the licensed library).
 - **Every 13:00 Reel from 28 Dec to 13 Jan has to come off the grid** once live, or it lands between two squares. Only the
   lead can do it, in the app: *Remove from profile grid*.

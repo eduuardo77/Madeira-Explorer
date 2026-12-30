@@ -26,7 +26,7 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
 
 - **Accounts:** Instagram @bruma.madeira, 707 followers on 14 Dec; TikTok @bruma.madeira, 14
   followers, **paused** since 11 Dec (11 posts were still scheduled in TikTok Studio for 14 to 19
-  Dec; whether they stay is the lead's call). On 24 Dec the lead had the January pieces booked there too: six in, three on 30 Dec. Site: bruma.lol. Facebook and YouTube not claimed.
+  Dec; whether they stay is the lead's call). On 24 Dec the lead had the January pieces booked there too: all nine are in, the last three since 30 Dec. Site: bruma.lol. Facebook and YouTube not claimed.
 - **Funnel:** the week to 13 Dec gave 7 bio link taps from 764 profile visits and no Play
   install. The bio link goes straight to Google Play (10 Dec, no tag).
 - **Live on Instagram:** the pinned demo Reel (Post 1, 11 Dec) and the pinned passport carousel (Post 2, redrawn
@@ -42,8 +42,8 @@ never in the output): `instagram/` (profile and app posts), `carousels/`, `reels
   with covers and captions: `reels/natal-2026/README.md`. Scheduled on Instagram for 23, 24, 25 Dec, 11 and 13 Jan; the lead takes each off the grid once live.
   **Two posts a day allowed on 23, 24 and 25 Dec only** (the lead, 23 Dec): the booked 19:00 posts stay.
 - **The grid after 27 Dec, 24 Dec:** 13 squares to 28 Jan, colour then photo, in English. Order and what has to move:
-  `instagram/feed-plan.md`. Nine new pieces, six booked on
-  24 Dec, three to book from 30 Dec: `reels/january-2027/README.md`. New stills come from `tools/render-posts.mjs`.
+  `instagram/feed-plan.md`. Nine new pieces, all booked: six on
+  24 Dec, three on 30 Dec: `reels/january-2027/README.md`. New stills come from `tools/render-posts.mjs`.
 - ⚠ **`media/audio/mar-seixal.wav` seems to have people's voices in it** (the reviewer and Gemini, 24 Dec; nobody has
   listened). It is in three booked Reels: `madeira-in-january` (25 Dec), `forget-the-roads`, `week-in-ten-seconds`.
 

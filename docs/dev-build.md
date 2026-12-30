@@ -346,6 +346,9 @@ webpack cache. These grow back with every batch of videos, so clear them again w
 - `marketing/studio/out/*.public` looks like 0.7 GB and is hard links to `marketing/media/clips`:
   deleting it frees nothing.
 - `tools/out/photos` is the input of the photo posts, not scratch.
+- Deleted the same day at the lead's word: `tiles/src` (the MapLibre tile pipeline cannot run until
+  the extract is downloaded again), the `madeira-play` AVD with its Play Store image, and the
+  `madeira` AVD's saved snapshot (4 GB; a normal emulator exit writes it again).
 - Git packs with `git repack -d`, which drops nothing. Not `git gc`: it prunes old unreachable work.
 
 ### Safe to delete, and it comes back on the next build
@@ -368,7 +371,7 @@ it does **not** uninstall anything: the APK already on the emulator stays.
 
 ### A judgement call, not a cleanup
 
-**`tiles/src` is 1.7 GB of OSM extract** feeding a tile pipeline that **no longer ships**: D-057
+**Deleted 30 Dec 2026.** **`tiles/src` is 1.7 GB of OSM extract** feeding a tile pipeline that **no longer ships**: D-057
 moved the app to Google's map. It is kept because D-057 also kept `map/MapLibreScreen.tsx`
 working, and re-downloading the extract to revive that path is a slow errand. Delete it only
 deliberately, knowing the pipeline cannot run again until it is fetched.
@@ -466,7 +469,7 @@ refuses: *"Check that Google Play is enabled on your device"*. This image has no
 second AVD, `madeira-play` (`system-images;android-34;google_apis_playstore;x86_64`, same
 settings), has it; the project lead signed in there and installed WalkNYC to study it. Start it
 with `ANDROID_HOME` set to `tools/android-sdk`, or it looks in the other SDK and fails ("Broken
-AVD system path"). `tools/routes/manhattan-midtown.txt` walks it round Midtown.
+AVD system path"). `tools/routes/manhattan-midtown.txt` walks it round Midtown. **Deleted 30 Dec 2026** with its image.
 
 ## ⚠ A second SDK on the machine, and Gradle will not choose, 2026-08-28
 

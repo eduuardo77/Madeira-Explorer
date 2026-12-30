@@ -12,9 +12,8 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
   96.6%, no crash (`docs/field-test-log.md`). Version 22's history is in `docs/tasks-done.md` (T-373 to T-380).
   Never upload version 20: it has the stuck video (T-370).
 - **Version 23 (1.0.6) is built, not uploaded** (T-398): `bruma-1.0.6-vc23.aab` in `Madeira-fieldwork/apks/`, everything
-  below. The smoke of `bruma-field-vc23.apk` on the P30 comes first: it was not connected on 30 Dec.
-- **On `main` and the P30, not in Play** (the P30 runs `tools/out/bruma-field-1016d13-t397.apk` since 30 Dec 14:00; it
-  still says 1.0.5): **T-381**, an ended trip's missing roads; **T-382** (D-120), the calmer passport page,
+  below. Smoke passed on the P30 on 30 Dec; it waits for the lead's upload.
+- **On `main` and the P30, not in Play** (the P30 runs `bruma-field-vc23.apk`, 1.0.6, since 30 Dec 18:29): **T-381**, an ended trip's missing roads; **T-382** (D-120), the calmer passport page,
   with the trips and *Terminar viagem* behind *Dia X de Y* in the trip viewer; **T-384**, roads
   ready 2.4 s after launch, not 5.3; **T-383**, the polish of the
   timelapse, video and medal screens; **T-397** (D-121), the stamp page on cream paper; and six recorder fixes, **T-387, T-389, T-391, T-394, T-395** and

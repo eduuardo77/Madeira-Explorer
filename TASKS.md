@@ -21,7 +21,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 ## In progress and recent
 
 - [~] **T-398** Version 23 (1.0.6) for the Play Store: version 22 plus T-381 to T-397. Built and checked
-      30 Dec. **Left:** the smoke on the P30 (it was not connected), the lead's upload, live on Play.
+      30 Dec, smoke passed on the P30. **Left:** the lead's upload, live on Play.
 - [~] **T-397** The stamp page on the passport's cream paper (D-121). On `main` and the P30 (30 Dec).
       **Left:** the lead's eye on the P30, and the next store version.
 - [~] **T-396** A still check that stays asks again by itself, every five minutes. On `main` and the P30

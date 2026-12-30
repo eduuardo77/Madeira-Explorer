@@ -23,7 +23,9 @@ every entry was shortened and its full text moved here, unchanged.
 native libraries and 17 permissions, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, all four
 patches applied. `app/` and `content/` unchanged during the build. 1,695 tests, `tsc`, content valid. Notes
 `store/release-notes/vc23.txt`, seven languages, under 500 characters; the recorder fixes are left out of
-them because no real trip has shown their effect. `bruma-field-vc23.apk` carries the same JS bundle, for the smoke.
+them because no real trip has shown their effect. `bruma-field-vc23.apk` carries the same JS bundle.
+**Smoke passed 30 Dec** on the P30 with it (backup `p30-2026-12-30-before-vc23`, integrity ok): every screen, the trip
+video ready, no crash, 31 trips and 33 stamps before and after.
 
 ### T-397
 

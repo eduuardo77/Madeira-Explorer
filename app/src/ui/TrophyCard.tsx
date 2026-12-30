@@ -3,8 +3,9 @@
  * from `tools/preview-trophy-options.mjs`).
  *
  * Opened by tapping a stamp in the passport that is collected and not locked;
- * a locked or uncollected one still opens the place card. A spotlight comes
- * on, the stamp rises onto a lit pedestal and floats there, and under it is
+ * a locked or uncollected one still opens the place card. The passport's cream
+ * paper (T-397, D-121; a black stage until then): a golden glow comes up, the
+ * stamp rises over its shadow and floats there, and under it is
  * what the stamp means (`places/trophy.ts`): the medal of its municipality,
  * with that set's stamps lighting in turn, and the nearest stamp not yet
  * collected. *Partilhar* sends a picture of the trophy through the phone's
@@ -16,7 +17,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Animated, Easing, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Defs, Ellipse, LinearGradient, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, Ellipse, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { APP_NAME } from '../brand';
 import { t } from '../i18n';
 import type { Category } from '../content/contentPack';
@@ -29,7 +30,7 @@ import ChevronMark from './ChevronMark';
 import Padlock from './Padlock';
 import { LOCK_SHARE, LOCKED_BLUR } from './PassportView';
 import { postmarkFor } from './postmark';
-import { fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
+import { album, fontSize, MIN_TAP_TARGET, radius, reward, spacing } from './theme';
 import { useReduceMotion } from './useReduceMotion';
 
 /**
@@ -52,6 +53,14 @@ const MINI = 30;
 const MINI_GAP = 4;
 /** The next stamp, beside its name. */
 const NEXT_MINI = 22;
+
+/**
+ * The glow's box inside the photographed view: centred on the stamp, whose
+ * middle is the ribbon's line (`styles.top`) plus the stamp's gap and half of
+ * it, and tall enough to have faded out by the medal card.
+ */
+const GLOW_HEIGHT = 340;
+const GLOW_TOP = spacing.md + 28 + spacing.sm + STAMP_SIZE / 2 - GLOW_HEIGHT / 2;
 
 export interface TrophyStamp {
   placeId: string;
@@ -122,28 +131,19 @@ export default function TrophyCard({
         >
           {/* What Partilhar photographs: the stamp, its name and its medal. */}
           <View ref={shareRef} collapsable={false} style={styles.shareable}>
-            <Svg style={StyleSheet.absoluteFill} preserveAspectRatio="none" viewBox="0 0 100 100">
-              <Defs>
-                <RadialGradient id="trophy-ground" cx="50%" cy="26%" r="75%">
-                  <Stop offset="0" stopColor={reward.trophyWarm} />
-                  <Stop offset="0.55" stopColor={reward.panelBottom} />
-                  <Stop offset="1" stopColor={reward.stage} />
-                </RadialGradient>
-              </Defs>
-              <Rect width="100" height="100" fill="url(#trophy-ground)" />
-            </Svg>
-            <Animated.View style={[StyleSheet.absoluteFill, { opacity: anim.spot }]} pointerEvents="none">
+            <Animated.View style={[styles.glow, { opacity: anim.glow }]} pointerEvents="none">
               {/* ⚠ Its gradient is defined here, in the same drawing: a fill that
                   names a gradient in another Svg is black on Android (seen on the
                   emulator, 2026-10-05). */}
               <Svg style={StyleSheet.absoluteFill} preserveAspectRatio="none" viewBox="0 0 100 100">
                 <Defs>
-                  <LinearGradient id="trophy-beam" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor={reward.flash} stopOpacity={0.22} />
-                    <Stop offset="1" stopColor={reward.flash} stopOpacity={0} />
-                  </LinearGradient>
+                  <RadialGradient id="trophy-glow" cx="50%" cy="50%" r="50%">
+                    <Stop offset="0" stopColor={album.glow} />
+                    <Stop offset="0.45" stopColor={album.glow} stopOpacity={0.85} />
+                    <Stop offset="1" stopColor={album.glow} stopOpacity={0} />
+                  </RadialGradient>
                 </Defs>
-                <Polygon points="40,0 60,0 92,55 8,55" fill="url(#trophy-beam)" />
+                <Rect width="100" height="100" fill="url(#trophy-glow)" />
               </Svg>
             </Animated.View>
 
@@ -178,12 +178,12 @@ export default function TrophyCard({
             <Animated.View style={{ opacity: anim.rise }}>
               <Svg width={190} height={22} viewBox="0 0 190 22">
                 <Defs>
-                  <RadialGradient id="pedestal" cx="50%" cy="50%" r="50%">
-                    <Stop offset="0" stopColor={reward.gold} stopOpacity={0.45} />
-                    <Stop offset="1" stopColor={reward.gold} stopOpacity={0} />
+                  <RadialGradient id="trophy-shadow" cx="50%" cy="50%" r="50%">
+                    <Stop offset="0" stopColor={album.shadow} stopOpacity={0.3} />
+                    <Stop offset="1" stopColor={album.shadow} stopOpacity={0} />
                   </RadialGradient>
                 </Defs>
-                <Ellipse cx={95} cy={11} rx={95} ry={11} fill="url(#pedestal)" />
+                <Ellipse cx={95} cy={11} rx={95} ry={11} fill="url(#trophy-shadow)" />
               </Svg>
             </Animated.View>
 
@@ -281,7 +281,7 @@ export default function TrophyCard({
                 </View>
                 <Text style={styles.nextDistance}>{next.distance}</Text>
                 <View style={styles.nextGo}>
-                  <ChevronMark size={16} color={reward.link} />
+                  <ChevronMark size={16} color={album.tint} />
                 </View>
               </Pressable>
             </Animated.View>
@@ -328,10 +328,10 @@ export default function TrophyCard({
   );
 }
 
-/** The entrance: the light, the rise, then the words and the set in turn. */
+/** The entrance: the glow, the rise, then the words and the set in turn. */
 function useEntrance(reduceMotion: boolean, setSize: number) {
   const v = useRef({
-    spot: new Animated.Value(0),
+    glow: new Animated.Value(0),
     rise: new Animated.Value(0),
     float: new Animated.Value(0),
     text: new Animated.Value(0),
@@ -342,7 +342,7 @@ function useEntrance(reduceMotion: boolean, setSize: number) {
   }).current;
 
   useEffect(() => {
-    const ends = [v.spot, v.rise, v.text, v.medal, v.next, v.buttons, ...v.lit];
+    const ends = [v.glow, v.rise, v.text, v.medal, v.next, v.buttons, ...v.lit];
     if (reduceMotion) {
       for (const value of ends) value.setValue(1);
       return;
@@ -352,14 +352,9 @@ function useEntrance(reduceMotion: boolean, setSize: number) {
         Animated.delay(ms),
         Animated.timing(value, { toValue: 1, duration, easing, useNativeDriver: true }),
       ]);
-    // The spotlight catches, flickers once and holds, as a stage light does.
-    const spot = Animated.sequence([
-      Animated.timing(v.spot, { toValue: 1, duration: 250, useNativeDriver: true }),
-      Animated.timing(v.spot, { toValue: 0.4, duration: 90, useNativeDriver: true }),
-      Animated.timing(v.spot, { toValue: 1, duration: 200, useNativeDriver: true }),
-    ]);
     const entrance = Animated.parallel([
-      spot,
+      // As long as the stage light it replaced, so the stamp still rises into it.
+      at(0, v.glow, 540),
       at(450, v.rise, 900, Easing.out(Easing.back(1.4))),
       at(1000, v.text, 400),
       at(1250, v.medal, 450, Easing.out(Easing.back(1.6))),
@@ -382,7 +377,7 @@ function useEntrance(reduceMotion: boolean, setSize: number) {
 
   return useMemo(
     () => ({
-      spot: v.spot,
+      glow: v.glow,
       rise: v.rise,
       riseY: v.rise.interpolate({ inputRange: [0, 1], outputRange: [70, 0] }),
       riseScale: v.rise.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }),
@@ -411,7 +406,7 @@ function miniStep(rowWidth: number, count: number): number {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: reward.stage,
+    backgroundColor: album.background,
     alignItems: 'center',
     paddingTop: spacing.xl,
     paddingHorizontal: spacing.lg,
@@ -430,13 +425,24 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     alignItems: 'center',
     paddingBottom: spacing.md,
-    borderRadius: radius.sheet,
+    // Its own cream, not the page's: this view alone is what Partilhar
+    // photographs, and without it the picture would be see-through. Square
+    // corners, so nothing shows where it ends on the page.
+    backgroundColor: album.background,
     overflow: 'hidden',
+  },
+  /** Centred on the stamp, and as wide as the page's part it lights. */
+  glow: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: GLOW_TOP,
+    height: GLOW_HEIGHT,
   },
   mark: {
     // textMuted at 70%: the entrance animates opacity, which would replace a
     // style opacity here.
-    color: `${reward.textMuted}B3`,
+    color: `${album.textMuted}B3`,
     fontSize: fontSize.small,
     fontWeight: '700',
     letterSpacing: 3,
@@ -449,7 +455,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   ribbon: {
-    color: reward.goldInk,
+    color: album.goldInk,
     fontSize: fontSize.label,
     fontWeight: '800',
     letterSpacing: 2,
@@ -460,13 +466,13 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   name: {
-    color: reward.text,
+    color: album.text,
     fontSize: fontSize.title + 4,
     fontWeight: '900',
     textAlign: 'center',
   },
   subtitle: {
-    color: reward.textMuted,
+    color: album.textMuted,
     fontSize: fontSize.label,
     textAlign: 'center',
     marginTop: spacing.xs,
@@ -478,8 +484,8 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
     borderRadius: radius.sheet,
     borderWidth: 1,
-    borderColor: reward.nudgeEdge,
-    backgroundColor: reward.cardFill,
+    borderColor: album.hairline,
+    backgroundColor: album.surface,
   },
   medalHead: {
     flexDirection: 'row',
@@ -491,19 +497,19 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: reward.gold,
+    borderColor: album.goldLine,
   },
   medalText: {
     flex: 1,
     marginLeft: spacing.sm,
   },
   medalTitle: {
-    color: reward.text,
+    color: album.text,
     fontSize: fontSize.label,
     fontWeight: '800',
   },
   medalProgress: {
-    color: reward.textMuted,
+    color: album.textMuted,
     fontSize: fontSize.small,
   },
   setRow: {
@@ -530,8 +536,8 @@ const styles = StyleSheet.create({
     // T-364, the lead: subtle in size, not in colour. One tap target high,
     // the name on one line; the blue and the card stay.
     borderWidth: 1,
-    borderColor: reward.panelEdge,
-    backgroundColor: reward.cardFill,
+    borderColor: album.hairline,
+    backgroundColor: album.surface,
   },
   nextStamp: {
     width: NEXT_MINI,
@@ -542,18 +548,18 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
   },
   nextLabel: {
-    color: reward.link,
+    color: album.tint,
     fontSize: fontSize.small - 2,
     fontWeight: '800',
     letterSpacing: 1.2,
   },
   nextName: {
-    color: reward.text,
+    color: album.text,
     fontSize: fontSize.small,
     fontWeight: '800',
   },
   nextDistance: {
-    color: reward.textMuted,
+    color: album.textMuted,
     fontSize: fontSize.small - 2,
     marginLeft: spacing.xs,
   },
@@ -588,14 +594,14 @@ const styles = StyleSheet.create({
     minHeight: MIN_TAP_TARGET,
     borderRadius: radius.control,
     borderWidth: 1,
-    borderColor: reward.panelEdge,
-    backgroundColor: reward.cardFill,
+    borderColor: album.hairline,
+    backgroundColor: album.surface,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.sm,
   },
   ghostText: {
-    color: reward.text,
+    color: album.tint,
     fontSize: fontSize.body,
     fontWeight: '800',
     textAlign: 'center',
@@ -607,7 +613,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   closeText: {
-    color: reward.textMuted,
+    color: album.tint,
     fontSize: fontSize.body,
   },
   pressed: {

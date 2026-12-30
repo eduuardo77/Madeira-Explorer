@@ -190,6 +190,13 @@ export const album = {
   dotGrey: '#9C9384',
   bubble: '#FFFDF7',
   chipOn: '#EDE2C8',
+  /**
+   * The light behind the stamp on its own page (T-397), at its strongest; it
+   * fades into the cream. No deeper: the date line is 5.1:1 on it.
+   */
+  glow: '#FFE8AC',
+  /** The shadow under that stamp. Decorative, drawn faint. */
+  shadow: '#5A431A',
 } as const;
 
 /**
@@ -226,9 +233,7 @@ export const reward = {
   actionText: '#111111',
   /** Behind a celebration: very dark, with warmth near the stamp. */
   stageGlow: '#2A2310',
-  /** The warmth behind a trophy (T-251). */
-  trophyWarm: '#3A3020',
-  /** A card on the dark stage: the medal set, the next stamp. */
+  /** A card on a dark panel (the map's place card). */
   cardFill: '#FFFFFF0F',
   stage: '#000000',
   /** The flash that opens a celebration. Decorative. */

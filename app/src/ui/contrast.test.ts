@@ -351,6 +351,17 @@ test('T-203, D-115: everything on the cream passport album is readable', () => {
   assert.ok(contrastRatio(colors.buyInk, colors.surface) >= BODY, 'gold unlock row in Settings');
 });
 
+test('T-397: the words on the stamp page read on its glow', () => {
+  // The glow is at its strongest behind the stamp and fades into the cream, so
+  // these two grounds are the ends of everything the words can sit on.
+  for (const ground of [album.glow, album.background]) {
+    for (const [name, ink] of [['text', album.text], ['muted', album.textMuted], ['gold', album.goldInk]] as const) {
+      const ratio = contrastRatio(ink, ground);
+      assert.ok(ratio >= BODY, `${name} on ${ground} is ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
 test('D-097: the reward palette (unlock sheet, reminders, celebrations) is readable', () => {
   // Gold and violet arrived with the redesigned paywall (T-249). Every ink is
   // measured on both panel ends of the gradient it sits on.

@@ -14,6 +14,22 @@ every entry was shortened and its full text moved here, unchanged.
 
 ---
 
+### T-396
+
+**Built 30 Dec 2026** (the lead: *build and install*), commit `0e5f4ee`. A still check, or a vehicle
+recheck (T-312), that ends in *stay* books another look five minutes on while the profile is a moving
+one (`lookAgain`). A real still label takes its place (`canStartStillCheck`).
+- **Two quiet looks running before it sleeps** (`QUIET_LOOKS_TO_SLEEP`), because no still label is behind
+  it. One was tried first and rejected: whole trip days replayed through it slept the phone at 11:36 on
+  21 Nov and 14:44 on 22 Nov as the car left, its first fixes not yet handed over. No unit test saw it.
+- **The six days replayed, old against new** (21, 22, 24 Nov, 5, 8, 28 Dec), minutes awake: 28 Dec 168 to
+  112, 22 Nov 350 to 338, the other four unchanged. One cost: a slow stroll on 22 Nov slept at 14:49, not
+  14:56. ⚠ A replay, not a measurement: walking labels that came while already recording are not in the
+  diary, and fixes a different profile would have brought are not there either.
+- 23 Nov's 36 min stop on driving (field log, *the T-285 case again*) now sleeps after 15 min.
+- **On the P30, 11:12:** backed up first (`backups/p30-2026-12-30-before-t396`), counts intact, smoke
+  passed, recorder up on stationary. **Not seen yet: the recheck itself, on a real stop.**
+
 ### T-384
 
 **Performance review and step 1 (28 Dec 2026, the lead: "assess the app", then "start step 1").**

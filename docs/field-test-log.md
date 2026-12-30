@@ -75,7 +75,8 @@ never where the lead lives.
 - ❌ **T-396: an hour seated, the GPS on throughout.** The still check began 20:08:29; one false *in
   vehicle* label came 17 s later, so at 20:14:00 it stayed (*the motion sensors said moving since*).
   Nothing asked again until 21:18:43. Android's battery history has the GPS on without a break from
-  about 19:57 to 21:33; the P30 stored no fix from 20:10 to 21:15.
+  about 19:57 to 21:33; the P30 stored no fix from 20:10 to 21:15. **Fixed 30 Dec**, on the P30 since 11:12,
+  to be seen on a trip: replayed, that hour sleeps at 20:23.
 - **No stamp due:** the only geofence was the Jardim Botânico, driven past in 24 s.
 - **Battery, off the cable:** 100% at 18:23 to 95% at 22:14. The level sat at 100 until 20:24, so the
   fairer reading is 99 to 95% in 1 h 50, about 2.2 an hour, half of it T-396's hour. Then 94 to 81%

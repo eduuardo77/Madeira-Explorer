@@ -1,0 +1,49 @@
+<pt-PT>
+• O passaporte está mais calmo e simples. As tuas viagens estão agora em "Dia X de Y", dentro da viagem.
+• Cada carimbo abre numa página de papel creme, como a do passaporte.
+• As tuas estradas aparecem mais depressa ao abrir a app.
+• A pré-visualização do vídeo é maior, e podes cancelar enquanto guardas.
+• O último troço de uma viagem terminada já não fica por acender.
+</pt-PT>
+<en-GB>
+• The passport is calmer and simpler. Your trips are now under "Day X of Y", inside the trip.
+• Each stamp opens on a cream paper page, like the passport's.
+• Your roads appear sooner when you open the app.
+• The video preview is larger, and you can cancel while it saves.
+• The last stretch of a finished trip no longer stays unlit.
+</en-GB>
+<de-DE>
+• Der Reisepass ist ruhiger und einfacher. Ihre Reisen finden Sie jetzt unter „Tag X von Y“ in der Reise.
+• Jeder Stempel öffnet sich auf cremefarbenem Papier, wie im Reisepass.
+• Ihre Straßen erscheinen beim Öffnen der App schneller.
+• Die Videovorschau ist größer, und Sie können das Speichern abbrechen.
+• Das letzte Stück einer beendeten Reise bleibt nicht mehr dunkel.
+</de-DE>
+<es-ES>
+• El pasaporte es más tranquilo y sencillo. Tus viajes están ahora en "Día X de Y", dentro del viaje.
+• Cada sello se abre en una página de papel crema, como la del pasaporte.
+• Tus carreteras aparecen antes al abrir la app.
+• La vista previa del vídeo es más grande, y puedes cancelar mientras se guarda.
+• El último tramo de un viaje terminado ya no se queda sin iluminar.
+</es-ES>
+<fr-FR>
+• Le passeport est plus calme et plus simple. Vos voyages sont maintenant sous « Jour X sur Y », dans le voyage.
+• Chaque tampon s'ouvre sur une page de papier crème, comme celle du passeport.
+• Vos routes apparaissent plus vite à l'ouverture de l'app.
+• L'aperçu de la vidéo est plus grand, et vous pouvez annuler l'enregistrement.
+• Le dernier tronçon d'un voyage terminé ne reste plus éteint.
+</fr-FR>
+<nl-NL>
+• Het paspoort is rustiger en eenvoudiger. Je reizen staan nu onder "Dag X van Y", in de reis.
+• Elke stempel opent op een pagina van crèmekleurig papier, zoals in het paspoort.
+• Je wegen verschijnen sneller als je de app opent.
+• Het voorbeeld van de video is groter, en je kunt het opslaan annuleren.
+• Het laatste stuk van een afgesloten reis blijft niet meer donker.
+</nl-NL>
+<pl-PL>
+• Paszport jest spokojniejszy i prostszy. Twoje podróże są teraz pod „Dzień X z Y”, w widoku podróży.
+• Każda pieczątka otwiera się na kremowej stronie, takiej jak w paszporcie.
+• Twoje drogi pojawiają się szybciej po otwarciu aplikacji.
+• Podgląd filmu jest większy, a zapisywanie można anulować.
+• Ostatni odcinek zakończonej podróży nie pozostaje już nieoświetlony.
+</pl-PL>

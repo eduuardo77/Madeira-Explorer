@@ -4,7 +4,7 @@
 #     bash tools/run-emulator.sh
 #
 # Runs in the foreground; Ctrl-C stops it. First boot takes a minute or two,
-# later ones are quick because the emulator snapshots its own state.
+# later ones about one: every start is a cold boot, on purpose (see SNAPSHOT below).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -41,11 +41,8 @@ fi
 # swiftshader is the setting where it comes back.
 #
 # **If the map is black, cold-boot the emulator** rather than debugging the app.
-# The AVD reloads its snapshot by default, and a snapshot taken while the surface
-# was broken restores it broken — which is how this wasted a session in the first
-# place. `-no-snapshot-load` forces a genuinely cold boot:
-#
-#     MADEIRA_COLD=1 bash tools/run-emulator.sh
+# A snapshot taken while the surface was broken restores it broken, which is how
+# this wasted a session in the first place. Every start is cold now (SNAPSHOT below).
 # ⚠⚠ 2026-10-06: `auto` (the graphics card) was tried as the default and **froze
 # the emulator** 25 minutes into a session: 0% CPU, Windows "not responding",
 # adb offline; its log had warned "a device attached to the system is not
@@ -54,13 +51,19 @@ fi
 # 1080x2400 on 4 cores, 17% at 720x1560 on 2. `MADEIRA_GPU=auto` gives 6% idle
 # for a short session, at the risk of that freeze.
 GPU="${MADEIRA_GPU:-swiftshader_indirect}"
-COLD=""
-if [ -n "${MADEIRA_COLD:-}" ]; then
-  COLD="-no-snapshot-load"
+
+# SNAPSHOT: the saved state cost 4 GB of disk and could restore a broken map, so it is
+# neither read nor written (2026-12-30). Apps and data live in userdata and stay.
+# ⚠ -no-snapshot alone still leaves a 4 GB ram.img at every start: the RAM is backed by
+# that file unless QuickbootFileBacked is off.
+# MADEIRA_SNAPSHOT=1 brings the quick start back.
+SNAPSHOT="-no-snapshot -feature -QuickbootFileBacked"
+if [ -n "${MADEIRA_SNAPSHOT:-}" ]; then
+  SNAPSHOT=""
 fi
 
 # ⚠ Independent of the GPU: Play services hands this emulator the **LEGACY**
 # Maps renderer (T-147), and Google's own dark map is a latest-renderer
 # feature. So the dark style cannot be judged here at any GPU setting.
 # `adb logcat -d | grep "renderer version"` says which one you got.
-exec "$ANDROID_HOME/emulator/emulator" -avd madeira -no-boot-anim -gpu "$GPU" $COLD
+exec "$ANDROID_HOME/emulator/emulator" -avd madeira -no-boot-anim -gpu "$GPU" $SNAPSHOT

@@ -102,7 +102,7 @@ matters.
 | What you see | Cause | Fix |
 |---|---|---|
 | **Grey grid, Google logo, no tiles** | The **API key** is missing, wrong, or restricted to the wrong package/SHA-1 | This section |
-| **Pure black, no logo, no error** | The **emulator GPU** — `-gpu host` never draws the map surface | `tools/run-emulator.sh` (defaults to swiftshader); cold-boot with `MADEIRA_COLD=1` |
+| **Pure black, no logo, no error** | The **emulator GPU** — `-gpu host` never draws the map surface | `tools/run-emulator.sh` (defaults to swiftshader); restart it: every start is a cold boot since 30 Dec 2026 |
 
 Telling these apart first saves debugging the wrong half of the stack. **The Google wordmark is the
 tell:** the SDK drew *something*, so the surface works and the problem is the key.
@@ -348,7 +348,7 @@ webpack cache. These grow back with every batch of videos, so clear them again w
 - `tools/out/photos` is the input of the photo posts, not scratch.
 - Deleted the same day at the lead's word: `tiles/src` (the MapLibre tile pipeline cannot run until
   the extract is downloaded again), the `madeira-play` AVD with its Play Store image, and the
-  `madeira` AVD's saved snapshot (4 GB; a normal emulator exit writes it again).
+  `madeira` AVD's saved snapshot (4 GB; `run-emulator.sh` no longer writes it, `MADEIRA_SNAPSHOT=1` brings it back).
 - Git packs with `git repack -d`, which drops nothing. Not `git gc`: it prunes old unreachable work.
 
 ### Safe to delete, and it comes back on the next build

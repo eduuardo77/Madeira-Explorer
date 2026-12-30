@@ -333,6 +333,21 @@ reached only through `map/MapLibreScreen.tsx`, which nothing imports since D-057
 bundles them — **verified by listing the APK's own entries**. They cost checkout size, not
 download size, and deleting them would break the kept MapLibre path for no user benefit.
 
+### 30 Dec 2026: it had grown to 36 GB, and what was cleared
+
+The table above is from August. By 30 December the folder was 36 GB. Cleared, all of it rebuilt by its
+own script: the Gradle intermediates (`app/android`, and `expo-modules-core/android/build`), the
+mp4 and png in `tools/out/trends-frames` and `voice-frames` (`render-trends.py`,
+`render-voice-reels.py`), `tools/out/trip-reel/*-frames` (`render-trip-reel.mjs`) and the Remotion
+webpack cache. These grow back with every batch of videos, so clear them again when space is short.
+
+- **Keep `app/android/app/build/outputs`** (the last APK, AAB and `mapping.txt`), the mp3 in
+  `voice-frames`, and the json in `trip-reel`.
+- `marketing/studio/out/*.public` looks like 0.7 GB and is hard links to `marketing/media/clips`:
+  deleting it frees nothing.
+- `tools/out/photos` is the input of the photo posts, not scratch.
+- Git packs with `git repack -d`, which drops nothing. Not `git gc`: it prunes old unreachable work.
+
 ### Safe to delete, and it comes back on the next build
 
 ```bash

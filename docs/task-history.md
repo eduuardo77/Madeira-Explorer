@@ -14,6 +14,17 @@ every entry was shortened and its full text moved here, unchanged.
 
 ---
 
+### T-398
+
+**Built 30 Dec 2026** (the lead: "prepare a new version to upload"). `bruma-1.0.6-vc23.aab`
+(`Madeira-fieldwork/apks/`) from ea93001, SHA-256
+`a5616de74bb95faa9fd6a87ab81a41a181c716b1113be7fd622d08bd70ee4d4f`, 70.2 MB, mapping
+`bruma-1.0.6-vc23-mapping.txt`. Checked against version 22: upload key `87:5F:7F…47:61`, four ABIs, the same
+native libraries and 17 permissions, R8 on (DEX 11.9 MB), both keep rules hold, not debuggable, all four
+patches applied. `app/` and `content/` unchanged during the build. 1,695 tests, `tsc`, content valid. Notes
+`store/release-notes/vc23.txt`, seven languages, under 500 characters; the recorder fixes are left out of
+them because no real trip has shown their effect. `bruma-field-vc23.apk` carries the same JS bundle, for the smoke.
+
 ### T-397
 
 **Built 30 Dec 2026** (the lead: *Passport paper*, then *Approve and build*). `TrophyCard.tsx` on the album's

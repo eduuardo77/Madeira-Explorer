@@ -20,28 +20,28 @@
 • Das letzte Stück einer beendeten Reise bleibt nicht mehr dunkel.
 </de-DE>
 <es-ES>
-• El pasaporte es más tranquilo y sencillo. Tus viajes están ahora en "Día X de Y", dentro del viaje.
+• El pasaporte es más tranquilo y sencillo. Tus viajes están ahora en "Day X of Y", dentro del viaje.
 • Cada sello se abre en una página de papel crema, como la del pasaporte.
 • Tus carreteras aparecen antes al abrir la app.
 • La vista previa del vídeo es más grande, y puedes cancelar mientras se guarda.
 • El último tramo de un viaje terminado ya no se queda sin iluminar.
 </es-ES>
 <fr-FR>
-• Le passeport est plus calme et plus simple. Vos voyages sont maintenant sous « Jour X sur Y », dans le voyage.
+• Le passeport est plus calme et plus simple. Vos voyages sont maintenant sous « Day X of Y », dans le voyage.
 • Chaque tampon s'ouvre sur une page de papier crème, comme celle du passeport.
 • Vos routes apparaissent plus vite à l'ouverture de l'app.
 • L'aperçu de la vidéo est plus grand, et vous pouvez annuler l'enregistrement.
 • Le dernier tronçon d'un voyage terminé ne reste plus éteint.
 </fr-FR>
 <nl-NL>
-• Het paspoort is rustiger en eenvoudiger. Je reizen staan nu onder "Dag X van Y", in de reis.
+• Het paspoort is rustiger en eenvoudiger. Je reizen staan nu onder "Day X of Y", in de reis.
 • Elke stempel opent op een pagina van crèmekleurig papier, zoals in het paspoort.
 • Je wegen verschijnen sneller als je de app opent.
 • Het voorbeeld van de video is groter, en je kunt het opslaan annuleren.
 • Het laatste stuk van een afgesloten reis blijft niet meer donker.
 </nl-NL>
 <pl-PL>
-• Paszport jest spokojniejszy i prostszy. Twoje podróże są teraz pod „Dzień X z Y”, w widoku podróży.
+• Paszport jest spokojniejszy i prostszy. Twoje podróże są teraz pod „Day X of Y”, w widoku podróży.
 • Każda pieczątka otwiera się na kremowej stronie, takiej jak w paszporcie.
 • Twoje drogi pojawiają się szybciej po otwarciu aplikacji.
 • Podgląd filmu jest większy, a zapisywanie można anulować.

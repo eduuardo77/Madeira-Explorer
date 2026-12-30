@@ -567,7 +567,7 @@ from `app/`, then check the APK: `aapt dump permissions app-release.apk` must li
 since T-282 also `iconPng` on a marker (a base64 PNG at 480 dpi, the gold place pin); since T-316
 lines split at their gaps in plain colour when Google's map loads its LEGACY renderer, which
 draws spans black (the emulator logs `loadedRenderer: LEGACY`). To
-check a build has it: `javap -c -p` on `GoogleMapsView$Content$8.class` under
+check a build has it: `javap -c -p` on `GoogleMapsView.class` (since T-384; `…$Content$8` before) under
 `app/node_modules/expo-maps/android/build` must mention `RoundCap`.
 ⚠ **Regenerating that patch (T-278):** `npx patch-package expo-maps` fails on this checkout:
 the Gradle output under `node_modules/expo-maps/android/build` has paths too long for Git, and

@@ -14,6 +14,7 @@ never where the lead lives.
 
 | Date | Test | Device | Tier | Result |
 |---|---|---|---|---|
+| 2026-12-28 | **Evening west by car, automatic recording, first trip of T-381 to T-395**: two drives, a shopping centre, two short walks and an hour seated, 18:36 to 22:16, 40 km measured, iPhone alongside | P30 | one mode (D-108), automatic | ✅ **94.3% of the route within 10 m** (the lit line 96.2%), 98.9% within 30 m, by car 96.6%; ✅ the shopping centre slept, home slept, quiet for a day and a half after; ⚠ on foot 53.8%; ❌ **an hour seated with the GPS on and not one fix** (T-396); battery 100 to 95% in 3 h 51 |
 | 2026-12-08 | **Car to a shopping centre west of Funchal and back, automatic recording**, 10:33 to 12:56, about 1 h 25 indoors, iPhone alongside | P30 | one mode (D-108), automatic | ✅ **90.2% of the route within 10 m** (the lit line 96.5%), by car 93.3%, 97.0% within 30 m; ✅ driving raised within a minute of the car moving, both ways; ✅ the centre slept twice and woke twice to walking; ⚠ about 850 m of the car park exit unlit; no crash |
 | 2026-11-24 | **Evening out, automatic recording, first trip with T-315 and T-321**: three drives and two walks with stops, 16:24 to 20:14 (end of the trip set aside: phone left in the car, iPhone closed), 38 km measured | P30 | one mode (D-108), automatic | ✅ **94.1% of the route within 10 m**, 98.4% within 30 m, by car 97.4%, on foot 63.1%; ✅ every stop slept (four), false *in vehicle* labels indoors never raised one; ✅ no departure dropped to walking; ✅ a quiet night, no fix from 20:52 to 09:17; battery not measured (held 100% for 3 h from full) |
 | 2026-11-22 | **Day west, automatic recording, first trip of T-312, T-313 and T-314**: Câmara de Lobos, Ponta do Sol, Caminho Velho dos Reis Magos on foot, 8 h, 106 km measured, iPhone 11:08 to 19:14 | P30 | one mode (D-108), automatic | ✅ **89.5% of the route within 10 m**, 96.0% within 30 m, by car 91.5%, on foot 69.3% (51.5% the day before); ✅ T-312: no stop woken by its own fixes, both single-label raises real departures; battery 94 to 77% in 8 h 12 (about 2.1 an hour); ❌ **T-315: a still check slept the phone as the car left** (14:19, about 1.2 km dark); ❌ 1.2 km of expressway lit beside the old road at Ponta do Sol (T-313's second half); the road join did not fire |
@@ -53,6 +54,33 @@ never where the lead lives.
 | 2026-08-16 | PR18 Levada do Rei, on foot | none | n/a | observations only, no app |
 
 ## Entries
+
+### 2026-12-28: an evening west by car, the first trip of the five recorder fixes
+
+- **Setup:** field build of `a51b58f` (T-381 to T-395 on top of version 22; installed 17:38),
+  automatic, app last opened 18:31. iPhone SensorLogger 18:36 to 22:16
+  (`Madeira-fieldwork/iphone-2026-12-28`, compare page beside it). Database pulled 30 Dec 11:00,
+  `p30-2026-12-30`, integrity ok.
+- **Route (40.2 km measured): 94.3% within 10 m, 98.9% within 30 m**, the lit line 96.2% (median
+  1.9 m). By car 38.0 km, **96.6% within 10 m, 99.7% within 30 m**. On foot 2.1 km, 53.8% and 84.4%;
+  part of that is the shopping centre, where the iPhone is no reference.
+- ⚠ **The two walks outdoors, each on its own window:** 19:57 to 20:09, 28.9% within 10 m, 49.3%
+  within 30 m, about 400 m unlit; 21:18 to 21:29, 39.7% and 96.5%. The P30's fixes were 15 to 18 m
+  off at the median. Few and rough fixes, as on 5 Dec.
+- ✅ **Departures:** driving raised 18:43:02 and 21:59:13, 5 to 6 min after the car moved, but the
+  walking rate drew the road meanwhile. About 295 m near the car park unlit on the way back.
+- ⚠ 170 m lit more than 30 m from the iPhone's track, beside the expressway, on the way out only.
+- ✅ **Slept:** the shopping centre at 19:05:56 (*no position, indoors*), again 21:33:33, home at
+  22:28:41. About ten motion wakes in the centre, none raised it falsely.
+- ❌ **T-396: an hour seated, the GPS on throughout.** The still check began 20:08:29; one false *in
+  vehicle* label came 17 s later, so at 20:14:00 it stayed (*the motion sensors said moving since*).
+  Nothing asked again until 21:18:43. Android's battery history has the GPS on without a break from
+  about 19:57 to 21:33; the P30 stored no fix from 20:10 to 21:15.
+- **No stamp due:** the only geofence was the Jardim Botânico, driven past in 24 s.
+- **Battery, off the cable:** 100% at 18:23 to 95% at 22:14. The level sat at 100 until 20:24, so the
+  fairer reading is 99 to 95% in 1 h 50, about 2.2 an hour, half of it T-396's hour. Then 94 to 81%
+  in 35 h 35 at home (the whole phone, not Bruma alone), with 1 fix after 22:29 on the 28th.
+- ✅ No crash or ANR of Bruma's in the dropbox; the recorder's service was still up on 30 Dec.
 
 ### 2026-12-08: car to a shopping centre and back, the T-356 field build's first trip
 

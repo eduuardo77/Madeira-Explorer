@@ -20,6 +20,9 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ## In progress and recent
 
+- [ ] **T-396** A still check that stays never asks again: an hour seated on 28 Dec with the GPS on and
+      no fix. **Proposed:** after a *stay*, book the next check itself, five minutes on. Waits on the
+      lead's go-ahead; it is a recorder change, so a store version.
 - [~] **T-384** Faster opening. Steps 1 to 5 on `main` and the P30 (28 Dec): roads current 2.4 s after
       launch (was 5.3), the passport's first opening 0.3 s (was 0.5), zoom drops fewer
       frames on the first pass over a town.

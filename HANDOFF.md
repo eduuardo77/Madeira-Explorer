@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Updated 2026-12-28.** Current state only, kept short on purpose: replace a line when it goes
+**Updated 2026-12-30.** Current state only, kept short on purpose: replace a line when it goes
 stale rather than adding a dated section above it. The dated log until 11 Dec is
 `docs/handoff-history.md` (99 KB: grep it, never read it whole). **Mode: EXECUTION.**
 
@@ -8,7 +8,8 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 - **Live on Google Play since 23 Nov 2026.** Play carries **version 22 (1.0.5)**, live since 24 Dec. A recorder
   change is a store update now.
-- **Version 22 has had no real trip yet.** Its history is in `docs/tasks-done.md` (T-373 to T-380).
+- **First real trip of version 22's code, with the five fixes below on top: 28 Dec, 94.3% within 10 m**, by car
+  96.6%, no crash (`docs/field-test-log.md`). Version 22's history is in `docs/tasks-done.md` (T-373 to T-380).
   Never upload version 20: it has the stuck video (T-370).
 - **On `main` and the P30, not in Play** (the P30 runs `tools/out/bruma-field-a51b58f-t395.apk` since 28 Dec 17:38; it
   still says 1.0.5): **T-381**, an ended trip's missing roads; **T-382** (D-120), the calmer passport page,
@@ -33,6 +34,8 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 
 ## Known open faults
 
+- **T-396:** after a still check says *stay*, nothing asks again until a new *still* label comes. 28 Dec: an
+  hour seated with the GPS on and no fix.
 - Since 28 Dec the main recorder files have tests of their own: `fakePhone.ts` (calls and their order), `fakeDatabase.ts` (real SQLite).
 - With no database write possible at all, recording starts but `startRecording`'s own diary line throws, so
   `startTrip` stops before the places are watched. Seen in a test (T-391), left: nothing could be stored then.

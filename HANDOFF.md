@@ -11,6 +11,9 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **First real trip of version 22's code, with the fixes below but T-396 on top: 28 Dec, 94.3% within 10 m**, by car
   96.6%, no crash (`docs/field-test-log.md`). Version 22's history is in `docs/tasks-done.md` (T-373 to T-380).
   Never upload version 20: it has the stuck video (T-370).
+- **On `main` only, in no build yet** (1 Jan 2027): T-399, the false *no server* text and the timelapse date line.
+- **Version 23: the public Play page shows its release notes, updated 30 Dec** (read 1 Jan), so it looks live; the lead
+  confirms in Play Console. The next lines were written before that.
 - **Version 23 (1.0.6) is built, not uploaded** (T-398): `bruma-1.0.6-vc23.aab` in `Madeira-fieldwork/apks/`, everything
   below. Smoke passed on the P30 on 30 Dec; it waits for the lead's upload.
 - **On `main` and the P30, not in Play** (the P30 runs `bruma-field-vc23.apk`, 1.0.6, since 30 Dec 18:29): **T-381**, an ended trip's missing roads; **T-382** (D-120), the calmer passport page,
@@ -22,7 +25,7 @@ stale rather than adding a dated section above it. The dated log until 11 Dec is
 - **Review 15 Dec: 13.0 / 20 product, 4 / 20 traction** (`docs/bruma-score-2026-12-15.md`).
   0 to 5 installs a week. What moves it most: people (distribution, not polish), a second phone
   on Android 13+, the canopy levada walk (T-018), and the smoke gate (fixed 21 Dec).
-- **1,695 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
+- **1,697 unit tests**, strict `tsc`, content valid. 83 places on Madeira, 9 on Porto Santo.
 - **Marketing** is its own track: `marketing/README.md` is the map.
 
 ## Open, and waiting on the project lead

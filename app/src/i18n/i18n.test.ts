@@ -309,6 +309,26 @@ test('T-202 — every language is named in itself, never translated', () => {
   assert.deepEqual(Object.keys(LANGUAGE_NAMES).sort(), [...LANGUAGES].sort());
 });
 
+test('T-399: no text says there is no server, now that trip totals go to ours (D-116)', () => {
+  const offenders: string[] = [];
+  for (const [key, value] of Object.entries(STRINGS)) {
+    for (const [language, text] of Object.entries(value)) {
+      const flat = typeof text === 'string' ? text : JSON.stringify(text);
+      if (/\b(no|without an?) server|(nem|sem|há) servidor|(keinen?|ohne) Server/i.test(flat)) {
+        offenders.push(`${key} [${language}]`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test('T-399: the timelapse date line stays centred when it wraps', () => {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const source = readFileSync(path.join(here, '../souvenir/ReplayScreen.tsx'), 'utf8');
+  const style = /heroCaption: \{([^}]*)\}/.exec(source)?.[1] ?? '';
+  assert.match(style, /textAlign: 'center'/);
+});
+
 test('no dash in anything a user reads (the project lead, 2026-09-24)', () => {
   // "Be careful with the — dash, which gives AI vibes." A comma, a colon or a
   // full stop reads as written by a person; this keeps it that way in all

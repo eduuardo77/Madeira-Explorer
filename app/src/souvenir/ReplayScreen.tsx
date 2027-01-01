@@ -526,6 +526,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: HERO_BOTTOM,
     alignItems: 'center',
+    paddingHorizontal: spacing.lg,
   },
   heroNumber: {
     // Dark on the light map (2026-10-11). White with a dark shadow, kept from
@@ -544,6 +545,8 @@ const styles = StyleSheet.create({
   heroCaption: {
     color: colors.text,
     fontSize: fontSize.body,
+    // A trip across two years wraps to two lines, which sat on the left edge (T-399).
+    textAlign: 'center',
     textShadowColor: 'rgba(255, 255, 255, 0.85)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 8,

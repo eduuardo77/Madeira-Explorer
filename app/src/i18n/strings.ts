@@ -1170,9 +1170,9 @@ export const STRINGS = {
   // ⚠ Each restates a promise the policy itself makes (privacyPolicy.ts).
   'privacy.summary.title': s('In short', 'Em resumo', 'Kurz gesagt'),
   'privacy.summary.local': s(
-    'The app never sends your trip to us. There is no account and no server.',
-    'A aplicação nunca nos envia a tua viagem. Não há conta nem servidor.',
-    'Die App sendet Ihre Reise nie an uns. Es gibt kein Konto und keinen Server.'
+    'The app never sends us your route, and there is no account. After a trip it may ask to send us a few of its numbers, and only if you tap Share.',
+    'A aplicação nunca nos envia o teu percurso, e não há conta. Depois de uma viagem pode pedir para nos enviar alguns números dela, e só se tocares em Partilhar.',
+    'Die App sendet uns nie Ihre Route, und es gibt kein Konto. Nach einer Reise kann sie fragen, ob sie uns einige Zahlen davon senden darf, und nur, wenn Sie auf Teilen tippen.'
   ),
   'privacy.summary.map': s(
     'The map is Google’s, so Google sees which part of the island you are looking at.',
@@ -1314,9 +1314,9 @@ export const STRINGS = {
   ),
   'settings.section.about': s('About', 'Sobre', 'Über'),
   'settings.about.footnote': s(
-    'The app never sends your trip to us. There is no account and no server. Your phone’s own backup includes it, if you have backups switched on.',
-    'A aplicação nunca nos envia a tua viagem. Não há conta nem servidor. A cópia de segurança do teu telemóvel inclui-a, se a tiveres ligada.',
-    'Die App sendet Ihre Reise nie an uns. Es gibt kein Konto und keinen Server. Die Sicherung Ihres Telefons enthält sie, falls Sie Sicherungen eingeschaltet haben.'
+    'The app never sends us your route, and there is no account. After a trip it may ask to send us a few of its numbers, and only if you tap Share. Your phone’s own backup includes your trip, if you have backups switched on.',
+    'A aplicação nunca nos envia o teu percurso, e não há conta. Depois de uma viagem pode pedir para nos enviar alguns números dela, e só se tocares em Partilhar. A cópia de segurança do teu telemóvel inclui a viagem, se a tiveres ligada.',
+    'Die App sendet uns nie Ihre Route, und es gibt kein Konto. Nach einer Reise kann sie fragen, ob sie uns einige Zahlen davon senden darf, und nur, wenn Sie auf Teilen tippen. Die Sicherung Ihres Telefons enthält Ihre Reise, falls Sie Sicherungen eingeschaltet haben.'
   ),
   'settings.about.privacy': s('Privacy', 'Privacidade', 'Datenschutz'),
   // T-202: what a store app is expected to show about itself.
@@ -1612,9 +1612,9 @@ export const STRINGS = {
     'Das löscht jeden Ort, den Sie besucht haben, die ganze Karte Ihrer Reise und jeden gesammelten Stempel.'
   ),
   'erase.confirm.body2': s(
-    '{app} has no account and no server, so we cannot bring it back. This cannot be undone. Your phone’s own backup may still hold a copy; that is yours to keep or remove in your phone settings.',
-    'O {app} não tem conta nem servidor, por isso não o podemos recuperar. Não se pode desfazer. A cópia de segurança do teu telemóvel pode ainda guardar uma cópia; é tua para manter ou apagar nas definições do telemóvel.',
-    '{app} hat kein Konto und keinen Server, deshalb können wir nichts zurückholen. Das lässt sich nicht rückgängig machen. Die Sicherung Ihres Telefons kann noch eine Kopie enthalten; ob Sie sie behalten oder löschen, entscheiden Sie in den Einstellungen Ihres Telefons.'
+    '{app} has no account and we keep no copy of your trip, so we cannot bring it back. This cannot be undone. Your phone’s own backup may still hold a copy; that is yours to keep or remove in your phone settings.',
+    'O {app} não tem conta e não guardamos nenhuma cópia da tua viagem, por isso não a podemos recuperar. Não se pode desfazer. A cópia de segurança do teu telemóvel pode ainda guardar uma cópia; é tua para manter ou apagar nas definições do telemóvel.',
+    '{app} hat kein Konto und wir haben keine Kopie Ihrer Reise, deshalb können wir nichts zurückholen. Das lässt sich nicht rückgängig machen. Die Sicherung Ihres Telefons kann noch eine Kopie enthalten; ob Sie sie behalten oder löschen, entscheiden Sie in den Einstellungen Ihres Telefons.'
   ),
   'erase.confirm.keep': s('Keep my trip', 'Manter a minha viagem', 'Meine Reise behalten'),
   'erase.confirm.erase': s('Yes, erase everything', 'Sim, apagar tudo', 'Ja, alles löschen'),

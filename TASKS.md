@@ -20,6 +20,9 @@ Legend: `[ ]` not started · `[~]` in progress · `[!]` blocked.
 
 ## In progress and recent
 
+- [~] **T-399** The app and bruma.lol no longer say there is *no server* (false since D-116), and the
+      timelapse's date line is centred when it wraps. On `main` (1 Jan 2027), not on the P30.
+      **Left:** the next store version; the Instagram highlight that says *Sem servidor*.
 - [~] **T-398** Version 23 (1.0.6) for the Play Store: version 22 plus T-381 to T-397. Built and checked
       30 Dec, smoke passed on the P30. **Left:** the lead's upload, live on Play.
 - [~] **T-397** The stamp page on the passport's cream paper (D-121). On `main` and the P30 (30 Dec).

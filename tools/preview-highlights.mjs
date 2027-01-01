@@ -13,7 +13,7 @@
  * Pictures, and why these ones:
  *  - the app's own tour art (app/assets/tour/), the pictures the app shows its new users;
  *  - the Settings screen captured on the lead's P30 (marketing/highlights/source/), status bar
- *    cropped off, because it shows the privacy line and the erase button exactly as shipped;
+ *    cropped off, and only its erase section used: its privacy line is out of date (T-399);
  *  - stamps from the app's renderer; the lead's photos as metadata-free copies (prep-photos.py).
  * Not the app's stamp screen, passport or map captures: every one shows a count (D-114).
  * Every claim as the website and privacy policy word it, no dashes.
@@ -143,13 +143,14 @@ const HIGHLIGHTS = {
     stories: [
       { bg: C.ink, body: pill('Privacidade · Privacy') + `<div class="badge">${glyph(G.lock, 360)}</div>` +
         head('Sem conta.<br><em>Sem anúncios.</em>', 'No account and no ads. Nothing to sign up for.', 1060) },
-      { bg: C.ink, body: head('A tua viagem <em>nunca nos é enviada.</em>', 'Your trip is never sent to us.', 300) +
-        `<div class="flow">${glyph(G.phone, 300)}<div class="arrow"><span></span></div><div class="no">${glyph(G.server, 300, 'rgba(255,255,255,.45)')}<i></i></div></div>
-         <div class="note">O mapa vem da Google, que vê que parte da ilha tens no ecrã. Nunca a tua viagem.<br><span>The map comes from Google, which sees which part of the island is on your screen. Never your trip.</span></div>` },
+      { bg: C.ink, body: head('A app nunca nos envia<br><em>o teu percurso.</em>', 'The app never sends us your route.', 300) +
+        `<div class="flow">${glyph(G.phone, 300)}<div class="arrow"><i></i></div>${glyph(G.server, 300)}</div>
+         <div class="note">Depois de uma viagem, pode pedir para nos enviar alguns números dela. Só se tocares em Partilhar.<br><span>After a trip it may ask to send us a few of its numbers. Only if you tap Share.</span></div>
+         <div class="note" style="top:1310px">O mapa vem da Google, que vê que parte da ilha tens no ecrã. Nunca a tua viagem.<br><span>The map comes from Google, which sees which part of the island is on your screen. Never your trip.</span></div>` },
       { bg: C.ink, body: head('Ao partilhar, <em>onde dormiste é retirado primeiro.</em>', 'When you share a picture of your map, where you slept is removed first, every time.', 300) +
         `<div class="sharewrap">${SHARE_DIAGRAM}</div>` },
       { bg: C.ink, body: head('Apagar tudo? <em>Um toque nas Definições.</em>', 'Erase everything? One tap in Settings.', 300) +
-        phone(`${P30}settings-p30.png`, { top: 580 }) + `<div class="ring"></div>` },
+        `<div class="crop"><img src="${P30}settings-p30.png"><div class="ring"></div></div>` },
     ],
   },
 };
@@ -214,16 +215,17 @@ em { font-style: normal; opacity: .7; }
 .glyph { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .glyph .fill { fill: currentColor; stroke: none; }
 .badge .glyph, .flow .glyph { color: #fff; }
-.flow { position: absolute; left: 60px; right: 60px; top: 720px; display: flex; align-items: center; justify-content: center; }
-.arrow { width: 200px; height: 8px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.6) 0 18px, transparent 18px 32px); }
-.no { position: relative; } .no .glyph { color: rgba(255,255,255,.45); }
-.no i { position: absolute; left: 20px; right: 20px; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px; background: #e5484d; transform: rotate(-38deg); }
-.note { position: absolute; left: 88px; right: 88px; top: 1150px; font: 700 40px/1.35 Inter, sans-serif; }
+.flow { position: absolute; left: 60px; right: 60px; top: 610px; display: flex; align-items: center; justify-content: center; }
+.arrow { position: relative; width: 200px; height: 8px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.6) 0 18px, transparent 18px 32px); }
+.arrow i { position: absolute; left: 20px; right: 20px; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px; background: #e5484d; transform: rotate(-38deg); }
+.note { position: absolute; left: 88px; right: 88px; top: 1000px; font: 700 40px/1.35 Inter, sans-serif; }
 .note span { display: block; margin-top: 18px; font: 600 32px/1.4 Inter, sans-serif; opacity: .7; }
 .sharewrap { position: absolute; left: 140px; right: 140px; top: 760px; filter: drop-shadow(0 40px 60px rgba(0,0,0,.5)); }
 .share { display: block; width: 100%; height: auto; }
-.ring { position: absolute; z-index: 3; left: 222px; top: 1578px; width: 636px; height: 116px; border: 8px solid #f5c542; border-radius: 34px;
-        box-shadow: 0 0 0 9999px rgba(0,0,0,0), 0 0 40px rgba(245,197,66,.6); }
+/* Only the erase section of the capture: above it is the version 15 line that said there was no server. */
+.crop { position: absolute; z-index: 2; left: 70px; top: 720px; width: 940px; height: 486px; border-radius: 48px; overflow: hidden; box-shadow: 0 50px 90px -30px rgba(0,0,0,.6); }
+.crop img { position: absolute; left: 0; top: -1305px; width: 940px; }
+.ring { position: absolute; left: 32px; top: 80px; width: 876px; height: 177px; border: 8px solid #f5c542; border-radius: 44px; box-shadow: 0 0 40px rgba(245,197,66,.6); }
 .cover { width: 1080px; height: 1080px; background: ${C.green}; display: flex; align-items: center; justify-content: center; }
 .cover svg { width: 520px; height: 520px; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .cover svg .fill { fill: #fff; stroke: none; }

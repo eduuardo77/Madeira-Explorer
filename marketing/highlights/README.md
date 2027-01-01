@@ -47,6 +47,9 @@ four up on one evening is fine; followers only see a long story once.
 - **Porto Santo**: add new Porto Santo photos as the lead takes them.
 - **Privacidade**: if the privacy policy changes, check these four stories against it the same
   day. They quote the website's own lines and must never say more than it does.
+  `privacidade-1` was redrawn on 1 Jan 2027 without "Sem servidor" (T-399); the lead uploads it.
+  Still to fix: `privacidade-4` shows the old Settings text, "Não há conta nem servidor", and
+  `privacidade-2` says the trip is never sent, when only the route never is (D-116).
 - Never use the app's stamp screen, passport or map captures in a story: all of them show a
   count (D-114). The tour art in `app/assets/tour/` has none; the tour's own captions do ("84
   sítios"), which is why the stories use the pictures and not the screens.

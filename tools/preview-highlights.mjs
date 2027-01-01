@@ -142,7 +142,7 @@ const HIGHLIGHTS = {
     cover: G.lock,
     stories: [
       { bg: C.ink, body: pill('Privacidade · Privacy') + `<div class="badge">${glyph(G.lock, 360)}</div>` +
-        head('Sem conta. <em>Sem servidor.</em>', 'No account, and no server behind the app. Nothing to sign up for.', 1060) },
+        head('Sem conta.<br><em>Sem anúncios.</em>', 'No account and no ads. Nothing to sign up for.', 1060) },
       { bg: C.ink, body: head('A tua viagem <em>nunca nos é enviada.</em>', 'Your trip is never sent to us.', 300) +
         `<div class="flow">${glyph(G.phone, 300)}<div class="arrow"><span></span></div><div class="no">${glyph(G.server, 300, 'rgba(255,255,255,.45)')}<i></i></div></div>
          <div class="note">O mapa vem da Google, que vê que parte da ilha tens no ecrã. Nunca a tua viagem.<br><span>The map comes from Google, which sees which part of the island is on your screen. Never your trip.</span></div>` },
